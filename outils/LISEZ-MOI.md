@@ -6,7 +6,11 @@
 |---|---|---|
 | Ponytail | pousse Claude à écrire le minimum de code | gratuit, tout reste sur ta machine (webhook laissé vide) |
 | Graphify | carte des fichiers du projet pour relire moins | gratuit : `GRAPHIFY_BACKEND=none` interdit toute API payante (Gemini, OpenAI…) |
-| Agent Skills | 26 compétences : plan, code, tests, mise en ligne | gratuit |
+
+## Agents du projet (`.claude/agents/`, tournent sur Sonnet, moins cher qu'Opus)
+
+`code-reviewer`, `security-auditor`, `test-engineer`, `accessibility-auditor`, `web-performance-auditor`, repris d'Agent Skills (licence MIT). Le plugin complet a été retiré : ses 36 compétences coûtaient ~4 200 tokens à chaque session, les agents seuls ~350.
+Les agents bon marché de frugal (scout, extractor, mechanic, builder) restent disponibles.
 
 Créer la carte Graphify : tape `/graphify .` dans Claude Code.
 

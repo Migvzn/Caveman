@@ -3,17 +3,10 @@
     "GRAPHIFY_BACKEND": "none"
   },
   "enabledPlugins": {
-    "agent-skills@addy-agent-skills": true,
     "graphify@graphify": true,
     "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
-    "addy-agent-skills": {
-      "source": {
-        "source": "github",
-        "repo": "addyosmani/agent-skills"
-      }
-    },
     "graphify": {
       "source": {
         "source": "github",
