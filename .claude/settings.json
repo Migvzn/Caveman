@@ -1,4 +1,7 @@
 {
+  "env": {
+    "GRAPHIFY_BACKEND": "none"
+  },
   "enabledPlugins": {
     "agent-skills@addy-agent-skills": true,
     "graphify@graphify": true,
