@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_author": false,
+        "color_scheme": "ivory"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "show_emblem": true,
+        "heading": "Enter the world of HIDE.",
+        "text": "<p>New chapters of the Journal, new collections and exclusive releases.</p>",
+        "legal": "<p>You can unsubscribe at any time.</p>",
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "newsletter"
+  ]
+}

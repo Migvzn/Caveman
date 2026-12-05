@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_description": true,
+        "show_image": false,
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "color_scheme": "ivory",
+        "quick_links": "collections",
+        "quick_links_scheme": "champagne"
+      }
+    },
+    "campaign": {
+      "type": "campaign",
+      "blocks": {
+        "one": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "alt": "The back of the HIDE gi, emblem and wordmark embroidered under the collar"
+          }
+        },
+        "two": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-shoulder.jpg",
+            "alt": "Tone-on-tone embroidery on the shoulder"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two"
+      ],
+      "settings": {
+        "heading": "The art is in the details.",
+        "button_label": "Our craft",
+        "button_link": "/pages/craft",
+        "height": "medium",
+        "overlay": 35,
+        "color_scheme": "purple"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "campaign"
+  ]
+}

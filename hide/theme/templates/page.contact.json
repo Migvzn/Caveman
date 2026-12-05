@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "kicker": "Client service",
+        "title": "At your <em>service</em>.",
+        "intro": "<p>Sizing advice, an order, a return: write to us.</p>",
+        "starter": "none",
+        "overlay": 0,
+        "overlay_header": false,
+        "color_scheme": "ivory"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Write to us",
+        "text": "<p>Tell us your height and weight for sizing advice, or your order number for anything about a delivery.</p>",
+        "color_scheme": "ivory",
+        "padding_top": "s",
+        "padding_bottom": "l"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "size": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose my size?",
+            "answer": "<p>Each product page links to the size guide. If you hesitate between two sizes, write to client service with your height and weight.</p>"
+          }
+        },
+        "shrink": {
+          "type": "question",
+          "settings": {
+            "question": "Will the gi shrink after washing?",
+            "answer": "<p>[To be confirmed with the manufacturer: pre-shrunk fabric or not, expected shrinkage, washing advice.]</p>"
+          }
+        },
+        "ship": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship, and how long does it take?",
+            "answer": "<p>Available destinations, costs and delivery times are shown at checkout for your address. See our <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>"
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange a piece?",
+            "answer": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a> for the conditions and the procedure.</p>"
+          }
+        },
+        "ibjjf": {
+          "type": "question",
+          "settings": {
+            "question": "Can I compete in this gi?",
+            "answer": "<p>[To be confirmed: compliance with the federation rules you compete under.]</p>"
+          }
+        },
+        "care": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my gi?",
+            "answer": "<p>[Care instructions to be confirmed with the manufacturer.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "size",
+        "shrink",
+        "ship",
+        "returns",
+        "ibjjf",
+        "care"
+      ],
+      "settings": {
+        "heading": "Questions",
+        "text": "",
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "form",
+    "faq"
+  ]
+}

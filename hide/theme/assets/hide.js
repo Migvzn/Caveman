@@ -1,0 +1,691 @@
+/* =====================================================================
+   HIDE — global behaviour
+   Drawers, header, side bag (AJAX Cart API + Section Rendering API),
+   predictive search, reveal on scroll, quantity inputs, dialogs.
+   No dependencies. Loaded with defer on every page.
+   ===================================================================== */
+(() => {
+  'use strict';
+
+  const HIDE = (window.HIDE = window.HIDE || {});
+  const routes = HIDE.routes || {};
+  const strings = HIDE.strings || {};
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const parse = (html) => new DOMParser().parseFromString(html, 'text/html');
+
+  const debounce = (fn, wait = 250) => {
+    let t;
+    return (...args) => {
+      clearTimeout(t);
+      t = setTimeout(() => fn(...args), wait);
+    };
+  };
+  HIDE.debounce = debounce;
+  HIDE.parse = parse;
+
+  /* ---------- Screen-reader announcements ---------- */
+  HIDE.announce = (message) => {
+    const region = document.getElementById('a11y-status');
+    if (!region || !message) return;
+    region.textContent = '';
+    window.setTimeout(() => { region.textContent = message; }, 80);
+  };
+
+  /* ---------- Money ---------- */
+  HIDE.formatMoney = (cents, format = HIDE.moneyFormat || '{{amount}} €') => {
+    if (typeof cents === 'string') cents = cents.replace('.', '');
+    cents = Number(cents) || 0;
+    const fmt = (number, precision, thousands = ',', decimal = '.') => {
+      const fixed = (number / 100).toFixed(precision);
+      const [whole, frac] = fixed.split('.');
+      const withSep = whole.replace(/(\d)(?=(\d{3})+(?!\d))/g, `$1${thousands}`);
+      return frac ? withSep + decimal + frac : withSep;
+    };
+    return format.replace(/\{\{\s*(\w+)\s*\}\}/, (_, key) => {
+      switch (key) {
+        case 'amount': return fmt(cents, 2);
+        case 'amount_no_decimals': return fmt(cents, 0);
+        case 'amount_with_comma_separator': return fmt(cents, 2, '.', ',');
+        case 'amount_no_decimals_with_comma_separator': return fmt(cents, 0, '.', ',');
+        case 'amount_with_apostrophe_separator': return fmt(cents, 2, "'", '.');
+        case 'amount_no_decimals_with_space_separator': return fmt(cents, 0, ' ', ',');
+        case 'amount_with_space_separator': return fmt(cents, 2, ' ', ',');
+        case 'amount_with_period_and_space_separator': return fmt(cents, 2, ' ', '.');
+        default: return fmt(cents, 2);
+      }
+    });
+  };
+
+  /* ---------- Focus helpers ---------- */
+  const FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+  const focusables = (root) => $$(FOCUSABLE, root).filter((el) => el.offsetParent !== null || el === document.activeElement);
+  const trapTab = (root, event) => {
+    if (event.key !== 'Tab') return;
+    const list = focusables(root);
+    if (!list.length) return;
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
+
+  /* ---------- Scroll lock (keeps the page from jumping on iOS) ---------- */
+  let lockCount = 0;
+  const lockScroll = () => { if (lockCount++ === 0) document.documentElement.classList.add('scroll-lock'); };
+  const unlockScroll = () => { if (lockCount > 0 && --lockCount === 0) document.documentElement.classList.remove('scroll-lock'); };
+
+  /* ---------- Drawer ---------- */
+  class HideDrawer extends HTMLElement {
+    connectedCallback() {
+      this.inert = true;
+      this.addEventListener('click', (event) => {
+        if (event.target.closest('[data-drawer-close]')) {
+          if (event.target.closest('a[href]') && !event.target.closest('[data-facet-link]')) return; // real links navigate
+          event.preventDefault();
+          this.close();
+        }
+      });
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { event.stopPropagation(); this.close(); }
+        trapTab(this, event);
+      });
+    }
+
+    get panel() { return $('.drawer__panel', this); }
+    get isOpen() { return this.classList.contains('is-open'); }
+
+    open(trigger) {
+      if (this.isOpen) return;
+      if (HIDE.activeDrawer && HIDE.activeDrawer !== this) HIDE.activeDrawer.close(false);
+      this.trigger = trigger || document.activeElement;
+      this.inert = false;
+      void this.offsetWidth;
+      this.classList.add('is-open');
+      lockScroll();
+      $$(`[aria-controls="${this.id}"]`).forEach((el) => el.setAttribute('aria-expanded', 'true'));
+      HIDE.activeDrawer = this;
+      window.requestAnimationFrame(() => {
+        const target = $('input[type="search"]', this) || this.panel;
+        target && target.focus({ preventScroll: true });
+      });
+      this.dispatchEvent(new CustomEvent('drawer:open', { bubbles: true }));
+    }
+
+    close(restoreFocus = true) {
+      if (!this.isOpen) return;
+      this.classList.remove('is-open');
+      unlockScroll();
+      $$(`[aria-controls="${this.id}"]`).forEach((el) => el.setAttribute('aria-expanded', 'false'));
+      if (HIDE.activeDrawer === this) HIDE.activeDrawer = null;
+      window.setTimeout(() => { if (!this.isOpen) this.inert = true; }, 450);
+      if (restoreFocus && this.trigger && document.contains(this.trigger)) this.trigger.focus({ preventScroll: true });
+      this.dispatchEvent(new CustomEvent('drawer:close', { bubbles: true }));
+    }
+  }
+  customElements.define('hide-drawer', HideDrawer);
+
+  document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-drawer-open]');
+    if (opener) {
+      const drawer = document.getElementById(opener.dataset.drawerOpen);
+      if (drawer && typeof drawer.open === 'function') {
+        event.preventDefault();
+        drawer.open(opener);
+      }
+      return;
+    }
+    const dialogOpener = event.target.closest('[data-dialog-open]');
+    if (dialogOpener) {
+      const dialog = document.getElementById(dialogOpener.dataset.dialogOpen);
+      if (dialog && typeof dialog.showModal === 'function') {
+        event.preventDefault();
+        dialog.showModal();
+        lockScroll();
+        dialog.addEventListener('close', unlockScroll, { once: true });
+      }
+    }
+  });
+
+  // <dialog>: close button and click on the backdrop.
+  document.addEventListener('click', (event) => {
+    const dialog = event.target.closest('dialog[open]');
+    if (!dialog) return;
+    if (event.target.closest('[data-dialog-close]') || event.target === dialog) dialog.close();
+  });
+
+  /* ---------- Sticky header ---------- */
+  class StickyHeader extends HTMLElement {
+    connectedCallback() {
+      this.wrapper = this.closest('.section-header') || this;
+      this.behavior = this.dataset.behavior;
+      this.lastY = window.scrollY;
+      this.hovered = false;
+      this.dropdowns = $$('details[data-dropdown]', this);
+      this.update = this.update.bind(this);
+      window.addEventListener('scroll', this.update, { passive: true });
+      // Only a real mouse makes the header solid: a tap on a phone would leave it stuck.
+      this.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; this.hovered = true; this.update(); });
+      this.addEventListener('pointerleave', () => { this.hovered = false; this.update(); });
+      this.addEventListener('focusin', () => this.update());
+      this.addEventListener('focusout', () => window.setTimeout(this.update, 0));
+      document.addEventListener('drawer:open', this.update);
+      document.addEventListener('drawer:close', this.update);
+      this.setupDropdowns();
+      this.update();
+    }
+
+    disconnectedCallback() { window.removeEventListener('scroll', this.update); }
+
+    update() {
+      const y = window.scrollY;
+      const dropdownOpen = this.dropdowns.some((d) => d.open);
+      const solid = y > 8 || this.hovered || this.contains(document.activeElement) || dropdownOpen || !!HIDE.activeDrawer;
+      this.wrapper.classList.toggle('is-solid', solid);
+      if (this.behavior === 'scroll-up' && !dropdownOpen && !HIDE.activeDrawer) {
+        const delta = y - this.lastY;
+        if (y > 480 && delta > 6) this.setHidden(true);
+        else if (delta < -6 || y < 120) this.setHidden(false);
+      }
+      this.lastY = y;
+    }
+
+    setHidden(hidden) {
+      this.wrapper.classList.toggle('is-hidden', hidden);
+      document.documentElement.classList.toggle('header-hidden', hidden);
+    }
+
+    setupDropdowns() {
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+      this.dropdowns.forEach((details) => {
+        let timer;
+        const open = () => {
+          clearTimeout(timer);
+          this.dropdowns.forEach((other) => { if (other !== details) other.open = false; });
+          details.open = true;
+          this.update();
+        };
+        const close = () => {
+          timer = setTimeout(() => { details.open = false; this.update(); }, 160);
+        };
+        details.addEventListener('mouseenter', () => canHover.matches && open());
+        details.addEventListener('mouseleave', () => canHover.matches && close());
+        details.addEventListener('toggle', () => this.update());
+        details.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && details.open) {
+            details.open = false;
+            $('summary', details).focus();
+          }
+        });
+        details.addEventListener('focusout', (event) => {
+          if (!details.contains(event.relatedTarget)) details.open = false;
+        });
+      });
+      document.addEventListener('click', (event) => {
+        this.dropdowns.forEach((details) => { if (!details.contains(event.target)) details.open = false; });
+      });
+    }
+  }
+  customElements.define('sticky-header', StickyHeader);
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    : null;
+
+  HIDE.observeReveal = (root = document) => {
+    const targets = $$('[data-reveal]:not(.is-revealed)', root);
+    if (!document.documentElement.classList.contains('motion') || !revealObserver || reducedMotion.matches) {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+    targets.forEach((el) => revealObserver.observe(el));
+  };
+
+  /* ---------- Quantity input ---------- */
+  class QuantityInput extends HTMLElement {
+    connectedCallback() {
+      this.input = $('input', this);
+      this.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-step]');
+        if (!button || !this.input) return;
+        const min = Number(this.input.min || 0);
+        const max = this.input.max ? Number(this.input.max) : Infinity;
+        const next = Math.min(max, Math.max(min, (Number(this.input.value) || 0) + Number(button.dataset.step)));
+        if (next !== Number(this.input.value)) {
+          this.input.value = next;
+          this.input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    }
+  }
+  customElements.define('quantity-input', QuantityInput);
+
+  /* ---------- Cart (AJAX API + Section Rendering) ---------- */
+  const cartSectionIds = () => {
+    const ids = [];
+    if (document.getElementById('shopify-section-cart-drawer')) ids.push('cart-drawer');
+    const page = $('[data-cart-page]');
+    const pageSection = page && page.closest('.shopify-section');
+    if (pageSection) ids.push(pageSection.id.replace('shopify-section-', ''));
+    return ids;
+  };
+
+  const updateCount = (count, label) => {
+    $$('[data-cart-count]').forEach((bubble) => {
+      bubble.hidden = !count;
+      if (bubble.firstChild && bubble.firstChild.nodeType === Node.TEXT_NODE) bubble.firstChild.nodeValue = count;
+      const hiddenLabel = $('.visually-hidden', bubble);
+      if (label && hiddenLabel) hiddenLabel.textContent = ` ${label}`;
+    });
+  };
+  const countFrom = (el) => el && el.dataset.cartCountValue !== undefined && updateCount(Number(el.dataset.cartCountValue), el.dataset.cartCountLabel);
+
+  const renderCartSections = (sections) => {
+    if (!sections) return;
+    Object.entries(sections).forEach(([id, html]) => {
+      if (!html) return;
+      const doc = parse(html);
+      if (id === 'cart-drawer') {
+        const fresh = $('#CartDrawer .drawer__panel', doc);
+        const current = $('#CartDrawer .drawer__panel');
+        if (fresh && current) {
+          current.innerHTML = fresh.innerHTML;
+          current.dataset.cartCountValue = fresh.dataset.cartCountValue;
+          current.dataset.cartCountLabel = fresh.dataset.cartCountLabel;
+          countFrom(fresh);
+        }
+      } else {
+        const fresh = $(`#shopify-section-${id}`, doc) || doc.body;
+        const current = document.getElementById(`shopify-section-${id}`);
+        if (fresh && current) current.innerHTML = fresh.innerHTML;
+        countFrom($('[data-cart-count-value]', fresh));
+      }
+    });
+    HIDE.observeReveal();
+  };
+
+  const jsonHeaders = { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+
+  const handleResponse = async (response) => {
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.status) {
+      const error = new Error(data.description || data.message || strings.cartError || 'Error');
+      error.data = data;
+      throw error;
+    }
+    return data;
+  };
+
+  HIDE.cart = {
+    async add(formData) {
+      const sections = cartSectionIds();
+      if (sections.length) {
+        formData.append('sections', sections.join(','));
+        formData.append('sections_url', window.location.pathname);
+      }
+      const response = await fetch(`${routes.cartAdd}.js`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: formData
+      });
+      const data = await handleResponse(response);
+      if (data.sections) renderCartSections(data.sections);
+      else this.refresh();
+      document.dispatchEvent(new CustomEvent('cart:added', { detail: data }));
+      return data;
+    },
+
+    async change(line, quantity) {
+      const response = await fetch(`${routes.cartChange}.js`, {
+        method: 'POST',
+        headers: jsonHeaders,
+        body: JSON.stringify({ line, quantity, sections: cartSectionIds(), sections_url: window.location.pathname })
+      });
+      const data = await handleResponse(response);
+      renderCartSections(data.sections);
+      if (!data.sections) updateCount(data.item_count);
+      return data;
+    },
+
+    async note(note) {
+      await fetch(`${routes.cartUpdate}.js`, { method: 'POST', headers: jsonHeaders, body: JSON.stringify({ note }) });
+    },
+
+    async refresh() {
+      const ids = cartSectionIds();
+      if (!ids.length) return;
+      const response = await fetch(`${window.location.pathname}?sections=${ids.join(',')}`);
+      renderCartSections(await response.json());
+    },
+
+    open() {
+      if (HIDE.cartType === 'page') { window.location.href = routes.cart; return; }
+      const drawer = document.getElementById('CartDrawer');
+      if (drawer) drawer.open(document.getElementById('CartToggle'));
+      else window.location.href = routes.cart;
+    }
+  };
+
+  class CartItems extends HTMLElement {
+    connectedCallback() {
+      this.queue = debounce((input) => this.update(input), 350);
+      this.addEventListener('change', (event) => {
+        const input = event.target.closest('input[data-line]');
+        if (input) this.queue(input);
+      });
+      this.addEventListener('click', (event) => {
+        const remove = event.target.closest('[data-remove-line]');
+        if (!remove) return;
+        event.preventDefault();
+        this.update(null, Number(remove.dataset.removeLine), 0);
+      });
+    }
+
+    async update(input, lineArg, qtyArg) {
+      const line = lineArg || Number(input.dataset.line);
+      const quantity = qtyArg !== undefined ? qtyArg : Math.max(0, Number(input.value) || 0);
+      const item = $(`.cart-item[data-line="${line}"]`, this);
+      const scope = this.closest('.drawer__panel') ? '#CartDrawer' : '[data-cart-page]';
+      item && item.classList.add('is-loading');
+      try {
+        await HIDE.cart.change(line, quantity);
+        HIDE.announce(strings.cartUpdated);
+        const again = $(`${scope} input[data-line="${line}"]`);
+        if (input && again) again.focus({ preventScroll: true });
+        else { const panel = $(`${scope} .drawer__panel`) || $(scope); panel && panel.focus && panel.focus({ preventScroll: true }); }
+      } catch (error) {
+        item && item.classList.remove('is-loading');
+        HIDE.announce(error.message);
+        HIDE.cart.refresh();
+      }
+    }
+  }
+  customElements.define('cart-items', CartItems);
+
+  document.addEventListener('change', debounce((event) => {
+    if (event.target.matches('[data-cart-note]')) HIDE.cart.note(event.target.value);
+  }, 400));
+
+  /* ---------- Predictive search ---------- */
+  class PredictiveSearch extends HTMLElement {
+    connectedCallback() {
+      this.input = $('input[type="search"]', this);
+      this.results = $('[data-results]', this);
+      this.suggestions = $('[data-suggestions]', this);
+      if (this.dataset.enabled !== 'true' || !this.input || !routes.predictiveSearch) return;
+      this.input.addEventListener('input', debounce(() => this.search(), 220));
+    }
+
+    async search() {
+      const terms = this.input.value.trim();
+      if (this.controller) this.controller.abort();
+      if (terms.length < 2) {
+        this.results.innerHTML = '';
+        this.input.setAttribute('aria-expanded', 'false');
+        if (this.suggestions) this.suggestions.hidden = false;
+        return;
+      }
+      this.controller = new AbortController();
+      const params = new URLSearchParams({
+        q: terms,
+        'resources[type]': 'product,collection,page,article,query',
+        'resources[limit]': '6',
+        'resources[options][unavailable_products]': 'last',
+        section_id: 'predictive-search'
+      });
+      try {
+        const response = await fetch(`${routes.predictiveSearch}?${params}`, { signal: this.controller.signal });
+        if (!response.ok) throw new Error(response.status);
+        const markup = $('.predictive', parse(await response.text()));
+        this.results.innerHTML = markup ? markup.outerHTML : '';
+        this.input.setAttribute('aria-expanded', markup ? 'true' : 'false');
+        if (this.suggestions) this.suggestions.hidden = !!markup;
+      } catch (error) {
+        if (error.name !== 'AbortError') this.results.innerHTML = '';
+      }
+    }
+  }
+  customElements.define('predictive-search', PredictiveSearch);
+
+  /* ---------- Details index (homepage "The details") ---------- */
+  class DetailsIndex extends HTMLElement {
+    connectedCallback() {
+      this.items = $$('.details__item', this);
+      this.stage = $$('.details__stage .media', this);
+      const desktop = window.matchMedia('(min-width: 990px) and (hover: hover)');
+      this.items.forEach((item, index) => {
+        const trigger = $('.details__trigger', item);
+        trigger && trigger.addEventListener('click', () => this.activate(index));
+        trigger && trigger.addEventListener('focus', () => this.activate(index));
+        item.addEventListener('mouseenter', () => desktop.matches && this.activate(index));
+      });
+      this.activate(Math.max(0, this.items.findIndex((i) => i.classList.contains('is-active'))));
+    }
+
+    activate(index) {
+      this.items.forEach((item, i) => {
+        const active = i === index;
+        item.classList.toggle('is-active', active);
+        const trigger = $('.details__trigger', item);
+        trigger && trigger.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
+      this.stage.forEach((media, i) => media.classList.toggle('is-active', i === index));
+    }
+  }
+  customElements.define('details-index', DetailsIndex);
+
+  document.addEventListener('shopify:block:select', (event) => {
+    const item = event.target.closest('.details__item');
+    const index = item && item.closest('details-index');
+    if (index) index.activate(Number(item.dataset.index));
+  });
+
+  /* ---------- Localization selectors ---------- */
+  document.addEventListener('change', (event) => {
+    if (event.target.matches('[data-autosubmit]')) event.target.form.submit();
+  });
+
+  /* ---------- Favorites (kept in the visitor's browser) ---------- */
+  const FAV_KEY = 'hide:favorites';
+  const favorites = {
+    read() {
+      try { const list = JSON.parse(window.localStorage.getItem(FAV_KEY)); return Array.isArray(list) ? list : []; } catch (e) { return []; }
+    },
+    write(list) {
+      try { window.localStorage.setItem(FAV_KEY, JSON.stringify(list.slice(0, 60))); } catch (e) { /* storage unavailable */ }
+      syncFavorites();
+    },
+    toggle(data) {
+      const list = this.read();
+      const index = list.findIndex((item) => item.handle === data.handle);
+      if (index > -1) list.splice(index, 1);
+      else list.unshift(data);
+      this.write(list);
+      return index === -1;
+    }
+  };
+  HIDE.favorites = favorites;
+
+  const favCountLabel = (n) => {
+    const templates = strings.favCount || {};
+    let category = n === 1 ? 'one' : 'other';
+    try { category = new Intl.PluralRules(document.documentElement.lang || 'en').select(n) === 'one' ? 'one' : 'other'; } catch (e) { /* keep fallback */ }
+    return (templates[category] || '').replace(/\d+/, n);
+  };
+
+  const renderFavorites = (list) => {
+    const target = $('[data-favorites-list]');
+    if (!target) return;
+    target.replaceChildren(...list.map((item) => {
+      const li = document.createElement('li');
+      li.className = 'fav-item';
+      const media = document.createElement('a');
+      media.className = 'fav-item__media media';
+      media.href = item.url;
+      media.tabIndex = -1;
+      media.setAttribute('aria-hidden', 'true');
+      if (item.image) {
+        const img = document.createElement('img');
+        Object.assign(img, { src: item.image, alt: '', loading: 'lazy', width: 300, height: 375 });
+        media.append(img);
+      }
+      const info = document.createElement('div');
+      info.className = 'fav-item__info';
+      const title = document.createElement('a');
+      title.className = 'fav-item__title';
+      title.href = item.url;
+      title.textContent = item.title;
+      const price = document.createElement('p');
+      price.className = 'fav-item__price';
+      price.textContent = item.price || '';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'fav-item__remove';
+      remove.textContent = strings.favRemove || 'Remove';
+      remove.dataset.favoriteToggle = '';
+      remove.dataset.handle = item.handle;
+      info.append(title, price, remove);
+      li.append(media, info);
+      return li;
+    }));
+    const empty = $('[data-favorites-empty]');
+    if (empty) empty.hidden = list.length > 0;
+    const total = $('[data-favorites-total]');
+    if (total) total.textContent = list.length ? `(${list.length})` : '';
+  };
+
+  function syncFavorites() {
+    const list = favorites.read();
+    const handles = new Set(list.map((item) => item.handle));
+    $$('[data-favorites-count]').forEach((bubble) => {
+      bubble.hidden = !list.length;
+      if (bubble.firstChild && bubble.firstChild.nodeType === Node.TEXT_NODE) bubble.firstChild.nodeValue = list.length;
+      const label = $('.visually-hidden', bubble);
+      if (label) label.textContent = ` ${favCountLabel(list.length)}`;
+    });
+    $$('[data-favorite-toggle]').forEach((button) => {
+      if (button.closest('[data-favorites-list]')) return;
+      const on = handles.has(button.dataset.handle);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const label = $('[data-favorite-label]', button);
+      if (!label) return;
+      const text = on ? strings.favRemove : strings.favAdd;
+      label.textContent = label.hasAttribute('data-with-title') ? `${text}: ${button.dataset.title}` : text;
+    });
+    renderFavorites(list);
+  }
+  HIDE.syncFavorites = syncFavorites;
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-favorite-toggle]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const inList = !!button.closest('[data-favorites-list]');
+    const { handle, title, url, price, image } = button.dataset;
+    const added = favorites.toggle({ handle, title, url, price, image });
+    if (added) {
+      button.classList.remove('is-popping');
+      void button.offsetWidth;
+      button.classList.add('is-popping');
+    }
+    HIDE.announce(added ? strings.favAdded : strings.favRemoved);
+    if (inList) {
+      const next = $('[data-favorites-list] [data-favorite-toggle]') || $('#FavoritesDrawer .drawer__panel');
+      if (next) next.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener('storage', (event) => { if (event.key === FAV_KEY) syncFavorites(); });
+
+  /* ---------- Product card gallery (swipe, dots, hover) ---------- */
+  class CardGallery extends HTMLElement {
+    connectedCallback() {
+      this.track = $('[data-track]', this);
+      this.dots = $$('.card__dots i', this);
+      if (!this.track || this.dots.length < 2) return;
+      this.track.addEventListener('scroll', () => {
+        const index = Math.round(this.track.scrollLeft / Math.max(1, this.track.clientWidth));
+        this.dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+      }, { passive: true });
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const card = this.closest('.card');
+      if (!card) return;
+      card.addEventListener('mouseenter', () => finePointer.matches && this.go(1));
+      card.addEventListener('mouseleave', () => finePointer.matches && this.go(0));
+    }
+
+    go(index) {
+      this.track.scrollTo({ left: index * this.track.clientWidth, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    }
+  }
+  customElements.define('card-gallery', CardGallery);
+
+  /* ---------- Quick add by size (product cards) ---------- */
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-quick-add]');
+    if (!button || !HIDE.cart) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const data = new FormData();
+    data.append('id', button.dataset.quickAdd);
+    data.append('quantity', '1');
+    button.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+    try {
+      await HIDE.cart.add(data);
+      HIDE.announce(strings.added);
+      HIDE.cart.open();
+    } catch (error) {
+      HIDE.announce(error.message);
+      button.classList.add('is-error');
+      window.setTimeout(() => button.classList.remove('is-error'), 1600);
+    } finally {
+      button.removeAttribute('aria-busy');
+      button.disabled = false;
+    }
+  });
+
+  /* ---------- Bottom shortcut bar ---------- */
+  const setupBottomNav = () => {
+    const nav = $('[data-bottom-nav]');
+    if (!nav) return;
+    const KEY = 'hide:bottom-nav';
+    try { if (window.sessionStorage.getItem(KEY) === 'hidden') { nav.hidden = true; return; } } catch (e) { /* storage unavailable */ }
+    const afterScroll = nav.dataset.afterScroll === 'true';
+    const update = () => nav.classList.toggle('is-visible', !afterScroll || window.scrollY > 120);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    const dismiss = $('[data-bottom-nav-dismiss]', nav);
+    if (dismiss) {
+      dismiss.addEventListener('click', () => {
+        nav.hidden = true;
+        try { window.sessionStorage.setItem(KEY, 'hidden'); } catch (e) { /* storage unavailable */ }
+      });
+    }
+  };
+
+  /* ---------- Boot ---------- */
+  const boot = () => {
+    HIDE.observeReveal();
+    syncFavorites();
+    setupBottomNav();
+    if (window.location.hash === '#favorites') {
+      const drawer = document.getElementById('FavoritesDrawer');
+      if (drawer && drawer.open) drawer.open();
+    }
+    if (window.location.hash === '#cart' || new URLSearchParams(window.location.search).has('cart_open')) HIDE.cart.open();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); });
+})();

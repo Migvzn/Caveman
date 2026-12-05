@@ -1,0 +1,224 @@
+
+{%- assign s = section.settings -%}
+<section class="statement scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}{% if s.reverse %} statement--reverse{% endif %}">
+  <div class="container statement__grid">
+    <div class="statement__text">
+      {%- if s.kicker != blank -%}<p class="t-label t-soft" data-reveal style="margin-bottom: 28px">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h2 class="statement__title" data-reveal>{{ s.heading | escape | newline_to_br }}</h2>
+      <div class="statement__body" data-reveal style="--reveal-delay: 150ms">
+        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        {%- if s.button_label != blank -%}
+          <a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <figure class="statement__media" data-reveal="mask">
+      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: s.image_caption, sizes: '(min-width: 990px) 40vw, 100vw' %}
+      {%- if s.image_caption != blank -%}<figcaption class="statement__caption t-label">{{ s.image_caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand statement",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Not just a gi.\nA statement of discipline.",
+      "info": "Line breaks are kept."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Built around the philosophy of precision, restraint and dedication. HIDE brings a new perspective to the art of Brazilian Jiu-Jitsu.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Link label",
+      "default": "Read our philosophy"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Photograph"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "starter",
+      "label": "Starter photograph",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "hide-gi-front.jpg",
+          "label": "Kimono, front"
+        },
+        {
+          "value": "hide-gi-back.jpg",
+          "label": "Kimono, back collar"
+        },
+        {
+          "value": "hide-gi-shoulder.jpg",
+          "label": "Kimono, shoulder embroidery"
+        },
+        {
+          "value": "hide-gi-lapel.jpg",
+          "label": "Kimono, lapel emblem"
+        },
+        {
+          "value": "hide-bag.jpg",
+          "label": "Barrel bag"
+        },
+        {
+          "value": "hide-bag-plinth.jpg",
+          "label": "Barrel bag on plinth"
+        },
+        {
+          "value": "hide-detail-weave.jpg",
+          "label": "Detail, weave"
+        },
+        {
+          "value": "hide-detail-collar.jpg",
+          "label": "Detail, collar"
+        },
+        {
+          "value": "hide-detail-cut.jpg",
+          "label": "Detail, cut and reinforcement"
+        },
+        {
+          "value": "hide-detail-embroidery.jpg",
+          "label": "Detail, embroidery"
+        }
+      ],
+      "default": "hide-gi-back.jpg",
+      "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Photograph brief",
+      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot.",
+      "default": "Editorial portrait, back of the gi, collar and embroidery in raking light"
+    },
+    {
+      "type": "text",
+      "id": "image_caption",
+      "label": "Caption under the photograph",
+      "default": "The collar, from behind"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Photograph on the left",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "bordeaux"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand statement"
+    }
+  ]
+}
+{% endschema %}

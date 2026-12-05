@@ -1,0 +1,65 @@
+{%- comment -%}
+  Responsive image with three levels of fallback:
+    1. image   – a Shopify image (image_picker setting, product media, article image…)
+    2. starter – one of the campaign photographs bundled with the theme (assets/)
+    3. caption – an art-directed placeholder describing the photograph to shoot
+
+  Parameters
+    image, starter, alt, sizes, widths, loading ('lazy' | 'eager'), class,
+    ratio (e.g. '4 / 5'), caption, img_class, priority (true = fetchpriority high)
+
+  Usage
+    {% render 'media', image: section.settings.image, starter: section.settings.starter,
+       caption: section.settings.caption, sizes: '50vw', ratio: '4 / 5' %}
+{%- endcomment -%}
+{%- liquid
+  assign _sizes = sizes | default: '100vw'
+  assign _widths = widths | default: '360, 540, 720, 960, 1200, 1500, 1920, 2400'
+  assign _loading = loading | default: 'lazy'
+  assign _alt = alt | default: image.alt | default: ''
+  assign _priority = 'auto'
+  if priority
+    assign _priority = 'high'
+  endif
+  assign _starter = starter
+  if _starter == 'none'
+    assign _starter = blank
+  endif
+-%}
+<div class="media{% if ratio %} media--ratio{% endif %}{% if class %} {{ class }}{% endif %}"
+  {%- if ratio or image.presentation.focal_point %} style="{% if ratio %}--ratio: {{ ratio }};{% endif %}{% if image.presentation.focal_point %}--focal: {{ image.presentation.focal_point }};{% endif %}"{% endif %}>
+  {%- if image != blank -%}
+    {{- image | image_url: width: 2400 | image_tag: widths: _widths, sizes: _sizes, loading: _loading, alt: _alt, class: img_class, fetchpriority: _priority -}}
+  {%- elsif _starter != blank -%}
+    {%- liquid
+      case _starter
+        when 'hide-gi-lapel.jpg'
+          assign w = 887
+          assign h = 887
+        when 'hide-detail-weave.jpg'
+          assign w = 800
+          assign h = 842
+        when 'hide-detail-collar.jpg'
+          assign w = 620
+          assign h = 775
+        when 'hide-detail-cut.jpg'
+          assign w = 460
+          assign h = 575
+        when 'hide-detail-embroidery.jpg'
+          assign w = 582
+          assign h = 728
+        else
+          assign w = 1122
+          assign h = 1402
+      endcase
+    -%}
+    <img src="{{ _starter | asset_url }}" alt="{{ _alt | escape }}" width="{{ w }}" height="{{ h }}" loading="{{ _loading }}" fetchpriority="{{ _priority }}" decoding="async"{% if img_class %} class="{{ img_class }}"{% endif %}>
+  {%- else -%}
+    <div class="placeholder" role="img" aria-label="{{ caption | default: _alt | escape }}">
+      <span class="placeholder__emblem">{% render 'emblem' %}</span>
+      {%- if caption != blank -%}
+        <p class="placeholder__caption"><strong>{{ 'general.placeholder.label' | t }}</strong>{{ caption }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

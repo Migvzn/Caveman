@@ -1,0 +1,145 @@
+{%- comment -%}
+  Bottom shortcut bar: a floating bar fixed to the bottom of the screen,
+  on phones by default. Each item links to a page or opens the search,
+  menu, favorites or bag panel. Labels left empty use the store language.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign path = request.path
+-%}
+<nav class="bottom-nav{% unless s.show_on_desktop %} bottom-nav--mobile{% endunless %}" aria-label="{{ 'general.bottom_nav.label' | t }}"
+  data-bottom-nav data-after-scroll="{{ s.show_after_scroll }}">
+  <ul class="bottom-nav__list list-reset" role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign label = block.settings.label
+        if label == blank
+          assign key = 'general.bottom_nav.' | append: block.settings.icon
+          assign label = key | t
+        endif
+        assign current = false
+        case block.settings.action
+          when 'link'
+            assign url = block.settings.link | default: routes.root_url
+            if url == routes.root_url
+              if path == routes.root_url
+                assign current = true
+              endif
+            elsif path contains url
+              assign current = true
+            endif
+          when 'search'
+            assign url = routes.search_url
+            if request.page_type == 'search'
+              assign current = true
+            endif
+          when 'cart'
+            assign url = routes.cart_url
+            if request.page_type == 'cart'
+              assign current = true
+            endif
+          when 'favorites'
+            assign url = '#favorites'
+          else
+            assign url = '#'
+        endcase
+      -%}
+      {%- if block.settings.action == 'favorites' and settings.enable_favorites == false -%}{%- continue -%}{%- endif -%}
+      {%- capture item_inner -%}
+        <span class="bottom-nav__icon">
+          {% render 'icon', name: block.settings.icon %}
+          {%- if block.settings.action == 'cart' -%}
+            <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}<span class="visually-hidden"> {{ 'cart.items_count' | t: count: cart.item_count }}</span></span>
+          {%- elsif block.settings.action == 'favorites' -%}
+            <span class="cart-count" data-favorites-count hidden>0<span class="visually-hidden"></span></span>
+          {%- endif -%}
+        </span>
+        <span class="bottom-nav__label">{{ label | escape }}</span>
+      {%- endcapture -%}
+      <li {{ block.shopify_attributes }}>
+        {%- case block.settings.action -%}
+          {%- when 'menu' -%}
+            <button type="button" class="bottom-nav__item" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">{{ item_inner }}</button>
+          {%- when 'search' -%}
+            <a class="bottom-nav__item" href="{{ url }}" aria-controls="SearchDrawer" aria-expanded="false" data-drawer-open="SearchDrawer"{% if current %} aria-current="page"{% endif %}>{{ item_inner }}</a>
+          {%- when 'favorites' -%}
+            <a class="bottom-nav__item" href="{{ url }}" aria-controls="FavoritesDrawer" aria-expanded="false" data-drawer-open="FavoritesDrawer">{{ item_inner }}</a>
+          {%- when 'cart' -%}
+            <a class="bottom-nav__item" href="{{ url }}"{% if settings.cart_type == 'drawer' %} aria-controls="CartDrawer" aria-expanded="false" data-drawer-open="CartDrawer"{% endif %}{% if current %} aria-current="page"{% endif %}>{{ item_inner }}</a>
+          {%- else -%}
+            <a class="bottom-nav__item" href="{{ url }}"{% if current %} aria-current="page"{% endif %}>{{ item_inner }}</a>
+        {%- endcase -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if s.allow_dismiss -%}
+    <button type="button" class="bottom-nav__dismiss" data-bottom-nav-dismiss>
+      {% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.bottom_nav.dismiss' | t }}</span>
+    </button>
+  {%- endif -%}
+</nav>
+
+{% schema %}
+{
+  "name": "Bottom shortcut bar",
+  "class": "section-bottom-nav",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 5,
+  "settings": [
+    { "type": "paragraph", "content": "A floating bar at the bottom of the screen with up to five shortcuts. Leave a label empty to use the translated default." },
+    { "type": "checkbox", "id": "show_after_scroll", "label": "Show once the visitor starts scrolling", "default": true },
+    { "type": "checkbox", "id": "allow_dismiss", "label": "Let visitors hide the bar", "default": true },
+    { "type": "checkbox", "id": "show_on_desktop", "label": "Also show on desktop", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Shortcut",
+      "settings": [
+        {
+          "type": "select",
+          "id": "action",
+          "label": "Action",
+          "options": [
+            { "value": "link", "label": "Go to a page" },
+            { "value": "search", "label": "Open search" },
+            { "value": "menu", "label": "Open the menu" },
+            { "value": "favorites", "label": "Open favorites" },
+            { "value": "cart", "label": "Open the bag" }
+          ],
+          "default": "link"
+        },
+        { "type": "url", "id": "link", "label": "Page", "info": "Used with \"Go to a page\"." },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "home", "label": "Home" },
+            { "value": "search", "label": "Search" },
+            { "value": "grid", "label": "Collections" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "account", "label": "Account" },
+            { "value": "menu", "label": "Menu" }
+          ],
+          "default": "home"
+        },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bottom shortcut bar",
+      "blocks": [
+        { "type": "item", "settings": { "action": "link", "icon": "home" } },
+        { "type": "item", "settings": { "action": "search", "icon": "search" } },
+        { "type": "item", "settings": { "action": "link", "icon": "grid" } },
+        { "type": "item", "settings": { "action": "favorites", "icon": "heart" } },
+        { "type": "item", "settings": { "action": "cart", "icon": "bag" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

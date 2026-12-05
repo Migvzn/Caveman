@@ -1,0 +1,269 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign account_enabled = shop.customer_accounts_enabled
+  assign inline_nav = false
+  if section.settings.desktop_nav == 'inline'
+    assign inline_nav = true
+  endif
+-%}
+<sticky-header class="header-wrapper" data-behavior="{{ section.settings.sticky }}">
+  <header class="site-header scheme-{{ section.settings.color_scheme }}">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <button type="button" class="icon-btn{% if inline_nav %} header-hide-desktop{% endif %}" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">
+          {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'general.header.menu' | t }}</span>
+        </button>
+        {%- if inline_nav -%}
+        <nav class="nav-desktop" aria-label="{{ 'general.header.main_nav' | t }}">
+          {%- for link in menu.links -%}
+            {%- if link.links.size > 0 -%}
+              <details class="nav-desktop__item" data-dropdown>
+                <summary class="nav-desktop__link"{% if link.child_active or link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</summary>
+                <div class="mega">
+                  <div class="container mega__inner">
+                    <ul class="mega__links list-reset" role="list">
+                      <li><a href="{{ link.url }}">{{ 'general.header.view_all' | t: title: link.title }}</a></li>
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                          {%- if child.links.size > 0 -%}
+                            <ul class="mega__sub list-reset" role="list">
+                              {%- for grandchild in child.links -%}
+                                <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                    {%- if section.settings.menu_image != blank or section.settings.menu_starter != 'none' -%}
+                      <a class="mega__media" href="{{ section.settings.menu_image_link | default: link.url }}">
+                        {% render 'media', image: section.settings.menu_image, starter: section.settings.menu_starter, alt: section.settings.menu_image_caption, sizes: '40vw' %}
+                        {%- if section.settings.menu_image_caption != blank -%}
+                          <p class="mega__caption t-label">{{ section.settings.menu_image_caption | escape }}</p>
+                        {%- endif -%}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </details>
+            {%- else -%}
+              <a class="nav-desktop__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+        {%- endif -%}
+        {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
+          {%- form 'localization', class: 'lang-switch' -%}
+            <span class="visually-hidden">{{ 'general.header.language' | t }}</span>
+            {%- for language in localization.available_languages -%}
+              <button type="submit" name="language_code" value="{{ language.iso_code }}" class="lang-switch__item" lang="{{ language.iso_code }}"
+                {%- if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %} aria-label="{{ language.endonym_name | capitalize | escape }}">{{ language.iso_code | upcase }}</button>
+              {%- unless forloop.last -%}<span class="lang-switch__sep" aria-hidden="true">/</span>{%- endunless -%}
+            {%- endfor -%}
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+
+      <a href="{{ routes.root_url }}" class="site-header__logo">
+        {% render 'logo' %}<span class="visually-hidden">{{ shop.name }}</span>
+      </a>
+
+      <div class="site-header__right">
+        <a href="{{ routes.search_url }}" class="icon-btn" aria-controls="SearchDrawer" aria-expanded="false" data-drawer-open="SearchDrawer">
+          {% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'general.search.title' | t }}</span>
+        </a>
+        {%- if account_enabled -%}
+          <a href="{{ routes.account_url }}" class="icon-btn header-hide-mobile">
+            {% render 'icon', name: 'account' %}<span class="visually-hidden">{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}</span>
+          </a>
+        {%- endif -%}
+        {%- if settings.enable_favorites -%}
+          <a href="#favorites" class="icon-btn" aria-controls="FavoritesDrawer" aria-expanded="false" data-drawer-open="FavoritesDrawer">
+            {% render 'icon', name: 'heart' %}<span class="visually-hidden">{{ 'general.favorites.title' | t }}</span>
+            <span class="cart-count" data-favorites-count hidden>0<span class="visually-hidden"></span></span>
+          </a>
+        {%- endif -%}
+        <a href="{{ routes.cart_url }}" class="icon-btn" id="CartToggle"{% if settings.cart_type == 'drawer' %} aria-controls="CartDrawer" aria-expanded="false" data-drawer-open="CartDrawer"{% endif %}>
+          {% render 'icon', name: 'bag' %}
+          <span class="visually-hidden">{{ 'cart.title' | t }}</span>
+          <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}<span class="visually-hidden"> {{ 'cart.items_count' | t: count: cart.item_count }}</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+</sticky-header>
+
+<hide-drawer id="MenuDrawer" class="drawer drawer--left menu-drawer">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel scheme-{{ section.settings.drawer_scheme }}" role="dialog" aria-modal="true" aria-label="{{ 'general.header.menu' | t }}" tabindex="-1">
+    <div class="drawer__head">
+      <a href="{{ routes.root_url }}" class="site-header__logo">{% render 'logo' %}<span class="visually-hidden">{{ shop.name }}</span></a>
+      <button type="button" class="icon-btn drawer__close" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
+    </div>
+    <div class="drawer__body">
+      <nav class="menu-drawer__nav" aria-label="{{ 'general.header.main_nav' | t }}">
+        <ul class="list-reset" role="list">
+          {%- for link in menu.links -%}
+            <li class="menu-drawer__item">
+              {%- if link.links.size > 0 -%}
+                <details>
+                  <summary class="menu-drawer__link">{{ link.title | escape }}{% render 'icon', name: 'plus' %}</summary>
+                  <ul class="menu-drawer__sub list-reset" role="list">
+                    <li><a href="{{ link.url }}">{{ 'general.header.view_all' | t: title: link.title }}</a></li>
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a class="menu-drawer__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      <div class="menu-drawer__utility">
+        <a href="{{ routes.search_url }}" data-drawer-open="SearchDrawer">{% render 'icon', name: 'search' %}{{ 'general.search.title' | t }}</a>
+        {%- if account_enabled -%}
+          <a href="{{ routes.account_url }}">{% render 'icon', name: 'account' %}{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}</a>
+        {%- endif -%}
+        {%- if settings.enable_favorites -%}
+          <a href="#favorites" data-drawer-open="FavoritesDrawer" aria-controls="FavoritesDrawer">{% render 'icon', name: 'heart' %}{{ 'general.favorites.title' | t }}</a>
+        {%- endif -%}
+        {%- if settings.social_instagram != blank -%}
+          <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}Instagram</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</hide-drawer>
+
+<hide-drawer id="SearchDrawer" class="drawer drawer--top search-drawer">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.search.title' | t }}" tabindex="-1">
+    <predictive-search class="container search-drawer__body" data-enabled="{{ settings.predictive_search }}">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+        <label for="SearchInput" class="visually-hidden">{{ 'general.search.title' | t }}</label>
+        <input id="SearchInput" class="search-form__input" type="search" name="q" value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}" autocomplete="off" autocorrect="off" spellcheck="false"
+          role="combobox" aria-expanded="false" aria-controls="PredictiveResults" aria-autocomplete="list">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="icon-btn">{% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'general.search.submit' | t }}</span></button>
+        <button type="button" class="icon-btn" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
+      </form>
+      <div id="PredictiveResults" data-results></div>
+      {%- if section.settings.search_menu.links.size > 0 -%}
+        <div class="search-drawer__suggestions" data-suggestions>
+          <span class="t-label t-soft">{{ 'general.search.suggestions' | t }}</span>
+          {%- for link in section.settings.search_menu.links -%}
+            <a class="link" href="{{ link.url }}">{{ link.title | escape }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </predictive-search>
+  </div>
+</hide-drawer>
+
+{%- if settings.enable_favorites -%}
+  <hide-drawer id="FavoritesDrawer" class="drawer favorites-drawer">
+    <div class="drawer__overlay" data-drawer-close></div>
+    <div class="drawer__panel scheme-ivory" role="dialog" aria-modal="true" aria-labelledby="FavoritesTitle" tabindex="-1">
+      <div class="drawer__head">
+        <h2 id="FavoritesTitle" class="t-label">{{ 'general.favorites.title' | t }} <span class="t-soft" data-favorites-total></span></h2>
+        <button type="button" class="icon-btn drawer__close" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
+      </div>
+      <div class="drawer__body">
+        <ul class="fav-list list-reset" role="list" data-favorites-list></ul>
+        <div class="fav-empty" data-favorites-empty>
+          <span class="fav-empty__icon">{% render 'icon', name: 'heart' %}</span>
+          <p>{{ 'general.favorites.empty' | t }}</p>
+        </div>
+      </div>
+      <div class="drawer__foot">
+        <a class="btn btn--outline btn--block" href="{{ routes.all_products_collection_url }}">{{ 'general.favorites.continue' | t }}</a>
+      </div>
+    </div>
+  </hide-drawer>
+{%- endif -%}
+
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    {
+      "type": "select",
+      "id": "desktop_nav",
+      "label": "Navigation on desktop",
+      "options": [
+        { "value": "drawer", "label": "Menu button (side panel)" },
+        { "value": "inline", "label": "Links in the header" }
+      ],
+      "default": "drawer"
+    },
+    { "type": "checkbox", "id": "show_language", "label": "Show the language switch (FR / EN)", "info": "Appears when more than one language is published in Settings › Languages.", "default": true },
+    {
+      "type": "select",
+      "id": "sticky",
+      "label": "Sticky header",
+      "options": [
+        { "value": "always", "label": "Always visible" },
+        { "value": "scroll-up", "label": "Hide while scrolling down" }
+      ],
+      "default": "scroll-up"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "champagne", "label": "Champagne" },
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "purple", "label": "Imperial purple" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "ivory",
+      "info": "Over a full-screen hero the header stays transparent until the visitor scrolls."
+    },
+    {
+      "type": "select",
+      "id": "drawer_scheme",
+      "label": "Menu panel colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "champagne", "label": "Champagne" },
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "purple", "label": "Imperial purple" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "header", "content": "Dropdown image" },
+    { "type": "image_picker", "id": "menu_image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "menu_starter",
+      "label": "Starter photograph",
+      "info": "Used until an image is chosen above.",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "hide-gi-front.jpg", "label": "Kimono, front" },
+        { "value": "hide-gi-back.jpg", "label": "Kimono, back collar" },
+        { "value": "hide-gi-shoulder.jpg", "label": "Kimono, shoulder embroidery" },
+        { "value": "hide-gi-lapel.jpg", "label": "Kimono, lapel emblem" },
+        { "value": "hide-bag.jpg", "label": "Barrel bag" },
+        { "value": "hide-bag-plinth.jpg", "label": "Barrel bag on plinth" }
+      ],
+      "default": "none"
+    },
+    { "type": "text", "id": "menu_image_caption", "label": "Caption" },
+    { "type": "url", "id": "menu_image_link", "label": "Image link" },
+    { "type": "header", "content": "Search" },
+    { "type": "link_list", "id": "search_menu", "label": "Suggested links", "info": "Shown under the search field before the visitor types." }
+  ]
+}
+{% endschema %}

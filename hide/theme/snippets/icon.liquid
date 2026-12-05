@@ -1,0 +1,59 @@
+{%- comment -%}
+  Line icons drawn for HIDE (1.25 stroke, 24 grid).
+  Usage: {% render 'icon', name: 'search' %}
+{%- endcomment -%}
+{%- capture attrs -%}class="icon icon-{{ name }}" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"{%- endcapture -%}
+{%- case name -%}
+  {%- when 'search' -%}
+    <svg {{ attrs }}><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  {%- when 'account' -%}
+    <svg {{ attrs }}><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2"/></svg>
+  {%- when 'bag' -%}
+    <svg {{ attrs }}><path d="M4.5 8h15l-1.1 13H5.6z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+  {%- when 'menu' -%}
+    <svg {{ attrs }}><path d="M3 9h18M3 15h12"/></svg>
+  {%- when 'close' -%}
+    <svg {{ attrs }}><path d="M5 5l14 14M19 5 5 19"/></svg>
+  {%- when 'plus' -%}
+    <svg {{ attrs }}><path d="M12 4v16M4 12h16"/></svg>
+  {%- when 'minus' -%}
+    <svg {{ attrs }}><path d="M4 12h16"/></svg>
+  {%- when 'arrow' -%}
+    <svg {{ attrs }}><path d="M2 12h19M15 6l6 6-6 6"/></svg>
+  {%- when 'chevron-left' -%}
+    <svg {{ attrs }}><path d="M15 5l-7 7 7 7"/></svg>
+  {%- when 'chevron-right' -%}
+    <svg {{ attrs }}><path d="M9 5l7 7-7 7"/></svg>
+  {%- when 'filter' -%}
+    <svg {{ attrs }}><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+  {%- when 'lock' -%}
+    <svg {{ attrs }}><rect x="5" y="10.5" width="14" height="10"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
+  {%- when 'truck' -%}
+    <svg {{ attrs }}><path d="M2.5 6.5h11v10h-11zM13.5 10h4.5l3.5 3.5v3h-8"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+  {%- when 'return' -%}
+    <svg {{ attrs }}><path d="M8 5 4 9l4 4"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H9"/></svg>
+  {%- when 'chat' -%}
+    <svg {{ attrs }}><path d="M4 5h16v11H9l-5 4z"/></svg>
+  {%- when 'ruler' -%}
+    <svg {{ attrs }}><path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>
+  {%- when 'check' -%}
+    <svg {{ attrs }}><path d="M4 12.5 9.5 18 20 6"/></svg>
+  {%- when 'zoom' -%}
+    <svg {{ attrs }}><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
+  {%- when 'instagram' -%}
+    <svg {{ attrs }}><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>
+  {%- when 'tiktok' -%}
+    <svg {{ attrs }}><path d="M14 3.5v11.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 3.5c.4 2.6 2.3 4.4 5 4.6"/></svg>
+  {%- when 'youtube' -%}
+    <svg {{ attrs }}><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
+  {%- when 'facebook' -%}
+    <svg {{ attrs }}><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg>
+  {%- when 'quote' -%}
+    <svg class="icon icon-quote" aria-hidden="true" focusable="false" viewBox="0 0 32 24" fill="currentColor"><path d="M0 24V14.4C0 6.6 4.3 1.8 12 0l1.3 2.6C8.6 4 6.2 7 6 11h6v13zm18 0V14.4C18 6.6 22.3 1.8 30 0l1.3 2.6C26.6 4 24.2 7 24 11h6v13z"/></svg>
+  {%- when 'heart' -%}
+    <svg {{ attrs }} stroke-linejoin="round"><path d="M12 20.2s-7.6-4.5-8.9-9.6C2.2 7 4.4 4.3 7.4 4.3c2 0 3.5 1.1 4.6 2.8 1.1-1.7 2.6-2.8 4.6-2.8 3 0 5.2 2.7 4.3 6.3-1.3 5.1-8.9 9.6-8.9 9.6z"/></svg>
+  {%- when 'home' -%}
+    <svg {{ attrs }} stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7V20.5h-5.6v-6h-5.8v6H3.5z"/></svg>
+  {%- when 'grid' -%}
+    <svg {{ attrs }}><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
+{%- endcase -%}

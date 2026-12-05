@@ -1,0 +1,212 @@
+
+{%- liquid
+  assign s = section.settings
+  assign overlay = s.overlay | divided_by: 100.0
+  assign count = section.blocks.size | at_least: 1
+  assign img_sizes = '100vw'
+  if count == 2
+    assign img_sizes = '(min-width: 750px) 50vw, 100vw'
+  elsif count >= 3
+    assign img_sizes = '(min-width: 750px) 33vw, 100vw'
+  endif
+-%}
+<section class="campaign scheme-{{ s.color_scheme }}" style="--overlay: {{ overlay }}; --campaign-h: {% if s.height == 'large' %}100svh{% else %}82svh{% endif %};">
+  <div class="campaign__images" data-count="{{ count }}">
+    {%- for block in section.blocks -%}
+      <div class="campaign__image" style="display: contents" {{ block.shopify_attributes }}>
+        {% render 'media', image: block.settings.image, starter: block.settings.starter, caption: block.settings.caption, alt: block.settings.alt, sizes: img_sizes %}
+      </div>
+    {%- else -%}
+      {% render 'media', caption: 'Wide campaign photograph', sizes: '100vw' %}
+    {%- endfor -%}
+  </div>
+  <div class="campaign__content">
+    <div data-reveal>
+      {%- if s.heading != blank -%}<h2 class="campaign__title">{{ s.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="campaign__text rte">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank -%}<a class="btn btn--outline" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+  {%- if s.caption != blank -%}<p class="campaign__caption t-label">{{ s.caption | escape }}</p>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Campaign",
+  "tag": "div",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The art is in the details."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Discover the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Credit or caption",
+      "info": "Small text in the corner, e.g. photographer credit."
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        {
+          "value": "large",
+          "label": "Full screen"
+        },
+        {
+          "value": "medium",
+          "label": "Four fifths of the screen"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Photograph dimming",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "purple"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Photograph",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "One wide photograph, or two to three portrait photographs side by side."
+        },
+        {
+          "type": "select",
+          "id": "starter",
+          "label": "Starter photograph",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "hide-gi-front.jpg",
+              "label": "Kimono, front"
+            },
+            {
+              "value": "hide-gi-back.jpg",
+              "label": "Kimono, back collar"
+            },
+            {
+              "value": "hide-gi-shoulder.jpg",
+              "label": "Kimono, shoulder embroidery"
+            },
+            {
+              "value": "hide-gi-lapel.jpg",
+              "label": "Kimono, lapel emblem"
+            },
+            {
+              "value": "hide-bag.jpg",
+              "label": "Barrel bag"
+            },
+            {
+              "value": "hide-bag-plinth.jpg",
+              "label": "Barrel bag on plinth"
+            },
+            {
+              "value": "hide-detail-weave.jpg",
+              "label": "Detail, weave"
+            },
+            {
+              "value": "hide-detail-collar.jpg",
+              "label": "Detail, collar"
+            },
+            {
+              "value": "hide-detail-cut.jpg",
+              "label": "Detail, cut and reinforcement"
+            },
+            {
+              "value": "hide-detail-embroidery.jpg",
+              "label": "Detail, embroidery"
+            }
+          ],
+          "default": "none",
+          "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Photograph brief",
+          "info": "Shown on the placeholder when no image is set: describe the photograph to shoot.",
+          "default": "Wide shot, two practitioners in a traditional dojo, natural side light"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description (alt text)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campaign",
+      "blocks": [
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

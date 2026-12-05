@@ -1,0 +1,50 @@
+{%- comment -%}
+  One line of the bag. Shared by the side bag and the bag page.
+  Parameters: item, index (1-based line number)
+{%- endcomment -%}
+<li class="cart-item" data-line="{{ index }}" data-key="{{ item.key }}">
+  <a href="{{ item.url }}" class="media" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {{- item.image | image_url: width: 400 | image_tag: widths: '150, 300, 400', sizes: '150px', loading: 'lazy', alt: '' -}}
+    {%- else -%}
+      <div class="placeholder"><span class="placeholder__emblem">{% render 'emblem' %}</span></div>
+    {%- endif -%}
+  </a>
+  <div class="cart-item__info">
+    <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="cart-item__meta">
+        {%- for option in item.options_with_values -%}
+          {{ option.name | escape }}&nbsp;: {{ option.value | escape }}{% unless forloop.last %} &middot; {% endunless %}
+        {%- endfor -%}
+      </p>
+    {%- endunless -%}
+    {%- for property in item.properties -%}
+      {%- assign first_char = property.first | slice: 0 -%}
+      {%- if property.last != blank and first_char != '_' -%}
+        <p class="cart-item__meta">{{ property.first | escape }}&nbsp;: {{ property.last | escape }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if item.selling_plan_allocation -%}
+      <p class="cart-item__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+    {%- endif -%}
+    <p class="cart-item__price">
+      {%- if item.original_line_price != item.final_line_price -%}
+        <s>{{ item.original_line_price | money }}</s>
+      {%- endif -%}
+      {{ item.final_line_price | money }}
+    </p>
+    {%- for discount in item.line_level_discount_allocations -%}
+      <p class="cart-item__discount">{{ discount.discount_application.title | escape }} (&minus;{{ discount.amount | money }})</p>
+    {%- endfor -%}
+    <div class="cart-item__row">
+      <quantity-input class="qty">
+        <button type="button" data-step="-1" aria-label="{{ 'cart.quantity_decrease' | t: product: item.product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
+        <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-line="{{ index }}"
+          aria-label="{{ 'cart.quantity_for' | t: product: item.product.title | escape }}">
+        <button type="button" data-step="1" aria-label="{{ 'cart.quantity_increase' | t: product: item.product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      </quantity-input>
+      <a href="{{ item.url_to_remove }}" class="cart-item__remove" data-remove-line="{{ index }}">{{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.product.title | escape }}</span></a>
+    </div>
+  </div>
+</li>

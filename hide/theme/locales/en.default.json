@@ -1,0 +1,299 @@
+{
+  "accessibility": {
+    "skip_to_text": "Skip to content"
+  },
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "accessibility": {
+      "close": "Close",
+      "next": "Next",
+      "previous": "Previous"
+    },
+    "header": {
+      "menu": "Menu",
+      "main_nav": "Main navigation",
+      "view_all": "All {{ title }}",
+      "language": "Language",
+      "favorites": "Favorites"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search the maison",
+      "submit": "Search",
+      "suggestions": "Suggestions",
+      "pages": "Pages",
+      "products": "Products",
+      "view_all": "View all results",
+      "no_results": "No results for \"{{ terms }}\".",
+      "results_count": {
+        "one": "{{ count }} result for \"{{ terms }}\"",
+        "other": "{{ count }} results for \"{{ terms }}\""
+      }
+    },
+    "localization": {
+      "country": "Country / region",
+      "language": "Language",
+      "update": "Update"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
+    },
+    "password": {
+      "enter": "Enter with a password",
+      "label": "Password",
+      "submit": "Enter"
+    },
+    "payment": {
+      "methods": "Payment methods"
+    },
+    "placeholder": {
+      "label": "Photograph to come",
+      "product": "Product photograph",
+      "collection": "Choose a collection in the theme editor",
+      "product_title": "Product name",
+      "provisional": "Provisional text"
+    },
+    "favorites": {
+      "title": "Favorites",
+      "empty": "No favorites yet. Tap the heart on a piece to keep it here.",
+      "add": "Add to favorites",
+      "remove": "Remove from favorites",
+      "added": "Added to favorites",
+      "removed": "Removed from favorites",
+      "continue": "Discover the collection",
+      "count": {
+        "one": "{{ count }} favorite",
+        "other": "{{ count }} favorites"
+      }
+    },
+    "bottom_nav": {
+      "label": "Shortcuts",
+      "dismiss": "Hide the shortcut bar",
+      "home": "Home",
+      "search": "Search",
+      "grid": "Collections",
+      "heart": "Favorites",
+      "bag": "Bag",
+      "account": "Account",
+      "menu": "Menu"
+    },
+    "gallery": {
+      "label": "Gallery"
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "placeholder": "Email address",
+    "button": "Subscribe",
+    "success": "Thank you. Welcome to the world of HIDE."
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "adding": "Adding…",
+      "added": "Added to your bag",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "select_size": "Select a size",
+      "select_option": "Select a {{ option }}",
+      "choose": "Choose",
+      "in_stock": "In stock",
+      "low_stock": {
+        "one": "Only {{ count }} left",
+        "other": "Only {{ count }} left"
+      },
+      "from": "From",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price",
+      "taxes_included": "Taxes included.",
+      "taxes_excluded": "Taxes excluded.",
+      "shipping_at_checkout": "Shipping calculated at checkout.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "size_guide": "Size guide",
+      "gallery": "Product images",
+      "zoom": "Zoom image {{ index }}",
+      "zoom_dialog": "Zoomed image",
+      "quantity": "Quantity",
+      "quantity_decrease": "Decrease quantity",
+      "quantity_increase": "Increase quantity",
+      "variant": "Variant",
+      "placeholder_briefs": "Full view of the gi on a stand, plain backdrop|Worn: practitioner in motion, side light|Macro of the weave and the collar|Embroidery detail, raking light",
+      "quick_add": "Quick add",
+      "quick_add_size": "Add size {{ size }} to the bag",
+      "sale_badge": "−{{ percent }} %"
+    }
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is empty.",
+    "continue": "Discover the collection",
+    "view": "View your bag",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "remove": "Remove",
+    "note": "A note for your order",
+    "update": "Update",
+    "updated": "Your bag has been updated.",
+    "error": "This piece could not be added. Please try again.",
+    "items_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "quantity_for": "Quantity for {{ product }}",
+    "quantity_decrease": "Decrease quantity for {{ product }}",
+    "quantity_increase": "Increase quantity for {{ product }}",
+    "login_html": "Have an account? <a href=\"{{ link }}\">Sign in</a> to check out faster."
+  },
+  "collections": {
+    "filter": "Filter",
+    "sort_by": "Sort",
+    "apply": "Apply",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove filter",
+    "from": "From",
+    "to": "To",
+    "empty": "No piece matches these filters.",
+    "products_count": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "show_results": {
+      "one": "Show {{ count }} piece",
+      "other": "Show {{ count }} pieces"
+    }
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "order": "Order number",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thank you. Client service will answer you shortly."
+  },
+  "blogs": {
+    "empty": "The Journal opens soon.",
+    "by": "By {{ author }}",
+    "back": "Back to {{ title }}"
+  },
+  "templates": {
+    "404": {
+      "title": "This page does not exist.",
+      "subtext": "It may have moved, or never been. The collection, however, is right here."
+    }
+  },
+  "gift_card": {
+    "title": "Gift card of {{ value }}",
+    "label": "Gift card",
+    "initial": "Initial value: {{ value }}",
+    "disabled": "This gift card is no longer valid.",
+    "expires": "Valid until {{ date }}",
+    "code": "Your code",
+    "shop": "Visit the maison",
+    "print": "Print",
+    "apple_wallet": "Add to Apple Wallet"
+  },
+  "customer": {
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "guest": "Continue as guest",
+      "forgot": "Forgot your password?",
+      "create_account": "Create an account"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "text": "We will send you an email to reset your password.",
+      "email": "Email",
+      "submit": "Send",
+      "cancel": "Back to sign in",
+      "success": "We have sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create an account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create my account",
+      "back_to_login": "Already have an account? Sign in"
+    },
+    "account": {
+      "title": "Account",
+      "greeting": "Hello {{ name }}",
+      "logout": "Sign out",
+      "order_history": "Order history",
+      "order": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfilment status",
+      "total": "Total",
+      "empty": "You have not placed any orders yet.",
+      "default_address": "Default address",
+      "no_address": "No address saved.",
+      "addresses": "Manage addresses ({{ count }})"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "placed_on": "Placed on {{ date }}",
+      "cancelled": "This order was cancelled on {{ date }}.",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "tracking": "Track shipment",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "order_total": "Total",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address",
+      "back": "Back to your account"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "back": "Back to your account",
+      "add": "Add a new address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save address",
+      "default": "Default address",
+      "empty": "No addresses saved.",
+      "set_default": "Set as default address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country",
+      "province": "Province / State",
+      "zip": "Postal code",
+      "phone": "Phone"
+    },
+    "activate": {
+      "title": "Activate your account",
+      "text": "Choose a password to activate your account.",
+      "password": "Password",
+      "password_confirmation": "Confirm password",
+      "submit": "Activate account",
+      "decline": "Decline invitation"
+    },
+    "reset": {
+      "title": "Reset your password",
+      "text": "Enter a new password for your account.",
+      "password": "Password",
+      "password_confirmation": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

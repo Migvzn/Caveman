@@ -1,0 +1,83 @@
+
+{%- assign s = section.settings -%}
+<section class="scheme-{{ s.color_scheme }} pad-bottom-{{ s.padding_bottom }}">
+  <div class="container container--{{ s.width }}">
+    {%- if s.show_title -%}<header class="page-head"><h1 class="page-head__title" data-reveal>{{ page.title | escape }}</h1></header>{%- endif -%}
+    <div class="rte" style="max-width: none">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Width",
+      "options": [
+        {
+          "value": "text",
+          "label": "Reading width"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "options": [
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    }
+  ]
+}
+{% endschema %}

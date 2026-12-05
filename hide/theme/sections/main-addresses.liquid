@@ -1,0 +1,119 @@
+<section class="scheme-{{ section.settings.color_scheme }} pad-top-m pad-bottom-l">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title">{{ 'customer.addresses.title' | t }}</h1>
+      <p><a class="text-link" href="{{ routes.account_url }}">{{ 'customer.addresses.back' | t }}</a></p>
+    </header>
+    <div class="account-grid">
+      <div class="account-grid__main">
+        <details>
+          <summary class="btn btn--primary">{{ 'customer.addresses.add' | t }}</summary>
+          {% form 'customer_address', customer.new_address %}
+            {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+              <div class="field"><label class="field__label t-small" for="AddressNew_first_name">{{ 'customer.addresses.first_name' | t }}</label><input class="input" id="AddressNew_first_name" type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_last_name">{{ 'customer.addresses.last_name' | t }}</label><input class="input" id="AddressNew_last_name" type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_company">{{ 'customer.addresses.company' | t }}</label><input class="input" id="AddressNew_company" type="text" name="address[company]" value="{{ form.company }}" autocomplete="organization"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_address1">{{ 'customer.addresses.address1' | t }}</label><input class="input" id="AddressNew_address1" type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_address2">{{ 'customer.addresses.address2' | t }}</label><input class="input" id="AddressNew_address2" type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_city">{{ 'customer.addresses.city' | t }}</label><input class="input" id="AddressNew_city" type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_country">{{ 'customer.addresses.country' | t }}</label><select class="input" id="AddressNew_country" name="address[country]" data-default="{{ form.country }}" autocomplete="country-name">{{ all_country_option_tags }}</select></div>
+              <div class="field" data-province-field><label class="field__label t-small" for="AddressNew_province">{{ 'customer.addresses.province' | t }}</label><select class="input" id="AddressNew_province" name="address[province]" data-default="{{ form.province }}"></select></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_zip">{{ 'customer.addresses.zip' | t }}</label><input class="input" id="AddressNew_zip" type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+              <div class="field"><label class="field__label t-small" for="AddressNew_phone">{{ 'customer.addresses.phone' | t }}</label><input class="input" id="AddressNew_phone" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+              <div class="field"><label class="t-small" for="AddressNew_default"><input type="checkbox" id="AddressNew_default" name="address[default]" value="1"{% if form.default or false %} checked{% endif %}> {{ 'customer.addresses.set_default' | t }}</label></div>
+            <button class="btn btn--primary" type="submit">{{ 'customer.addresses.save' | t }}</button>
+          {% endform %}
+        </details>
+        {% paginate customer.addresses by 10 %}
+          {% if customer.addresses.size == 0 %}
+            <p>{{ 'customer.addresses.empty' | t }}</p>
+          {% endif %}
+          {% for address in customer.addresses %}
+            <div>
+              {% if address == customer.default_address %}<h2 class="t-label t-soft">{{ 'customer.addresses.default' | t }}</h2>{% endif %}
+              {{ address | format_address }}
+              <details>
+                <summary class="btn btn--outline">{{ 'customer.addresses.edit' | t }}</summary>
+                {% form 'customer_address', address %}
+                  {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_first_name">{{ 'customer.addresses.first_name' | t }}</label><input class="input" id="Address{{ form.id }}_first_name" type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_last_name">{{ 'customer.addresses.last_name' | t }}</label><input class="input" id="Address{{ form.id }}_last_name" type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_company">{{ 'customer.addresses.company' | t }}</label><input class="input" id="Address{{ form.id }}_company" type="text" name="address[company]" value="{{ form.company }}" autocomplete="organization"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_address1">{{ 'customer.addresses.address1' | t }}</label><input class="input" id="Address{{ form.id }}_address1" type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_address2">{{ 'customer.addresses.address2' | t }}</label><input class="input" id="Address{{ form.id }}_address2" type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_city">{{ 'customer.addresses.city' | t }}</label><input class="input" id="Address{{ form.id }}_city" type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_country">{{ 'customer.addresses.country' | t }}</label><select class="input" id="Address{{ form.id }}_country" name="address[country]" data-default="{{ form.country }}" autocomplete="country-name">{{ all_country_option_tags }}</select></div>
+              <div class="field" data-province-field><label class="field__label t-small" for="Address{{ form.id }}_province">{{ 'customer.addresses.province' | t }}</label><select class="input" id="Address{{ form.id }}_province" name="address[province]" data-default="{{ form.province }}"></select></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_zip">{{ 'customer.addresses.zip' | t }}</label><input class="input" id="Address{{ form.id }}_zip" type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+              <div class="field"><label class="field__label t-small" for="Address{{ form.id }}_phone">{{ 'customer.addresses.phone' | t }}</label><input class="input" id="Address{{ form.id }}_phone" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+              <div class="field"><label class="t-small" for="Address{{ form.id }}_default"><input type="checkbox" id="Address{{ form.id }}_default" name="address[default]" value="1"{% if form.default or address == customer.default_address %} checked{% endif %}> {{ 'customer.addresses.set_default' | t }}</label></div>
+                  <button class="btn btn--primary" type="submit">{{ 'customer.addresses.save' | t }}</button>
+                {% endform %}
+              </details>
+              <form method="post" action="{{ address.url }}">
+                <input type="hidden" name="_method" value="delete">
+                <button class="btn btn--outline" type="submit">{{ 'customer.addresses.delete' | t }}</button>
+              </form>
+            </div>
+          {% endfor %}
+          {% render 'pagination', paginate: paginate %}
+        {% endpaginate %}
+      </div>
+      <aside class="account-grid__side"></aside>
+    </div>
+    <script>
+      (function () {
+        function fill(country) {
+          var province = country.closest('form').querySelector('select[name="address[province]"]');
+          var wrap = province.closest('.field');
+          var opt = country.options[country.selectedIndex];
+          var list = [];
+          try { list = JSON.parse((opt && opt.getAttribute('data-provinces')) || '[]'); } catch (e) {}
+          var current = province.getAttribute('data-default');
+          province.innerHTML = '';
+          list.forEach(function (p) {
+            var o = document.createElement('option');
+            o.value = p[0];
+            o.textContent = p[1];
+            if (p[0] === current || p[1] === current) o.selected = true;
+            province.appendChild(o);
+          });
+          wrap.hidden = list.length === 0;
+        }
+        document.querySelectorAll('select[name="address[country]"]').forEach(function (country) {
+          var def = country.getAttribute('data-default');
+          if (def) country.value = def;
+          fill(country);
+          country.addEventListener('change', function () {
+            country.closest('form').querySelector('select[name="address[province]"]').setAttribute('data-default', '');
+            fill(country);
+          });
+        });
+      })();
+    </script>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main addresses",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

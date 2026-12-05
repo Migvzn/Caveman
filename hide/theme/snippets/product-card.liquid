@@ -1,0 +1,143 @@
+{%- comment -%}
+  Product card used by grids, recommendations and search.
+  Image area: swipeable gallery (up to four images, with dots), heart for
+  favorites, honest badges (sold out, real markdown only) and, on a
+  computer, quick add by size on hover.
+  Parameters: product, sizes, priority (true for above-the-fold), reveal_delay
+  Usage: {% render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, 50vw' %}
+{%- endcomment -%}
+{%- liquid
+  assign _sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign _loading = 'lazy'
+  if priority
+    assign _loading = 'eager'
+  endif
+  assign images_max = 1
+  if settings.card_gallery
+    assign images_max = 4
+  endif
+  assign image_count = 0
+  for media in product.media limit: images_max
+    if media.preview_image
+      assign image_count = image_count | plus: 1
+    endif
+  endfor
+  assign hover_image = nil
+  if settings.card_gallery == false and settings.card_hover_image and product.media.size > 1
+    assign hover_image = product.media[1].preview_image
+  endif
+
+  assign color_option = nil
+  assign size_index = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname == 'color' or oname == 'colour' or oname == 'couleur' or oname == 'coloris'
+      assign color_option = option
+    endif
+    if oname == 'size' or oname == 'taille' or oname == 'talla' or oname == 'tamanho'
+      assign size_index = forloop.index0
+    endif
+  endfor
+
+  assign sale_percent = 0
+  if product.compare_at_price > product.price
+    assign sale_percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+  assign price_text = product.price | money | strip_html | escape
+  if product.price_varies
+    assign from_text = 'products.product.from' | t
+    assign price_text = from_text | append: ' ' | append: price_text
+  endif
+-%}
+<article class="card" data-reveal style="--reveal-delay: {{ reveal_delay | default: 0 }}ms">
+  <div class="card__visual">
+    <a href="{{ product.url }}" class="card__media" tabindex="-1" aria-hidden="true">
+      {%- if image_count > 0 -%}
+        <card-gallery class="card__gallery" data-count="{{ image_count }}">
+          <span class="card__track" data-track>
+            {%- for media in product.media limit: images_max -%}
+              {%- if media.preview_image -%}
+                {%- liquid
+                  assign img_loading = 'lazy'
+                  if forloop.first
+                    assign img_loading = _loading
+                  endif
+                -%}
+                <span class="card__slide">
+                  {{- media.preview_image | image_url: width: 1500 | image_tag: widths: '300, 450, 600, 800, 1000, 1200, 1500', sizes: _sizes, loading: img_loading, alt: '' -}}
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          </span>
+          {%- if hover_image -%}
+            {{- hover_image | image_url: width: 1500 | image_tag: widths: '300, 450, 600, 800, 1000, 1200, 1500', sizes: _sizes, loading: 'lazy', alt: '', class: 'card__img--hover' -}}
+          {%- endif -%}
+          {%- if image_count > 1 -%}
+            <span class="card__dots">
+              {%- for i in (1..image_count) -%}<i{% if forloop.first %} class="is-active"{% endif %}></i>{%- endfor -%}
+            </span>
+          {%- endif -%}
+        </card-gallery>
+      {%- else -%}
+        <span class="placeholder" role="img" aria-label="{{ product.title | escape }}">
+          <span class="placeholder__emblem">{% render 'emblem' %}</span>
+          <span class="placeholder__caption"><strong>{{ 'general.placeholder.label' | t }}</strong>{{ 'general.placeholder.product' | t }}</span>
+        </span>
+      {%- endif -%}
+    </a>
+
+    {%- unless product.available -%}
+      <span class="card__badge">{{ 'products.product.sold_out' | t }}</span>
+    {%- else -%}
+      {%- if sale_percent > 0 -%}
+        <span class="card__badge card__badge--sale">{{ 'products.product.sale_badge' | t: percent: sale_percent }}</span>
+      {%- endif -%}
+    {%- endunless -%}
+
+    {%- if settings.enable_favorites -%}
+      <button type="button" class="card__fav" aria-pressed="false" data-favorite-toggle
+        data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}" data-url="{{ product.url }}" data-price="{{ price_text }}"
+        {%- if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 300 }}"{% endif %}>
+        {% render 'icon', name: 'heart' %}
+        <span class="visually-hidden" data-favorite-label data-with-title>{{ 'general.favorites.add' | t }}: {{ product.title | escape }}</span>
+      </button>
+    {%- endif -%}
+
+    {%- if settings.card_quick_add and size_index != nil and product.available and product.variants.size > 1 -%}
+      {%- assign base = product.selected_or_first_available_variant -%}
+      <div class="card__quick">
+        <span class="card__quick-label">{{ 'products.product.quick_add' | t }}</span>
+        <div class="card__quick-sizes">
+          {%- for variant in product.variants -%}
+            {%- liquid
+              assign match = true
+              for value in variant.options
+                if forloop.index0 != size_index and value != base.options[forloop.index0]
+                  assign match = false
+                endif
+              endfor
+            -%}
+            {%- if match -%}
+              {%- assign size_value = variant.options[size_index] -%}
+              <button type="button" class="card__size" data-quick-add="{{ variant.id }}"{% unless variant.available %} disabled{% endunless %}
+                aria-label="{{ 'products.product.quick_add_size' | t: size: size_value | escape }}">{{ size_value | escape }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="card__info">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    <div class="card__price">{% render 'price', product: product %}</div>
+    {%- if settings.card_show_swatches and color_option -%}
+      <div class="card__meta">
+        {%- for value in color_option.values -%}
+          {%- capture hex -%}{% render 'swatch-color', value: value %}{%- endcapture -%}
+          <span class="card__swatch"><i{% if hex != blank %} style="--swatch: {{ hex | strip }}"{% endif %}></i>{{ value | escape }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

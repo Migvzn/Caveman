@@ -1,0 +1,354 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "HIDE",
+    "theme_version": "1.0.0",
+    "theme_author": "HIDE",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "By default the theme draws the HIDE wordmark and emblem in vector form. Upload an image only to replace them."
+      },
+      {
+        "type": "select",
+        "id": "logo_layout",
+        "label": "Logo layout",
+        "options": [
+          {
+            "value": "lockup",
+            "label": "Emblem and wordmark"
+          },
+          {
+            "value": "emblem",
+            "label": "Emblem only"
+          },
+          {
+            "value": "wordmark",
+            "label": "Wordmark only"
+          }
+        ],
+        "default": "lockup"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Custom logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Wordmark width (desktop)",
+        "min": 60,
+        "max": 220,
+        "step": 2,
+        "unit": "px",
+        "default": 104
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "label": "Wordmark width (mobile)",
+        "min": 50,
+        "max": 160,
+        "step": 2,
+        "unit": "px",
+        "default": 66
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32 px. The HIDE emblem is used if empty."
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The HIDE palette. Every section picks one of five colour schemes built from these values."
+      },
+      {
+        "type": "color",
+        "id": "color_ivory",
+        "label": "Ivory",
+        "default": "#F7F3EC"
+      },
+      {
+        "type": "color",
+        "id": "color_champagne",
+        "label": "Champagne",
+        "default": "#E9DFCE"
+      },
+      {
+        "type": "color",
+        "id": "color_bordeaux",
+        "label": "Deep bordeaux",
+        "default": "#501C32"
+      },
+      {
+        "type": "color",
+        "id": "color_purple",
+        "label": "Imperial purple",
+        "default": "#35101F"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink brown",
+        "default": "#292321"
+      },
+      {
+        "type": "color",
+        "id": "color_grey",
+        "label": "Warm grey",
+        "default": "#B9AEA2"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Large titles use Pinyon Script, a pen calligraphy; other headings use Cormorant Garamond and text uses Manrope. All three fonts are self-hosted under the SIL Open Font License."
+      },
+      {
+        "type": "select",
+        "id": "heading_style",
+        "label": "Display headings",
+        "options": [
+          {
+            "value": "script",
+            "label": "Calligraphy (Pinyon Script)"
+          },
+          {
+            "value": "serif",
+            "label": "Serif (Cormorant Garamond)"
+          }
+        ],
+        "default": "script",
+        "info": "Calligraphy is used for large titles only. Body text, labels and small titles stay in Manrope and Cormorant."
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading size",
+        "min": 80,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Text size",
+        "min": 90,
+        "max": 115,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Maximum page width",
+        "min": 1200,
+        "max": 2000,
+        "step": 40,
+        "unit": "px",
+        "default": 1600
+      },
+      {
+        "type": "select",
+        "id": "button_shape",
+        "label": "Button shape",
+        "options": [
+          {
+            "value": "pill",
+            "label": "Rounded"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          }
+        ],
+        "default": "pill"
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "reveal_on_scroll",
+        "label": "Reveal content on scroll",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "page_transitions",
+        "label": "Cross-fade between pages",
+        "info": "Uses the browser's native View Transitions. Visitors who ask for reduced motion never see any animation.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_ratio",
+        "label": "Image ratio",
+        "options": [
+          {
+            "value": "125",
+            "label": "Portrait 4:5"
+          },
+          {
+            "value": "133.33",
+            "label": "Portrait 3:4"
+          },
+          {
+            "value": "100",
+            "label": "Square"
+          }
+        ],
+        "default": "125"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_hover_image",
+        "label": "Show second image on hover",
+        "default": true,
+        "info": "Used when image swiping is turned off."
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_swatches",
+        "label": "Show colour names",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "swatch_map",
+        "label": "Colour swatches",
+        "info": "One per line, as Name:#hex. Used when a colour option has no native Shopify swatch.",
+        "default": "Noir:#1B1716\nBlack:#1B1716\nIvoire:#EFE8DC\nIvory:#EFE8DC\nBlanc:#F4F1EA\nWhite:#F4F1EA\nBordeaux:#501C32\nPourpre:#35101F\nBleu nuit:#1E2330\nNavy:#1E2330"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_gallery",
+        "label": "Swipe between product images",
+        "info": "Up to four images, with dots. On a computer the second image shows on hover.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Quick add by size",
+        "info": "On a computer, sizes appear over the image on hover.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "After adding to bag",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Open the side bag"
+          },
+          {
+            "value": "page",
+            "label": "Go to the bag page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_note",
+        "label": "Allow an order note on the bag page",
+        "default": true
+      },
+      {
+        "type": "richtext",
+        "id": "cart_assurance",
+        "label": "Message under the checkout button",
+        "default": "<p>Secure checkout. Shipping and taxes calculated at checkout.</p>"
+      }
+    ]
+  },
+  {
+    "name": "Favorites",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A heart on product cards and pages lets visitors keep pieces aside. Favorites are saved in the visitor's browser: no app and no account needed."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_favorites",
+        "label": "Enable favorites",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "predictive_search",
+        "label": "Show suggestions while typing",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "info": "https://instagram.com/…"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      }
+    ]
+  }
+]

@@ -1,0 +1,79 @@
+
+{%- assign s = section.settings -%}
+<section class="cart-page scheme-{{ s.color_scheme }} pad-bottom-l" data-cart-page data-cart-count-value="{{ cart.item_count }}" data-cart-count-label="{{ 'cart.items_count' | t: count: cart.item_count | escape }}">
+  <div class="container">
+    <header class="page-head"><h1 class="page-head__title">{{ 'cart.title' | t }}</h1></header>
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page__grid">
+        <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" novalidate>
+          <cart-items>
+            <ul class="cart-items list-reset" role="list">
+              {%- for item in cart.items -%}
+                {% render 'cart-line', item: item, index: forloop.index %}
+              {%- endfor -%}
+            </ul>
+          </cart-items>
+          {%- if settings.cart_note -%}
+            <div class="field" style="margin-top: 32px; max-width: 560px">
+              <label class="field__label t-small" for="CartNote">{{ 'cart.note' | t }}</label>
+              <textarea class="textarea" id="CartNote" name="note" data-cart-note>{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+          <noscript><button type="submit" class="btn btn--outline" style="margin-top: 24px">{{ 'cart.update' | t }}</button></noscript>
+        </form>
+        <aside class="cart-page__summary">
+          <div class="cart-page__summary-inner">
+            {% render 'cart-summary', form_id: 'CartPageForm' %}
+          </div>
+          <p class="t-small t-soft" style="margin-top: 16px"><a class="text-link" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+        </aside>
+      </div>
+    {%- else -%}
+      <div class="cart-empty" style="justify-items: start; padding-inline: 0; text-align: left">
+        <p class="t-h3">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue' | t }}</a>
+        {%- if shop.customer_accounts_enabled and customer == nil -%}
+          <p class="t-small t-soft">{{ 'cart.login_html' | t: link: routes.account_login_url }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bag",
+  "tag": "div",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

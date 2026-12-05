@@ -1,0 +1,157 @@
+
+{%- liquid
+  assign s = section.settings
+  assign has_image = false
+  if s.image != blank or s.starter != 'none'
+    assign has_image = true
+  endif
+  assign overlay = s.overlay | divided_by: 100.0
+-%}
+<section class="page-hero scheme-{{ s.color_scheme }}{% if has_image %} page-hero--image{% endif %}"{% if has_image and s.overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+  {%- if has_image -%}
+    <div class="page-hero__media">{% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: '', sizes: '100vw', loading: 'eager', priority: true %}</div>
+  {%- endif -%}
+  <div class="container page-hero__inner">
+    {%- if s.kicker != blank -%}<p class="page-hero__kicker t-label" data-reveal>{{ s.kicker | escape }}</p>{%- endif -%}
+    <h1 class="page-hero__title" data-reveal style="--reveal-delay: 100ms">{{ s.title | default: page.title }}</h1>
+    {%- if s.intro != blank -%}<div class="page-hero__intro t-lead" data-reveal style="--reveal-delay: 220ms">{{ s.intro }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page heading",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "info": "Use italics for one word to give it emphasis. Empty: page title."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background photograph"
+    },
+    {
+      "type": "select",
+      "id": "starter",
+      "label": "Starter photograph",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "hide-gi-front.jpg",
+          "label": "Kimono, front"
+        },
+        {
+          "value": "hide-gi-back.jpg",
+          "label": "Kimono, back collar"
+        },
+        {
+          "value": "hide-gi-shoulder.jpg",
+          "label": "Kimono, shoulder embroidery"
+        },
+        {
+          "value": "hide-gi-lapel.jpg",
+          "label": "Kimono, lapel emblem"
+        },
+        {
+          "value": "hide-bag.jpg",
+          "label": "Barrel bag"
+        },
+        {
+          "value": "hide-bag-plinth.jpg",
+          "label": "Barrel bag on plinth"
+        },
+        {
+          "value": "hide-detail-weave.jpg",
+          "label": "Detail, weave"
+        },
+        {
+          "value": "hide-detail-collar.jpg",
+          "label": "Detail, collar"
+        },
+        {
+          "value": "hide-detail-cut.jpg",
+          "label": "Detail, cut and reinforcement"
+        },
+        {
+          "value": "hide-detail-embroidery.jpg",
+          "label": "Detail, embroidery"
+        }
+      ],
+      "default": "none",
+      "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Photograph brief",
+      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Photograph dimming",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "checkbox",
+      "id": "overlay_header",
+      "label": "Transparent header over the photograph",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page heading"
+    }
+  ]
+}
+{% endschema %}

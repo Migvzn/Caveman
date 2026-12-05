@@ -1,0 +1,305 @@
+{
+  "accessibility": {
+    "skip_to_text": "Aller au contenu"
+  },
+  "general": {
+    "meta": {
+      "tags": "Étiqueté « {{ tags }} »",
+      "page": "Page {{ page }}"
+    },
+    "accessibility": {
+      "close": "Fermer",
+      "next": "Suivant",
+      "previous": "Précédent"
+    },
+    "header": {
+      "menu": "Menu",
+      "main_nav": "Navigation principale",
+      "view_all": "Tout {{ title }}",
+      "language": "Langue",
+      "favorites": "Favoris"
+    },
+    "search": {
+      "title": "Recherche",
+      "placeholder": "Rechercher dans la maison",
+      "submit": "Rechercher",
+      "suggestions": "Suggestions",
+      "pages": "Pages",
+      "products": "Pièces",
+      "view_all": "Voir tous les résultats",
+      "no_results": "Aucun résultat pour « {{ terms }} ».",
+      "results_count": {
+        "one": "{{ count }} résultat pour « {{ terms }} »",
+        "many": "{{ count }} résultats pour « {{ terms }} »",
+        "other": "{{ count }} résultats pour « {{ terms }} »"
+      }
+    },
+    "localization": {
+      "country": "Pays / région",
+      "language": "Langue",
+      "update": "Mettre à jour"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{ number }}"
+    },
+    "password": {
+      "enter": "Entrer avec un mot de passe",
+      "label": "Mot de passe",
+      "submit": "Entrer"
+    },
+    "payment": {
+      "methods": "Moyens de paiement"
+    },
+    "placeholder": {
+      "label": "Photographie à venir",
+      "product": "Photographie produit",
+      "collection": "Choisissez une collection dans l'éditeur de thème",
+      "product_title": "Nom du produit",
+      "provisional": "Texte provisoire"
+    },
+    "favorites": {
+      "title": "Favoris",
+      "empty": "Aucun favori pour l’instant. Touchez le cœur d’une pièce pour la garder ici.",
+      "add": "Ajouter aux favoris",
+      "remove": "Retirer des favoris",
+      "added": "Ajouté aux favoris",
+      "removed": "Retiré des favoris",
+      "continue": "Découvrir la collection",
+      "count": {
+        "one": "{{ count }} favori",
+        "many": "{{ count }} favoris",
+        "other": "{{ count }} favoris"
+      }
+    },
+    "bottom_nav": {
+      "label": "Raccourcis",
+      "dismiss": "Masquer la barre de raccourcis",
+      "home": "Accueil",
+      "search": "Recherche",
+      "grid": "Collections",
+      "heart": "Favoris",
+      "bag": "Panier",
+      "account": "Compte",
+      "menu": "Menu"
+    },
+    "gallery": {
+      "label": "Galerie"
+    }
+  },
+  "newsletter": {
+    "label": "Adresse e-mail",
+    "placeholder": "Adresse e-mail",
+    "button": "S'inscrire",
+    "success": "Merci. Bienvenue dans l'univers HIDE."
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "adding": "Ajout…",
+      "added": "Ajouté à votre panier",
+      "sold_out": "Épuisé",
+      "unavailable": "Indisponible",
+      "select_size": "Choisissez une taille",
+      "select_option": "Choisissez : {{ option }}",
+      "choose": "À choisir",
+      "in_stock": "En stock",
+      "low_stock": {
+        "one": "Plus que {{ count }} pièce",
+        "many": "Plus que {{ count }} pièces",
+        "other": "Plus que {{ count }} pièces"
+      },
+      "from": "À partir de",
+      "sale_price": "Prix réduit",
+      "regular_price": "Prix habituel",
+      "taxes_included": "Taxes incluses.",
+      "taxes_excluded": "Hors taxes.",
+      "shipping_at_checkout": "Frais de livraison calculés à la commande.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frais de livraison</a> calculés à la commande.",
+      "size_guide": "Guide des tailles",
+      "gallery": "Images du produit",
+      "zoom": "Agrandir l'image {{ index }}",
+      "zoom_dialog": "Image agrandie",
+      "quantity": "Quantité",
+      "quantity_decrease": "Diminuer la quantité",
+      "quantity_increase": "Augmenter la quantité",
+      "variant": "Variante",
+      "placeholder_briefs": "Vue complète du kimono sur buste, fond uni|Porté : pratiquant en mouvement, lumière latérale|Macro du tissage et du col|Détail de broderie, lumière rasante",
+      "quick_add": "Ajout rapide",
+      "quick_add_size": "Ajouter la taille {{ size }} au panier",
+      "sale_badge": "−{{ percent }} %"
+    }
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "continue": "Découvrir la collection",
+    "view": "Voir votre panier",
+    "checkout": "Paiement",
+    "subtotal": "Sous-total",
+    "remove": "Retirer",
+    "note": "Une note pour votre commande",
+    "update": "Mettre à jour",
+    "updated": "Votre panier a été mis à jour.",
+    "error": "Cette pièce n'a pas pu être ajoutée. Veuillez réessayer.",
+    "items_count": {
+      "one": "{{ count }} article",
+      "many": "{{ count }} articles",
+      "other": "{{ count }} articles"
+    },
+    "quantity_for": "Quantité pour {{ product }}",
+    "quantity_decrease": "Diminuer la quantité de {{ product }}",
+    "quantity_increase": "Augmenter la quantité de {{ product }}",
+    "login_html": "Vous avez un compte ? <a href=\"{{ link }}\">Connectez-vous</a> pour payer plus rapidement."
+  },
+  "collections": {
+    "filter": "Filtrer",
+    "sort_by": "Trier",
+    "apply": "Appliquer",
+    "clear_all": "Tout effacer",
+    "remove_filter": "Retirer le filtre",
+    "from": "De",
+    "to": "À",
+    "empty": "Aucune pièce ne correspond à ces filtres.",
+    "products_count": {
+      "one": "{{ count }} pièce",
+      "many": "{{ count }} pièces",
+      "other": "{{ count }} pièces"
+    },
+    "show_results": {
+      "one": "Voir {{ count }} pièce",
+      "many": "Voir {{ count }} pièces",
+      "other": "Voir {{ count }} pièces"
+    }
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "order": "Numéro de commande",
+    "message": "Message",
+    "send": "Envoyer",
+    "success": "Merci. Le service client vous répondra rapidement."
+  },
+  "blogs": {
+    "empty": "Le Journal ouvre bientôt.",
+    "by": "Par {{ author }}",
+    "back": "Retour à {{ title }}"
+  },
+  "templates": {
+    "404": {
+      "title": "Cette page n'existe pas.",
+      "subtext": "Elle a peut-être été déplacée, ou n'a jamais existé. La collection, elle, est bien là."
+    }
+  },
+  "gift_card": {
+    "title": "Carte cadeau de {{ value }}",
+    "label": "Carte cadeau",
+    "initial": "Valeur initiale : {{ value }}",
+    "disabled": "Cette carte cadeau n'est plus valable.",
+    "expires": "Valable jusqu'au {{ date }}",
+    "code": "Votre code",
+    "shop": "Découvrir la maison",
+    "print": "Imprimer",
+    "apple_wallet": "Ajouter à Apple Wallet"
+  },
+  "customer": {
+    "login": {
+      "title": "Connexion",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "guest": "Continuer en tant qu'invité",
+      "forgot": "Mot de passe oublié ?",
+      "create_account": "Créer un compte"
+    },
+    "recover": {
+      "title": "Réinitialiser votre mot de passe",
+      "text": "Nous vous enverrons un e-mail pour réinitialiser votre mot de passe.",
+      "email": "E-mail",
+      "submit": "Envoyer",
+      "cancel": "Retour à la connexion",
+      "success": "Nous vous avons envoyé un e-mail contenant un lien pour modifier votre mot de passe."
+    },
+    "register": {
+      "title": "Créer un compte",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Créer mon compte",
+      "back_to_login": "Vous avez déjà un compte ? Connectez-vous"
+    },
+    "account": {
+      "title": "Compte",
+      "greeting": "Bonjour {{ name }}",
+      "logout": "Se déconnecter",
+      "order_history": "Historique des commandes",
+      "order": "Commande",
+      "date": "Date",
+      "payment_status": "Statut du paiement",
+      "fulfillment_status": "Statut de l'expédition",
+      "total": "Total",
+      "empty": "Vous n'avez pas encore passé de commande.",
+      "default_address": "Adresse par défaut",
+      "no_address": "Aucune adresse enregistrée.",
+      "addresses": "Gérer vos adresses ({{ count }})"
+    },
+    "order": {
+      "title": "Commande {{ name }}",
+      "placed_on": "Passée le {{ date }}",
+      "cancelled": "Cette commande a été annulée le {{ date }}.",
+      "product": "Produit",
+      "sku": "UGS",
+      "price": "Prix",
+      "quantity": "Quantité",
+      "total": "Total",
+      "tracking": "Suivre le colis",
+      "subtotal": "Sous-total",
+      "shipping": "Livraison",
+      "tax": "Taxes",
+      "order_total": "Total",
+      "billing_address": "Adresse de facturation",
+      "shipping_address": "Adresse de livraison",
+      "back": "Retour à votre compte"
+    },
+    "addresses": {
+      "title": "Adresses",
+      "back": "Retour à votre compte",
+      "add": "Ajouter une nouvelle adresse",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "save": "Enregistrer l'adresse",
+      "default": "Adresse par défaut",
+      "empty": "Aucune adresse enregistrée.",
+      "set_default": "Définir comme adresse par défaut",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "company": "Société",
+      "address1": "Adresse",
+      "address2": "Appartement, étage, etc.",
+      "city": "Ville",
+      "country": "Pays",
+      "province": "Région / État",
+      "zip": "Code postal",
+      "phone": "Téléphone"
+    },
+    "activate": {
+      "title": "Activer votre compte",
+      "text": "Choisissez un mot de passe pour activer votre compte.",
+      "password": "Mot de passe",
+      "password_confirmation": "Confirmer le mot de passe",
+      "submit": "Activer le compte",
+      "decline": "Refuser l'invitation"
+    },
+    "reset": {
+      "title": "Réinitialiser votre mot de passe",
+      "text": "Saisissez un nouveau mot de passe pour votre compte.",
+      "password": "Mot de passe",
+      "password_confirmation": "Confirmer le mot de passe",
+      "submit": "Réinitialiser le mot de passe"
+    }
+  }
+}

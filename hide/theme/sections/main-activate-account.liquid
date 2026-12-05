@@ -1,0 +1,39 @@
+<section class="scheme-{{ section.settings.color_scheme }} pad-top-m pad-bottom-l">
+  <div class="container">
+    <div class="auth">
+      <h1 class="t-h1 auth__title">{{ 'customer.activate.title' | t }}</h1>
+      <p>{{ 'customer.activate.text' | t }}</p>
+      {% form 'activate_customer_password' %}
+        {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field"><label class="field__label t-small" for="ActivatePassword">{{ 'customer.activate.password' | t }}</label><input class="input" id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required></div>
+        <div class="field"><label class="field__label t-small" for="ActivatePasswordConfirmation">{{ 'customer.activate.password_confirmation' | t }}</label><input class="input" id="ActivatePasswordConfirmation" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+        <button class="btn btn--primary btn--block btn--tall" type="submit">{{ 'customer.activate.submit' | t }}</button>
+        <button class="btn btn--outline btn--block btn--tall" type="submit" name="decline">{{ 'customer.activate.decline' | t }}</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main activate account",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

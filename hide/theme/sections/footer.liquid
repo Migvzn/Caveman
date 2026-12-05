@@ -1,0 +1,158 @@
+{%- liquid
+  assign legal_menu = section.settings.legal_menu
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_youtube != blank or settings.social_facebook != blank
+    assign has_social = true
+  endif
+-%}
+<footer class="footer scheme-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}" class="footer__lockup" aria-label="{{ shop.name }}">
+          {% render 'emblem' %}
+          {% render 'logo', layout: 'wordmark' %}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="footer__tagline">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+        {%- if has_social -%}
+          <div class="footer__social">
+            {%- if settings.social_instagram != blank -%}<a class="icon-btn" href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}<span class="visually-hidden">Instagram</span></a>{%- endif -%}
+            {%- if settings.social_tiktok != blank -%}<a class="icon-btn" href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok' %}<span class="visually-hidden">TikTok</span></a>{%- endif -%}
+            {%- if settings.social_youtube != blank -%}<a class="icon-btn" href="{{ settings.social_youtube }}" target="_blank" rel="noopener">{% render 'icon', name: 'youtube' %}<span class="visually-hidden">YouTube</span></a>{%- endif -%}
+            {%- if settings.social_facebook != blank -%}<a class="icon-btn" href="{{ settings.social_facebook }}" target="_blank" rel="noopener">{% render 'icon', name: 'facebook' %}<span class="visually-hidden">Facebook</span></a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="footer__cols" style="--cols: {{ section.blocks.size | at_least: 1 }}">
+        {%- for block in section.blocks -%}
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <h2 class="footer__col-title t-label">{{ block.settings.title | escape }}</h2>
+            {%- endif -%}
+            {%- case block.type -%}
+              {%- when 'menu' -%}
+                <ul class="footer__links list-reset" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'text' -%}
+                <div class="rte t-small">{{ block.settings.text }}</div>
+              {%- when 'newsletter' -%}
+                <div class="footer__newsletter">
+                  {%- if block.settings.text != blank -%}<div class="rte t-small" style="margin-bottom: 14px">{{ block.settings.text }}</div>{%- endif -%}
+                  {%- assign form_id = 'FooterNewsletter-' | append: block.id -%}
+                  {% render 'newsletter-form', form_id: form_id, compact: true %}
+                </div>
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__legal">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+        {%- for link in legal_menu.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.show_localization -%}
+        {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+          {%- form 'localization', class: 'footer__localization' -%}
+            {%- if localization.available_countries.size > 1 -%}
+              <label class="visually-hidden" for="FooterCountry">{{ 'general.localization.country' | t }}</label>
+              <select id="FooterCountry" class="select" name="country_code" data-autosubmit>
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+            {%- if localization.available_languages.size > 1 -%}
+              <label class="visually-hidden" for="FooterLanguage">{{ 'general.localization.language' | t }}</label>
+              <select id="FooterLanguage" class="select" name="language_code" data-autosubmit>
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize }}</option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+            <noscript><button type="submit" class="btn btn--outline">{{ 'general.localization.update' | t }}</button></noscript>
+          {%- endform -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="footer__payments list-reset" role="list" aria-label="{{ 'general.payment.methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_signature -%}
+      <div class="footer__signature" aria-hidden="true">
+        {% render 'logo', layout: 'wordmark', class: 'footer__signature-mark' %}<span class="footer__signature-year">&copy;{{ 'now' | date: '%Y' }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 5,
+  "settings": [
+    { "type": "checkbox", "id": "show_signature", "label": "Show the large HIDE signature at the bottom", "default": true },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "champagne", "label": "Champagne" },
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "purple", "label": "Imperial purple" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "purple"
+    },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "The art of restraint." },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal menu", "info": "Legal notice, terms of sale, privacy policy." },
+    { "type": "checkbox", "id": "show_localization", "label": "Show country and language selectors", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Maison" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Client service" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about sizing or an order? Write to us.</p>" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Newsletter" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New collections and releases, first.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

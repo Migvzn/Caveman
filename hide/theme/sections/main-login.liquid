@@ -1,0 +1,64 @@
+<section class="scheme-{{ section.settings.color_scheme }} pad-top-m pad-bottom-l">
+  <div class="container">
+    <div class="auth" id="login">
+      <h1 class="t-h1 auth__title">{{ 'customer.login.title' | t }}</h1>
+      {% form 'customer_login' %}
+        {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field"><label class="field__label t-small" for="LoginEmail">{{ 'customer.login.email' | t }}</label><input class="input" id="LoginEmail" type="email" name="customer[email]" autocomplete="email" required></div>
+        <div class="field"><label class="field__label t-small" for="LoginPassword">{{ 'customer.login.password' | t }}</label><input class="input" id="LoginPassword" type="password" name="customer[password]" autocomplete="current-password" required></div>
+        <button class="btn btn--primary btn--block btn--tall" type="submit">{{ 'customer.login.submit' | t }}</button>
+      {% endform %}
+      {% if shop.checkout.guest_login %}
+        {% form 'guest_login' %}
+          <button class="btn btn--outline btn--block btn--tall" type="submit">{{ 'customer.login.guest' | t }}</button>
+        {% endform %}
+      {% endif %}
+      <div class="auth__links">
+        <a class="text-link" href="#recover">{{ 'customer.login.forgot' | t }}</a>
+        <a class="text-link" href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+      </div>
+    </div>
+    <div class="auth" id="recover">
+      <h1 class="t-h1 auth__title">{{ 'customer.recover.title' | t }}</h1>
+      <p>{{ 'customer.recover.text' | t }}</p>
+      {% form 'recover_customer_password' %}
+        {%- if form.posted_successfully? -%}<p class="form-message" role="status">{{ 'customer.recover.success' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field"><label class="field__label t-small" for="RecoverEmail">{{ 'customer.recover.email' | t }}</label><input class="input" id="RecoverEmail" type="email" name="email" autocomplete="email" required></div>
+        <button class="btn btn--primary btn--block btn--tall" type="submit">{{ 'customer.recover.submit' | t }}</button>
+      {% endform %}
+      <div class="auth__links">
+        <a class="text-link" href="#login">{{ 'customer.recover.cancel' | t }}</a>
+      </div>
+    </div>
+    <style>
+      #recover { display: none; }
+      #recover:target { display: block; }
+      #recover:target ~ #login, .container:has(#recover:target) #login { display: none; }
+    </style>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main login",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

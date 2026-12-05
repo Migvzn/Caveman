@@ -1,0 +1,115 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "collections": {
+          "type": "menu",
+          "settings": {
+            "title": "Collections",
+            "menu": "collections"
+          }
+        },
+        "maison": {
+          "type": "menu",
+          "settings": {
+            "title": "Maison",
+            "menu": "maison"
+          }
+        },
+        "service": {
+          "type": "menu",
+          "settings": {
+            "title": "Client service",
+            "menu": "footer"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Newsletter",
+            "text": "<p>New collections, exclusive releases and the philosophy behind HIDE.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collections",
+        "maison",
+        "service",
+        "newsletter"
+      ],
+      "settings": {
+        "color_scheme": "purple",
+        "tagline": "The art of restraint.",
+        "legal_menu": "legal",
+        "show_localization": true,
+        "show_payment_icons": true
+      }
+    },
+    "bottom_nav": {
+      "type": "bottom-nav",
+      "blocks": {
+        "home": {
+          "type": "item",
+          "settings": {
+            "action": "link",
+            "link": "/",
+            "icon": "home",
+            "label": ""
+          }
+        },
+        "search": {
+          "type": "item",
+          "settings": {
+            "action": "search",
+            "icon": "search",
+            "label": ""
+          }
+        },
+        "collections": {
+          "type": "item",
+          "settings": {
+            "action": "link",
+            "link": "/collections",
+            "icon": "grid",
+            "label": ""
+          }
+        },
+        "favorites": {
+          "type": "item",
+          "settings": {
+            "action": "favorites",
+            "icon": "heart",
+            "label": ""
+          }
+        },
+        "bag": {
+          "type": "item",
+          "settings": {
+            "action": "cart",
+            "icon": "bag",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "home",
+        "search",
+        "collections",
+        "favorites",
+        "bag"
+      ],
+      "settings": {
+        "show_after_scroll": true,
+        "allow_dismiss": true,
+        "show_on_desktop": false
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "bottom_nav"
+  ]
+}

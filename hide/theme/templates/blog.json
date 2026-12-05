@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "show_excerpt": true,
+        "color_scheme": "ivory"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

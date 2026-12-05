@@ -1,0 +1,47 @@
+
+{%- assign s = section.settings -%}
+<section class="not-found scheme-{{ s.color_scheme }}">
+  <div class="container not-found__inner">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1 class="t-h2">{{ 'templates.404.title' | t }}</h1>
+    <p class="t-soft">{{ 'templates.404.subtext' | t }}</p>
+    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page not found",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

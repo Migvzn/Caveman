@@ -1,0 +1,19 @@
+{%- comment -%} Subtotal, discounts and checkout button. Used by the side bag and the bag page. {%- endcomment -%}
+<div class="cart-summary">
+  {%- for discount in cart.cart_level_discount_applications -%}
+    <div class="cart-summary__row t-small">
+      <span>{{ discount.title | escape }}</span>
+      <span>&minus;{{ discount.total_allocated_amount | money }}</span>
+    </div>
+  {%- endfor -%}
+  <div class="cart-summary__row">
+    <span class="t-label">{{ 'cart.subtotal' | t }}</span>
+    <span class="cart-summary__total">{{ cart.total_price | money_with_currency }}</span>
+  </div>
+  {%- if settings.cart_assurance != blank -%}
+    <div class="cart-summary__note">{{ settings.cart_assurance }}</div>
+  {%- endif -%}
+  <button type="submit" name="checkout" form="{{ form_id }}" class="btn btn--primary btn--block btn--tall"{% if cart.item_count == 0 %} disabled{% endif %}>
+    {% render 'icon', name: 'lock' %}{{ 'cart.checkout' | t }}
+  </button>
+</div>

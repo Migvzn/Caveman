@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "color_scheme": "ivory"
+      }
+    },
+    "reassurance": {
+      "type": "reassurance",
+      "blocks": {
+        "pay": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure payment",
+            "text": "<p>Encrypted checkout operated by Shopify.</p>"
+          }
+        },
+        "ship": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipping",
+            "text": "<p>Costs and delivery times are calculated at checkout for your address.</p>"
+          }
+        },
+        "ret": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a>.</p>"
+          }
+        },
+        "help": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Client service",
+            "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pay",
+        "ship",
+        "ret",
+        "help"
+      ],
+      "settings": {
+        "heading": "",
+        "color_scheme": "champagne",
+        "padding_top": "m",
+        "padding_bottom": "m"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reassurance"
+  ]
+}

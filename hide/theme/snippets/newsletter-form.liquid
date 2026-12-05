@@ -1,0 +1,26 @@
+{%- comment -%}
+  Native Shopify newsletter sign-up (customer form tagged "newsletter").
+  Parameters: form_id (unique), compact (true in the footer)
+{%- endcomment -%}
+{%- form 'customer', id: form_id, class: 'newsletter__form' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p class="newsletter__success" role="status" tabindex="-1" autofocus>{% render 'icon', name: 'check' %}{{ 'newsletter.success' | t }}</p>
+  {%- else -%}
+    <div class="newsletter__field">
+      <label for="{{ form_id }}-email" class="visually-hidden">{{ 'newsletter.label' | t }}</label>
+      <input id="{{ form_id }}-email" class="input" type="email" name="contact[email]" value="{{ form.email }}"
+        autocomplete="email" autocapitalize="off" spellcheck="false" required
+        placeholder="{{ 'newsletter.placeholder' | t }}"
+        {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}>
+      <button type="submit" class="newsletter__submit">
+        {%- unless compact -%}{{ 'newsletter.button' | t }}{%- endunless -%}
+        {% render 'icon', name: 'arrow' %}
+        {%- if compact -%}<span class="visually-hidden">{{ 'newsletter.button' | t }}</span>{%- endif -%}
+      </button>
+    </div>
+    {%- if form.errors -%}
+      <p class="form-message form-message--error" id="{{ form_id }}-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+    {%- endif -%}
+  {%- endif -%}
+{%- endform -%}

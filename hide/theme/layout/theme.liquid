@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.heading_style != 'serif' %} type-script{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_purple }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'hide-emblem.svg' | asset_url }}">
+    {%- endif -%}
+
+    <title>
+      {{- page_title -}}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags.first }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    {{ 'cormorant-300-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {%- if settings.heading_style != 'serif' %}
+    {{ 'pinyon-script-400-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {%- endif %}
+    {{ 'manrope-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+
+    {% style %}
+      @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url({{ 'cormorant-300-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'cormorant-400-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url({{ 'cormorant-400-italic.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'cormorant-500-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Pinyon Script'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'pinyon-script-400-latin.woff2' | asset_url }}) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Pinyon Script'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'pinyon-script-400-latin-ext.woff2' | asset_url }}) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'manrope-400.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: swap; src: url({{ 'manrope-500.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: swap; src: url({{ 'manrope-600.woff2' | asset_url }}) format('woff2'); }
+
+      :root {
+        --c-ivory: {{ settings.color_ivory }};
+        --c-champagne: {{ settings.color_champagne }};
+        --c-bordeaux: {{ settings.color_bordeaux }};
+        --c-purple: {{ settings.color_purple }};
+        --c-ink: {{ settings.color_ink }};
+        --c-grey: {{ settings.color_grey }};
+        --page-width: {{ settings.page_width }}px;
+        --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+        --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+        --card-ratio: {{ settings.card_ratio }}%;
+        --logo-width: {{ settings.logo_width }}px;
+        --logo-width-mobile: {{ settings.logo_width_mobile }}px;
+        --radius-btn: {% if settings.button_shape == 'square' %}0px{% else %}999px{% endif %};
+        --radius-card: {% if settings.button_shape == 'square' %}0px{% else %}6px{% endif %};
+        --card-media-bg: color-mix(in srgb, {{ settings.color_champagne }} 45%, {{ settings.color_ivory }});
+      }
+    {% endstyle %}
+
+    {{ 'hide.css' | asset_url | stylesheet_tag }}
+
+    {%- if settings.page_transitions -%}
+      <style>
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+        }
+      </style>
+    {%- endif -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      {%- if settings.reveal_on_scroll %}
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      {%- endif %}
+      window.HIDE = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        strings: {
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          adding: {{ 'products.product.adding' | t | json }},
+          added: {{ 'products.product.added' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          selectSize: {{ 'products.product.select_size' | t | json }},
+          inStock: {{ 'products.product.in_stock' | t | json }},
+          cartError: {{ 'cart.error' | t | json }},
+          cartUpdated: {{ 'cart.updated' | t | json }},
+          favAdd: {{ 'general.favorites.add' | t | json }},
+          favRemove: {{ 'general.favorites.remove' | t | json }},
+          favAdded: {{ 'general.favorites.added' | t | json }},
+          favRemoved: {{ 'general.favorites.removed' | t | json }},
+          favCount: { one: {{ 'general.favorites.count' | t: count: 1 | json }}, other: {{ 'general.favorites.count' | t: count: 2 | json }} }
+        }
+      };
+    </script>
+    <script src="{{ 'hide.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}">
+    <a class="skip-link btn btn--primary" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <div class="visually-hidden" role="status" aria-live="polite" id="a11y-status"></div>
+
+    {%- if request.page_type == 'index' -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }}
+          {%- if settings.social_instagram != blank -%},
+          "sameAs": [{{ settings.social_instagram | json }}]
+          {%- endif %}
+        }
+      </script>
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | append: routes.root_url | json }},
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }},
+            "query-input": "required name=search_term_string"
+          }
+        }
+      </script>
+    {%- endif -%}
+  </body>
+</html>

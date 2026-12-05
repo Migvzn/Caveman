@@ -1,0 +1,54 @@
+{%- comment -%} Rendered through the Section Rendering API by assets/hide.js (predictive search). {%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign res = predictive_search.resources -%}
+  {%- assign total = res.products.size | plus: res.collections.size | plus: res.pages.size | plus: res.articles.size | plus: res.queries.size -%}
+  <div class="predictive" data-predictive-count="{{ total }}">
+    {%- if total > 0 -%}
+      <div class="predictive__side">
+        {%- if res.queries.size > 0 -%}
+          <div class="predictive__group">
+            <h2 class="predictive__group-title t-label">{{ 'general.search.suggestions' | t }}</h2>
+            <ul class="predictive__list list-reset" role="list">
+              {%- for query in res.queries -%}
+                <li><a href="{{ query.url }}">{{ query.styled_text }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        {%- if res.collections.size > 0 or res.pages.size > 0 or res.articles.size > 0 -%}
+          <div class="predictive__group" style="margin-top: 28px">
+            <h2 class="predictive__group-title t-label">{{ 'general.search.pages' | t }}</h2>
+            <ul class="predictive__list list-reset" role="list">
+              {%- for collection in res.collections -%}<li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>{%- endfor -%}
+              {%- for page in res.pages -%}<li><a href="{{ page.url }}">{{ page.title | escape }}</a></li>{%- endfor -%}
+              {%- for article in res.articles -%}<li><a href="{{ article.url }}">{{ article.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        <p style="margin-top: 28px"><a class="link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'general.search.view_all' | t }}{% render 'icon', name: 'arrow' %}</a></p>
+      </div>
+      {%- if res.products.size > 0 -%}
+        <div class="predictive__group">
+          <h2 class="predictive__group-title t-label">{{ 'general.search.products' | t }}</h2>
+          <ul class="predictive__products list-reset" role="list">
+            {%- for product in res.products limit: 4 -%}
+              <li class="predictive__product">
+                <a href="{{ product.url }}">
+                  {% render 'media', image: product.featured_media.preview_image, alt: product.title, sizes: '(min-width: 750px) 20vw, 45vw', caption: '' %}
+                  <span class="predictive__product-title">{{ product.title | escape }}</span>
+                  <span class="t-small t-soft" style="display:block">{% render 'price', product: product %}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <p class="predictive__empty">{{ 'general.search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Predictive search", "settings": [] }
+{% endschema %}

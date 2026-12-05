@@ -1,0 +1,274 @@
+
+{%- liquid
+  assign s = section.settings
+  assign ratio = '4 / 5'
+  case s.ratio
+    when 'square'
+      assign ratio = '1 / 1'
+    when 'landscape'
+      assign ratio = '4 / 3'
+  endcase
+  assign img_sizes = '(min-width: 990px) 50vw, 100vw'
+  if s.size == 'small'
+    assign img_sizes = '(min-width: 990px) 33vw, 100vw'
+  endif
+-%}
+<section class="iwt scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}{% if s.reverse %} iwt--reverse{% endif %}{% if s.size == 'small' %} iwt--small{% endif %}">
+  <div class="container iwt__grid">
+    <figure class="iwt__media" data-reveal="mask" style="--ratio: {{ ratio }}">
+      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: s.image_caption, sizes: img_sizes %}
+      {%- if s.image_caption != blank -%}<figcaption class="iwt__caption t-label">{{ s.image_caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+    <div class="iwt__text" data-reveal style="--reveal-delay: 120ms">
+      {%- if s.provisional -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="iwt__title t-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank -%}<a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Image with text"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Pair a photograph with a few words.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "provisional",
+      "label": "Mark as provisional text",
+      "default": false,
+      "info": "Shows a small dashed label so the team knows this text still has to be written."
+    },
+    {
+      "type": "header",
+      "content": "Photograph"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "starter",
+      "label": "Starter photograph",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "hide-gi-front.jpg",
+          "label": "Kimono, front"
+        },
+        {
+          "value": "hide-gi-back.jpg",
+          "label": "Kimono, back collar"
+        },
+        {
+          "value": "hide-gi-shoulder.jpg",
+          "label": "Kimono, shoulder embroidery"
+        },
+        {
+          "value": "hide-gi-lapel.jpg",
+          "label": "Kimono, lapel emblem"
+        },
+        {
+          "value": "hide-bag.jpg",
+          "label": "Barrel bag"
+        },
+        {
+          "value": "hide-bag-plinth.jpg",
+          "label": "Barrel bag on plinth"
+        },
+        {
+          "value": "hide-detail-weave.jpg",
+          "label": "Detail, weave"
+        },
+        {
+          "value": "hide-detail-collar.jpg",
+          "label": "Detail, collar"
+        },
+        {
+          "value": "hide-detail-cut.jpg",
+          "label": "Detail, cut and reinforcement"
+        },
+        {
+          "value": "hide-detail-embroidery.jpg",
+          "label": "Detail, embroidery"
+        }
+      ],
+      "default": "none",
+      "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Photograph brief",
+      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot.",
+      "default": "Editorial photograph"
+    },
+    {
+      "type": "text",
+      "id": "image_caption",
+      "label": "Caption under the photograph"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Shape",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Photograph on the right",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

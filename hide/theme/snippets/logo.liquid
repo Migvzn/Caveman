@@ -1,0 +1,20 @@
+{%- comment -%}
+  HIDE logo. The emblem (traced from the brand artwork) and the wordmark
+  (drawn letter by letter, thin even strokes) in vector form, so both stay
+  sharp at any size and inherit the text colour.
+  Renders the custom logo image instead when one is set in theme settings.
+  Parameters: layout ('lockup' emblem + wordmark, 'emblem', 'wordmark');
+  defaults to the "Logo layout" theme setting.
+  Usage: {% render 'logo' %} or {% render 'logo', layout: 'wordmark' %}
+{%- endcomment -%}
+{%- assign _layout = layout | default: settings.logo_layout | default: 'lockup' -%}
+{%- if settings.logo != blank and layout == blank -%}
+  {{- settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 300, 400, 600', sizes: '(min-width: 990px) 220px, 160px', loading: 'eager', class: 'logo-image' -}}
+{%- else -%}
+  <span class="logo logo--{{ _layout }}{% if class %} {{ class }}{% endif %}">
+    {%- if _layout == 'lockup' or _layout == 'emblem' -%}{% render 'emblem', class: 'logo__emblem' %}{%- endif -%}
+    {%- if _layout == 'lockup' or _layout == 'wordmark' -%}
+      <span class="wordmark"><svg viewBox="0 0 92 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M0 0h2.1v24H0zM14.9 0H17v24h-2.1zM2.1 11.3h12.8v1.5H2.1zM30.7 0h2.1v24h-2.1zM46.4 0h7.2C61.1 0 65.4 5.2 65.4 12S61.1 24 53.6 24h-7.2zM48.5 1.9v20.2h5.1c6.1 0 9.6-4.2 9.6-10.1S59.7 1.9 53.6 1.9zM78.6 0h12.6v1.9H80.7v9.4h9.4v1.5h-9.4v9.3H91.4V24H78.6z"/></svg></span>
+    {%- endif -%}
+  </span>
+{%- endif -%}

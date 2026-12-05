@@ -1,0 +1,343 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "layout": "full",
+        "reverse": false,
+        "height": "large",
+        "alignment": "center",
+        "starter": "hide-gi-shoulder.jpg",
+        "caption": "A practitioner in the HIDE gi, low directional light, dark backdrop",
+        "overlay": 35,
+        "show_wordmark": true,
+        "heading": "The art of Jiu-Jitsu.",
+        "subheading": "Precision in every detail. Excellence in every movement.",
+        "button_1_label": "Discover the collection",
+        "button_1_link": "/collections/all",
+        "button_2_label": "Our philosophy",
+        "button_2_link": "/pages/philosophy",
+        "color_scheme": "purple",
+        "overlay_header": true
+      }
+    },
+    "signature": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "The Signature Collection",
+        "text": "<p>Few pieces, considered at length.</p>",
+        "collection": "signature",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "link_label": "View all",
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "l",
+        "heading_align": "center"
+      }
+    },
+    "statement": {
+      "type": "statement",
+      "settings": {
+        "heading": "Not just a gi.\nA statement of discipline.",
+        "text": "<p>Built around the philosophy of precision, restraint and dedication. HIDE brings a new perspective to the art of Brazilian Jiu-Jitsu.</p>",
+        "button_label": "Read our philosophy",
+        "button_link": "/pages/philosophy",
+        "starter": "hide-gi-back.jpg",
+        "image_caption": "The collar, from behind",
+        "reverse": false,
+        "color_scheme": "bordeaux",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "details": {
+      "type": "details-index",
+      "blocks": {
+        "weave": {
+          "type": "detail",
+          "settings": {
+            "title": "The weave",
+            "text": "<p>The weave decides how a gi lives on the body: how it breathes, how it answers a grip, how it falls when you stand.</p>",
+            "spec": "[Weave and fabric weight to be confirmed]",
+            "starter": "hide-detail-weave.jpg",
+            "caption": "Macro of the weave, raking light"
+          }
+        },
+        "collar": {
+          "type": "detail",
+          "settings": {
+            "title": "The collar",
+            "text": "<p>In Jiu-Jitsu the exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
+            "spec": "[Collar construction to be confirmed]",
+            "starter": "hide-detail-collar.jpg",
+            "caption": "The collar seen from behind, quilted lines in close-up"
+          }
+        },
+        "stitching": {
+          "type": "detail",
+          "settings": {
+            "title": "The stitching",
+            "text": "<p>Seams carry the tension of every pull. Where a gi works hardest, reinforcement is a matter of geometry as much as strength.</p>",
+            "spec": "[Reinforcement details to be confirmed]",
+            "starter": "hide-detail-cut.jpg",
+            "caption": "Knee reinforcement, stitch lines in close-up"
+          }
+        },
+        "embroidery": {
+          "type": "detail",
+          "settings": {
+            "title": "The embroidery",
+            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder appears only in the light, and only to those who look.</p>",
+            "spec": "[Embroidery technique to be confirmed]",
+            "starter": "hide-detail-embroidery.jpg",
+            "caption": "Shoulder embroidery, raking light"
+          }
+        },
+        "cut": {
+          "type": "detail",
+          "settings": {
+            "title": "The cut",
+            "text": "<p>A gi should follow the body without hindering it: room to move, and nothing loose that should not be there.</p>",
+            "spec": "[Size range and fit to be confirmed]",
+            "starter": "hide-gi-front.jpg",
+            "caption": "The full gi, front view, on a stand"
+          }
+        },
+        "finishing": {
+          "type": "detail",
+          "settings": {
+            "title": "The finishing",
+            "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>",
+            "spec": "[Finishing details to be confirmed]",
+            "starter": "hide-gi-lapel.jpg",
+            "caption": "Embroidered emblem on the lapel"
+          }
+        }
+      },
+      "block_order": [
+        "weave",
+        "collar",
+        "stitching",
+        "embroidery",
+        "cut",
+        "finishing"
+      ],
+      "settings": {
+        "heading": "The details",
+        "text": "<p>What you notice in the first second, and what you only understand after a hundred rounds.</p>",
+        "link_label": "Our craft",
+        "link": "/pages/craft",
+        "color_scheme": "ivory",
+        "padding_top": "m",
+        "padding_bottom": "l"
+      }
+    },
+    "values": {
+      "type": "values",
+      "blocks": {
+        "precision": {
+          "type": "value",
+          "settings": {
+            "title": "Precision",
+            "text": "<p>Every proportion considered. Nothing left to approximation.</p>",
+            "starter": "none"
+          }
+        },
+        "craft": {
+          "type": "value",
+          "settings": {
+            "title": "Craft",
+            "text": "<p>Design decided detail by detail, for those who notice them.</p>",
+            "starter": "none"
+          }
+        },
+        "discipline": {
+          "type": "value",
+          "settings": {
+            "title": "Discipline",
+            "text": "<p>The daily return to the mat. The quiet repetition that turns technique into instinct.</p>",
+            "starter": "none"
+          }
+        },
+        "legacy": {
+          "type": "value",
+          "settings": {
+            "title": "Legacy",
+            "text": "<p>Rooted in the tradition of the kimono, written in a language of our own.</p>",
+            "starter": "none"
+          }
+        }
+      },
+      "block_order": [
+        "precision",
+        "craft",
+        "discipline",
+        "legacy"
+      ],
+      "settings": {
+        "heading": "The HIDE experience",
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "campaign": {
+      "type": "campaign",
+      "blocks": {
+        "one": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "alt": "The HIDE emblem embroidered on the lapel"
+          }
+        },
+        "two": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-front.jpg",
+            "alt": "The Signature Gi, front view"
+          }
+        },
+        "three": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-bag-plinth.jpg",
+            "alt": "The barrel bag on a travertine plinth"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ],
+      "settings": {
+        "heading": "The art is in the details.",
+        "button_label": "Discover the collection",
+        "button_link": "/collections/all",
+        "height": "large",
+        "overlay": 35,
+        "color_scheme": "purple"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "show_emblem": true,
+        "heading": "Enter the world of HIDE.",
+        "text": "<p>Discover new collections, exclusive releases and the philosophy behind HIDE.</p>",
+        "legal": "<p>You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "lookbook": {
+      "type": "gallery-strip",
+      "blocks": {
+        "photo_1": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-front.jpg",
+            "alt": "The Signature gi, front view"
+          }
+        },
+        "photo_2": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-detail-weave.jpg",
+            "alt": "Close-up of the weave"
+          }
+        },
+        "photo_3": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-bag-plinth.jpg",
+            "alt": "The barrel bag on a plinth"
+          }
+        },
+        "photo_4": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-detail-collar.jpg",
+            "alt": "The collar, close-up"
+          }
+        },
+        "photo_5": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-shoulder.jpg",
+            "alt": "Embroidery on the shoulder"
+          }
+        },
+        "photo_6": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-detail-embroidery.jpg",
+            "alt": "Tone-on-tone embroidery"
+          }
+        },
+        "photo_7": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "alt": "The gi seen from behind"
+          }
+        },
+        "photo_8": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-detail-cut.jpg",
+            "alt": "Detail of the cut"
+          }
+        },
+        "photo_9": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "alt": "The lapel"
+          }
+        },
+        "photo_10": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-bag.jpg",
+            "alt": "The barrel bag"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8",
+        "photo_9",
+        "photo_10"
+      ],
+      "settings": {
+        "rows": "2",
+        "height": 260,
+        "speed": 70,
+        "color_scheme": "ivory",
+        "padding_top": "s",
+        "padding_bottom": "m"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "signature",
+    "statement",
+    "details",
+    "values",
+    "campaign",
+    "lookbook",
+    "newsletter"
+  ]
+}

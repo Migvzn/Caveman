@@ -1,0 +1,63 @@
+
+{%- assign s = section.settings -%}
+<article class="article scheme-{{ s.color_scheme }}">
+  <header class="container article__head">
+    <p class="t-label t-soft" data-reveal><a href="{{ blog.url }}">{{ blog.title | escape }}</a> &middot; {{ article.published_at | time_tag: format: 'date' }}</p>
+    <h1 class="article__title" data-reveal style="--reveal-delay: 100ms">{{ article.title | escape }}</h1>
+    {%- if s.show_author -%}<p class="t-small t-soft">{{ 'blogs.by' | t: author: article.author }}</p>{%- endif -%}
+  </header>
+  {%- if article.image -%}
+    <div class="container article__media" data-reveal="mask">{% render 'media', image: article.image, sizes: '100vw', loading: 'eager', priority: true %}</div>
+  {%- endif -%}
+  <div class="container article__body">
+    <div class="rte">{{ article.content }}</div>
+    <footer class="article__foot t-small">
+      <a class="link" href="{{ blog.url }}">{% render 'icon', name: 'chevron-left' %}{{ 'blogs.back' | t: title: blog.title }}</a>
+      {%- if article.tags.size > 0 -%}<span class="t-soft">{{ article.tags | join: ' · ' }}</span>{%- endif -%}
+    </footer>
+  </div>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+<hide-drawer id="CartDrawer" class="drawer cart-drawer">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel scheme-{{ section.settings.color_scheme }}" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1" data-cart-count-value="{{ cart.item_count }}" data-cart-count-label="{{ 'cart.items_count' | t: count: cart.item_count | escape }}">
+    <div class="drawer__head">
+      <h2 id="CartDrawerTitle" class="t-label cart-drawer__title">{{ 'cart.title' | t }} <span class="t-soft">({{ cart.item_count }})</span></h2>
+      <button type="button" class="icon-btn drawer__close" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
+    </div>
+    <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="drawer__body" novalidate>
+      {%- if cart.item_count > 0 -%}
+        <cart-items>
+          <ul class="cart-items list-reset" role="list">
+            {%- for item in cart.items -%}
+              {% render 'cart-line', item: item, index: forloop.index %}
+            {%- endfor -%}
+          </ul>
+        </cart-items>
+      {%- else -%}
+        <div class="cart-empty">
+          <span class="cart-empty__emblem">{% render 'emblem' %}</span>
+          <p class="t-h3">{{ 'cart.empty' | t }}</p>
+          <a href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue' | t }}</a>
+        </div>
+      {%- endif -%}
+    </form>
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__foot">
+        {% render 'cart-summary', form_id: 'CartDrawerForm' %}
+        <p class="text-center" style="margin-top: 14px"><a href="{{ routes.cart_url }}" class="text-link t-small">{{ 'cart.view' | t }}</a></p>
+      </div>
+    {%- endif -%}
+  </div>
+</hide-drawer>
+
+{% schema %}
+{
+  "name": "Side bag",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "champagne", "label": "Champagne" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "url", "id": "empty_link", "label": "Link when the bag is empty" }
+  ]
+}
+{% endschema %}

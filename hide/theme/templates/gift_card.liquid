@@ -1,0 +1,57 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {%- liquid
+      assign initial_money = gift_card.initial_value | money
+      assign expiry = gift_card.expires_on | date: '%d/%m/%Y'
+    -%}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t: value: initial_money }} &ndash; {{ shop.name }}</title>
+    {% style %}
+      @font-face { font-family: 'Cormorant Garamond'; font-weight: 300; font-display: swap; src: url({{ 'cormorant-300-normal.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Manrope'; font-weight: 400; font-display: swap; src: url({{ 'manrope-400.woff2' | asset_url }}) format('woff2'); }
+      @font-face { font-family: 'Manrope'; font-weight: 600; font-display: swap; src: url({{ 'manrope-600.woff2' | asset_url }}) format('woff2'); }
+      :root { --c-ivory: {{ settings.color_ivory }}; --c-champagne: {{ settings.color_champagne }}; --c-bordeaux: {{ settings.color_bordeaux }}; --c-purple: {{ settings.color_purple }}; --c-ink: {{ settings.color_ink }}; --c-grey: {{ settings.color_grey }}; --page-width: 1600px; --heading-scale: 1; --body-scale: 1; --card-ratio: 125%; --logo-width: 112px; --logo-width-mobile: 84px; }
+      .gift { min-height: 100svh; display: grid; place-items: center; padding: 48px 20px; }
+      .gift__card { width: min(520px, 100%); aspect-ratio: 1.6; background: var(--c-purple); color: var(--c-champagne); display: grid; align-content: space-between; padding: 32px; }
+      .gift__inner { display: grid; gap: 28px; justify-items: center; text-align: center; }
+      .gift__code { font-size: 1.25rem; letter-spacing: .2em; }
+    {% endstyle %}
+    {{ 'hide.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="scheme-ivory">
+    <main class="gift">
+      <div class="gift__inner">
+        <div class="gift__card">
+          <span style="width: 96px; display: block">{% render 'logo' %}</span>
+          <div>
+            <p class="t-label">{{ 'gift_card.label' | t }}</p>
+            <p class="t-h2">{{ gift_card.balance | money }}</p>
+            {%- if gift_card.balance != gift_card.initial_value -%}<p class="t-small">{{ 'gift_card.initial' | t: value: initial_money }}</p>{%- endif -%}
+          </div>
+        </div>
+        {%- if gift_card.enabled == false or gift_card.expired -%}<p class="t-soft">{{ 'gift_card.disabled' | t }}</p>{%- endif -%}
+        {%- if gift_card.expires_on -%}<p class="t-small t-soft">{{ 'gift_card.expires' | t: date: expiry }}</p>{%- endif -%}
+        <p class="t-label t-soft">{{ 'gift_card.code' | t }}</p>
+        <p class="gift__code">{{ gift_card.code | format_code }}</p>
+        <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+          <a class="btn btn--primary" href="{{ shop.url }}" target="_blank" rel="noopener">{{ 'gift_card.shop' | t }}</a>
+          <button type="button" class="btn btn--outline" onclick="window.print()">{{ 'gift_card.print' | t }}</button>
+        </div>
+        {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_card.apple_wallet' | t }}" loading="lazy"></a>{%- endif -%}
+      </div>
+    </main>
+    <script>
+      window.addEventListener('load', function () {
+        var el = document.getElementById('QrCode');
+        if (el && window.QRCode) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 });
+      });
+    </script>
+  </body>
+</html>

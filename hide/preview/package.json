@@ -1,0 +1,7 @@
+{
+  "name": "hide-theme-preview",
+  "private": true,
+  "description": "Local preview of the HIDE Shopify theme with demo data (development only, not part of the theme)",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "liquidjs": "^10.19.0" }
+}

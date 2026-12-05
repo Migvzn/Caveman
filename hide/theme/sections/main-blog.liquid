@@ -1,0 +1,77 @@
+
+{%- assign s = section.settings -%}
+<section class="scheme-{{ s.color_scheme }} pad-bottom-l">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-head__title" data-reveal>{{ blog.title | escape }}</h1>
+      {%- if s.intro != blank -%}<div class="t-lead t-soft" style="margin-top: 20px; max-width: 40ch" data-reveal>{{ s.intro }}</div>{%- endif -%}
+    </header>
+    {%- paginate blog.articles by 9 -%}
+      {%- if blog.articles.size > 0 -%}
+        <ul class="journal-grid list-reset" role="list">
+          {%- for article in blog.articles -%}
+            {%- assign delay = forloop.index0 | modulo: 3 | times: 90 -%}
+            <li class="article-card" data-reveal style="--reveal-delay: {{ delay }}ms">
+              {% render 'media', image: article.image, alt: article.image.alt, sizes: '(min-width: 1200px) 33vw, (min-width: 750px) 50vw, 100vw', caption: 'Journal photograph' %}
+              <p class="article-card__meta t-label">{{ article.published_at | time_tag: format: 'date' }}</p>
+              <h2 class="article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              {%- if s.show_excerpt -%}<p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 26 }}</p>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <p class="t-h3 t-soft">{{ 'blogs.empty' | t }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Journal",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "<p>Notes from the mats, the workshop and the world around HIDE.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpts",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    }
+  ]
+}
+{% endschema %}

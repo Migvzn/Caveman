@@ -1,0 +1,32 @@
+{%- comment -%}
+  Price for a product or a single variant.
+  Usage: {% render 'price', product: product %}  |  {% render 'price', variant: variant, class: 'price--lg' %}
+{%- endcomment -%}
+{%- liquid
+  if variant
+    assign _price = variant.price
+    assign _compare = variant.compare_at_price
+    assign _varies = false
+  else
+    assign _price = product.price
+    assign _compare = product.compare_at_price
+    assign _varies = product.price_varies
+  endif
+-%}
+<span class="price{% if class %} {{ class }}{% endif %}" data-price>
+  {%- if _compare > _price -%}
+    <span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>
+    <span>{{ _price | money }}</span>
+    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+    <s>{{ _compare | money }}</s>
+  {%- elsif _varies -%}
+    <span><span class="price__from">{{ 'products.product.from' | t }}</span> {{ _price | money }}</span>
+  {%- else -%}
+    <span>{{ _price | money }}</span>
+  {%- endif -%}
+</span>
+{%- if variant.unit_price_measurement -%}
+  <span class="unit-price">
+    {{- variant.unit_price | money }}/{% if variant.unit_price_measurement.reference_value != 1 %}{{ variant.unit_price_measurement.reference_value }}{% endif %}{{ variant.unit_price_measurement.reference_unit -}}
+  </span>
+{%- endif -%}
