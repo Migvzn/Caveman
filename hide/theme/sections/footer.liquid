@@ -28,6 +28,19 @@
 
       <div class="footer__cols" style="--cols: {{ section.blocks.size | at_least: 1 }}">
         {%- for block in section.blocks -%}
+          {%- liquid
+            assign menu_empty = false
+            if block.type == 'menu'
+              if block.settings.menu == blank or block.settings.menu.links.size == 0
+                assign menu_empty = true
+              endif
+            endif
+            if menu_empty
+              unless request.design_mode
+                continue
+              endunless
+            endif
+          -%}
           <div class="footer__col" {{ block.shopify_attributes }}>
             {%- if block.settings.title != blank -%}
               <h2 class="footer__col-title t-label">{{ block.settings.title | escape }}</h2>
@@ -39,6 +52,7 @@
                     <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
                   {%- endfor -%}
                 </ul>
+                {%- if menu_empty -%}<p class="placeholder-text t-small">{{ 'general.header.choose_menu' | t }}</p>{%- endif -%}
               {%- when 'text' -%}
                 <div class="rte t-small">{{ block.settings.text }}</div>
               {%- when 'newsletter' -%}
@@ -56,9 +70,15 @@
     <div class="footer__bottom">
       <div class="footer__legal">
         <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
-        {%- for link in legal_menu.links -%}
-          <a href="{{ link.url }}">{{ link.title | escape }}</a>
-        {%- endfor -%}
+        {%- if legal_menu != blank and legal_menu.links.size > 0 -%}
+          {%- for link in legal_menu.links -%}
+            <a href="{{ link.url }}">{{ link.title | escape }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for policy in shop.policies -%}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {%- endfor -%}
+        {%- endif -%}
       </div>
 
       {%- if section.settings.show_localization -%}
@@ -95,7 +115,7 @@
     </div>
 
     {%- if section.settings.show_signature -%}
-      <div class="footer__signature" aria-hidden="true">
+      <div class="footer__signature" aria-hidden="true" data-reveal>
         {% render 'logo', layout: 'wordmark', class: 'footer__signature-mark' %}<span class="footer__signature-year">&copy;{{ 'now' | date: '%Y' }}</span>
       </div>
     {%- endif -%}
@@ -133,7 +153,7 @@
       "name": "Menu",
       "settings": [
         { "type": "text", "id": "title", "label": "Heading", "default": "Maison" },
-        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+        { "type": "link_list", "id": "menu", "label": "Menu" }
       ]
     },
     {

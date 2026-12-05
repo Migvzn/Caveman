@@ -9,21 +9,21 @@
           "type": "menu",
           "settings": {
             "title": "Collections",
-            "menu": "collections"
+            "menu": "hide-collections"
           }
         },
         "maison": {
           "type": "menu",
           "settings": {
             "title": "Maison",
-            "menu": "maison"
+            "menu": "hide-maison"
           }
         },
         "service": {
           "type": "menu",
           "settings": {
             "title": "Client service",
-            "menu": "footer"
+            "menu": "hide-service"
           }
         },
         "newsletter": {
@@ -43,7 +43,7 @@
       "settings": {
         "color_scheme": "purple",
         "tagline": "The art of restraint.",
-        "legal_menu": "legal",
+        "legal_menu": "hide-legal",
         "show_localization": true,
         "show_payment_icons": true
       }

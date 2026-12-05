@@ -33,6 +33,36 @@
     window.setTimeout(() => { region.textContent = message; }, 80);
   };
 
+  /* ---------- Toasts: a short visible confirmation ---------- */
+  // Screen readers already hear HIDE.announce; this is the same news for the eye.
+  let toastTimer;
+  HIDE.toast = (message, action) => {
+    if (!message) return;
+    let toast = $('.toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = '';
+    const text = document.createElement('span');
+    text.className = 'toast__text';
+    text.textContent = message;
+    toast.appendChild(text);
+    if (action && action.label) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'toast__action';
+      button.textContent = action.label;
+      button.addEventListener('click', () => { toast.classList.remove('is-visible'); action.run(); });
+      toast.appendChild(button);
+    }
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3600);
+  };
+
   /* ---------- Money ---------- */
   HIDE.formatMoney = (cents, format = HIDE.moneyFormat || '{{amount}} €') => {
     if (typeof cents === 'string') cents = cents.replace('.', '');
@@ -230,16 +260,24 @@
   customElements.define('sticky-header', StickyHeader);
 
   /* ---------- Reveal on scroll ---------- */
-  const revealObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-    : null;
+  // An element hidden by its own clip-path (a photograph unveiled from the top,
+  // a title written in from the left) has no visible area, so an observer never
+  // sees it arrive. Those are watched through their parent instead.
+  const revealProxies = new WeakMap();
+  const reveal = (el) => {
+    if (el.hasAttribute('data-reveal')) el.classList.add('is-revealed');
+    (revealProxies.get(el) || []).forEach((child) => child.classList.add('is-revealed'));
+    revealProxies.delete(el);
+  };
+  const makeRevealObserver = (threshold) => new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      reveal(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold });
+  const revealObserver = 'IntersectionObserver' in window ? makeRevealObserver(0.08) : null;
+  const proxyObserver = 'IntersectionObserver' in window ? makeRevealObserver(0) : null;
 
   HIDE.observeReveal = (root = document) => {
     const targets = $$('[data-reveal]:not(.is-revealed)', root);
@@ -247,7 +285,13 @@
       targets.forEach((el) => el.classList.add('is-revealed'));
       return;
     }
-    targets.forEach((el) => revealObserver.observe(el));
+    targets.forEach((el) => {
+      const clipped = window.getComputedStyle(el).clipPath !== 'none' && el.parentElement;
+      if (!clipped) { revealObserver.observe(el); return; }
+      const parent = el.parentElement;
+      revealProxies.set(parent, (revealProxies.get(parent) || []).concat(el));
+      proxyObserver.observe(parent);
+    });
   };
 
   /* ---------- Quantity input ---------- */
@@ -599,6 +643,12 @@
       button.classList.add('is-popping');
     }
     HIDE.announce(added ? strings.favAdded : strings.favRemoved);
+    if (!inList) {
+      HIDE.toast(added ? strings.favAdded : strings.favRemoved, added ? {
+        label: strings.favView,
+        run: () => { const drawer = document.getElementById('FavoritesDrawer'); if (drawer && drawer.open) drawer.open(button); }
+      } : null);
+    }
     if (inList) {
       const next = $('[data-favorites-list] [data-favorite-toggle]') || $('#FavoritesDrawer .drawer__panel');
       if (next) next.focus({ preventScroll: true });
@@ -630,6 +680,31 @@
   customElements.define('card-gallery', CardGallery);
 
   /* ---------- Quick add by size (product cards) ---------- */
+  // On a touch screen the sizes sit behind a plus button on the card.
+  const closeQuickPanels = (except) => {
+    $$('.card.is-quick-open').forEach((card) => {
+      if (card === except) return;
+      card.classList.remove('is-quick-open');
+      const toggle = $('[data-quick-toggle]', card);
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  };
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-quick-toggle]');
+    if (!toggle) {
+      if (!event.target.closest('.card__quick')) closeQuickPanels();
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    const card = toggle.closest('.card');
+    closeQuickPanels(card);
+    const open = card.classList.toggle('is-quick-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) { const first = $('.card__size:not(:disabled)', card); if (first) first.focus({ preventScroll: true }); }
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeQuickPanels(); });
+
   document.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-quick-add]');
     if (!button || !HIDE.cart) return;
@@ -643,9 +718,11 @@
     try {
       await HIDE.cart.add(data);
       HIDE.announce(strings.added);
+      closeQuickPanels();
       HIDE.cart.open();
     } catch (error) {
       HIDE.announce(error.message);
+      HIDE.toast(error.message);
       button.classList.add('is-error');
       window.setTimeout(() => button.classList.remove('is-error'), 1600);
     } finally {
@@ -655,6 +732,92 @@
   });
 
   /* ---------- Bottom shortcut bar ---------- */
+  // Opening animation: the emblem alone. CSS runs it; this only tidies up after it,
+  // lets a tap skip it, and removes it for good if anything stalls.
+  const setupIntro = () => {
+    const intro = document.querySelector('[data-intro]');
+    if (!intro) return;
+    const root = document.documentElement;
+    if (!root.classList.contains('has-intro')) { intro.remove(); return; }
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      root.classList.remove('has-intro', 'is-intro-skipped');
+      intro.remove();
+    };
+    intro.addEventListener('animationend', (e) => { if (e.animationName === 'intro-out') done(); });
+    intro.addEventListener('click', () => root.classList.add('is-intro-skipped'));
+    window.setTimeout(done, 5000);
+  };
+
+  /* ---------- Back to top (computer) ---------- */
+  const setupToTop = () => {
+    const button = $('[data-to-top]');
+    if (!button) return;
+    button.hidden = false;
+    const update = () => button.classList.toggle('is-visible', window.scrollY > 1200);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      const main = document.getElementById('MainContent');
+      if (main) main.focus({ preventScroll: true });
+    });
+  };
+
+  /* ---------- Recently viewed (kept in this browser only) ---------- */
+  const RECENT_KEY = 'hide:recent';
+  const safePath = (value) => typeof value === 'string' && /^\/(?!\/)/.test(value);
+  const safeImage = (value) => typeof value === 'string' && /^(https:\/\/|\/)/.test(value);
+  const setupRecentlyViewed = () => {
+    let list = [];
+    try { list = JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]'); } catch (error) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    const current = $('[data-recent-product]');
+    const handle = current ? current.dataset.handle : null;
+    const section = $('[data-recently-viewed]');
+    const target = section && $('[data-recent-list]', section);
+    if (target) {
+      const limit = parseInt(section.dataset.limit, 10) || 6;
+      const items = list.filter((item) => item && item.handle && item.handle !== handle && safePath(item.url)).slice(0, limit);
+      target.textContent = '';
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'recent__item';
+        const link = document.createElement('a');
+        link.className = 'recent__link';
+        link.href = item.url;
+        const media = document.createElement('span');
+        media.className = 'recent__media';
+        if (safeImage(item.image)) {
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          media.appendChild(img);
+        } else {
+          const placeholder = $('[data-recent-placeholder]', section);
+          media.classList.add('recent__media--empty');
+          if (placeholder) media.appendChild(placeholder.content.cloneNode(true));
+        }
+        const title = document.createElement('span');
+        title.className = 'recent__title';
+        title.textContent = item.title || '';
+        link.append(media, title);
+        li.appendChild(link);
+        target.appendChild(li);
+      });
+      section.hidden = items.length === 0;
+    }
+    if (handle && safePath(current.dataset.productUrl)) {
+      const entry = { handle, title: current.dataset.title || '', url: current.dataset.productUrl, image: current.dataset.image || '' };
+      list = [entry].concat(list.filter((item) => item && item.handle !== handle)).slice(0, 12);
+      try { window.localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (error) { /* storage full or blocked: nothing to keep */ }
+    }
+  };
+
   const setupBottomNav = () => {
     const nav = $('[data-bottom-nav]');
     if (!nav) return;
@@ -678,6 +841,9 @@
     HIDE.observeReveal();
     syncFavorites();
     setupBottomNav();
+    setupIntro();
+    setupToTop();
+    setupRecentlyViewed();
     if (window.location.hash === '#favorites') {
       const drawer = document.getElementById('FavoritesDrawer');
       if (drawer && drawer.open) drawer.open();

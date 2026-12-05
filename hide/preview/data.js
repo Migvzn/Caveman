@@ -85,7 +85,7 @@ const collections = [
 
 const link = (title, url, links = []) => ({ title, url, links, active: false, current: false, child_active: false });
 const menus = {
-  'main-menu': [
+  'hide-menu': [
     link('Collections', '/collections/all', [
       link('The Signature Collection', '/collections/signature'),
       link('Kimonos', '/collections/kimonos'),
@@ -95,10 +95,10 @@ const menus = {
     link('Our Craft', '/pages/craft'),
     link('Journal', '/blogs/journal')
   ],
-  collections: [link('The Signature Collection', '/collections/signature'), link('Kimonos', '/collections/kimonos'), link('Accessories', '/collections/accessories'), link('All pieces', '/collections/all')],
-  maison: [link('The Philosophy', '/pages/philosophy'), link('Our Craft', '/pages/craft'), link('Journal', '/blogs/journal'), link('Contact', '/pages/contact')],
-  footer: [link('Contact', '/pages/contact'), link('Shipping and returns', '/policies/shipping-policy'), link('Questions', '/pages/faq'), link('Size guide', '/pages/size-guide')],
-  legal: [link('Legal notice', '/pages/legal-notice'), link('Terms of sale', '/policies/terms-of-service'), link('Privacy policy', '/policies/privacy-policy')]
+  'hide-collections': [link('The Signature Collection', '/collections/signature'), link('Kimonos', '/collections/kimonos'), link('Accessories', '/collections/accessories'), link('All pieces', '/collections/all')],
+  'hide-maison': [link('The Philosophy', '/pages/philosophy'), link('Our Craft', '/pages/craft'), link('Journal', '/blogs/journal'), link('Contact', '/pages/contact')],
+  'hide-service': [link('Contact', '/pages/contact'), link('Shipping and returns', '/policies/shipping-policy'), link('Questions', '/pages/faq'), link('Size guide', '/pages/size-guide')],
+  'hide-legal': [link('Legal notice', '/pages/legal-notice'), link('Terms of sale', '/policies/terms-of-service'), link('Privacy policy', '/policies/privacy-policy')]
 };
 
 const sizeTable = `<p>Measurements below are placeholders. <em>[Size chart to be confirmed with the manufacturer.]</em></p>

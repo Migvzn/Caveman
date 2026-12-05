@@ -47,7 +47,7 @@
         "max": 220,
         "step": 2,
         "unit": "px",
-        "default": 104
+        "default": 72
       },
       {
         "type": "range",
@@ -57,7 +57,7 @@
         "max": 160,
         "step": 2,
         "unit": "px",
-        "default": 66
+        "default": 52
       },
       {
         "type": "image_picker",
@@ -192,6 +192,29 @@
   {
     "name": "Motion",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "intro_enabled",
+        "label": "Opening animation with the emblem",
+        "info": "The emblem draws itself on a plain screen, then the page appears. Never shown to visitors who ask for reduced motion, nor in the theme editor.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "intro_frequency",
+        "label": "Show the opening animation",
+        "options": [
+          {
+            "value": "session",
+            "label": "Once per visit"
+          },
+          {
+            "value": "always",
+            "label": "On every page"
+          }
+        ],
+        "default": "session"
+      },
       {
         "type": "checkbox",
         "id": "reveal_on_scroll",

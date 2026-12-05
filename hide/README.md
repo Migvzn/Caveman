@@ -13,19 +13,42 @@ Le thème officiel de HIDE, maison de kimonos de Jiu-Jitsu brésilien.
 
 Avec Shopify CLI, depuis le dossier `theme/` : `shopify theme push --unpublished`, puis `shopify theme dev` pour un aperçu local.
 
+**Chaque ZIP importé crée un nouveau thème.** Les réglages faits dans l'éditeur sur un import précédent ne sont pas repris : publiez le dernier import, puis supprimez les anciens.
+
+### Retirer l'ancienne boutique (Migmods)
+
+Le thème ne lit plus aucun menu de l'ancienne boutique. Les produits, collections et pages, eux, sont des données de la boutique : le thème ne peut pas les supprimer. Tant qu'ils existent, ils restent visibles dans « Toutes les pièces », la page des collections et la recherche.
+
+À faire dans l'admin Shopify :
+
+1. **Produits :** archivez ou supprimez les anciens produits (montres, etc.).
+2. **Collections :** supprimez les anciennes collections.
+3. **Pages et articles de blog :** supprimez ceux de l'ancienne boutique.
+4. **Navigation :** supprimez les anciens menus, puis créez ceux de HIDE (tableau ci-dessous).
+5. **Thèmes :** publiez HIDE, puis supprimez l'ancien thème.
+6. **Paramètres → Général :** vérifiez le nom de la boutique. **Préférences :** vérifiez le titre et la description de la page d'accueil.
+
 ## 2. Ce qu'il faut créer dans l'admin
 
 ### Menus (Boutique en ligne → Navigation)
 
-Le thème lit ces menus par leur identifiant (*handle*). Créez-les avec exactement ces identifiants.
+Le thème lit ces menus par leur identifiant (*handle*). Créez-les avec exactement ces identifiants : ils sont propres à HIDE, pour ne jamais afficher un menu de l'ancienne boutique.
 
 | Identifiant | Où il apparaît | Contenu conseillé |
 |---|---|---|
-| `main-menu` | Menu burger (panneau gauche) et suggestions de recherche | Collections, Kimonos, Accessoires, La philosophie, Journal, Contact |
-| `collections` | Pastilles en haut des pages collection, colonne « Collections » du pied de page | The Signature Collection, Kimonos, Accessoires, Toutes les pièces |
-| `maison` | Colonne « Maison » du pied de page | La philosophie, Notre savoir-faire, Journal, Contact |
-| `footer` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
-| `legal` | Ligne légale en bas du pied de page | Mentions légales, CGV, Politique de confidentialité |
+| `hide-menu` | Menu burger (panneau gauche) et suggestions de recherche | Collections, Kimonos, Accessoires, La philosophie, Journal, Contact |
+| `hide-collections` | Pastilles en haut des pages collection, colonne « Collections » du pied de page | The Signature Collection, Kimonos, Accessoires, Toutes les pièces |
+| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Notre savoir-faire, Journal, Contact |
+| `hide-service` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
+| `hide-legal` | Ligne légale en bas du pied de page | Mentions légales, CGV, Politique de confidentialité |
+
+Tant qu'un menu n'existe pas :
+
+- **Menu burger :** il propose « Boutique » et « Collections ».
+- **Pied de page :** la colonne correspondante est masquée.
+- **Ligne légale :** elle affiche les politiques de la boutique (**Paramètres → Politiques**).
+
+Vous pouvez aussi choisir un autre menu dans l'éditeur, dans les sections « Header » et « Footer ».
 
 ### Pages (Boutique en ligne → Pages)
 
@@ -51,7 +74,7 @@ Installez l'application gratuite **Search & Discovery**. Activez les filtres Dis
 
 ### Produits
 
-- **Option de taille :** nommée « Taille » ou « Size ». C'est elle qui donne les boutons de taille sur la fiche produit et l'**ajout rapide** au survol des cartes, sur ordinateur.
+- **Option de taille :** nommée « Taille » ou « Size ». C'est elle qui donne les boutons de taille sur la fiche produit et l'**ajout rapide** sur les cartes : au survol sur ordinateur, derrière le bouton « + » sur mobile. Un produit sans variante s'ajoute d'un seul appui sur « + ».
 - **Option de couleur :** nommée « Couleur », « Coloris » ou « Colour ». Chaque valeur devient une pastille de couleur. Les couleurs se règlent dans **Theme settings → Product cards → Colour swatches** (les réglages du thème sont libellés en anglais dans l'éditeur).
 - **Galerie des cartes :** jusqu'à 4 photos par produit, que l'on fait glisser sur mobile. Sur ordinateur, la deuxième photo apparaît au survol.
 - **Badge promotion :** il s'affiche seulement si un « prix avant réduction » est renseigné. Le pourcentage est calculé, jamais inventé.
@@ -76,19 +99,31 @@ Seuls la mise en page et l'ergonomie s'inspirent de maison52.com. Les textes, ph
   - Elle apparaît dès que l'on fait défiler la page, et le visiteur peut la masquer avec la petite croix.
   - Elle s'efface quand la barre d'achat de la fiche produit est affichée.
   - **Réglages :** section « Bottom shortcut bar » du pied de page. 5 raccourcis au maximum, avec l'action, l'icône et le libellé ; options « Afficher après défilement », « Masquable » et « Aussi sur ordinateur ».
-- **Favoris :** le cœur sur les cartes et la fiche produit. Ils sont gardés dans le navigateur du visiteur, sans compte, et listés dans le panneau Favoris. Vous pouvez les désactiver dans **Theme settings → Favorites → Enable favorites**.
-- **Cartes produit :** galerie avec points, cœur, badge, ajout rapide par taille au survol.
+- **Favoris :** le cœur sur les cartes et la fiche produit. Ils sont gardés dans le navigateur du visiteur, sans compte, et listés dans le panneau Favoris. Un message confirme l'ajout, avec un bouton « Voir ». Vous pouvez désactiver les favoris dans **Theme settings → Favorites → Enable favorites**.
+- **Cartes produit :** galerie avec points, cœur, badge, ajout rapide par taille (survol sur ordinateur, bouton « + » sur mobile).
 - **Pages collection :** pastilles de collections, grand titre centré, barre « Filtrer | Trier ».
 - **Fiche produit :** photos en grille 2 × 2, informations centrées, bouton « Ajouter aux favoris », barre d'achat flottante.
+- **Vus récemment :** une bande en bas de la fiche produit rappelle les pièces déjà consultées. Elle est gardée dans le navigateur du visiteur et reste masquée tant qu'il n'y a rien à montrer (section « Recently viewed »).
+- **Retour en haut :** sur ordinateur, un bouton rond apparaît en bas à droite après un long défilement.
 - **Accueil :** une bande de photos qui défile lentement (section « Gallery strip »). Elle s'arrête au survol et devient fixe si le visiteur a demandé moins d'animations.
 - **Pied de page :** grande signature « HIDE ©année » en bas (option « show_signature »).
-- **Boutons :** arrondis (pilule) par défaut. Passez-les en carré dans **Theme settings → Layout → Button shape**.
+- **Boutons et champs :** boutons arrondis (pilule) et champs de formulaire aux angles adoucis par défaut. Passez-les en carré dans **Theme settings → Layout → Button shape**.
+
+### Animations
+
+- **Intro :** à l'ouverture du site, l'emblème seul se dessine sur fond pourpre, puis laisse place à la page (environ 2 secondes ; un clic la passe).
+  - **Réglages :** **Theme settings → Motion → Logo intro**, avec la fréquence : une fois par visite (par défaut) ou à chaque page.
+  - Elle ne s'affiche pas dans l'éditeur de thème.
+- **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent et glissent légèrement.
+- **Au survol :** cartes, boutons, liens du pied de page et logo réagissent.
+- Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système.
 
 ## 4. Typographies
 
-- **Grands titres :** Pinyon Script, une calligraphie à la plume. Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
-- **Autres titres :** Cormorant Garamond.
-- **Textes :** Manrope.
+- **Grands titres :** Pinyon Script, une calligraphie à la plume, légèrement épaissie pour la lisibilité. Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
+- **Autres titres :** Cormorant Garamond, en graisses 500 à 600.
+- **Textes :** Manrope, en graisses 500 à 700.
+- **Taille du logo :** **Theme settings → Logo** (72 px sur ordinateur et 52 px sur mobile par défaut).
 
 Les trois polices sont hébergées dans le thème (`assets/`), sous licence libre SIL Open Font License 1.1 ; le texte de la licence est dans `brand/fonts/OFL.txt`.
 

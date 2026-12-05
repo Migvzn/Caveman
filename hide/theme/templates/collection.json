@@ -11,7 +11,7 @@
         "enable_filtering": true,
         "enable_sorting": true,
         "color_scheme": "ivory",
-        "quick_links": "collections",
+        "quick_links": "hide-collections",
         "quick_links_scheme": "champagne"
       }
     },

@@ -121,6 +121,10 @@
               {%- endif -%}
             </li>
           {%- endfor -%}
+          {%- if menu == blank or menu.links.size == 0 -%}
+            <li class="menu-drawer__item"><a class="menu-drawer__link" href="{{ routes.all_products_collection_url }}">{{ 'general.header.fallback_shop' | t }}</a></li>
+            <li class="menu-drawer__item"><a class="menu-drawer__link" href="{{ routes.collections_url }}">{{ 'general.header.fallback_collections' | t }}</a></li>
+          {%- endif -%}
         </ul>
       </nav>
       <div class="menu-drawer__utility">
@@ -194,7 +198,7 @@
   "class": "section-header",
   "enabled_on": { "groups": ["header"] },
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Create a menu for HIDE under Online Store > Navigation, then choose it here. Until then, the header shows Shop and Collections." },
     {
       "type": "select",
       "id": "desktop_nav",

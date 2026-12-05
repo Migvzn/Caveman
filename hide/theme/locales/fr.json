@@ -10,14 +10,18 @@
     "accessibility": {
       "close": "Fermer",
       "next": "Suivant",
-      "previous": "Précédent"
+      "previous": "Précédent",
+      "back_to_top": "Retour en haut"
     },
     "header": {
       "menu": "Menu",
       "main_nav": "Navigation principale",
       "view_all": "Tout {{ title }}",
       "language": "Langue",
-      "favorites": "Favoris"
+      "favorites": "Favoris",
+      "fallback_shop": "Boutique",
+      "fallback_collections": "Collections",
+      "choose_menu": "Choisissez un menu pour cette colonne."
     },
     "search": {
       "title": "Recherche",
@@ -72,7 +76,8 @@
         "one": "{{ count }} favori",
         "many": "{{ count }} favoris",
         "other": "{{ count }} favoris"
-      }
+      },
+      "view": "Voir"
     },
     "bottom_nav": {
       "label": "Raccourcis",
@@ -129,8 +134,11 @@
       "placeholder_briefs": "Vue complète du kimono sur buste, fond uni|Porté : pratiquant en mouvement, lumière latérale|Macro du tissage et du col|Détail de broderie, lumière rasante",
       "quick_add": "Ajout rapide",
       "quick_add_size": "Ajouter la taille {{ size }} au panier",
-      "sale_badge": "−{{ percent }} %"
-    }
+      "sale_badge": "−{{ percent }} %",
+      "quick_add_for": "Ajout rapide : {{ title }}",
+      "add_title": "Ajouter {{ title }} au panier"
+    },
+    "recently_viewed": "Vus récemment"
   },
   "cart": {
     "title": "Votre panier",

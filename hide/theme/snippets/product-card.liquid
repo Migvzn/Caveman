@@ -1,8 +1,8 @@
 {%- comment -%}
   Product card used by grids, recommendations and search.
   Image area: swipeable gallery (up to four images, with dots), heart for
-  favorites, honest badges (sold out, real markdown only) and, on a
-  computer, quick add by size on hover.
+  favorites, honest badges (sold out, real markdown only) and quick add:
+  sizes on hover on a computer, behind a plus button on a touch screen.
   Parameters: product, sizes, priority (true for above-the-fold), reveal_delay
   Usage: render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, 50vw'
 {%- endcomment -%}
@@ -125,6 +125,14 @@
           {%- endfor -%}
         </div>
       </div>
+    {%- endif -%}
+
+    {%- if settings.card_quick_add and product.available -%}
+      {%- if size_index != nil and product.variants.size > 1 -%}
+        <button type="button" class="card__plus" data-quick-toggle aria-expanded="false" aria-label="{{ 'products.product.quick_add_for' | t: title: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      {%- elsif product.variants.size == 1 -%}
+        <button type="button" class="card__plus card__plus--add" data-quick-add="{{ product.selected_or_first_available_variant.id }}" aria-label="{{ 'products.product.add_title' | t: title: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      {%- endif -%}
     {%- endif -%}
   </div>
 

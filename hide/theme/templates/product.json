@@ -3,33 +3,82 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "title": { "type": "title", "settings": { "show_type": true, "kicker": "" } },
-        "price": { "type": "price", "settings": { "show_tax_note": true } },
-        "text": { "type": "text", "settings": { "text": "", "words": 30 } },
-        "variants": { "type": "variant_picker", "settings": {} },
-        "availability": { "type": "availability", "settings": { "show_low_stock": false, "low_stock_threshold": 3 } },
-        "buy": { "type": "buy_buttons", "settings": { "show_quantity": true, "show_dynamic_checkout": false } },
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_type": true,
+            "kicker": ""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_note": true
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "words": 30
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "availability": {
+          "type": "availability",
+          "settings": {
+            "show_low_stock": false,
+            "low_stock_threshold": 3
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": false
+          }
+        },
         "assurance": {
           "type": "assurance",
           "settings": {
-            "icon_1": "lock", "text_1": "Secure checkout",
-            "icon_2": "truck", "text_2": "Shipping costs and delivery times shown at checkout",
-            "icon_3": "return", "text_3": "Returns: <a href=\"/policies/refund-policy\">read our return policy</a>",
-            "icon_4": "chat", "text_4": "A question about sizing? <a href=\"/pages/contact\">Write to client service</a>"
+            "icon_1": "lock",
+            "text_1": "Secure checkout",
+            "icon_2": "truck",
+            "text_2": "Shipping costs and delivery times shown at checkout",
+            "icon_3": "return",
+            "text_3": "Returns: <a href=\"/policies/refund-policy\">read our return policy</a>",
+            "icon_4": "chat",
+            "text_4": "A question about sizing? <a href=\"/pages/contact\">Write to client service</a>"
           }
         },
-        "description": { "type": "collapsible", "settings": { "title": "Description", "source": "description", "open": true } },
+        "description": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Description",
+            "source": "description",
+            "open": true
+          }
+        },
         "specs": {
           "type": "specs",
           "settings": {
             "title": "Details and specifications",
             "open": false,
-            "label_1": "Fabric", "value_1": "[Composition to be confirmed]",
-            "label_2": "Weight", "value_2": "[Fabric weight to be confirmed]",
-            "label_3": "Collar", "value_3": "[Construction to be confirmed]",
-            "label_4": "Trousers", "value_4": "[Waistband and reinforcements to be confirmed]",
-            "label_5": "Embroidery", "value_5": "[Technique to be confirmed]",
-            "label_6": "Made in", "value_6": "[Country of manufacture to be confirmed]"
+            "label_1": "Fabric",
+            "value_1": "[Composition to be confirmed]",
+            "label_2": "Weight",
+            "value_2": "[Fabric weight to be confirmed]",
+            "label_3": "Collar",
+            "value_3": "[Construction to be confirmed]",
+            "label_4": "Trousers",
+            "value_4": "[Waistband and reinforcements to be confirmed]",
+            "label_5": "Embroidery",
+            "value_5": "[Technique to be confirmed]",
+            "label_6": "Made in",
+            "value_6": "[Country of manufacture to be confirmed]"
           }
         },
         "care": {
@@ -50,26 +99,110 @@
             "open": false
           }
         },
-        "size_guide": { "type": "size_guide", "settings": { "page": "size-guide", "label": "Size guide" } }
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "page": "size-guide",
+            "label": "Size guide"
+          }
+        }
       },
-      "block_order": ["title", "price", "text", "variants", "availability", "buy", "assurance", "description", "specs", "care", "shipping", "size_guide"],
-      "settings": { "require_size": true, "sticky_bar": true, "color_scheme": "ivory" }
+      "block_order": [
+        "title",
+        "price",
+        "text",
+        "variants",
+        "availability",
+        "buy",
+        "assurance",
+        "description",
+        "specs",
+        "care",
+        "shipping",
+        "size_guide"
+      ],
+      "settings": {
+        "require_size": true,
+        "sticky_bar": true,
+        "color_scheme": "ivory"
+      }
     },
     "details": {
       "type": "details-index",
       "blocks": {
-        "weave": { "type": "detail", "settings": { "title": "The weave", "text": "<p>The weave decides how a gi lives on the body: how it breathes, how it answers a grip, how it falls when you stand.</p>", "spec": "[Weave and fabric weight to be confirmed]", "starter": "hide-detail-weave.jpg" } },
-        "collar": { "type": "detail", "settings": { "title": "The collar", "text": "<p>In Jiu-Jitsu the exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>", "spec": "[Collar construction to be confirmed]", "starter": "hide-detail-collar.jpg" } },
-        "embroidery": { "type": "detail", "settings": { "title": "The embroidery", "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder appears only in the light, and only to those who look.</p>", "spec": "[Embroidery technique to be confirmed]", "starter": "hide-detail-embroidery.jpg" } },
-        "finishing": { "type": "detail", "settings": { "title": "The finishing", "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>", "spec": "[Finishing details to be confirmed]", "starter": "hide-gi-lapel.jpg" } }
+        "weave": {
+          "type": "detail",
+          "settings": {
+            "title": "The weave",
+            "text": "<p>The weave decides how a gi lives on the body: how it breathes, how it answers a grip, how it falls when you stand.</p>",
+            "spec": "[Weave and fabric weight to be confirmed]",
+            "starter": "hide-detail-weave.jpg"
+          }
+        },
+        "collar": {
+          "type": "detail",
+          "settings": {
+            "title": "The collar",
+            "text": "<p>In Jiu-Jitsu the exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
+            "spec": "[Collar construction to be confirmed]",
+            "starter": "hide-detail-collar.jpg"
+          }
+        },
+        "embroidery": {
+          "type": "detail",
+          "settings": {
+            "title": "The embroidery",
+            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder appears only in the light, and only to those who look.</p>",
+            "spec": "[Embroidery technique to be confirmed]",
+            "starter": "hide-detail-embroidery.jpg"
+          }
+        },
+        "finishing": {
+          "type": "detail",
+          "settings": {
+            "title": "The finishing",
+            "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>",
+            "spec": "[Finishing details to be confirmed]",
+            "starter": "hide-gi-lapel.jpg"
+          }
+        }
       },
-      "block_order": ["weave", "collar", "embroidery", "finishing"],
-      "settings": { "heading": "The details", "text": "", "link_label": "Our craft", "link": "/pages/craft", "color_scheme": "champagne", "padding_top": "l", "padding_bottom": "l" }
+      "block_order": [
+        "weave",
+        "collar",
+        "embroidery",
+        "finishing"
+      ],
+      "settings": {
+        "heading": "The details",
+        "text": "",
+        "link_label": "Our craft",
+        "link": "/pages/craft",
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
     },
     "recommendations": {
       "type": "product-recommendations",
-      "settings": { "heading": "Complete the ritual", "intent": "related", "products_to_show": 4, "color_scheme": "ivory", "padding_top": "l", "padding_bottom": "l" }
+      "settings": {
+        "heading": "Complete the ritual",
+        "intent": "related",
+        "products_to_show": 4,
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {}
     }
   },
-  "order": ["main", "details", "recommendations"]
+  "order": [
+    "main",
+    "details",
+    "recommendations",
+    "recent"
+  ]
 }

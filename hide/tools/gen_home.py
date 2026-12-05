@@ -93,9 +93,6 @@ write(S + 'featured-collection.liquid', r'''
 {%- liquid
   assign s = section.settings
   assign collection = s.collection
-  if collection == blank
-    assign collection = collections.all
-  endif
 -%}
 <section class="featured scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container">

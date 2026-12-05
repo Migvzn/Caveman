@@ -4,20 +4,27 @@
   "sections": {
     "announcement": {
       "type": "announcement-bar",
-      "settings": { "text": "", "link": "", "color_scheme": "purple" }
+      "settings": {
+        "text": "",
+        "link": "",
+        "color_scheme": "purple"
+      }
     },
     "header": {
       "type": "header",
       "settings": {
-        "menu": "main-menu",
+        "menu": "hide-menu",
         "sticky": "scroll-up",
         "color_scheme": "ivory",
         "drawer_scheme": "ivory",
         "menu_starter": "hide-gi-shoulder.jpg",
         "menu_image_caption": "The Signature Gi",
-        "search_menu": "main-menu"
+        "search_menu": "hide-menu"
       }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

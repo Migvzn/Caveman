@@ -2,8 +2,8 @@
   "current": "Default",
   "presets": {
     "Default": {
-      "logo_width": 112,
-      "logo_width_mobile": 84,
+      "logo_width": 72,
+      "logo_width_mobile": 52,
       "color_ivory": "#F7F3EC",
       "color_champagne": "#E9DFCE",
       "color_bordeaux": "#501C32",

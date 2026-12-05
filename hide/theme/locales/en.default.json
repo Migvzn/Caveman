@@ -10,14 +10,18 @@
     "accessibility": {
       "close": "Close",
       "next": "Next",
-      "previous": "Previous"
+      "previous": "Previous",
+      "back_to_top": "Back to top"
     },
     "header": {
       "menu": "Menu",
       "main_nav": "Main navigation",
       "view_all": "All {{ title }}",
       "language": "Language",
-      "favorites": "Favorites"
+      "favorites": "Favorites",
+      "fallback_shop": "Shop",
+      "fallback_collections": "Collections",
+      "choose_menu": "Choose a menu for this column."
     },
     "search": {
       "title": "Search",
@@ -70,7 +74,8 @@
       "count": {
         "one": "{{ count }} favorite",
         "other": "{{ count }} favorites"
-      }
+      },
+      "view": "View"
     },
     "bottom_nav": {
       "label": "Shortcuts",
@@ -126,8 +131,11 @@
       "placeholder_briefs": "Full view of the gi on a stand, plain backdrop|Worn: practitioner in motion, side light|Macro of the weave and the collar|Embroidery detail, raking light",
       "quick_add": "Quick add",
       "quick_add_size": "Add size {{ size }} to the bag",
-      "sale_badge": "−{{ percent }} %"
-    }
+      "sale_badge": "−{{ percent }} %",
+      "quick_add_for": "Quick add: {{ title }}",
+      "add_title": "Add {{ title }} to the bag"
+    },
+    "recently_viewed": "Recently viewed"
   },
   "cart": {
     "title": "Your bag",

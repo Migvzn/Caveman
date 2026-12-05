@@ -1,0 +1,131 @@
+
+{%- liquid
+  assign s = section.settings
+  assign recent_heading = s.heading
+  if recent_heading == blank
+    assign recent_heading = 'products.recently_viewed' | t
+  endif
+-%}
+<section class="recent scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}" data-recently-viewed data-limit="{{ s.limit }}" hidden>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 class="t-h2 section-head__title">{{ recent_heading | escape }}</h2>
+    </div>
+    <ul class="recent__list list-reset" role="list" data-recent-list></ul>
+    <template data-recent-placeholder>{% render 'emblem' %}</template>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "tag": "div",
+  "class": "section-recently-viewed",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the pieces a visitor opened before, remembered in their own browser. It stays hidden until there is something to show."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave empty to use the translated default."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Pieces to show",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "m"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "m"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed"
+    }
+  ]
+}
+{% endschema %}
