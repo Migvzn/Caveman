@@ -141,6 +141,8 @@
           {%- endif %}
         }
       </script>
+      {%- comment -%} Built in a tag: Shopify rejects curly braces inside an output expression. {%- endcomment -%}
+      {%- assign search_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
       <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -149,7 +151,7 @@
           "url": {{ request.origin | append: routes.root_url | json }},
           "potentialAction": {
             "@type": "SearchAction",
-            "target": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}' | json }},
+            "target": {{ search_action_target | json }},
             "query-input": "required name=search_term_string"
           }
         }

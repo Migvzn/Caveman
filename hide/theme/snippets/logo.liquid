@@ -5,7 +5,7 @@
   Renders the custom logo image instead when one is set in theme settings.
   Parameters: layout ('lockup' emblem + wordmark, 'emblem', 'wordmark');
   defaults to the "Logo layout" theme setting.
-  Usage: {% render 'logo' %} or {% render 'logo', layout: 'wordmark' %}
+  Usage: render 'logo' or render 'logo', layout: 'wordmark'
 {%- endcomment -%}
 {%- assign _layout = layout | default: settings.logo_layout | default: 'lockup' -%}
 {%- if settings.logo != blank and layout == blank -%}

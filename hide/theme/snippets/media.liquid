@@ -9,8 +9,8 @@
     ratio (e.g. '4 / 5'), caption, img_class, priority (true = fetchpriority high)
 
   Usage
-    {% render 'media', image: section.settings.image, starter: section.settings.starter,
-       caption: section.settings.caption, sizes: '50vw', ratio: '4 / 5' %}
+    render 'media', image: section.settings.image, starter: section.settings.starter,
+       caption: section.settings.caption, sizes: '50vw', ratio: '4 / 5'
 {%- endcomment -%}
 {%- liquid
   assign _sizes = sizes | default: '100vw'

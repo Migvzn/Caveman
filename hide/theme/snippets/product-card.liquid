@@ -4,7 +4,7 @@
   favorites, honest badges (sold out, real markdown only) and, on a
   computer, quick add by size on hover.
   Parameters: product, sizes, priority (true for above-the-fold), reveal_delay
-  Usage: {% render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, 50vw' %}
+  Usage: render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, 50vw'
 {%- endcomment -%}
 {%- liquid
   assign _sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
