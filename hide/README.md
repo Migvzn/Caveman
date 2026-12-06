@@ -327,6 +327,7 @@ Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/e
 - **`theme/`** : le thème Shopify, c'est-à-dire le contenu du ZIP.
 - **`dist/hide-theme.zip`** : l'archive prête à importer.
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
-- **`brand/`** : l'emblème et le logo en SVG, ainsi que les licences des polices.
+- **`brand/`** : l'emblème et le logo en SVG, les licences des polices, et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date).
+- **`film/`** : le projet Remotion du teaser, pour changer ses textes ou ses photos et le rendre à nouveau (voir `film/README.md`). Il ne fait pas partie du thème.
 - **`tools/`** : les scripts Python qui génèrent certaines sections. Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
 - **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page.

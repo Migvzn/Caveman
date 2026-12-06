@@ -27,7 +27,7 @@
       endif
     -%}
     {%- capture house_missing -%}
-      {%- for handle in house_handles -%}{%- if pages[handle].id == blank -%}{{ handle }},{%- endif -%}{%- endfor -%}
+      {%- for page_handle in house_handles -%}{%- if pages[page_handle].id == blank -%}{{ page_handle }},{%- endif -%}{%- endfor -%}
     {%- endcapture -%}
     <link rel="canonical" href="{{ house_canonical }}">
 

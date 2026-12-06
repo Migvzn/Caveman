@@ -30,7 +30,7 @@
       endif
     else
       capture url
-        render 'house-url', handle: key
+        render 'house-url', page_handle: key
       endcapture
       if template.suffix == key
         assign current = true
