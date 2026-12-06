@@ -27,11 +27,11 @@
     },
     "search": {
       "title": "Recherche",
-      "placeholder": "Rechercher dans la maison",
+      "placeholder": "Rechercher sur HIDE",
       "submit": "Rechercher",
       "suggestions": "Suggestions",
       "pages": "Pages",
-      "products": "Pièces",
+      "products": "Produits",
       "view_all": "Voir tous les résultats",
       "no_results": "Aucun résultat pour « {{ terms }} ».",
       "results_count": {
@@ -68,7 +68,7 @@
     },
     "favorites": {
       "title": "Favoris",
-      "empty": "Aucun favori pour l’instant. Touchez le cœur d’une pièce pour la garder ici.",
+      "empty": "Aucun favori pour l’instant. Touchez le cœur d’un produit pour le garder ici.",
       "add": "Ajouter aux favoris",
       "remove": "Retirer des favoris",
       "added": "Ajouté aux favoris",
@@ -98,7 +98,7 @@
     "house": {
       "collection": "La collection",
       "philosophy": "La philosophie",
-      "craft": "Le savoir-faire",
+      "craft": "La fabrication",
       "founder": "Le fondateur",
       "lookbook": "Le lookbook",
       "size_guide": "Guide des tailles",
@@ -110,13 +110,16 @@
         "one": "{{ count }} produit n'est pas listé ici : il ne correspond pas aux réglages du thème, Catalogue.",
         "other": "{{ count }} produits ne sont pas listés ici : ils ne correspondent pas aux réglages du thème, Catalogue."
       }
+    },
+    "hero": {
+      "scroll": "Défiler"
     }
   },
   "newsletter": {
     "label": "Adresse e-mail",
     "placeholder": "Adresse e-mail",
     "button": "S'inscrire",
-    "success": "Merci. Bienvenue dans l'univers HIDE."
+    "success": "Merci. Vous êtes sur la liste."
   },
   "products": {
     "product": {
@@ -130,9 +133,9 @@
       "choose": "À choisir",
       "in_stock": "En stock",
       "low_stock": {
-        "one": "Plus que {{ count }} pièce",
-        "many": "Plus que {{ count }} pièces",
-        "other": "Plus que {{ count }} pièces"
+        "one": "Plus que {{ count }} article",
+        "many": "Plus que {{ count }} articles",
+        "other": "Plus que {{ count }} articles"
       },
       "from": "À partir de",
       "sale_price": "Prix réduit",
@@ -159,7 +162,7 @@
     "recently_viewed": "Vus récemment",
     "duo": {
       "discover": "Découvrir",
-      "choose": "Choisissez un produit pour cette pièce dans l'éditeur de thème."
+      "choose": "Choisissez un produit pour ce bloc dans l'éditeur de thème."
     }
   },
   "cart": {
@@ -173,7 +176,7 @@
     "note": "Une note pour votre commande",
     "update": "Mettre à jour",
     "updated": "Votre panier a été mis à jour.",
-    "error": "Cette pièce n'a pas pu être ajoutée. Veuillez réessayer.",
+    "error": "Ce produit n'a pas pu être ajouté. Veuillez réessayer.",
     "items_count": {
       "one": "{{ count }} article",
       "many": "{{ count }} articles",
@@ -192,16 +195,16 @@
     "remove_filter": "Retirer le filtre",
     "from": "De",
     "to": "À",
-    "empty": "Aucune pièce ne correspond à ces filtres.",
+    "empty": "Aucun produit ne correspond à ces filtres.",
     "products_count": {
-      "one": "{{ count }} pièce",
-      "many": "{{ count }} pièces",
-      "other": "{{ count }} pièces"
+      "one": "{{ count }} produit",
+      "many": "{{ count }} produits",
+      "other": "{{ count }} produits"
     },
     "show_results": {
-      "one": "Voir {{ count }} pièce",
-      "many": "Voir {{ count }} pièces",
-      "other": "Voir {{ count }} pièces"
+      "one": "Voir {{ count }} produit",
+      "many": "Voir {{ count }} produits",
+      "other": "Voir {{ count }} produits"
     }
   },
   "contact": {
@@ -211,7 +214,7 @@
     "order": "Numéro de commande",
     "message": "Message",
     "send": "Envoyer",
-    "success": "Merci. Le service client vous répondra rapidement."
+    "success": "Merci. Nous vous répondons rapidement."
   },
   "blogs": {
     "empty": "Le Journal ouvre bientôt.",
@@ -231,7 +234,7 @@
     "disabled": "Cette carte cadeau n'est plus valable.",
     "expires": "Valable jusqu'au {{ date }}",
     "code": "Votre code",
-    "shop": "Découvrir la maison",
+    "shop": "Voir la boutique",
     "print": "Imprimer",
     "apple_wallet": "Ajouter à Apple Wallet"
   },

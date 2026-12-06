@@ -425,7 +425,7 @@ write(S + 'main-product.liquid', r'''
             {"type": "select", "id": "icon_3", "label": "Icon 3", "options": ICONS, "default": "return"},
             {"type": "inline_richtext", "id": "text_3", "label": "Line 3", "default": "Returns: <a href=\"/policies/refund-policy\">read our return policy</a>"},
             {"type": "select", "id": "icon_4", "label": "Icon 4", "options": ICONS, "default": "chat"},
-            {"type": "inline_richtext", "id": "text_4", "label": "Line 4", "default": "A question about sizing? <a href=\"/pages/contact\">Write to client service</a>"}]},
+            {"type": "inline_richtext", "id": "text_4", "label": "Line 4", "default": "A question about sizing? <a href=\"/pages/contact\">Write to us</a>"}]},
         {"type": "specs", "name": "Specifications", "settings": [
             {"type": "text", "id": "title", "label": "Heading", "default": "Details and specifications"},
             {"type": "checkbox", "id": "open", "label": "Open by default", "default": False},

@@ -1,6 +1,6 @@
 # HIDE — thème Shopify (Online Store 2.0)
 
-Le thème officiel de HIDE, maison de kimonos de Jiu-Jitsu brésilien.
+Le thème officiel de HIDE, marque indépendante d'équipement de Jiu-Jitsu brésilien. Signature : « Built for the disciplined. »
 
 - **Archive à importer :** `dist/hide-theme.zip`. Le contenu du dossier `theme/` est à la racine de l'archive.
 - **Kit boutique :** `store/` contient le fichier d'import des deux produits, leurs photos et le logo pour la page de paiement.
@@ -22,7 +22,7 @@ Le thème officiel de HIDE, maison de kimonos de Jiu-Jitsu brésilien.
 **Ce qui marche dès l'import, sans rien créer :**
 
 - **Les menus.** Tant qu'un menu n'existe pas, le thème affiche sa navigation intégrée : la collection, le lookbook, la philosophie, le savoir-faire, le fondateur, le guide des tailles, le contact.
-- **Les pages de la maison.** Tant qu'une page n'existe pas, le thème ouvre sa version intégrée (voir « Pages »).
+- **Les pages de la marque.** Tant qu'une page n'existe pas, le thème ouvre sa version intégrée (voir « Pages »).
 - **Le catalogue.** Les produits et collections de l'ancienne boutique ne sont plus listés (voir « Retirer l'ancienne boutique »).
 
 Les étapes 4, 5 et 8 restent recommandées : elles donnent des adresses propres (`/pages/founder`) et un catalogue réellement vidé.
@@ -70,7 +70,7 @@ Si l'import échoue, créez les deux produits avec les valeurs du tableau. Les p
 
 L'accueil et la fiche produit retrouvent les deux pièces par leur identifiant. Avec d'autres identifiants, choisissez les produits dans l'éditeur :
 
-- **Accueil :** section « Product duo », un bloc « Piece » par pièce.
+- **Accueil :** section « Product duo », un bloc « Product » par produit.
 - **Fiche produit :** section « Product duo », intitulée « Complete the ritual ». Elle montre l'autre pièce, jamais celle que l'on regarde.
 
 ## 3. Ce qu'il faut créer dans l'admin
@@ -94,7 +94,7 @@ Créez chaque page et choisissez le modèle indiqué dans « Modèle de thème �
 | Guide des tailles | `size-guide` | `page.size-guide` |
 | Mentions légales | `legal-notice` | `page` |
 
-**Avant que ces pages existent.** Chaque page de la maison (toutes sauf les mentions légales) a une version intégrée au thème, ouverte à l'adresse `/collections/all?view=` suivie de l'identifiant, par exemple `/collections/all?view=founder`.
+**Avant que ces pages existent.** Chaque page de la marque (toutes sauf les mentions légales) a une version intégrée au thème, ouverte à l'adresse `/collections/all?view=` suivie de l'identifiant, par exemple `/collections/all?view=founder`.
 
 - Les menus intégrés et tous les liens du thème y mènent d'eux-mêmes.
 - Dès qu'une page est créée avec l'identifiant du tableau, les liens pointent vers elle, sans réglage.
@@ -109,8 +109,8 @@ Le thème lit ces menus par leur identifiant. Créez-les avec exactement ces ide
 |---|---|---|
 | `hide-menu` | Menu burger et suggestions de recherche | Le kimono (produit), Le sac (produit), Le lookbook, La philosophie, Le fondateur, Notre savoir-faire, Guide des tailles, Contact |
 | `hide-collections` | Pastilles des pages collection, colonne « Collections » du pied de page | Le kimono, Le sac, The Signature Collection, Le lookbook |
-| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Le fondateur, Notre savoir-faire, Le lookbook, Contact |
-| `hide-service` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
+| `hide-maison` | Colonne « The brand » du pied de page | La philosophie, Le fondateur, Notre savoir-faire, Le lookbook, Contact |
+| `hide-service` | Colonne « Customer service » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
 | `hide-legal` | Ligne légale du pied de page | Mentions légales, CGV, Politique de confidentialité |
 
 Tant qu'un menu n'existe pas :
@@ -176,12 +176,12 @@ La page de paiement est celle de Shopify. Elle ne se modifie pas depuis le thèm
 
 | Réglage | Valeur |
 |---|---|
-| Arrière-plan | `#F7F3EC` (ivoire) |
-| Récapitulatif de commande | `#E9DFCE` (champagne) |
-| Accent et boutons | `#501C32` (bordeaux) |
-| Texte | `#292321` (brun encre) |
+| Arrière-plan | `#EAE3D8` (ivoire chaud) |
+| Récapitulatif de commande | `#D8D0C4` (ivoire teinté de gris pierre) |
+| Accent et boutons | `#481C2C` (bordeaux) |
+| Texte | `#211F20` (noir carbone) |
 
-4. **Polices :** choisissez un serif pour les titres et une police sans empattement pour le texte. Les polices du thème ne sont pas proposées sur la page de paiement.
+4. **Polices :** choisissez une police sans empattement (grotesque) pour les titres comme pour le texte. Les polices du thème ne sont pas proposées sur la page de paiement.
 5. Enregistrez. Le même éditeur habille la page de remerciement et les pages du compte client.
 
 Le panier du site (tiroir et page « Your bag ») mène à cette page par le bouton « Checkout ».
@@ -207,45 +207,90 @@ L'habillage a été mis au point sur une reconstitution de la bannière (`previe
 
 ## 7. Le design
 
-Seuls la mise en page et l'ergonomie s'inspirent de maison52.com. Les textes, photos, logo, couleurs et typographies sont ceux de HIDE.
+Direction : une marque de performance, technique et sobre. Pas de dégradés, pas d'effet verre, pas de graphisme « sport de combat », aucun coin arrondi par défaut.
+
+### Le système
+
+| Élément | Règle |
+|---|---|
+| **Couleurs** | Bordeaux `#481C2C`, ivoire chaud `#EAE3D8`, noir carbone `#211F20`, gris pierre `#A69B8C`. Réglables dans **Theme settings → Colours**. |
+| **Schémas** | Chaque section choisit l'un des quatre fonds : Ivory, Stone, Burgundy, Carbon. Le texte, les filets et les boutons s'accordent seuls. |
+| **Titres** | Archivo, capitales, graisse 650, légèrement élargie, interlignage serré. |
+| **Texte** | Hanken Grotesk, 400. |
+| **Données** | Geist Mono, capitales, pour les petits titres, les prix, les tailles, les compteurs et les caractéristiques. |
+| **Petits titres** | Une ligne en Geist Mono précédée d'un carré de la couleur d'accent. |
+| **Grille** | 12 colonnes à partir de 990 px, largeur maximale 1600 px (**Theme settings → Layout**), marges de 20 à 48 px. |
+| **Espacements** | Trois rythmes de section (S, M, L), choisis par section dans l'éditeur. |
+| **Boutons** | Angles droits, libellé en Geist Mono. Plein (accent) ou filet. Pour 2 px d'arrondi : **Theme settings → Layout → Corners → Soft**. |
+| **Cartes produit** | Photo 4:5, nom à gauche, prix à droite, couleur en dessous. Deuxième photo et tailles au survol. |
+| **Formats d'image** | Portrait 4:5 pour les produits et l'éditorial, carré pour les photos à plat, 16:9 pour le film. |
+| **Seuils** | Téléphone jusqu'à 749 px, tablette de 750 à 989 px, ordinateur à partir de 990 px, grand écran à partir de 1200 px. |
+| **Numérotation** | Les listes (menu, détails, principes, lookbook) sont numérotées 01, 02, 03. |
 
 ### Accueil
 
-1. **Héros sans photo :** sur fond ivoire, centrés, le petit titre « Maison de Jiu-Jitsu », le titre calligraphié, une phrase et les deux boutons. Ni photo ni emblème : le logo est dans l'en-tête.
-2. **Les deux pièces côte à côte**, avec leur prix.
-3. **Le manifeste** et **les détails**.
-4. **Le fondateur :** sur fond encre, quelques mots à gauche, le film à droite, et le lien vers sa page. Section « Film with words ».
-5. **Les valeurs**, puis **l'inscription à la lettre**.
+Neuf temps, dans l'ordre :
 
-Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gallery strip » restent disponibles dans l'éditeur si vous voulez les remettre.
+1. **Navigation** : une barre fine, transparente sur le héros.
+2. **Héros plein écran** (section « Hero », fond carbone) : « HIDE — Premium Jiu-Jitsu equipment », le titre « Built for the disciplined. », la phrase et le bouton « Discover the collection ». Sur ordinateur, la photo du col occupe la droite et le titre passe dessus ; sur téléphone, la photo remplit l'écran.
+3. **Manifeste** (« Statement », ivoire) : le positionnement de la marque, en grand, sans photo.
+4. **Collection mise en avant** (« Product duo ») : le kimono et le sac, avec leur prix.
+5. **Section technique** (« Details », carbone) : tissage, col, coutures, coupe.
+6. **Savoir-faire** (« Image with text », ivoire) : une photo de détail et le lien vers la page.
+7. **Le fondateur** (« Film with words », carbone) : quelques mots et le film, puis le lien vers sa page. Aucun ambassadeur fictif : c'est le fondateur.
+8. **Philosophie** (« Values », bordeaux) : Performance, Precision, Discipline, Construction quality, Technical design.
+9. **Lettre d'information**, puis le **pied de page** carbone.
 
-**Réglages du héros** (section « Hero ») : « Layout » sur « Words only, on a plain ground », petit titre (« Small heading »), textes et boutons. Pour remettre une photo, choisissez « Split: words and photograph side by side » ou « Full screen photograph », puis une image.
+**Réglages du héros** (section « Hero ») :
+
+- « Layout » : « Editorial » (photo d'un côté, titre par-dessus), « Full screen photograph » ou « Words only ».
+- « Note » : la ligne en bas de l'écran. « Show the scroll cue » : le repère de défilement.
+- **Photo :** celle livrée fait 1122 px de large. Pour un héros net sur grand écran, importez une photo d'au moins 2400 px.
+
+### Page collection
+
+- **Grille :** trois colonnes sur ordinateur, deux sur téléphone. Réglage « Columns on desktop » (2 à 4).
+- **Cartes :** photo, nom, prix, couleur. Au survol, la deuxième photo et l'ajout rapide par taille ; sur téléphone, un bouton « + ».
+- **Filtres et tri :** ceux de Shopify (voir « Filtres »).
 
 ### Fiche produit
 
-- **Photos :** la première en grand, les suivantes en grille. Sur mobile, on les fait glisser.
-- **Informations :** titre, prix, description complète, couleur, tailles avec le lien « Size guide », bouton d'ajout, favoris, réassurance.
+- **Photos :** la première en grand, les suivantes en grille. Sur téléphone, on les fait glisser.
+- **Informations :** type, titre, prix, description, couleur, tailles avec le lien « Size guide », bouton d'ajout, favoris, réassurance, livraison et retours.
 - **Une seule couleur :** elle est simplement indiquée, sans bouton à choisir.
 - **Barre d'achat flottante :** elle apparaît quand le bouton d'ajout sort de l'écran.
-- **« The details » :** sur le kimono seulement. Le réglage « Only on products of this type » de la section « Details » vaut `Kimono`.
-- **« Complete the ritual » :** l'autre pièce.
-- **Vus récemment :** les pièces déjà consultées, gardées dans le navigateur du visiteur.
+- **Caractéristiques et entretien :** affichés seulement quand ils sont renseignés (voir « Caractéristiques techniques »).
+- **« Built detail by detail. »** : sur le kimono seulement. Le réglage « Only on products of this type » de la section « Details » vaut `Kimono`.
+- **« Also in the collection »** : l'autre produit.
+- **Vus récemment :** les produits déjà consultés, gardés dans le navigateur du visiteur.
 
 ### Panier
 
-- **Ajout au panier :** le tiroir « Your bag » s'ouvre à droite, avec la pièce, la taille, la quantité et le bouton « Checkout ».
+- **Ajout au panier :** le tiroir « Your bag » s'ouvre à droite, avec le produit, la taille, la quantité et le bouton « Checkout ».
 - **Page panier :** la même liste, une note de commande et le récapitulatif.
+- Le bouton « Checkout » mène à la page de paiement de Shopify.
+
+### Pages éditoriales
+
+Toutes suivent le même gabarit : un grand titre, puis des sections ivoire, carbone ou bordeaux.
+
+- **Philosophy** (`page.philosophy`) : le positionnement, les cinq principes, trois textes illustrés.
+- **Craftsmanship** (`page.craft`) : six points de construction, le développement, les caractéristiques.
+- **Lookbook** (`page.lookbook`) : voir plus bas.
+- **Contact** (`page.contact`) : formulaire et questions courantes.
+- **Journal** : le blog de la boutique (`blog` et `article`).
 
 ### Page « Le fondateur »
 
-Le modèle `page.founder` présente Lorenzo Nyambit, dit Panthère, en trois sections.
+Le modèle `page.founder` présente Lorenzo Nyambit, dit Panthère, en quatre sections.
 
-1. **Titre :** « The founder », son nom calligraphié, une phrase.
+1. **Titre** (fond carbone) : « The founder », son nom, une phrase.
 2. **Film** (section « Film ») : le montage de soirée de combat fourni, 17 secondes, en boucle.
    - Il est livré **sans le son** et affiché **en noir et blanc** ; décochez « Show the film in black and white » pour la couleur.
-   - Il ne démarre que lorsqu'il est à l'écran. Un bouton rond permet de le mettre en pause.
+   - Il ne démarre que lorsqu'il est à l'écran. Un bouton carré permet de le mettre en pause.
    - Sur mobile il occupe toute la largeur. Pour le remplacer, choisissez une vidéo dans le champ « Film ».
 3. **Présentation et fiche** (section « Profile ») : le texte, le bilan en trois chiffres et une liste de faits. Chaque fait est un bloc « Fact » : vous pouvez en ajouter, en retirer ou les corriger dans l'éditeur.
+4. **Signature** (fond bordeaux) : « Built for the disciplined. » et le lien vers la collection.
 
 Ce que la fiche affiche, d'après vos informations : nom, surnom, disciplines, club (Team Silva), vice-champion de France de grappling, bilan MMA amateur 1-1-0, classement Europe n° 12 401 (aussi classé en Europe de l'Ouest et en France), et le lien Instagram `@pantherebjj`. Une note précise « Record and ranking as listed in December 2026 » : mettez la date à jour quand le bilan change.
 
@@ -258,34 +303,37 @@ Ce qui n'a **pas** été repris de l'affiche du partenaire :
 
 ### Lookbook
 
-Un mur de dix photographies, sur fond pourpre, que l'on parcourt de côté.
+Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté.
 
 - **Sur ordinateur :** la page s'arrête et le mur défile latéralement avec la molette, jusqu'à la carte finale qui mène à la collection.
 - **Sur téléphone :** une bande à faire glisser du doigt.
-- **Repères :** un compteur (« 3 / 10 ») et une ligne de progression. Chaque photo porte un chiffre romain et une légende.
+- **Repères :** un compteur (« 3 / 10 ») et une ligne de progression. Chaque photo porte un numéro (01, 02…) et une légende.
 - **Légendes :** elles disent ce que montre la photo, sans rien affirmer sur les matières ou la fabrication.
 - **Réglages :** section « Lookbook ». Chaque photo est un bloc : image, forme (haute, carrée, large) et légende.
 
 ### Partout
 
-- **En-tête :** menu burger et sélecteur de langue à gauche, l'emblème qui tourne au centre, sans le nom, puis recherche, compte, favoris et panier à droite. L'emblème prend la couleur de l'en-tête (encre sur fond clair, champagne sur une photo).
+- **En-tête :** « Menu » et le sélecteur de langue à gauche, l'emblème qui tourne au centre, sans le nom, puis recherche, compte, favoris et panier à droite. Sur un héros foncé, la barre est transparente et ses éléments passent en ivoire.
   - **Réglage :** section « Header », « Logo » : « The emblem alone, turning », « The emblem alone, still » ou « Emblem and name ». Une image de logo choisie dans **Theme settings → Logo** remplace les trois.
+- **Menu :** un tiroir carbone, liens numérotés en grandes capitales.
+- **Pied de page :** fond carbone, la signature « Built for the disciplined. », quatre colonnes, puis le nom HIDE en grand.
 - **Barre du bas, sur mobile :** Accueil, Recherche, Collections, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
 - **Favoris :** le cœur sur les cartes et la fiche produit, gardés dans le navigateur du visiteur, sans compte. Pour les désactiver : **Theme settings → Favorites**.
-- **Cartes produit :** galerie avec points, cœur, ajout rapide par taille (survol sur ordinateur, bouton « + » sur mobile).
-- **Retour en haut :** sur ordinateur, un bouton rond après un long défilement.
-- **Boutons et champs :** arrondis par défaut. Pour des angles droits : **Theme settings → Layout → Button shape**.
+- **Retour en haut :** sur ordinateur, un bouton carré après un long défilement.
 
 ### Animations
 
+Volontairement discrètes.
+
 - **Intro :** à l'ouverture, le film de l'emblème qui tourne, sur fond ivoire, environ 3 secondes. Un clic la passe.
-  - **Réglages :** **Theme settings → Motion**. « Intro style » propose le film ou l'emblème dessiné sur fond pourpre ; la fréquence est d'une fois par visite ou à chaque page.
+  - **Réglages :** **Theme settings → Motion**. La fréquence est d'une fois par visite ou à chaque page.
   - Si un navigateur ne peut pas lire le film, l'emblème fixe s'affiche brièvement à la place.
   - Elle ne s'affiche pas dans l'éditeur de thème.
-- **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent.
+- **Au défilement :** les textes montent légèrement, les photos se dévoilent.
+- **Entre les pages :** un fondu court (**Theme settings → Motion**).
 - **Film du fondateur :** il joue en silence tant qu'il est à l'écran, et s'arrête dès qu'il en sort.
 - **Lookbook :** le mur de photographies suit le défilement. Avec « moins d'animations », ou sur écran tactile, il redevient une bande à faire glisser.
-- **Au survol :** cartes, boutons, liens et logo réagissent.
+- **Au survol :** photos, liens et boutons réagissent sans se déplacer.
 - Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film, dans l'intro comme dans l'en-tête.
 
 ## 8. Caractéristiques techniques : à compléter, jamais à inventer
@@ -303,12 +351,13 @@ Les descriptions livrées ne décrivent que ce que montrent les photos : la coul
 
 ## 9. Typographies
 
-- **Grands titres :** Carattere, une calligraphie de chancellerie, choisie pour sa lisibilité (les lettres restent ouvertes et distinctes, même en petit). Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
-- **Autres titres :** Cormorant Garamond.
-- **Textes :** Manrope.
+- **Titres :** Archivo (graisses 100 à 900, largeur variable).
+- **Textes :** Hanken Grotesk.
+- **Petits titres, prix, tailles, caractéristiques :** Geist Mono.
+- **Taille des titres et du texte :** **Theme settings → Typography**.
 - **Taille du logo :** **Theme settings → Logo**.
 
-Les trois polices sont hébergées dans le thème (`assets/`), sous licence libre SIL Open Font License 1.1 ; le texte de la licence est dans `brand/fonts/OFL.txt`.
+Les trois polices sont hébergées dans le thème (`assets/`, six fichiers `.woff2`, environ 270 Ko au total ; un navigateur n'en charge que la moitié pour un texte en français ou en anglais). Elles sont sous licence libre SIL Open Font License 1.1 ; les textes de licence sont dans `brand/fonts/`.
 
 ## 10. Langues
 
@@ -327,7 +376,7 @@ Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/e
 - **`theme/`** : le thème Shopify, c'est-à-dire le contenu du ZIP.
 - **`dist/hide-theme.zip`** : l'archive prête à importer.
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
-- **`brand/`** : l'emblème et le logo en SVG, les licences des polices, et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date).
+- **`brand/`** : l'emblème et le logo en SVG, les licences des polices, et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date). **Le teaser date de l'ancienne direction artistique** (typographie calligraphiée) : il n'a pas été refait.
 - **`film/`** : le projet Remotion du teaser, pour changer ses textes ou ses photos et le rendre à nouveau (voir `film/README.md`). Il ne fait pas partie du thème.
 - **`tools/`** : les scripts Python qui génèrent certaines sections. Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
 - **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page.

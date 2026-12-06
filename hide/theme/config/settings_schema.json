@@ -72,43 +72,31 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The HIDE palette. Every section picks one of five colour schemes built from these values."
+        "content": "The HIDE palette: four colours. Every section picks one of four colour schemes built from these values."
       },
       {
         "type": "color",
         "id": "color_ivory",
-        "label": "Ivory",
-        "default": "#F7F3EC"
+        "label": "Warm ivory",
+        "default": "#EAE3D8"
       },
       {
         "type": "color",
-        "id": "color_champagne",
-        "label": "Champagne",
-        "default": "#E9DFCE"
+        "id": "color_stone",
+        "label": "Stone grey",
+        "default": "#A69B8C"
       },
       {
         "type": "color",
-        "id": "color_bordeaux",
-        "label": "Deep bordeaux",
-        "default": "#501C32"
+        "id": "color_burgundy",
+        "label": "Burgundy",
+        "default": "#481C2C"
       },
       {
         "type": "color",
-        "id": "color_purple",
-        "label": "Imperial purple",
-        "default": "#35101F"
-      },
-      {
-        "type": "color",
-        "id": "color_ink",
-        "label": "Ink brown",
-        "default": "#292321"
-      },
-      {
-        "type": "color",
-        "id": "color_grey",
-        "label": "Warm grey",
-        "default": "#B9AEA2"
+        "id": "color_carbon",
+        "label": "Carbon black",
+        "default": "#211F20"
       }
     ]
   },
@@ -117,24 +105,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Large titles use Carattere, a chancery calligraphy chosen for its legibility; other headings use Cormorant Garamond and text uses Manrope. All three fonts are self-hosted under the SIL Open Font License."
-      },
-      {
-        "type": "select",
-        "id": "heading_style",
-        "label": "Display headings",
-        "options": [
-          {
-            "value": "script",
-            "label": "Calligraphy (Carattere)"
-          },
-          {
-            "value": "serif",
-            "label": "Serif (Cormorant Garamond)"
-          }
-        ],
-        "default": "script",
-        "info": "Calligraphy is used for large titles only. Body text, labels and small titles stay in Manrope and Cormorant."
+        "content": "Headings are set in Archivo, a contemporary grotesk. Text is set in Hanken Grotesk. Labels, prices and specifications are set in Geist Mono. All three are self-hosted under the SIL Open Font License."
       },
       {
         "type": "range",
@@ -174,18 +145,19 @@
       {
         "type": "select",
         "id": "button_shape",
-        "label": "Button shape",
+        "label": "Corners",
         "options": [
-          {
-            "value": "pill",
-            "label": "Rounded"
-          },
           {
             "value": "square",
             "label": "Square"
+          },
+          {
+            "value": "soft",
+            "label": "Slightly softened"
           }
         ],
-        "default": "pill"
+        "default": "square",
+        "info": "Applies to buttons, fields and photographs."
       }
     ]
   },
@@ -226,7 +198,7 @@
           },
           {
             "value": "drawn",
-            "label": "The emblem drawn on purple"
+            "label": "The emblem drawn, on carbon black"
           }
         ],
         "default": "video",
@@ -252,18 +224,18 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Keeps products that do not belong to the house, such as pieces left over from an earlier shop, out of the collection pages, the list of collections, search and recommendations. Nothing is deleted: to remove them for good, archive or delete them under Products in the admin."
+        "content": "Keeps products that do not belong to the brand, such as products left over from an earlier shop, out of the collection pages, the list of collections, search and recommendations. Nothing is deleted: to remove them for good, archive or delete them under Products in the admin."
       },
       {
         "type": "checkbox",
         "id": "catalog_shield",
-        "label": "List only the pieces of the house",
+        "label": "List only HIDE products",
         "default": true
       },
       {
         "type": "text",
         "id": "catalog_vendor",
-        "label": "Vendor of the house",
+        "label": "Vendor name of the brand",
         "default": "HIDE",
         "info": "Only products whose Vendor field reads exactly this are listed. Leave empty to skip this test."
       },
@@ -317,7 +289,7 @@
         "id": "swatch_map",
         "label": "Colour swatches",
         "info": "One per line, as Name:#hex. Used when a colour option has no native Shopify swatch.",
-        "default": "Noir:#1B1716\nBlack:#1B1716\nIvoire:#EFE8DC\nIvory:#EFE8DC\nBlanc:#F4F1EA\nWhite:#F4F1EA\nBordeaux:#501C32\nPourpre:#35101F\nBleu nuit:#1E2330\nNavy:#1E2330"
+        "default": "Noir:#211F20\nBlack:#211F20\nIvoire:#EAE3D8\nIvory:#EAE3D8\nBlanc:#F4F1EA\nWhite:#F4F1EA\nBordeaux:#481C2C\nBurgundy:#481C2C\nPourpre:#35101F\nBleu nuit:#1E2330\nNavy:#1E2330"
       },
       {
         "type": "checkbox",
@@ -386,7 +358,7 @@
         "type": "text",
         "id": "size_chart_note",
         "label": "Note under the table",
-        "default": "Indicative guide, to be confirmed. Between two sizes? Write to client service with your height and weight."
+        "default": "Indicative guide, to be confirmed. Between two sizes? Write to us with your height and weight."
       }
     ]
   },
@@ -395,7 +367,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "A heart on product cards and pages lets visitors keep pieces aside. Favorites are saved in the visitor's browser: no app and no account needed."
+        "content": "A heart on product cards and pages lets visitors keep products aside. Favorites are saved in the visitor's browser: no app and no account needed."
       },
       {
         "type": "checkbox",

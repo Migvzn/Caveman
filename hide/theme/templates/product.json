@@ -52,7 +52,7 @@
             "icon_3": "return",
             "text_3": "Returns: <a href=\"/policies/refund-policy\">read our return policy</a>",
             "icon_4": "chat",
-            "text_4": "A question about sizing? <a href=\"/pages/contact\">Write to client service</a>"
+            "text_4": "A question about sizing? <a href=\"/pages/contact\">Write to us</a>"
           }
         },
         "specs": {
@@ -125,7 +125,7 @@
           "type": "detail",
           "settings": {
             "title": "The weave",
-            "text": "<p>The weave decides how a gi lives on the body: how it breathes, how it answers a grip, how it falls when you stand.</p>",
+            "text": "<p>The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand.</p>",
             "spec": "[Weave and fabric weight to be confirmed]",
             "starter": "hide-detail-weave.jpg"
           }
@@ -134,7 +134,7 @@
           "type": "detail",
           "settings": {
             "title": "The collar",
-            "text": "<p>In Jiu-Jitsu the exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
+            "text": "<p>The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
             "spec": "[Collar construction to be confirmed]",
             "starter": "hide-detail-collar.jpg"
           }
@@ -143,7 +143,7 @@
           "type": "detail",
           "settings": {
             "title": "The embroidery",
-            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder appears only in the light, and only to those who look.</p>",
+            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder shows only in the light.</p>",
             "spec": "[Embroidery technique to be confirmed]",
             "starter": "hide-detail-embroidery.jpg"
           }
@@ -165,14 +165,15 @@
         "finishing"
       ],
       "settings": {
-        "heading": "The details",
+        "heading": "Built detail by detail.",
         "text": "",
-        "link_label": "Our craft",
+        "link_label": "Craftsmanship",
         "link": "/pages/craft",
-        "color_scheme": "champagne",
+        "color_scheme": "carbon",
         "padding_top": "l",
         "padding_bottom": "l",
-        "only_type": "Kimono"
+        "only_type": "Kimono",
+        "kicker": "Construction"
       }
     },
     "recent": {
@@ -206,8 +207,8 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "Complete the ritual",
+        "eyebrow": "The Signature Collection",
+        "heading": "Also in the collection",
         "text": "",
         "link_label": "",
         "ratio": "square",

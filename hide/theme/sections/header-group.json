@@ -7,7 +7,7 @@
       "settings": {
         "text": "",
         "link": "",
-        "color_scheme": "purple"
+        "color_scheme": "carbon"
       }
     },
     "header": {
@@ -16,7 +16,7 @@
         "menu": "hide-menu",
         "sticky": "scroll-up",
         "color_scheme": "ivory",
-        "drawer_scheme": "ivory",
+        "drawer_scheme": "carbon",
         "menu_starter": "hide-gi-shoulder.jpg",
         "menu_image_caption": "The Signature Gi",
         "search_menu": "hide-menu"

@@ -13,7 +13,7 @@
 <section class="film-words{% if s.monochrome %} film--mono{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container film-words__layout{% if s.film_side == 'left' %} film-words__layout--flip{% endif %}{% unless has_film %} film-words__layout--alone{% endunless %}">
     <div class="film-words__text" data-reveal>
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="film-words__heading t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
       {%- if s.link_label != blank and s.link_url != blank -%}
@@ -124,23 +124,19 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
-      "default": "ink"
+      "default": "carbon"
     },
     {
       "type": "header",

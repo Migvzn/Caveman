@@ -14,7 +14,7 @@ write(S + 'gallery-strip.liquid', r'''
 -%}
 <section class="strip scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}" style="--strip-h: {{ s.height }}px; --strip-speed: {{ s.speed }}s" aria-label="{{ strip_label | escape }}">
   {%- if s.heading != blank -%}
-    <div class="container"><div class="section-head section-head--center" data-reveal><h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2></div></div>
+    <div class="container"><div class="section-head" data-reveal><h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2></div></div>
   {%- endif -%}
   {%- for row in (1..rows) -%}
     {%- liquid

@@ -30,7 +30,7 @@ write(S + 'product-duo.liquid', r'''
     <div class="container">
       {%- if visible > 1 -%}
         {%- if s.heading != blank or s.eyebrow != blank -%}
-          <div class="section-head section-head--center duo__head" data-reveal>
+          <div class="duo__head" data-reveal>
             {%- if s.eyebrow != blank -%}<p class="t-label duo__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
             {%- if s.heading != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2>{%- endif -%}
             {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
@@ -92,7 +92,7 @@ write(S + 'product-duo.liquid', r'''
     "class": "section-product-duo",
     "max_blocks": 4,
     "settings": [
-        {"type": "paragraph", "content": "The pieces of the house, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."},
+        {"type": "paragraph", "content": "The products of the brand, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."},
         {"type": "text", "id": "eyebrow", "label": "Small heading"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The Signature Collection"},
         {"type": "richtext", "id": "text", "label": "Text"},
@@ -103,7 +103,7 @@ write(S + 'product-duo.liquid', r'''
         *padding("l", "l")
     ],
     "blocks": [{
-        "type": "piece", "name": "Piece",
+        "type": "piece", "name": "Product",
         "settings": [
             {"type": "product", "id": "product", "label": "Product", "info": "Its name, price and first photograph are used."},
             {"type": "text", "id": "title", "label": "Name", "info": "Leave empty to use the product name."},

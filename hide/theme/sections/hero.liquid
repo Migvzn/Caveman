@@ -1,9 +1,17 @@
 
+{%- comment -%}
+  One full screen. On a phone the photograph fills it and the words sit over its foot.
+  On a computer, in the split layout, the photograph takes the right-hand side and the headline runs across onto it.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign overlay = s.overlay | divided_by: 100.0
+  assign dark = false
+  if s.color_scheme == 'carbon' or s.color_scheme == 'burgundy'
+    assign dark = true
+  endif
   assign overlay_header = s.overlay_header
-  if s.layout != 'full'
+  if s.layout != 'full' and dark == false
     assign overlay_header = false
   endif
 -%}
@@ -17,10 +25,10 @@
       </div>
     {%- elsif s.image_mobile != blank -%}
       {% render 'media', image: s.image_mobile, alt: s.image_mobile.alt, class: 'media--fill hero__img--mobile', sizes: '100vw', loading: 'eager', priority: true %}
-      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill hero__img--desktop', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: true %}
+      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill hero__img--desktop', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', priority: true %}
     {%- else -%}
       {%- assign hero_sizes = '100vw' -%}
-      {%- if s.layout == 'split' -%}{%- assign hero_sizes = '(min-width: 990px) 50vw, 100vw' -%}{%- endif -%}
+      {%- if s.layout == 'split' -%}{%- assign hero_sizes = '(min-width: 990px) 60vw, 100vw' -%}{%- endif -%}
       {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill', sizes: hero_sizes, loading: 'eager', priority: true %}
     {%- endif -%}
   </div>
@@ -36,7 +44,7 @@
         <span class="visually-hidden">{{ shop.name }} &mdash; </span>
       {%- endif -%}
       {%- if s.heading != blank -%}
-        <span class="hero__title" data-reveal style="--reveal-delay: 120ms">{{ s.heading | escape }}</span>
+        <span class="hero__title" data-reveal style="--reveal-delay: 120ms">{{ s.heading | escape | newline_to_br }}</span>
       {%- endif -%}
     </h1>
     {%- if s.subheading != blank -%}
@@ -45,7 +53,7 @@
     {%- if s.button_1_label != blank or s.button_2_label != blank -%}
       <div class="hero__actions" data-reveal style="--reveal-delay: 360ms">
         {%- if s.button_1_label != blank -%}
-          <a class="btn btn--primary" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label | escape }}</a>
+          <a class="btn btn--primary" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label | escape }}{% render 'icon', name: 'arrow' %}</a>
         {%- endif -%}
         {%- if s.button_2_label != blank -%}
           <a class="btn btn--outline" href="{{ s.button_2_link | default: routes.root_url }}">{{ s.button_2_label | escape }}</a>
@@ -53,7 +61,12 @@
       </div>
     {%- endif -%}
   </div>
-  {%- if s.height == 'large' or s.layout == 'text' -%}<span class="hero__scroll" aria-hidden="true"></span>{%- endif -%}
+  {%- if s.note != blank or s.show_scroll -%}
+    <div class="hero__foot t-label">
+      <span>{{ s.note | escape }}</span>
+      {%- if s.show_scroll -%}<span class="hero__foot-scroll" aria-hidden="true">{{ 'general.hero.scroll' | t }}</span>{%- endif -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -68,25 +81,25 @@
       "label": "Layout",
       "options": [
         {
-          "value": "text",
-          "label": "Words only, on a plain ground"
-        },
-        {
           "value": "split",
-          "label": "Split: words and photograph side by side"
+          "label": "Editorial: photograph on one side, headline across"
         },
         {
           "value": "full",
           "label": "Full screen photograph"
+        },
+        {
+          "value": "text",
+          "label": "Words only, on a plain ground"
         }
       ],
-      "default": "text",
-      "info": "Words only: no photograph, the heading carries the page. Split: on mobile the photograph sits above the words."
+      "default": "split",
+      "info": "On a phone the photograph always fills the screen, with the words over its foot."
     },
     {
       "type": "checkbox",
       "id": "reverse",
-      "label": "Photograph on the left (split layout)",
+      "label": "Photograph on the left (editorial layout)",
       "default": false
     },
     {
@@ -200,7 +213,7 @@
           "label": "Detail, embroidery"
         }
       ],
-      "default": "hide-gi-shoulder.jpg",
+      "default": "hide-gi-back.jpg",
       "info": "A campaign photograph bundled with the theme, used until an image is chosen."
     },
     {
@@ -208,7 +221,7 @@
       "id": "caption",
       "label": "Photograph brief",
       "info": "Shown on the placeholder when no image is set: describe the photograph to shoot.",
-      "default": "A practitioner in the HIDE gi, low directional light, dark backdrop"
+      "default": "The HIDE gi from behind, collar and emblem, low directional light, dark backdrop"
     },
     {
       "type": "range",
@@ -218,7 +231,7 @@
       "max": 70,
       "step": 5,
       "unit": "%",
-      "default": 15
+      "default": 0
     },
     {
       "type": "header",
@@ -227,25 +240,27 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Small heading"
+      "label": "Small heading",
+      "default": "HIDE"
     },
     {
       "type": "checkbox",
       "id": "show_wordmark",
       "label": "Show the HIDE wordmark",
-      "default": true
+      "default": false
     },
     {
-      "type": "text",
+      "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "The art of Jiu-Jitsu."
+      "default": "Built for the disciplined.",
+      "info": "Line breaks are kept."
     },
     {
       "type": "text",
       "id": "subheading",
       "label": "Subheading",
-      "default": "Precision in every detail. Excellence in every movement."
+      "default": "Equipment designed for those who demand more from themselves."
     },
     {
       "type": "text",
@@ -261,13 +276,29 @@
     {
       "type": "text",
       "id": "button_2_label",
-      "label": "Second button label",
-      "default": "Our philosophy"
+      "label": "Second button label"
     },
     {
       "type": "url",
       "id": "button_2_link",
       "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Foot of the screen"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "The Signature Collection",
+      "info": "A short line in small capitals along the foot of the hero."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll",
+      "label": "Show the scroll cue",
+      "default": true
     },
     {
       "type": "header",
@@ -283,30 +314,26 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
-      "default": "purple"
+      "default": "carbon"
     },
     {
       "type": "checkbox",
       "id": "overlay_header",
       "label": "Transparent header over this section",
       "default": true,
-      "info": "Applies when the hero is the first section of the page."
+      "info": "Applies when the hero is the first section of the page, on the full-screen layout or a dark colour scheme."
     }
   ],
   "presets": [

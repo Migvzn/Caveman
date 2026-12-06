@@ -32,7 +32,7 @@ write(S + 'main-blog.liquid', r'''
   </div>
 </section>
 ''', {"name": "Journal", "tag": "div", "settings": [
-    {"type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Notes from the mats, the workshop and the world around HIDE.</p>"},
+    {"type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Notes from the mats and from the work behind HIDE.</p>"},
     {"type": "checkbox", "id": "show_excerpt", "label": "Show excerpts", "default": True},
     scheme("ivory")]})
 
@@ -191,10 +191,10 @@ write(S + 'main-password.liquid', r'''
   <main class="password-page__main" id="MainContent">
     <div class="password-page__inner">
       <span class="password-page__emblem">{% render 'emblem' %}</span>
-      <h1><span class="password-page__wordmark" style="display:block; margin-inline:auto">{% render 'logo' %}</span><span class="visually-hidden">{{ shop.name }}</span></h1>
-      {%- if s.heading != blank -%}<p class="t-lead">{{ s.heading | escape }}</p>{%- endif -%}
-      {%- if shop.password_message != blank -%}<p class="t-soft">{{ shop.password_message }}</p>{%- endif -%}
-      <div style="width: 100%">{% render 'newsletter-form', form_id: 'PasswordNewsletter' %}</div>
+      <p class="t-kicker t-label">{{ shop.name }}</p>
+      <h1 class="password-page__title">{{ s.heading | default: shop.name | escape }}</h1>
+      {%- if shop.password_message != blank -%}<p class="password-page__message t-lead">{{ shop.password_message }}</p>{%- endif -%}
+      <div class="password-page__form">{% render 'newsletter-form', form_id: 'PasswordNewsletter' %}</div>
     </div>
   </main>
   <footer class="container footer__bottom" style="border: 0">
@@ -213,22 +213,22 @@ write(S + 'main-password.liquid', r'''
   </footer>
 </div>
 ''', {"name": "Password page", "settings": [
-    {"type": "text", "id": "heading", "label": "Heading", "default": "The maison opens soon."},
-    scheme("purple")]})
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Opening soon."},
+    scheme("carbon")]})
 
 def w(name, sections, order):
     json.dump({"sections": sections, "order": order}, open(T + name, 'w'), indent=2, ensure_ascii=False)
 w('blog.json', {"main": {"type": "main-blog", "settings": {"show_excerpt": True, "color_scheme": "ivory"}}}, ["main"])
 w('article.json', {"main": {"type": "main-article", "settings": {"show_author": False, "color_scheme": "ivory"}},
-                   "newsletter": {"type": "newsletter", "settings": {"show_emblem": True, "heading": "Enter the world of HIDE.", "text": "<p>New chapters of the Journal, new collections and exclusive releases.</p>", "legal": "<p>You can unsubscribe at any time.</p>", "color_scheme": "champagne", "padding_top": "l", "padding_bottom": "l"}}}, ["main", "newsletter"])
+                   "newsletter": {"type": "newsletter", "settings": {"show_emblem": True, "heading": "Stay close to the work.", "text": "<p>New equipment, releases and notes from the Journal, sent to the list first.</p>", "legal": "<p>You can unsubscribe at any time.</p>", "color_scheme": "ivory", "padding_top": "l", "padding_bottom": "l"}}}, ["main", "newsletter"])
 w('cart.json', {"main": {"type": "main-cart", "settings": {"color_scheme": "ivory"}},
                 "reassurance": {"type": "reassurance", "blocks": {
                     "pay": {"type": "item", "settings": {"icon": "lock", "title": "Secure payment", "text": "<p>Encrypted checkout operated by Shopify.</p>"}},
                     "ship": {"type": "item", "settings": {"icon": "truck", "title": "Shipping", "text": "<p>Costs and delivery times are calculated at checkout for your address.</p>"}},
                     "ret": {"type": "item", "settings": {"icon": "return", "title": "Returns", "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a>.</p>"}},
-                    "help": {"type": "item", "settings": {"icon": "chat", "title": "Client service", "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"}}},
-                    "block_order": ["pay", "ship", "ret", "help"], "settings": {"heading": "", "color_scheme": "champagne", "padding_top": "m", "padding_bottom": "m"}}}, ["main", "reassurance"])
+                    "help": {"type": "item", "settings": {"icon": "chat", "title": "Customer service", "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"}}},
+                    "block_order": ["pay", "ship", "ret", "help"], "settings": {"heading": "", "color_scheme": "ivory", "padding_top": "m", "padding_bottom": "m"}}}, ["main", "reassurance"])
 w('search.json', {"main": {"type": "main-search", "settings": {"color_scheme": "ivory"}}}, ["main"])
 w('404.json', {"main": {"type": "main-404", "settings": {"color_scheme": "ivory"}}}, ["main"])
-w('password.json', {"main": {"type": "main-password", "settings": {"heading": "The maison opens soon.", "color_scheme": "purple"}}}, ["main"])
+w('password.json', {"main": {"type": "main-password", "settings": {"heading": "Opening soon.", "color_scheme": "carbon"}}}, ["main"])
 print('misc written')

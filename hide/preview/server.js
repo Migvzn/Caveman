@@ -403,20 +403,20 @@ const policyDrop = (handle) => POLICIES[handle] ? { handle, title: POLICIES[hand
 
 function shopDrop(origin) {
   return {
-    name: 'HIDE', description: 'HIDE — The art of restraint. Brazilian Jiu-Jitsu kimonos.', url: origin, secure_url: origin,
+    name: 'HIDE', description: 'HIDE — Built for the disciplined. Premium Jiu-Jitsu equipment.', url: origin, secure_url: origin,
     domain: 'localhost', permanent_domain: 'hide-preview.myshopify.com', email: 'client@example.com', phone: '',
     currency: 'EUR', money_format: MONEY_FORMAT, money_with_currency_format: '€{{amount}} EUR',
     enabled_payment_types: ['visa', 'master', 'american_express', 'apple_pay', 'google_pay', 'paypal', 'shopify_pay'],
     policies: Object.keys(POLICIES).map(policyDrop), refund_policy: policyDrop('refund-policy'), shipping_policy: policyDrop('shipping-policy'),
     privacy_policy: policyDrop('privacy-policy'), terms_of_service: policyDrop('terms-of-service'), subscription_policy: null,
     contact_information: null, legal_notice: null, terms_of_sale: null,
-    brand: { logo: null, square_logo: null, short_description: '', slogan: 'The art of restraint', colors: {}, metafields: metafields() },
+    brand: { logo: null, square_logo: null, short_description: '', slogan: 'Built for the disciplined', colors: {}, metafields: metafields() },
     customer_accounts_enabled: true, customer_accounts_optional: true, accepts_gift_cards: true,
     published_locales: [{ iso_code: 'en', name: 'English', endonym_name: 'English', primary: true, root_url: '/' },
       { iso_code: 'fr', name: 'French', endonym_name: 'français', primary: false, root_url: '/fr' }],
     locale: 'en', types: ['Kimono', 'Bag', 'Belt'], vendors: ['HIDE'], products_count: demo.products.length,
     collections_count: demo.collections.length, metafields: metafields(), address: { city: '', country: '' },
-    password_message: 'The house opens soon.', checkout: { guest_login: false }
+    password_message: 'The first collection is on its way.', checkout: { guest_login: false }
   };
 }
 
@@ -846,7 +846,7 @@ function globalsFor(route, url, origin) {
     articles: keyed(demo.blog.articles.map(articleDrop)),
     template: track({ name: route.template.split('/').pop(), suffix: route.suffix || null, directory: route.template.includes('/') ? route.template.split('/')[0] : null }, 'template'),
     page_title: route.title === 'HIDE' ? 'HIDE' : route.title,
-    page_description: route.description || 'HIDE — The art of restraint.',
+    page_description: route.description || 'HIDE — Built for the disciplined.',
     canonical_url: `${origin}${url.pathname}`,
     current_tags: null, current_page: Number(url.searchParams.get('page') || 1), handle: (objects.product || objects.collection || objects.page || {}).handle || '',
     content_for_header: '', powered_by_link: '<a href="https://www.shopify.com" target="_blank" rel="nofollow">Powered by Shopify</a>',
@@ -856,7 +856,7 @@ function globalsFor(route, url, origin) {
   return g;
 }
 
-const RIBBON_HTML = '<div aria-hidden="true" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#292321;color:#F7F3EC;padding:8px 10px;pointer-events:none;opacity:.88" data-preview-ribbon>Preview · demo data</div>';
+const RIBBON_HTML = '<div aria-hidden="true" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 10px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#211F20;color:#EAE3D8;padding:8px 10px;pointer-events:none;opacity:.88" data-preview-ribbon>Preview · demo data</div>';
 
 async function renderPage(route, url, origin) {
   const globals = globalsFor(route, url, origin);

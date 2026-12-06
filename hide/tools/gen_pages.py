@@ -14,8 +14,14 @@ write(S + 'page-hero.liquid', r'''
     assign has_image = true
   endif
   assign overlay = s.overlay | divided_by: 100.0
+  assign overlay_header = false
+  if s.overlay_header
+    if has_image or s.color_scheme == 'carbon' or s.color_scheme == 'burgundy'
+      assign overlay_header = true
+    endif
+  endif
 -%}
-<section class="page-hero scheme-{{ s.color_scheme }}{% if has_image %} page-hero--image{% endif %}"{% if has_image and s.overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+<section class="page-hero scheme-{{ s.color_scheme }}{% if has_image %} page-hero--image{% endif %}"{% if overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
   {%- if has_image -%}
     <div class="page-hero__media">{% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: '', sizes: '100vw', loading: 'eager', priority: true %}</div>
   {%- endif -%}
@@ -66,7 +72,7 @@ write(S + 'image-with-text.liquid', r'''
     </figure>
     <div class="iwt__text" data-reveal style="--reveal-delay: 120ms">
       {%- if s.provisional and request.design_mode -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="iwt__title t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte">{% render 'team-notes', html: s.text %}</div>{%- endif -%}
       {%- if s.button_label != blank -%}<a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
@@ -115,7 +121,7 @@ write(S + 'quote.liquid', r'''
     "settings": [
         {"type": "textarea", "id": "text", "label": "Quote", "default": "What is not shown is mastered."},
         {"type": "text", "id": "cite", "label": "Attribution"},
-        scheme("purple"),
+        scheme("carbon"),
         *padding("l", "l")
     ],
     "presets": [{"name": "Quote"}]
@@ -128,7 +134,7 @@ write(S + 'rich-text.liquid', r'''
   <div class="container container--{{ s.width }}">
     <div class="rich-text__inner" data-reveal>
       {%- if s.provisional and request.design_mode -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.lead != blank -%}<p class="rich-text__lead">{{ s.lead | escape | newline_to_br }}</p>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte">{% render 'team-notes', html: s.text %}</div>{%- endif -%}
@@ -230,7 +236,7 @@ write(S + 'contact-form.liquid', r'''
     "tag": "div",
     "settings": [
         {"type": "text", "id": "heading", "label": "Heading", "default": "Write to us"},
-        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Sizing, an order, a question about the maison: client service answers every message.</p>"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Sizing, an order, a question about the brand: we answer every message.</p>"},
         scheme("ivory"),
         *padding("m", "l")
     ],

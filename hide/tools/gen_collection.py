@@ -220,7 +220,7 @@ write(S + 'main-collection.liquid', r'''
     "class": "section-main-collection",
     "settings": [
         {"type": "link_list", "id": "quick_links", "label": "Quick links above the title", "info": "For example a menu listing your collections."},
-        scheme("champagne", id="quick_links_scheme", label="Quick links colour scheme"),
+        scheme("ivory", id="quick_links_scheme", label="Quick links colour scheme"),
         {"type": "checkbox", "id": "show_description", "label": "Show collection description", "default": True},
         {"type": "checkbox", "id": "show_image", "label": "Show collection image", "default": False},
         {"type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24},

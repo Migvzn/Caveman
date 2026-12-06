@@ -12,7 +12,7 @@ write(S + 'lookbook.liquid', r'''
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign numerals = 'I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX' | split: ','
+  assign numerals = '01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20' | split: ','
   assign label = s.heading
   if label == blank
     assign label = 'general.house.lookbook' | t
@@ -79,9 +79,9 @@ write(S + 'lookbook.liquid', r'''
     "tag": "div",
     "settings": [
         {"type": "text", "id": "heading", "label": "Small heading", "default": "The lookbook"},
-        scheme("purple"),
+        scheme("carbon"),
         {"type": "header", "content": "Closing card", "info": "The last stop on the wall: a few words and a button."},
-        {"type": "text", "id": "closing_heading", "label": "Heading", "default": "The pieces."},
+        {"type": "text", "id": "closing_heading", "label": "Heading", "default": "The collection."},
         {"type": "richtext", "id": "closing_text", "label": "Text"},
         {"type": "text", "id": "closing_button_label", "label": "Button label", "default": "Discover the collection"},
         {"type": "url", "id": "closing_button_link", "label": "Button link"}
@@ -125,7 +125,7 @@ write(S + 'film-words.liquid', r'''
 <section class="film-words{% if s.monochrome %} film--mono{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container film-words__layout{% if s.film_side == 'left' %} film-words__layout--flip{% endif %}{% unless has_film %} film-words__layout--alone{% endunless %}">
     <div class="film-words__text" data-reveal>
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="film-words__heading t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
       {%- if s.link_label != blank and s.link_url != blank -%}
@@ -169,7 +169,7 @@ write(S + 'film-words.liquid', r'''
         {"type": "select", "id": "film_side", "label": "Film on computer", "options": [
             {"value": "right", "label": "On the right"}, {"value": "left", "label": "On the left"}], "default": "right",
          "info": "On mobile the film comes first."},
-        scheme("ink"),
+        scheme("carbon"),
     ] + padding("l", "l"),
     "presets": [{"name": "Film with words"}]
 })

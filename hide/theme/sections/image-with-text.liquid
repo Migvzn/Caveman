@@ -21,7 +21,7 @@
     </figure>
     <div class="iwt__text" data-reveal style="--reveal-delay: 120ms">
       {%- if s.provisional and request.design_mode -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="iwt__title t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte">{% render 'team-notes', html: s.text %}</div>{%- endif -%}
       {%- if s.button_label != blank -%}<a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
@@ -202,20 +202,16 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
       "default": "ivory"

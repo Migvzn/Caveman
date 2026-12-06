@@ -4,11 +4,19 @@ S = '/home/user/Caveman/hide/theme/sections/'
 
 # ------------------------------------------------------------------ HERO
 write(S + 'hero.liquid', r'''
+{%- comment -%}
+  One full screen. On a phone the photograph fills it and the words sit over its foot.
+  On a computer, in the split layout, the photograph takes the right-hand side and the headline runs across onto it.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign overlay = s.overlay | divided_by: 100.0
+  assign dark = false
+  if s.color_scheme == 'carbon' or s.color_scheme == 'burgundy'
+    assign dark = true
+  endif
   assign overlay_header = s.overlay_header
-  if s.layout != 'full'
+  if s.layout != 'full' and dark == false
     assign overlay_header = false
   endif
 -%}
@@ -22,10 +30,10 @@ write(S + 'hero.liquid', r'''
       </div>
     {%- elsif s.image_mobile != blank -%}
       {% render 'media', image: s.image_mobile, alt: s.image_mobile.alt, class: 'media--fill hero__img--mobile', sizes: '100vw', loading: 'eager', priority: true %}
-      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill hero__img--desktop', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: true %}
+      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill hero__img--desktop', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', priority: true %}
     {%- else -%}
       {%- assign hero_sizes = '100vw' -%}
-      {%- if s.layout == 'split' -%}{%- assign hero_sizes = '(min-width: 990px) 50vw, 100vw' -%}{%- endif -%}
+      {%- if s.layout == 'split' -%}{%- assign hero_sizes = '(min-width: 990px) 60vw, 100vw' -%}{%- endif -%}
       {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill', sizes: hero_sizes, loading: 'eager', priority: true %}
     {%- endif -%}
   </div>
@@ -41,7 +49,7 @@ write(S + 'hero.liquid', r'''
         <span class="visually-hidden">{{ shop.name }} &mdash; </span>
       {%- endif -%}
       {%- if s.heading != blank -%}
-        <span class="hero__title" data-reveal style="--reveal-delay: 120ms">{{ s.heading | escape }}</span>
+        <span class="hero__title" data-reveal style="--reveal-delay: 120ms">{{ s.heading | escape | newline_to_br }}</span>
       {%- endif -%}
     </h1>
     {%- if s.subheading != blank -%}
@@ -50,7 +58,7 @@ write(S + 'hero.liquid', r'''
     {%- if s.button_1_label != blank or s.button_2_label != blank -%}
       <div class="hero__actions" data-reveal style="--reveal-delay: 360ms">
         {%- if s.button_1_label != blank -%}
-          <a class="btn btn--primary" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label | escape }}</a>
+          <a class="btn btn--primary" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label | escape }}{% render 'icon', name: 'arrow' %}</a>
         {%- endif -%}
         {%- if s.button_2_label != blank -%}
           <a class="btn btn--outline" href="{{ s.button_2_link | default: routes.root_url }}">{{ s.button_2_label | escape }}</a>
@@ -58,7 +66,12 @@ write(S + 'hero.liquid', r'''
       </div>
     {%- endif -%}
   </div>
-  {%- if s.height == 'large' or s.layout == 'text' -%}<span class="hero__scroll" aria-hidden="true"></span>{%- endif -%}
+  {%- if s.note != blank or s.show_scroll -%}
+    <div class="hero__foot t-label">
+      <span>{{ s.note | escape }}</span>
+      {%- if s.show_scroll -%}<span class="hero__foot-scroll" aria-hidden="true">{{ 'general.hero.scroll' | t }}</span>{%- endif -%}
+    </div>
+  {%- endif -%}
 </section>
 ''', {
     "name": "Hero",
@@ -66,11 +79,11 @@ write(S + 'hero.liquid', r'''
     "class": "section-hero",
     "settings": [
         {"type": "select", "id": "layout", "label": "Layout", "options": [
-            {"value": "text", "label": "Words only, on a plain ground"},
-            {"value": "split", "label": "Split: words and photograph side by side"},
-            {"value": "full", "label": "Full screen photograph"}], "default": "text",
-         "info": "Words only: no photograph, the heading carries the page. Split: on mobile the photograph sits above the words."},
-        {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (split layout)", "default": False},
+            {"value": "split", "label": "Editorial: photograph on one side, headline across"},
+            {"value": "full", "label": "Full screen photograph"},
+            {"value": "text", "label": "Words only, on a plain ground"}], "default": "split",
+         "info": "On a phone the photograph always fills the screen, with the words over its foot."},
+        {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (editorial layout)", "default": False},
         {"type": "select", "id": "height", "label": "Height", "options": [
             {"value": "large", "label": "Full screen"}, {"value": "medium", "label": "Four fifths of the screen"}], "default": "large"},
         {"type": "select", "id": "alignment", "label": "Text position", "options": [
@@ -79,22 +92,25 @@ write(S + 'hero.liquid', r'''
         {"type": "image_picker", "id": "image", "label": "Photograph"},
         {"type": "image_picker", "id": "image_mobile", "label": "Mobile photograph", "info": "Optional portrait crop for phones."},
         {"type": "video", "id": "video", "label": "Video", "info": "Replaces the photograph. Plays muted and looped."},
-        starter("hide-gi-shoulder.jpg"),
-        caption("caption", "A practitioner in the HIDE gi, low directional light, dark backdrop"),
-        {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 15},
+        starter("hide-gi-back.jpg"),
+        caption("caption", "The HIDE gi from behind, collar and emblem, low directional light, dark backdrop"),
+        {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 0},
         {"type": "header", "content": "Text"},
-        {"type": "text", "id": "eyebrow", "label": "Small heading"},
-        {"type": "checkbox", "id": "show_wordmark", "label": "Show the HIDE wordmark", "default": True},
-        {"type": "text", "id": "heading", "label": "Heading", "default": "The art of Jiu-Jitsu."},
-        {"type": "text", "id": "subheading", "label": "Subheading", "default": "Precision in every detail. Excellence in every movement."},
+        {"type": "text", "id": "eyebrow", "label": "Small heading", "default": "HIDE"},
+        {"type": "checkbox", "id": "show_wordmark", "label": "Show the HIDE wordmark", "default": False},
+        {"type": "textarea", "id": "heading", "label": "Heading", "default": "Built for the disciplined.", "info": "Line breaks are kept."},
+        {"type": "text", "id": "subheading", "label": "Subheading", "default": "Equipment designed for those who demand more from themselves."},
         {"type": "text", "id": "button_1_label", "label": "First button label", "default": "Discover the collection"},
         {"type": "url", "id": "button_1_link", "label": "First button link"},
-        {"type": "text", "id": "button_2_label", "label": "Second button label", "default": "Our philosophy"},
+        {"type": "text", "id": "button_2_label", "label": "Second button label"},
         {"type": "url", "id": "button_2_link", "label": "Second button link"},
+        {"type": "header", "content": "Foot of the screen"},
+        {"type": "text", "id": "note", "label": "Note", "default": "The Signature Collection", "info": "A short line in small capitals along the foot of the hero."},
+        {"type": "checkbox", "id": "show_scroll", "label": "Show the scroll cue", "default": True},
         {"type": "header", "content": "Colour"},
-        scheme("purple"),
+        scheme("carbon"),
         {"type": "checkbox", "id": "overlay_header", "label": "Transparent header over this section", "default": True,
-         "info": "Applies when the hero is the first section of the page."}
+         "info": "Applies when the hero is the first section of the page, on the full-screen layout or a dark colour scheme."}
     ],
     "presets": [{"name": "Hero"}]
 })
@@ -158,7 +174,7 @@ write(S + 'featured-collection.liquid', r'''
     "settings": [
         {"type": "text", "id": "kicker", "label": "Small heading"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The Signature Collection"},
-        {"type": "select", "id": "heading_align", "label": "Heading alignment", "options": [{"value": "center", "label": "Centred"}, {"value": "left", "label": "Left"}], "default": "center"},
+        {"type": "select", "id": "heading_align", "label": "Heading alignment", "options": [{"value": "center", "label": "Centred"}, {"value": "left", "label": "Left"}], "default": "left"},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "collection", "id": "collection", "label": "Collection"},
         {"type": "range", "id": "products_to_show", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4},
@@ -175,10 +191,16 @@ write(S + 'featured-collection.liquid', r'''
 # ------------------------------------------------------------------ STATEMENT
 write(S + 'statement.liquid', r'''
 {%- assign s = section.settings -%}
-<section class="statement scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}{% if s.reverse %} statement--reverse{% endif %}">
+{%- liquid
+  assign has_media = true
+  if s.image == blank and s.starter == 'none' and s.caption == blank
+    assign has_media = false
+  endif
+-%}
+<section class="statement scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}{% if s.reverse %} statement--reverse{% endif %}{% unless has_media %} statement--wide{% endunless %}">
   <div class="container statement__grid">
     <div class="statement__text">
-      {%- if s.kicker != blank -%}<p class="t-label t-soft" data-reveal style="margin-bottom: 28px">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="statement__kicker t-label" data-reveal>{{ s.kicker | escape }}</p>{%- endif -%}
       <h2 class="statement__title" data-reveal>{{ s.heading | escape | newline_to_br }}</h2>
       <div class="statement__body" data-reveal style="--reveal-delay: 150ms">
         {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
@@ -187,10 +209,12 @@ write(S + 'statement.liquid', r'''
         {%- endif -%}
       </div>
     </div>
+    {%- if has_media -%}
     <figure class="statement__media" data-reveal="mask">
-      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: s.image_caption, sizes: '(min-width: 990px) 40vw, 100vw' %}
+      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: s.image_caption, sizes: '(min-width: 990px) 34vw, 100vw' %}
       {%- if s.image_caption != blank -%}<figcaption class="statement__caption t-label">{{ s.image_caption | escape }}</figcaption>{%- endif -%}
     </figure>
+    {%- endif -%}
   </div>
 </section>
 ''', {
@@ -198,17 +222,17 @@ write(S + 'statement.liquid', r'''
     "tag": "div",
     "settings": [
         {"type": "text", "id": "kicker", "label": "Small heading"},
-        {"type": "textarea", "id": "heading", "label": "Heading", "default": "Not just a gi.\nA statement of discipline.", "info": "Line breaks are kept."},
-        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Built around the philosophy of precision, restraint and dedication. HIDE brings a new perspective to the art of Brazilian Jiu-Jitsu.</p>"},
+        {"type": "textarea", "id": "heading", "label": "Heading", "default": "Equipment for those who demand more from their gear.", "info": "Line breaks are kept."},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>HIDE is an independent, performance-focused Jiu-Jitsu brand.</p>"},
         {"type": "text", "id": "button_label", "label": "Link label", "default": "Read our philosophy"},
         {"type": "url", "id": "button_link", "label": "Link"},
         {"type": "header", "content": "Photograph"},
         {"type": "image_picker", "id": "image", "label": "Image"},
-        starter("hide-gi-back.jpg"),
-        caption("caption", "Editorial portrait, back of the gi, collar and embroidery in raking light"),
-        {"type": "text", "id": "image_caption", "label": "Caption under the photograph", "default": "The collar, from behind"},
+        starter("none"),
+        caption("caption"),
+        {"type": "text", "id": "image_caption", "label": "Caption under the photograph"},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left", "default": False},
-        scheme("bordeaux"),
+        scheme("ivory"),
         *padding("l", "l")
     ],
     "presets": [{"name": "Brand statement"}]
@@ -232,6 +256,7 @@ write(S + 'details-index.liquid', r'''
   <div class="container">
     <div class="section-head" data-reveal>
       <div class="section-head__text">
+        {%- if s.kicker != blank -%}<p class="section-head__kicker t-label">{{ s.kicker | escape }}</p>{%- endif -%}
         {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
         {%- if s.text != blank -%}<div class="section-head__sub rte">{{ s.text }}</div>{%- endif -%}
       </div>
@@ -278,6 +303,7 @@ write(S + 'details-index.liquid', r'''
     "tag": "div",
     "settings": [
         {"type": "text", "id": "only_type", "label": "Only on products of this type", "info": "On a product page, show this section only when the product type matches, for example Kimono. Leave empty to show it everywhere."},
+        {"type": "text", "id": "kicker", "label": "Small heading"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The details"},
         {"type": "richtext", "id": "text", "label": "Text", "default": "<p>What you notice in the first second, and what you only understand after a hundred rounds.</p>"},
         {"type": "text", "id": "link_label", "label": "Link label", "default": "Our craft"},
@@ -306,9 +332,10 @@ write(S + 'values.liquid', r'''
 {%- assign s = section.settings -%}
 <section class="values scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container">
-    {%- if s.heading != blank or s.text != blank -%}
+    {%- if s.heading != blank or s.text != blank or s.kicker != blank -%}
       <div class="section-head" data-reveal>
         <div class="section-head__text">
+          {%- if s.kicker != blank -%}<p class="section-head__kicker t-label">{{ s.kicker | escape }}</p>{%- endif -%}
           {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
           {%- if s.text != blank -%}<div class="section-head__sub rte">{{ s.text }}</div>{%- endif -%}
         </div>
@@ -333,9 +360,10 @@ write(S + 'values.liquid', r'''
     "tag": "div",
     "max_blocks": 6,
     "settings": [
-        {"type": "text", "id": "heading", "label": "Heading", "default": "The HIDE experience"},
+        {"type": "text", "id": "kicker", "label": "Small heading"},
+        {"type": "text", "id": "heading", "label": "Heading", "default": "What the work stands on."},
         {"type": "richtext", "id": "text", "label": "Text"},
-        scheme("champagne"),
+        scheme("ivory"),
         *padding("l", "l")
     ],
     "blocks": [{
@@ -388,14 +416,14 @@ write(S + 'campaign.liquid', r'''
     "tag": "div",
     "max_blocks": 3,
     "settings": [
-        {"type": "textarea", "id": "heading", "label": "Heading", "default": "The art is in the details."},
+        {"type": "textarea", "id": "heading", "label": "Heading", "default": "Judged in the details."},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "text", "id": "button_label", "label": "Button label", "default": "Discover the collection"},
         {"type": "url", "id": "button_link", "label": "Button link"},
         {"type": "text", "id": "caption", "label": "Credit or caption", "info": "Small text in the corner, e.g. photographer credit."},
         {"type": "select", "id": "height", "label": "Height", "options": [{"value": "large", "label": "Full screen"}, {"value": "medium", "label": "Four fifths of the screen"}], "default": "large"},
         {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 30},
-        scheme("purple")
+        scheme("carbon")
     ],
     "blocks": [{
         "type": "image",
@@ -416,7 +444,7 @@ write(S + 'newsletter.liquid', r'''
 <section class="newsletter scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container">
     <div class="newsletter__inner" data-reveal>
-      {%- if s.show_emblem -%}<span style="width: 26px; display: block">{% render 'emblem' %}</span>{%- endif -%}
+      {%- if s.show_emblem -%}<span class="newsletter__emblem">{% render 'emblem' %}</span>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="newsletter__title">{{ s.heading | escape }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="newsletter__text rte">{{ s.text }}</div>{%- endif -%}
       {%- assign form_id = 'Newsletter-' | append: section.id -%}
@@ -430,10 +458,10 @@ write(S + 'newsletter.liquid', r'''
     "tag": "div",
     "settings": [
         {"type": "checkbox", "id": "show_emblem", "label": "Show the emblem", "default": True},
-        {"type": "text", "id": "heading", "label": "Heading", "default": "Enter the world of HIDE."},
-        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Discover new collections, exclusive releases and the philosophy behind HIDE.</p>"},
+        {"type": "text", "id": "heading", "label": "Heading", "default": "Stay close to the work."},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>New equipment and releases, sent to the list first.</p>"},
         {"type": "richtext", "id": "legal", "label": "Consent text", "default": "<p>You can unsubscribe at any time. See our privacy policy.</p>"},
-        scheme("champagne"),
+        scheme("ivory"),
         *padding("l", "l")
     ],
     "presets": [{"name": "Newsletter"}]

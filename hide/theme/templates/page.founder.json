@@ -8,8 +8,8 @@
         "intro": "<p>Fighter, and founder of HIDE.</p>",
         "starter": "none",
         "overlay": 35,
-        "overlay_header": false,
-        "color_scheme": "ivory"
+        "overlay_header": true,
+        "color_scheme": "carbon"
       }
     },
     "film": {
@@ -19,9 +19,9 @@
         "monochrome": true,
         "caption": "Fight night",
         "width": "contained",
-        "color_scheme": "ivory",
+        "color_scheme": "carbon",
         "padding_top": "none",
-        "padding_bottom": "s"
+        "padding_bottom": "l"
       }
     },
     "profile": {
@@ -81,7 +81,7 @@
       "settings": {
         "kicker": "Panthère",
         "heading": "Fighter first.",
-        "text": "<p>Lorenzo Nyambit is the founder of HIDE. On the mat and in the cage, he answers to another name: Panthère.</p><p>He fights in mixed martial arts, boxes, and competes in grappling, training with Team Silva. HIDE is his house, and the mat is where it begins.</p>",
+        "text": "<p>Lorenzo Nyambit is the founder of HIDE. On the mat and in the cage, he answers to another name: Panthère.</p><p>He fights in mixed martial arts, boxes, and competes in grappling, training with Team Silva. HIDE is his brand, and the mat is where it begins.</p>",
         "button_label": "Discover the collection",
         "button_link": "/collections/all",
         "link_label": "@pantherebjj on Instagram",
@@ -96,14 +96,32 @@
         "draws_label": "Draw",
         "note": "Record and ranking as listed in December 2026.",
         "color_scheme": "ivory",
-        "padding_top": "s",
-        "padding_bottom": "m"
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "closing": {
+      "type": "statement",
+      "settings": {
+        "kicker": "HIDE",
+        "heading": "Built for the disciplined.",
+        "text": "<p>Equipment designed for those who demand more from themselves.</p>",
+        "button_label": "Discover the collection",
+        "button_link": "/collections/all",
+        "starter": "none",
+        "caption": "",
+        "image_caption": "",
+        "reverse": false,
+        "color_scheme": "burgundy",
+        "padding_top": "l",
+        "padding_bottom": "l"
       }
     }
   },
   "order": [
     "hero",
     "film",
-    "profile"
+    "profile",
+    "closing"
   ]
 }

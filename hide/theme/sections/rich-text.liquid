@@ -4,7 +4,7 @@
   <div class="container container--{{ s.width }}">
     <div class="rich-text__inner" data-reveal>
       {%- if s.provisional and request.design_mode -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.lead != blank -%}<p class="rich-text__lead">{{ s.lead | escape | newline_to_br }}</p>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte">{% render 'team-notes', html: s.text %}</div>{%- endif -%}
@@ -113,20 +113,16 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
       "default": "ivory"

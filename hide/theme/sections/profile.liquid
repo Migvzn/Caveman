@@ -15,7 +15,7 @@
 <section class="profile scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container profile__layout">
     <div class="profile__intro" data-reveal>
-      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="t-kicker t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="profile__heading t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte profile__text">{{ s.text }}</div>{%- endif -%}
       {%- if s.button_label != blank or s.link_label != blank -%}
@@ -175,11 +175,22 @@
       "id": "color_scheme",
       "label": "Colour scheme",
       "options": [
-        { "value": "ivory", "label": "Ivory" },
-        { "value": "champagne", "label": "Champagne" },
-        { "value": "bordeaux", "label": "Bordeaux" },
-        { "value": "purple", "label": "Imperial purple" },
-        { "value": "ink", "label": "Ink" }
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
       ],
       "default": "ivory"
     },
@@ -188,10 +199,22 @@
       "id": "padding_top",
       "label": "Top",
       "options": [
-        { "value": "none", "label": "None" },
-        { "value": "s", "label": "Small" },
-        { "value": "m", "label": "Medium" },
-        { "value": "l", "label": "Large" }
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
       ],
       "default": "m"
     },
@@ -200,10 +223,22 @@
       "id": "padding_bottom",
       "label": "Bottom",
       "options": [
-        { "value": "none", "label": "None" },
-        { "value": "s", "label": "Small" },
-        { "value": "m", "label": "Medium" },
-        { "value": "l", "label": "Large" }
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
       ],
       "default": "m"
     }
@@ -230,7 +265,9 @@
   ],
   "max_blocks": 12,
   "presets": [
-    { "name": "Profile" }
+    {
+      "name": "Profile"
+    }
   ]
 }
 {% endschema %}

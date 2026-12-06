@@ -37,7 +37,7 @@
           "type": "item",
           "settings": {
             "icon": "chat",
-            "title": "Client service",
+            "title": "Customer service",
             "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"
           }
         }
@@ -50,7 +50,7 @@
       ],
       "settings": {
         "heading": "",
-        "color_scheme": "champagne",
+        "color_scheme": "ivory",
         "padding_top": "m",
         "padding_bottom": "m"
       }

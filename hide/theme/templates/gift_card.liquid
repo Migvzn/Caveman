@@ -11,14 +11,11 @@
     <meta name="robots" content="noindex">
     <title>{{ 'gift_card.title' | t: value: initial_money }} &ndash; {{ shop.name }}</title>
     {% style %}
-      @font-face { font-family: 'Cormorant Garamond'; font-weight: 300; font-display: swap; src: url({{ 'cormorant-300-normal.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'Manrope'; font-weight: 400; font-display: swap; src: url({{ 'manrope-400.woff2' | asset_url }}) format('woff2'); }
-      @font-face { font-family: 'Manrope'; font-weight: 600; font-display: swap; src: url({{ 'manrope-600.woff2' | asset_url }}) format('woff2'); }
-      :root { --c-ivory: {{ settings.color_ivory }}; --c-champagne: {{ settings.color_champagne }}; --c-bordeaux: {{ settings.color_bordeaux }}; --c-purple: {{ settings.color_purple }}; --c-ink: {{ settings.color_ink }}; --c-grey: {{ settings.color_grey }}; --page-width: 1600px; --heading-scale: 1; --body-scale: 1; --card-ratio: 125%; --logo-width: 112px; --logo-width-mobile: 84px; }
+      {% render 'theme-tokens' %}
       .gift { min-height: 100svh; display: grid; place-items: center; padding: 48px 20px; }
-      .gift__card { width: min(520px, 100%); aspect-ratio: 1.6; background: var(--c-purple); color: var(--c-champagne); display: grid; align-content: space-between; padding: 32px; }
+      .gift__card { width: min(520px, 100%); aspect-ratio: 1.6; background: var(--c-carbon); color: var(--c-ivory); display: grid; align-content: space-between; padding: 32px; }
       .gift__inner { display: grid; gap: 28px; justify-items: center; text-align: center; }
-      .gift__code { font-size: 1.25rem; letter-spacing: .2em; }
+      .gift__code { font-family: var(--font-mono); font-size: 1.125rem; letter-spacing: .14em; }
     {% endstyle %}
     {{ 'hide.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>

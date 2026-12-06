@@ -3,13 +3,13 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "The lookbook",
-        "title": "First chapter.",
-        "intro": "<p>The Signature kimono and the barrel bag, seen closely.</p>",
+        "kicker": "Journal — Lookbook",
+        "title": "Seen closely.",
+        "intro": "<p>The Signature kimono and the barrel bag, photographed in detail.</p>",
         "starter": "none",
         "overlay": 0,
-        "overlay_header": false,
-        "color_scheme": "ivory"
+        "overlay_header": true,
+        "color_scheme": "carbon"
       }
     },
     "wall": {
@@ -112,7 +112,7 @@
             "brief": "",
             "shape": "square",
             "caption": "The barrel bag, from the front.",
-            "alt": "The barrel bag in bordeaux, seen from the front"
+            "alt": "The barrel bag in burgundy, seen from the front"
           }
         }
       },
@@ -129,9 +129,9 @@
         "bagfront"
       ],
       "settings": {
-        "heading": "The lookbook",
-        "color_scheme": "purple",
-        "closing_heading": "The pieces.",
+        "heading": "Lookbook",
+        "color_scheme": "carbon",
+        "closing_heading": "The collection.",
         "closing_text": "",
         "closing_button_label": "Discover the collection",
         "closing_button_link": ""
@@ -166,11 +166,11 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "In these photographs",
+        "eyebrow": "In these photographs",
+        "heading": "The Signature Collection",
         "text": "<p>The Signature kimono and the barrel bag.</p>",
         "link_label": "",
-        "ratio": "square",
+        "ratio": "portrait",
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"

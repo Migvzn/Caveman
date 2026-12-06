@@ -3,7 +3,7 @@
 <section class="newsletter scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container">
     <div class="newsletter__inner" data-reveal>
-      {%- if s.show_emblem -%}<span style="width: 26px; display: block">{% render 'emblem' %}</span>{%- endif -%}
+      {%- if s.show_emblem -%}<span class="newsletter__emblem">{% render 'emblem' %}</span>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="newsletter__title">{{ s.heading | escape }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="newsletter__text rte">{{ s.text }}</div>{%- endif -%}
       {%- assign form_id = 'Newsletter-' | append: section.id -%}
@@ -28,13 +28,13 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Enter the world of HIDE."
+      "default": "Stay close to the work."
     },
     {
       "type": "richtext",
       "id": "text",
       "label": "Text",
-      "default": "<p>Discover new collections, exclusive releases and the philosophy behind HIDE.</p>"
+      "default": "<p>New equipment and releases, sent to the list first.</p>"
     },
     {
       "type": "richtext",
@@ -52,23 +52,19 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
-      "default": "champagne"
+      "default": "ivory"
     },
     {
       "type": "header",

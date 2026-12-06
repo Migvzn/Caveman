@@ -23,7 +23,7 @@
     <div class="container">
       {%- if visible > 1 -%}
         {%- if s.heading != blank or s.eyebrow != blank -%}
-          <div class="section-head section-head--center duo__head" data-reveal>
+          <div class="duo__head" data-reveal>
             {%- if s.eyebrow != blank -%}<p class="t-label duo__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
             {%- if s.heading != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2>{%- endif -%}
             {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
@@ -89,7 +89,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "The pieces of the house, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."
+      "content": "The products of the brand, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."
     },
     {
       "type": "text",
@@ -139,20 +139,16 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
       "default": "ivory"
@@ -213,7 +209,7 @@
   "blocks": [
     {
       "type": "piece",
-      "name": "Piece",
+      "name": "Product",
       "settings": [
         {
           "type": "product",

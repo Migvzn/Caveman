@@ -6,8 +6,14 @@
     assign has_image = true
   endif
   assign overlay = s.overlay | divided_by: 100.0
+  assign overlay_header = false
+  if s.overlay_header
+    if has_image or s.color_scheme == 'carbon' or s.color_scheme == 'burgundy'
+      assign overlay_header = true
+    endif
+  endif
 -%}
-<section class="page-hero scheme-{{ s.color_scheme }}{% if has_image %} page-hero--image{% endif %}"{% if has_image and s.overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+<section class="page-hero scheme-{{ s.color_scheme }}{% if has_image %} page-hero--image{% endif %}"{% if overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
   {%- if has_image -%}
     <div class="page-hero__media">{% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: '', sizes: '100vw', loading: 'eager', priority: true %}</div>
   {%- endif -%}
@@ -137,20 +143,16 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
       "default": "ivory"

@@ -5,10 +5,9 @@ import json
 
 SCHEMES = [
     {"value": "ivory", "label": "Ivory"},
-    {"value": "champagne", "label": "Champagne"},
-    {"value": "bordeaux", "label": "Bordeaux"},
-    {"value": "purple", "label": "Imperial purple"},
-    {"value": "ink", "label": "Ink"},
+    {"value": "stone", "label": "Stone"},
+    {"value": "burgundy", "label": "Burgundy"},
+    {"value": "carbon", "label": "Carbon"},
 ]
 STARTERS = [
     {"value": "none", "label": "None"},

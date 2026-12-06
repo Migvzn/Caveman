@@ -25,9 +25,9 @@ write(S + 'recently-viewed.liquid', r'''
     "tag": "div",
     "class": "section-recently-viewed",
     "settings": [
-        {"type": "paragraph", "content": "Shows the pieces a visitor opened before, remembered in their own browser. It stays hidden until there is something to show."},
+        {"type": "paragraph", "content": "Shows the products a visitor opened before, remembered in their own browser. It stays hidden until there is something to show."},
         {"type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the translated default."},
-        {"type": "range", "id": "limit", "label": "Pieces to show", "min": 3, "max": 6, "step": 1, "default": 6},
+        {"type": "range", "id": "limit", "label": "Products to show", "min": 3, "max": 6, "step": 1, "default": 6},
         scheme("ivory"),
         *padding("m", "m")
     ],

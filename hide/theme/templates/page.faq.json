@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Client service",
+        "kicker": "Customer service",
         "title": "Questions",
         "intro": "",
         "starter": "none",
@@ -19,7 +19,7 @@
           "type": "question",
           "settings": {
             "question": "How do I choose my size?",
-            "answer": "<p>Each product page links to the size guide. If you hesitate between two sizes, write to client service with your height and weight.</p>"
+            "answer": "<p>Each product page links to the size guide. If you hesitate between two sizes, write to us with your height and weight.</p>"
           }
         },
         "shrink": {
@@ -39,7 +39,7 @@
         "returns": {
           "type": "question",
           "settings": {
-            "question": "Can I return or exchange a piece?",
+            "question": "Can I return or exchange a product?",
             "answer": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a> for the conditions and the procedure.</p>"
           }
         },
@@ -68,7 +68,7 @@
       ],
       "settings": {
         "heading": "",
-        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Write to client service</a>.</p>",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Write to us</a>.</p>",
         "color_scheme": "ivory",
         "padding_top": "s",
         "padding_bottom": "l"

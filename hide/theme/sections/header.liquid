@@ -10,8 +10,8 @@
   <header class="site-header scheme-{{ section.settings.color_scheme }}">
     <div class="container site-header__inner">
       <div class="site-header__left">
-        <button type="button" class="icon-btn{% if inline_nav %} header-hide-desktop{% endif %}" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">
-          {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'general.header.menu' | t }}</span>
+        <button type="button" class="icon-btn site-header__menu{% if inline_nav %} header-hide-desktop{% endif %}" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">
+          {% render 'icon', name: 'menu' %}<span class="site-header__menu-label t-label">{{ 'general.header.menu' | t }}</span>
         </button>
         {%- if inline_nav -%}
         <nav class="nav-desktop" aria-label="{{ 'general.header.main_nav' | t }}">
@@ -296,20 +296,16 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
       "default": "ivory",
@@ -325,16 +321,16 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
       "default": "ivory"

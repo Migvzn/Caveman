@@ -14,7 +14,7 @@ const IMAGES = {
   back: img('hide-gi-back.jpg', 1122, 1402, 'Back of the kimono, emblem and wordmark under the collar'),
   shoulder: img('hide-gi-shoulder.jpg', 1122, 1402, 'Tone-on-tone motif on the shoulder'),
   lapel: img('hide-gi-lapel.jpg', 887, 887, 'The HIDE emblem on the lapel'),
-  sacFlat: img('hide-sac-flat.jpg', 1254, 1254, 'The barrel bag in bordeaux, seen from the front'),
+  sacFlat: img('hide-sac-flat.jpg', 1254, 1254, 'The barrel bag in burgundy, seen from the front'),
   bag: img('hide-bag.jpg', 1122, 1402, 'The barrel bag, three-quarter view'),
   bagPlinth: img('hide-bag-plinth.jpg', 1122, 1402, 'The barrel bag on a travertine plinth')
 };
@@ -55,21 +55,21 @@ const products = [
     handle: 'kimono-signature', title: 'Kimono Signature', type: 'Kimono', price: 39000, created: 2,
     options: [{ name: 'Colour', values: ['Noir'] }, { name: 'Size', values: ['A0', 'A1', 'A2', 'A3', 'A4'] }],
     images: [IMAGES.kimonoFlat, IMAGES.front, IMAGES.shoulder, IMAGES.back, IMAGES.lapel],
-    description: '<p>The Signature kimono, in black. The HIDE emblem on the chest, a tone-on-tone motif across the shoulder, and nothing more. A piece conceived for the long road, from white belt to black.</p>'
+    description: '<p>The Signature kimono, in black. The HIDE emblem on the chest, a tone-on-tone motif across the shoulder, and nothing more. Made for the long road, from white belt to black.</p>'
   }),
   product({
     handle: 'sac-baril', title: 'Le Sac Baril', type: 'Bag', price: 26000, created: 1,
-    options: [{ name: 'Colour', values: ['Bordeaux'] }],
+    options: [{ name: 'Colour', values: ['Burgundy'] }],
     images: [IMAGES.sacFlat, IMAGES.bag, IMAGES.bagPlinth],
-    description: '<p>The barrel bag, in bordeaux. The house motif tone on tone, two handles, a zip along the top. A companion for the road to the mat.</p>'
+    description: '<p>The barrel bag, in burgundy. The HIDE motif tone on tone, two handles, a zip along the top. A companion for the road to the mat.</p>'
   })
 ];
 
 const byHandle = Object.fromEntries(products.map((p) => [p.handle, p]));
 
 const collections = [
-  { handle: 'signature', title: 'The Signature Collection', description: '<p>Two pieces, considered at length. The first chapter of the maison.</p>', products: products.map((p) => p.handle) },
-  { handle: 'all', title: 'All pieces', description: '', products: products.map((p) => p.handle) }
+  { handle: 'signature', title: 'The Signature Collection', description: '<p>One kimono. One bag.</p>', products: products.map((p) => p.handle) },
+  { handle: 'all', title: 'All products', description: '', products: products.map((p) => p.handle) }
 ];
 
 const link = (title, url, links = []) => ({ title, url, links, active: false, current: false, child_active: false });
@@ -77,15 +77,15 @@ const menus = {
   'hide-menu': [
     link('The Kimono', '/products/kimono-signature'),
     link('The Bag', '/products/sac-baril'),
-    link('The Lookbook', '/pages/lookbook'),
-    link('The Philosophy', '/pages/philosophy'),
-    link('The Founder', '/pages/founder'),
-    link('Our Craft', '/pages/craft'),
+    link('Lookbook', '/pages/lookbook'),
+    link('Philosophy', '/pages/philosophy'),
+    link('The founder', '/pages/founder'),
+    link('Craftsmanship', '/pages/craft'),
     link('Size guide', '/pages/size-guide'),
     link('Contact', '/pages/contact')
   ],
-  'hide-collections': [link('The Kimono', '/products/kimono-signature'), link('The Bag', '/products/sac-baril'), link('The Signature Collection', '/collections/signature'), link('The Lookbook', '/pages/lookbook')],
-  'hide-maison': [link('The Philosophy', '/pages/philosophy'), link('The Founder', '/pages/founder'), link('Our Craft', '/pages/craft'), link('Journal', '/blogs/journal'), link('Contact', '/pages/contact')],
+  'hide-collections': [link('The Kimono', '/products/kimono-signature'), link('The Bag', '/products/sac-baril'), link('The Signature Collection', '/collections/signature'), link('Lookbook', '/pages/lookbook')],
+  'hide-maison': [link('Philosophy', '/pages/philosophy'), link('The founder', '/pages/founder'), link('Craftsmanship', '/pages/craft'), link('Journal', '/blogs/journal'), link('Contact', '/pages/contact')],
   'hide-service': [link('Contact', '/pages/contact'), link('Shipping and returns', '/policies/shipping-policy'), link('Questions', '/pages/faq'), link('Size guide', '/pages/size-guide')],
   'hide-legal': [link('Legal notice', '/pages/legal-notice'), link('Terms of sale', '/policies/terms-of-service'), link('Privacy policy', '/policies/privacy-policy')]
 };
@@ -95,13 +95,13 @@ const sizeTable = `<p>Measurements below are placeholders. <em>[Size chart to be
 <tr><td>A0</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>A1</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>A2</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>A3</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>A4</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
-<p>Between two sizes? Write to client service with your height and weight.</p>`;
+<p>Between two sizes? Write to us with your height and weight.</p>`;
 
 const pages = {
-  philosophy: { handle: 'philosophy', title: 'The Philosophy', template_suffix: 'philosophy', content: '' },
-  craft: { handle: 'craft', title: 'Our Craft', template_suffix: 'craft', content: '' },
-  founder: { handle: 'founder', title: 'The Founder', template_suffix: 'founder', content: '' },
-  lookbook: { handle: 'lookbook', title: 'The Lookbook', template_suffix: 'lookbook', content: '' },
+  philosophy: { handle: 'philosophy', title: 'Philosophy', template_suffix: 'philosophy', content: '' },
+  craft: { handle: 'craft', title: 'Craftsmanship', template_suffix: 'craft', content: '' },
+  founder: { handle: 'founder', title: 'The founder', template_suffix: 'founder', content: '' },
+  lookbook: { handle: 'lookbook', title: 'Lookbook', template_suffix: 'lookbook', content: '' },
   contact: { handle: 'contact', title: 'Contact', template_suffix: 'contact', content: '' },
   faq: { handle: 'faq', title: 'Questions', template_suffix: 'faq', content: '' },
   'size-guide': { handle: 'size-guide', title: 'Size guide', template_suffix: 'size-guide', content: '<p>Our kimonos follow the adult sizes of the discipline, from A0 to A4. Find yours with your height and weight.</p>' },
@@ -112,11 +112,11 @@ Object.values(pages).forEach((p) => { p.url = `/pages/${p.handle}`; });
 const blog = {
   handle: 'journal', title: 'Journal', url: '/blogs/journal',
   articles: [{
-    handle: 'the-art-of-restraint', title: 'The art of restraint', url: '/blogs/journal/the-art-of-restraint',
+    handle: 'the-art-of-restraint', title: 'What to leave out', url: '/blogs/journal/the-art-of-restraint',
     author: 'HIDE', published_at: '2026-11-20T10:00:00Z', tags: ['Philosophy'],
     image: IMAGES.back,
-    excerpt_or_content: 'Restraint is not absence. It is choosing what to leave out.',
-    content: '<p>Restraint is not absence. It is choosing what to leave out: an embroidery tone on tone rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth speak.</p><p>[Provisional article, to be replaced by the first chapter of the HIDE Journal.]</p>'
+    excerpt_or_content: 'Design is choosing what to leave out.',
+    content: '<p>Design is choosing what to leave out: an embroidery tone on tone rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth do the work.</p><p>[Provisional article, to be replaced by the first chapter of the HIDE Journal.]</p>'
   }]
 };
 

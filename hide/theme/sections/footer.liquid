@@ -133,44 +133,105 @@
 {% schema %}
 {
   "name": "Footer",
-  "enabled_on": { "groups": ["footer"] },
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
   "max_blocks": 5,
   "settings": [
-    { "type": "checkbox", "id": "show_signature", "label": "Show the large HIDE signature at the bottom", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_signature",
+      "label": "Show the large HIDE signature at the bottom",
+      "default": true
+    },
     {
       "type": "select",
       "id": "color_scheme",
       "label": "Colour scheme",
       "options": [
-        { "value": "ivory", "label": "Ivory" },
-        { "value": "champagne", "label": "Champagne" },
-        { "value": "bordeaux", "label": "Bordeaux" },
-        { "value": "purple", "label": "Imperial purple" },
-        { "value": "ink", "label": "Ink" }
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
       ],
-      "default": "purple"
+      "default": "carbon"
     },
-    { "type": "text", "id": "tagline", "label": "Tagline", "default": "The art of restraint." },
-    { "type": "link_list", "id": "legal_menu", "label": "Legal menu", "info": "Legal notice, terms of sale, privacy policy." },
-    { "type": "checkbox", "id": "show_localization", "label": "Show country and language selectors", "default": true },
-    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Built for the disciplined."
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal menu",
+      "info": "Legal notice, terms of sale, privacy policy."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "Show country and language selectors",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
   ],
   "blocks": [
     {
       "type": "menu",
       "name": "Menu",
       "settings": [
-        { "type": "text", "id": "title", "label": "Heading", "default": "Maison" },
-        { "type": "link_list", "id": "menu", "label": "Menu" },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "The brand"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        },
         {
           "type": "select",
           "id": "fallback",
           "label": "Until a menu is chosen",
           "options": [
-            { "value": "none", "label": "Hide the column" },
-            { "value": "collections", "label": "Built-in links: the collection" },
-            { "value": "maison", "label": "Built-in links: the house" },
-            { "value": "service", "label": "Built-in links: client service" }
+            {
+              "value": "none",
+              "label": "Hide the column"
+            },
+            {
+              "value": "collections",
+              "label": "Built-in links: the collection"
+            },
+            {
+              "value": "maison",
+              "label": "Built-in links: the brand"
+            },
+            {
+              "value": "service",
+              "label": "Built-in links: customer service"
+            }
           ],
           "default": "none",
           "info": "The built-in links lead to the pages that ship with the theme, so the footer works before any menu exists."
@@ -181,8 +242,18 @@
       "type": "text",
       "name": "Text",
       "settings": [
-        { "type": "text", "id": "title", "label": "Heading", "default": "Client service" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about sizing or an order? Write to us.</p>" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Customer service"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Questions about sizing or an order? Write to us.</p>"
+        }
       ]
     },
     {
@@ -190,8 +261,18 @@
       "name": "Newsletter",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "title", "label": "Heading", "default": "Newsletter" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New collections and releases, first.</p>" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>New collections and releases, first.</p>"
+        }
       ]
     }
   ]

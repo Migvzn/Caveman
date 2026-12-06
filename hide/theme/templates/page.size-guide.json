@@ -30,7 +30,7 @@
           "type": "step",
           "settings": {
             "title": "Between two sizes",
-            "text": "<p>Write to client service with your height and weight. We will tell you which size we would choose.</p>"
+            "text": "<p>Write to us with your height and weight. We will tell you which size we would choose.</p>"
           }
         }
       },
@@ -42,7 +42,7 @@
       "settings": {
         "heading": "",
         "text": "",
-        "button_label": "Write to client service",
+        "button_label": "Write to us",
         "button_link": "/pages/contact",
         "color_scheme": "ivory",
         "padding_top": "none",

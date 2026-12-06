@@ -39,7 +39,7 @@ write(S + 'size-guide.liquid', r'''
         {"type": "paragraph", "content": "Shows the size table kept in Theme settings > Size guide. Edit the sizes there: the product page uses the same table."},
         {"type": "text", "id": "heading", "label": "Heading"},
         {"type": "richtext", "id": "text", "label": "Introduction"},
-        {"type": "text", "id": "button_label", "label": "Button label", "default": "Write to client service"},
+        {"type": "text", "id": "button_label", "label": "Button label", "default": "Write to us"},
         {"type": "url", "id": "button_link", "label": "Button link"},
         scheme("ivory"),
         *padding("none", "l")

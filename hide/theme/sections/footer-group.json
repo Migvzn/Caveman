@@ -16,7 +16,7 @@
         "maison": {
           "type": "menu",
           "settings": {
-            "title": "Maison",
+            "title": "The brand",
             "menu": "hide-maison",
             "fallback": "maison"
           }
@@ -24,7 +24,7 @@
         "service": {
           "type": "menu",
           "settings": {
-            "title": "Client service",
+            "title": "Customer service",
             "menu": "hide-service",
             "fallback": "service"
           }
@@ -44,8 +44,8 @@
         "newsletter"
       ],
       "settings": {
-        "color_scheme": "purple",
-        "tagline": "The art of restraint.",
+        "color_scheme": "carbon",
+        "tagline": "Built for the disciplined.",
         "legal_menu": "hide-legal",
         "show_localization": true,
         "show_payment_icons": true

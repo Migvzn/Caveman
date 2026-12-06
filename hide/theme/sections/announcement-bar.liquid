@@ -11,24 +11,52 @@
 {% schema %}
 {
   "name": "Announcement bar",
-  "enabled_on": { "groups": ["header"] },
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
   "settings": [
-    { "type": "text", "id": "text", "label": "Message", "info": "Leave empty to hide the bar. State only what is true for your store." },
-    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Message",
+      "info": "Leave empty to hide the bar. State only what is true for your store."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
     {
       "type": "select",
       "id": "color_scheme",
       "label": "Colour scheme",
       "options": [
-        { "value": "ivory", "label": "Ivory" },
-        { "value": "champagne", "label": "Champagne" },
-        { "value": "bordeaux", "label": "Bordeaux" },
-        { "value": "purple", "label": "Imperial purple" },
-        { "value": "ink", "label": "Ink" }
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
       ],
-      "default": "purple"
+      "default": "carbon"
     }
   ],
-  "presets": [{ "name": "Announcement bar" }]
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
 }
 {% endschema %}

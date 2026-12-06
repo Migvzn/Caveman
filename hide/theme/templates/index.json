@@ -3,36 +3,40 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "layout": "text",
+        "layout": "split",
         "reverse": false,
         "height": "large",
-        "alignment": "center",
-        "starter": "none",
-        "caption": "The Signature kimono laid flat, soft light, sand backdrop",
+        "alignment": "start",
+        "starter": "hide-gi-back.jpg",
+        "caption": "The HIDE gi from behind, collar and emblem, low directional light, dark backdrop",
         "overlay": 0,
+        "eyebrow": "HIDE — Premium Jiu-Jitsu equipment",
         "show_wordmark": false,
-        "heading": "The art of Jiu-Jitsu.",
-        "subheading": "Precision in every detail. Excellence in every movement.",
+        "heading": "Built for the\ndisciplined.",
+        "subheading": "Equipment designed for those who demand more from themselves.",
         "button_1_label": "Discover the collection",
         "button_1_link": "/collections/all",
-        "button_2_label": "Our philosophy",
-        "button_2_link": "/pages/philosophy",
-        "color_scheme": "ivory",
-        "overlay_header": false,
-        "eyebrow": "Maison de Jiu-Jitsu"
+        "button_2_label": "",
+        "button_2_link": "",
+        "note": "The Signature Collection",
+        "show_scroll": true,
+        "color_scheme": "carbon",
+        "overlay_header": true
       }
     },
     "statement": {
       "type": "statement",
       "settings": {
-        "heading": "Not just a gi.\nA statement of discipline.",
-        "text": "<p>Built around the philosophy of precision, restraint and dedication. HIDE brings a new perspective to the art of Brazilian Jiu-Jitsu.</p>",
-        "button_label": "Read our philosophy",
+        "kicker": "Manifesto",
+        "heading": "An independent, performance-focused Jiu-Jitsu brand. Premium equipment for practitioners who demand more from their gear.",
+        "text": "<p>For experienced practitioners, competitive athletes and serious enthusiasts.</p>",
+        "button_label": "Read the philosophy",
         "button_link": "/pages/philosophy",
-        "starter": "hide-gi-back.jpg",
-        "image_caption": "The collar, from behind",
+        "starter": "none",
+        "caption": "",
+        "image_caption": "",
         "reverse": false,
-        "color_scheme": "bordeaux",
+        "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
       }
@@ -44,7 +48,7 @@
           "type": "detail",
           "settings": {
             "title": "The weave",
-            "text": "<p>The weave decides how a gi lives on the body: how it breathes, how it answers a grip, how it falls when you stand.</p>",
+            "text": "<p>The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand.</p>",
             "spec": "[Weave and fabric weight to be confirmed]",
             "starter": "hide-detail-weave.jpg",
             "caption": "Macro of the weave, raking light"
@@ -54,7 +58,7 @@
           "type": "detail",
           "settings": {
             "title": "The collar",
-            "text": "<p>In Jiu-Jitsu the exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
+            "text": "<p>The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
             "spec": "[Collar construction to be confirmed]",
             "starter": "hide-detail-collar.jpg",
             "caption": "The collar seen from behind, quilted lines in close-up"
@@ -63,41 +67,21 @@
         "stitching": {
           "type": "detail",
           "settings": {
-            "title": "The stitching",
-            "text": "<p>Seams carry the tension of every pull. Where a gi works hardest, reinforcement is a matter of geometry as much as strength.</p>",
+            "title": "The seams",
+            "text": "<p>Seams carry the load of every pull. Where a gi works hardest, reinforcement is a question of geometry as much as strength.</p>",
             "spec": "[Reinforcement details to be confirmed]",
             "starter": "hide-detail-cut.jpg",
             "caption": "Knee reinforcement, stitch lines in close-up"
-          }
-        },
-        "embroidery": {
-          "type": "detail",
-          "settings": {
-            "title": "The embroidery",
-            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder appears only in the light, and only to those who look.</p>",
-            "spec": "[Embroidery technique to be confirmed]",
-            "starter": "hide-detail-embroidery.jpg",
-            "caption": "Shoulder embroidery, raking light"
           }
         },
         "cut": {
           "type": "detail",
           "settings": {
             "title": "The cut",
-            "text": "<p>A gi should follow the body without hindering it: room to move, and nothing loose that should not be there.</p>",
+            "text": "<p>A gi should follow the body without getting in its way: room to move, and nothing loose that should not be there.</p>",
             "spec": "[Size range and fit to be confirmed]",
             "starter": "hide-gi-front.jpg",
             "caption": "The full gi, front view, on a stand"
-          }
-        },
-        "finishing": {
-          "type": "detail",
-          "settings": {
-            "title": "The finishing",
-            "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>",
-            "spec": "[Finishing details to be confirmed]",
-            "starter": "hide-gi-lapel.jpg",
-            "caption": "Embroidered emblem on the lapel"
           }
         }
       },
@@ -105,23 +89,30 @@
         "weave",
         "collar",
         "stitching",
-        "embroidery",
-        "cut",
-        "finishing"
+        "cut"
       ],
       "settings": {
-        "heading": "The details",
-        "text": "<p>What you notice in the first second, and what you only understand after a hundred rounds.</p>",
-        "link_label": "Our craft",
+        "kicker": "Technical design",
+        "heading": "Where a gi does its work.",
+        "text": "<p>Weave, collar, seams, cut: the four places where construction decides how a gi behaves.</p>",
+        "link_label": "Construction in detail",
         "link": "/pages/craft",
-        "color_scheme": "ivory",
-        "padding_top": "m",
+        "color_scheme": "carbon",
+        "padding_top": "l",
         "padding_bottom": "l"
       }
     },
     "values": {
       "type": "values",
       "blocks": {
+        "performance": {
+          "type": "value",
+          "settings": {
+            "title": "Performance",
+            "text": "<p>Equipment is judged where it is used: on the mat, round after round.</p>",
+            "starter": "none"
+          }
+        },
         "precision": {
           "type": "value",
           "settings": {
@@ -130,40 +121,43 @@
             "starter": "none"
           }
         },
-        "craft": {
-          "type": "value",
-          "settings": {
-            "title": "Craft",
-            "text": "<p>Design decided detail by detail, for those who notice them.</p>",
-            "starter": "none"
-          }
-        },
         "discipline": {
           "type": "value",
           "settings": {
             "title": "Discipline",
-            "text": "<p>The daily return to the mat. The quiet repetition that turns technique into instinct.</p>",
+            "text": "<p>The daily return to the mat. The repetition that turns technique into instinct.</p>",
             "starter": "none"
           }
         },
-        "legacy": {
+        "construction": {
           "type": "value",
           "settings": {
-            "title": "Legacy",
-            "text": "<p>Rooted in the tradition of the kimono, written in a language of our own.</p>",
+            "title": "Construction quality",
+            "text": "<p>Seams, edges and reinforcement are decided first. Decoration comes last, if at all.</p>",
+            "starter": "none"
+          }
+        },
+        "design": {
+          "type": "value",
+          "settings": {
+            "title": "Technical design",
+            "text": "<p>Each element is there for a reason. What has no function is removed.</p>",
             "starter": "none"
           }
         }
       },
       "block_order": [
+        "performance",
         "precision",
-        "craft",
         "discipline",
-        "legacy"
+        "construction",
+        "design"
       ],
       "settings": {
-        "heading": "The HIDE experience",
-        "color_scheme": "champagne",
+        "kicker": "Philosophy",
+        "heading": "What the work stands on.",
+        "text": "",
+        "color_scheme": "burgundy",
         "padding_top": "l",
         "padding_bottom": "l"
       }
@@ -172,10 +166,10 @@
       "type": "newsletter",
       "settings": {
         "show_emblem": true,
-        "heading": "Enter the world of HIDE.",
-        "text": "<p>Discover new collections, exclusive releases and the philosophy behind HIDE.</p>",
+        "heading": "Stay close to the work.",
+        "text": "<p>New equipment and releases, sent to the list first.</p>",
         "legal": "<p>You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
-        "color_scheme": "champagne",
+        "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
       }
@@ -209,11 +203,11 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Featured collection",
         "heading": "The Signature Collection",
-        "text": "<p>Two pieces, considered at length.</p>",
-        "link_label": "",
-        "ratio": "square",
+        "text": "<p>One kimono. One bag.</p>",
+        "link_label": "View the collection",
+        "ratio": "portrait",
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
@@ -231,7 +225,27 @@
         "monochrome": true,
         "caption": "",
         "film_side": "right",
-        "color_scheme": "ink",
+        "color_scheme": "carbon",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "craft": {
+      "type": "image-with-text",
+      "settings": {
+        "kicker": "Craftsmanship",
+        "heading": "The work you see up close.",
+        "text": "<p>Tonal embroidery on the shoulder. The emblem stitched on the lapel. Edges, labels, the last details: the ones you live with longest.</p>",
+        "button_label": "Craftsmanship",
+        "button_link": "/pages/craft",
+        "provisional": false,
+        "starter": "hide-gi-shoulder.jpg",
+        "caption": "Shoulder embroidery and lapel emblem, dark backdrop",
+        "image_caption": "Shoulder embroidery, lapel emblem",
+        "ratio": "portrait",
+        "size": "large",
+        "reverse": false,
+        "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
       }
@@ -239,9 +253,10 @@
   },
   "order": [
     "hero",
-    "pieces",
     "statement",
+    "pieces",
     "details",
+    "craft",
     "founder",
     "values",
     "newsletter"

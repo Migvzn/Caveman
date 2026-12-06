@@ -1,9 +1,15 @@
 
 {%- assign s = section.settings -%}
-<section class="statement scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}{% if s.reverse %} statement--reverse{% endif %}">
+{%- liquid
+  assign has_media = true
+  if s.image == blank and s.starter == 'none' and s.caption == blank
+    assign has_media = false
+  endif
+-%}
+<section class="statement scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}{% if s.reverse %} statement--reverse{% endif %}{% unless has_media %} statement--wide{% endunless %}">
   <div class="container statement__grid">
     <div class="statement__text">
-      {%- if s.kicker != blank -%}<p class="t-label t-soft" data-reveal style="margin-bottom: 28px">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}<p class="statement__kicker t-label" data-reveal>{{ s.kicker | escape }}</p>{%- endif -%}
       <h2 class="statement__title" data-reveal>{{ s.heading | escape | newline_to_br }}</h2>
       <div class="statement__body" data-reveal style="--reveal-delay: 150ms">
         {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
@@ -12,10 +18,12 @@
         {%- endif -%}
       </div>
     </div>
+    {%- if has_media -%}
     <figure class="statement__media" data-reveal="mask">
-      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: s.image_caption, sizes: '(min-width: 990px) 40vw, 100vw' %}
+      {% render 'media', image: s.image, starter: s.starter, caption: s.caption, alt: s.image_caption, sizes: '(min-width: 990px) 34vw, 100vw' %}
       {%- if s.image_caption != blank -%}<figcaption class="statement__caption t-label">{{ s.image_caption | escape }}</figcaption>{%- endif -%}
     </figure>
+    {%- endif -%}
   </div>
 </section>
 
@@ -33,14 +41,14 @@
       "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "Not just a gi.\nA statement of discipline.",
+      "default": "Equipment for those who demand more from their gear.",
       "info": "Line breaks are kept."
     },
     {
       "type": "richtext",
       "id": "text",
       "label": "Text",
-      "default": "<p>Built around the philosophy of precision, restraint and dedication. HIDE brings a new perspective to the art of Brazilian Jiu-Jitsu.</p>"
+      "default": "<p>HIDE is an independent, performance-focused Jiu-Jitsu brand.</p>"
     },
     {
       "type": "text",
@@ -120,21 +128,19 @@
           "label": "Detail, embroidery"
         }
       ],
-      "default": "hide-gi-back.jpg",
+      "default": "none",
       "info": "A campaign photograph bundled with the theme, used until an image is chosen."
     },
     {
       "type": "text",
       "id": "caption",
       "label": "Photograph brief",
-      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot.",
-      "default": "Editorial portrait, back of the gi, collar and embroidery in raking light"
+      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot."
     },
     {
       "type": "text",
       "id": "image_caption",
-      "label": "Caption under the photograph",
-      "default": "The collar, from behind"
+      "label": "Caption under the photograph"
     },
     {
       "type": "checkbox",
@@ -152,23 +158,19 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
-      "default": "bordeaux"
+      "default": "ivory"
     },
     {
       "type": "header",

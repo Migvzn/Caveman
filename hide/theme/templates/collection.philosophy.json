@@ -3,19 +3,19 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "The philosophy",
-        "title": "The art of <em>restraint</em>.",
-        "intro": "<p>In Jiu-Jitsu, as in everything worth mastering, what matters most is rarely what is shown.</p>",
-        "starter": "hide-gi-back.jpg",
+        "kicker": "About — Philosophy",
+        "title": "Built for the disciplined.",
+        "intro": "<p>HIDE is an independent, performance-focused Jiu-Jitsu brand developing premium equipment for practitioners who demand more from their gear.</p>",
+        "starter": "none",
         "overlay": 45,
         "overlay_header": true,
-        "color_scheme": "purple"
+        "color_scheme": "carbon"
       }
     },
     "opening": {
       "type": "rich-text",
       "settings": {
-        "lead": "We did not set out to make another gi. We set out to make the one we wanted to wear: precise, quiet, and conceived for the long road from white belt to black.",
+        "lead": "We did not set out to make another gi. We set out to make the one we wanted to train in: precise, restrained, and built for the long road from white belt to black.",
         "alignment": "start",
         "width": "narrow",
         "provisional": true,
@@ -24,11 +24,71 @@
         "padding_bottom": "m"
       }
     },
+    "pillars": {
+      "type": "values",
+      "blocks": {
+        "performance": {
+          "type": "value",
+          "settings": {
+            "title": "Performance",
+            "text": "<p>Equipment is judged where it is used: on the mat, round after round.</p>",
+            "starter": "none"
+          }
+        },
+        "precision": {
+          "type": "value",
+          "settings": {
+            "title": "Precision",
+            "text": "<p>Every proportion considered. Nothing left to approximation.</p>",
+            "starter": "none"
+          }
+        },
+        "discipline": {
+          "type": "value",
+          "settings": {
+            "title": "Discipline",
+            "text": "<p>The daily return to the mat. The repetition that turns technique into instinct.</p>",
+            "starter": "none"
+          }
+        },
+        "construction": {
+          "type": "value",
+          "settings": {
+            "title": "Construction quality",
+            "text": "<p>Seams, edges and reinforcement are decided first. Decoration comes last, if at all.</p>",
+            "starter": "none"
+          }
+        },
+        "design": {
+          "type": "value",
+          "settings": {
+            "title": "Technical design",
+            "text": "<p>Each element is there for a reason. What has no function is removed.</p>",
+            "starter": "none"
+          }
+        }
+      },
+      "block_order": [
+        "performance",
+        "precision",
+        "discipline",
+        "construction",
+        "design"
+      ],
+      "settings": {
+        "kicker": "Five principles",
+        "heading": "What the work stands on.",
+        "text": "",
+        "color_scheme": "burgundy",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
     "restraint": {
       "type": "image-with-text",
       "settings": {
-        "heading": "Restraint",
-        "text": "<p>Restraint is not absence. It is choosing what to leave out: an embroidery tone on tone rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth speak.</p>",
+        "heading": "What to leave out",
+        "text": "<p>Design is choosing what to leave out: tonal embroidery rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth do the work.</p>",
         "starter": "hide-gi-shoulder.jpg",
         "image_caption": "Tone on tone, on the shoulder",
         "ratio": "portrait",
@@ -37,24 +97,15 @@
         "provisional": true,
         "color_scheme": "ivory",
         "padding_top": "m",
-        "padding_bottom": "l"
-      }
-    },
-    "quote": {
-      "type": "quote",
-      "settings": {
-        "text": "The strongest grip is the one no one sees coming.",
-        "cite": "HIDE",
-        "color_scheme": "purple",
-        "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_bottom": "l",
+        "kicker": "Technical design"
       }
     },
     "precision": {
       "type": "image-with-text",
       "settings": {
-        "heading": "Precision",
-        "text": "<p>Jiu-Jitsu is a sport of millimetres: the angle of a frame, the depth of a collar grip, the instant the hips turn. A gi should honour that precision, in its proportions as in its finishing.</p>",
+        "heading": "A sport of millimetres",
+        "text": "<p>The angle of a frame, the depth of a collar grip, the instant the hips turn. A gi should answer to the same precision, in its proportions as in its finishing.</p>",
         "starter": "hide-gi-lapel.jpg",
         "ratio": "square",
         "size": "small",
@@ -62,14 +113,26 @@
         "provisional": true,
         "color_scheme": "ivory",
         "padding_top": "l",
-        "padding_bottom": "m"
+        "padding_bottom": "m",
+        "kicker": "Precision",
+        "image_caption": "The emblem, on the lapel"
+      }
+    },
+    "quote": {
+      "type": "quote",
+      "settings": {
+        "text": "The strongest grip is the one no one sees coming.",
+        "cite": "HIDE",
+        "color_scheme": "carbon",
+        "padding_top": "l",
+        "padding_bottom": "l"
       }
     },
     "discipline": {
       "type": "image-with-text",
       "settings": {
-        "heading": "Discipline",
-        "text": "<p>Every practitioner knows the ritual: folding the gi, tying the belt, stepping onto the mat. HIDE is made for that ritual, repeated day after day until it becomes a way of being.</p>",
+        "heading": "The same ritual, every day",
+        "text": "<p>Folding the gi, tying the belt, stepping onto the mat. HIDE is made for that ritual, repeated until it becomes a way of working.</p>",
         "starter": "hide-bag-plinth.jpg",
         "ratio": "portrait",
         "size": "large",
@@ -77,32 +140,36 @@
         "provisional": true,
         "color_scheme": "ivory",
         "padding_top": "m",
-        "padding_bottom": "l"
+        "padding_bottom": "l",
+        "kicker": "Discipline",
+        "image_caption": "The barrel bag"
       }
     },
     "closing": {
       "type": "rich-text",
       "settings": {
-        "heading": "A maison of Jiu-Jitsu",
-        "text": "<p>HIDE is a young maison. Its story is being written on the mats, one gi and one practitioner at a time.</p>",
+        "heading": "A young brand",
+        "text": "<p>HIDE is young and independent. Its story is being written on the mats, one gi and one practitioner at a time.</p>",
         "button_label": "Discover the collection",
         "button_link": "/collections/all",
         "button_style": "primary",
-        "alignment": "center",
+        "alignment": "start",
         "width": "narrow",
         "provisional": false,
-        "color_scheme": "champagne",
+        "color_scheme": "ivory",
         "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_bottom": "l",
+        "kicker": "Independent"
       }
     }
   },
   "order": [
     "hero",
     "opening",
+    "pillars",
     "restraint",
-    "quote",
     "precision",
+    "quote",
     "discipline",
     "closing"
   ]

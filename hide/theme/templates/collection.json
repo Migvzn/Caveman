@@ -6,13 +6,13 @@
         "show_description": true,
         "show_image": false,
         "products_per_page": 24,
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "columns_mobile": "2",
         "enable_filtering": true,
         "enable_sorting": true,
         "color_scheme": "ivory",
         "quick_links": "hide-collections",
-        "quick_links_scheme": "champagne"
+        "quick_links_scheme": "ivory"
       }
     },
     "campaign": {
@@ -38,12 +38,12 @@
         "two"
       ],
       "settings": {
-        "heading": "The art is in the details.",
-        "button_label": "Our craft",
+        "heading": "Judged in\nthe details.",
+        "button_label": "Craftsmanship",
         "button_link": "/pages/craft",
         "height": "medium",
         "overlay": 35,
-        "color_scheme": "purple"
+        "color_scheme": "carbon"
       }
     }
   },

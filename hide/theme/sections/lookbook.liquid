@@ -7,7 +7,7 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign numerals = 'I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX' | split: ','
+  assign numerals = '01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20' | split: ','
   assign label = s.heading
   if label == blank
     assign label = 'general.house.lookbook' | t
@@ -91,23 +91,19 @@
           "label": "Ivory"
         },
         {
-          "value": "champagne",
-          "label": "Champagne"
+          "value": "stone",
+          "label": "Stone"
         },
         {
-          "value": "bordeaux",
-          "label": "Bordeaux"
+          "value": "burgundy",
+          "label": "Burgundy"
         },
         {
-          "value": "purple",
-          "label": "Imperial purple"
-        },
-        {
-          "value": "ink",
-          "label": "Ink"
+          "value": "carbon",
+          "label": "Carbon"
         }
       ],
-      "default": "purple"
+      "default": "carbon"
     },
     {
       "type": "header",
@@ -118,7 +114,7 @@
       "type": "text",
       "id": "closing_heading",
       "label": "Heading",
-      "default": "The pieces."
+      "default": "The collection."
     },
     {
       "type": "richtext",

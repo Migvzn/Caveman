@@ -11,10 +11,10 @@
       "type": "newsletter",
       "settings": {
         "show_emblem": true,
-        "heading": "Enter the world of HIDE.",
-        "text": "<p>New chapters of the Journal, new collections and exclusive releases.</p>",
+        "heading": "Stay close to the work.",
+        "text": "<p>New equipment, releases and notes from the Journal, sent to the list first.</p>",
         "legal": "<p>You can unsubscribe at any time.</p>",
-        "color_scheme": "champagne",
+        "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
       }

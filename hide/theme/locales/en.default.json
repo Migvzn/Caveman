@@ -27,7 +27,7 @@
     },
     "search": {
       "title": "Search",
-      "placeholder": "Search the maison",
+      "placeholder": "Search HIDE",
       "submit": "Search",
       "suggestions": "Suggestions",
       "pages": "Pages",
@@ -67,7 +67,7 @@
     },
     "favorites": {
       "title": "Favorites",
-      "empty": "No favorites yet. Tap the heart on a piece to keep it here.",
+      "empty": "No favorites yet. Tap the heart on a product to keep it here.",
       "add": "Add to favorites",
       "remove": "Remove from favorites",
       "added": "Added to favorites",
@@ -94,11 +94,11 @@
       "label": "Gallery"
     },
     "house": {
-      "collection": "The Collection",
-      "philosophy": "The Philosophy",
-      "craft": "Our Craft",
-      "founder": "The Founder",
-      "lookbook": "The Lookbook",
+      "collection": "The collection",
+      "philosophy": "Philosophy",
+      "craft": "Craftsmanship",
+      "founder": "The founder",
+      "lookbook": "Lookbook",
       "size_guide": "Size guide",
       "contact": "Contact",
       "faq": "Questions"
@@ -108,13 +108,16 @@
         "one": "{{ count }} product is not listed here: it does not match Theme settings, Catalogue.",
         "other": "{{ count }} products are not listed here: they do not match Theme settings, Catalogue."
       }
+    },
+    "hero": {
+      "scroll": "Scroll"
     }
   },
   "newsletter": {
     "label": "Email address",
     "placeholder": "Email address",
     "button": "Subscribe",
-    "success": "Thank you. Welcome to the world of HIDE."
+    "success": "Thank you. You are on the list."
   },
   "products": {
     "product": {
@@ -156,7 +159,7 @@
     "recently_viewed": "Recently viewed",
     "duo": {
       "discover": "Discover",
-      "choose": "Choose a product for this piece in the theme editor."
+      "choose": "Choose a product for this block in the theme editor."
     }
   },
   "cart": {
@@ -170,7 +173,7 @@
     "note": "A note for your order",
     "update": "Update",
     "updated": "Your bag has been updated.",
-    "error": "This piece could not be added. Please try again.",
+    "error": "This product could not be added. Please try again.",
     "items_count": {
       "one": "{{ count }} item",
       "other": "{{ count }} items"
@@ -188,14 +191,14 @@
     "remove_filter": "Remove filter",
     "from": "From",
     "to": "To",
-    "empty": "No piece matches these filters.",
+    "empty": "No product matches these filters.",
     "products_count": {
-      "one": "{{ count }} piece",
-      "other": "{{ count }} pieces"
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
     },
     "show_results": {
-      "one": "Show {{ count }} piece",
-      "other": "Show {{ count }} pieces"
+      "one": "Show {{ count }} product",
+      "other": "Show {{ count }} products"
     }
   },
   "contact": {
@@ -205,7 +208,7 @@
     "order": "Order number",
     "message": "Message",
     "send": "Send",
-    "success": "Thank you. Client service will answer you shortly."
+    "success": "Thank you. We will answer you shortly."
   },
   "blogs": {
     "empty": "The Journal opens soon.",
@@ -225,7 +228,7 @@
     "disabled": "This gift card is no longer valid.",
     "expires": "Valid until {{ date }}",
     "code": "Your code",
-    "shop": "Visit the maison",
+    "shop": "Visit the shop",
     "print": "Print",
     "apple_wallet": "Add to Apple Wallet"
   },
