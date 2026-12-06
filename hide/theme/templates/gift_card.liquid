@@ -15,7 +15,7 @@
       .gift { min-height: 100svh; display: grid; place-items: center; padding: 48px 20px; }
       .gift__card { width: min(520px, 100%); aspect-ratio: 1.6; background: var(--c-carbon); color: var(--c-ivory); display: grid; align-content: space-between; padding: 32px; }
       .gift__inner { display: grid; gap: 28px; justify-items: center; text-align: center; }
-      .gift__code { font-family: var(--font-mono); font-size: 1.125rem; letter-spacing: .14em; }
+      .gift__code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 1.125rem; letter-spacing: .14em; }
     {% endstyle %}
     {{ 'hide.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>

@@ -4,6 +4,12 @@
   if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_youtube != blank or settings.social_facebook != blank
     assign has_social = true
   endif
+  assign legal_column = false
+  for block in section.blocks
+    if block.type == 'policies'
+      assign legal_column = true
+    endif
+  endfor
 -%}
 <footer class="footer scheme-{{ section.settings.color_scheme }}">
   <div class="container">
@@ -61,6 +67,18 @@
                   {%- endif -%}
                 </ul>
                 {%- if menu_empty and builtin == false -%}<p class="placeholder-text t-small">{{ 'general.header.choose_menu' | t }}</p>{%- endif -%}
+              {%- when 'policies' -%}
+                <ul class="footer__links list-reset" role="list">
+                  {%- if legal_menu != blank and legal_menu.links.size > 0 -%}
+                    {%- for link in legal_menu.links -%}
+                      <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- for policy in shop.policies -%}
+                      <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </ul>
               {%- when 'text' -%}
                 <div class="rte t-small">{{ block.settings.text }}</div>
               {%- when 'newsletter' -%}
@@ -78,7 +96,8 @@
     <div class="footer__bottom">
       <div class="footer__legal">
         <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
-        {%- if legal_menu != blank and legal_menu.links.size > 0 -%}
+        {%- if legal_column -%}
+        {%- elsif legal_menu != blank and legal_menu.links.size > 0 -%}
           {%- for link in legal_menu.links -%}
             <a href="{{ link.url }}">{{ link.title | escape }}</a>
           {%- endfor -%}
@@ -253,6 +272,23 @@
           "id": "text",
           "label": "Text",
           "default": "<p>Questions about sizing or an order? Write to us.</p>"
+        }
+      ]
+    },
+    {
+      "type": "policies",
+      "name": "Legal links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Legal"
+        },
+        {
+          "type": "paragraph",
+          "content": "Lists the legal menu chosen in the section settings. Until one is chosen, it lists the policies written in Settings > Policies."
         }
       ]
     },

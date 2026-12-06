@@ -10,7 +10,10 @@
   endif
 -%}
 {%- if has_film -%}
-  <section class="film film--{{ s.width }}{% if s.monochrome %} film--mono{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+  <section class="film film--{{ s.width }}{% if s.monochrome %} film--mono{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+    {%- if s.heading != blank or s.kicker != blank or s.heading_muted != blank -%}
+      <div class="container film__head">{% render 'sec-head', kicker: s.kicker, heading: s.heading, muted: s.heading_muted, text: s.text, align: 'center' %}</div>
+    {%- endif -%}
     <div class="film__wrap{% if s.width == 'contained' %} container{% endif %}">
       <figure class="film__figure" data-film data-reveal>
         <div class="film__frame">
@@ -27,6 +30,10 @@
         {%- if s.caption != blank -%}<figcaption class="film__caption t-label">{{ s.caption | escape }}</figcaption>{%- endif -%}
       </figure>
     </div>
+    {%- if s.link_label != blank -%}
+      {%- capture founder_url -%}{% render 'house-url', page_handle: 'founder' %}{%- endcapture -%}
+      <p class="film__more" data-reveal><a class="link" href="{{ s.link_url | default: founder_url | escape }}">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a></p>
+    {%- endif -%}
   </section>
 {%- elsif request.design_mode -%}
   <section class="film scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
@@ -39,6 +46,51 @@
   "name": "Film",
   "tag": "div",
   "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small line above"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "Second line, muted"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "text",
+      "id": "link_url",
+      "label": "Link",
+      "info": "Leave empty to link to the founder page."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor name",
+      "info": "Lets a link jump to this section. With the name founder, the link is #founder."
+    },
+    {
+      "type": "header",
+      "content": "Film"
+    },
     {
       "type": "video",
       "id": "video",

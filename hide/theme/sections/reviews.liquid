@@ -1,0 +1,278 @@
+
+{%- comment -%}
+  Customer reviews. Nothing here is written by the theme: a card shows what was typed into it, a review app
+  can be added as an app block, and the rating under the heading is the one a review app stores on the product.
+  Visitors see the section only once there is at least one review.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign filled = 0
+  assign apps = 0
+  assign total = 0
+  for block in section.blocks
+    if block.type == '@app'
+      assign apps = apps | plus: 1
+    elsif block.settings.text != blank
+      assign filled = filled | plus: 1
+      assign total = total | plus: block.settings.rating
+    endif
+  endfor
+  assign rating = s.product.metafields.reviews.rating.value
+  assign rating_count = s.product.metafields.reviews.rating_count.value
+  assign stars = 0
+  if rating != blank
+    assign stars = rating.rating | round
+  elsif filled > 0
+    assign stars = total | times: 1.0 | divided_by: filled | round
+  endif
+-%}
+{%- if filled > 0 or apps > 0 or request.design_mode -%}
+  <section class="reviews scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+    <div class="container container--mid">
+      {% render 'sec-head', kicker: s.kicker, heading: s.heading, muted: s.heading_muted, text: s.text, align: s.align %}
+      {%- if stars > 0 -%}
+        <p class="reviews__stars" data-reveal>
+          <span class="visually-hidden">{{ 'sections.shop.rating' | t: rating: stars }}</span>
+          {%- for i in (1..5) -%}<span{% if i > stars %} class="is-off"{% endif %} aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
+          {%- if rating != blank and rating_count != blank -%}<span class="reviews__count">{{ rating.rating }} &middot; {{ 'sections.shop.reviews_count' | t: count: rating_count }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+      <ul class="reviews__list list-reset" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if block.type == '@app' -%}
+            <li class="reviews__app" {{ block.shopify_attributes }}>{% render block %}</li>
+          {%- elsif b.text != blank -%}
+            <li class="rcard" data-reveal style="--reveal-delay: {{ forloop.index0 | at_most: 4 | times: 90 }}ms" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                <div class="rcard__media">{{ b.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 750px) 30vw, 78vw', loading: 'lazy' }}</div>
+              {%- endif -%}
+              <p class="rcard__stars">
+                <span class="visually-hidden">{{ 'sections.shop.rating' | t: rating: b.rating }}</span>
+                {%- for i in (1..5) -%}<span{% if i > b.rating %} class="is-off"{% endif %} aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
+              </p>
+              <blockquote class="rcard__quote">&ldquo;{{ b.text | escape }}&rdquo;</blockquote>
+              {%- if b.author != blank -%}
+                <p class="rcard__author">{{ b.author | escape }}{% if b.detail != blank %} &middot; {{ b.detail | escape }}{% endif %}</p>
+              {%- endif -%}
+            </li>
+          {%- elsif request.design_mode -%}
+            <li class="rcard rcard--empty" {{ block.shopify_attributes }}>
+              <p class="rcard__stars">{%- for i in (1..5) -%}<span class="is-off" aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}</p>
+              <p class="rcard__quote placeholder-text">{{ 'sections.shop.review_placeholder' | t }}</p>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "tag": "div",
+  "class": "section-reviews",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Type in the reviews your customers sent you, or add the block of your review app. An empty card is never shown to visitors, and the section stays hidden until it holds a review."
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small line above",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "They wear it."
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "Second line, muted"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Centred"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor name",
+      "info": "Lets a link jump to this section. With the name kimono, the link is #kimono."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product whose rating is shown",
+      "info": "Shown under the heading when a review app stores a rating on the product. Otherwise the stars are the average of the cards below."
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "soft",
+          "label": "Ivory, a shade deeper"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "soft"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "m"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "m"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review",
+          "info": "The customer's own words."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name",
+          "info": "As the customer agreed to be named."
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "After the name",
+          "info": "For example the size bought, or the city."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photograph",
+          "info": "A photograph the customer sent, with their agreement."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

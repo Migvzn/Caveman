@@ -207,21 +207,21 @@ L'habillage a été mis au point sur une reconstitution de la bannière (`previe
 
 ## 7. Le design
 
-Direction : une marque de performance, technique et sobre. Pas de dégradés, pas d'effet verre, pas de graphisme « sport de combat », aucun coin arrondi par défaut.
+Direction : une boutique de vêtements, nette et directe. Une seule police pour les titres et le texte, des titres en minuscules, des photos bord à bord, beaucoup d'air. Pas d'effet verre, pas de graphisme « sport de combat », aucun coin arrondi par défaut.
 
 ### Le système
 
 | Élément | Règle |
 |---|---|
 | **Couleurs** | Bordeaux `#481C2C`, ivoire chaud `#EAE3D8`, noir carbone `#211F20`, gris pierre `#A69B8C`. Réglables dans **Theme settings → Colours**. |
-| **Schémas** | Chaque section choisit l'un des quatre fonds : Ivory, Stone, Burgundy, Carbon. Le texte, les filets et les boutons s'accordent seuls. |
-| **Titres** | Archivo, capitales, graisse 650, légèrement élargie, interlignage serré. |
-| **Texte** | Hanken Grotesk, 400. |
-| **Données** | Geist Mono, capitales, pour les petits titres, les prix, les tailles, les compteurs et les caractéristiques. |
-| **Petits titres** | Une ligne en Geist Mono précédée d'un carré de la couleur d'accent. |
+| **Schémas** | Chaque section choisit son fond : Ivory, Stone, Burgundy ou Carbon. Les sections de l'accueil proposent aussi Soft, un ivoire un ton plus soutenu. Le texte, les filets et les boutons s'accordent seuls. |
+| **Titres** | DM Sans, graisse 700, en minuscules, interlettrage serré. La deuxième ligne d'un titre de section passe en gris. |
+| **Texte** | DM Sans, 400, 14 px. |
+| **Navigation** | Helvetica (police du système), capitales, gras, 12 px : l'en-tête, les onglets, la barre d'annonce. |
+| **Petits titres** | Une ligne de 11 px en capitales espacées, sans ornement. |
 | **Grille** | 12 colonnes à partir de 990 px, largeur maximale 1600 px (**Theme settings → Layout**), marges de 20 à 48 px. |
 | **Espacements** | Trois rythmes de section (S, M, L), choisis par section dans l'éditeur. |
-| **Boutons** | Angles droits, libellé en Geist Mono. Plein (accent) ou filet. Pour 2 px d'arrondi : **Theme settings → Layout → Corners → Soft**. |
+| **Boutons** | Angles droits, libellé en capitales grasses. Plein (accent) ou filet. Pour 2 px d'arrondi : **Theme settings → Layout → Corners → Soft**. |
 | **Cartes produit** | Photo 4:5, nom à gauche, prix à droite, couleur en dessous. Deuxième photo et tailles au survol. |
 | **Formats d'image** | Portrait 4:5 pour les produits et l'éditorial, carré pour les photos à plat, 16:9 pour le film. |
 | **Seuils** | Téléphone jusqu'à 749 px, tablette de 750 à 989 px, ordinateur à partir de 990 px, grand écran à partir de 1200 px. |
@@ -229,23 +229,37 @@ Direction : une marque de performance, technique et sobre. Pas de dégradés, pa
 
 ### Accueil
 
-Neuf temps, dans l'ordre :
+La page reprend la construction d'une boutique de vêtements : on voit les produits tout de suite, puis chaque pièce à son tour. Chaque temps est une section de l'éditeur de thème, à déplacer, masquer ou dupliquer.
 
-1. **Navigation** : une barre fine, transparente sur le héros.
-2. **Héros plein écran** (section « Hero », fond carbone) : « HIDE — Premium Jiu-Jitsu equipment », le titre « Built for the disciplined. », la phrase et le bouton « Discover the collection ». Sur ordinateur, la photo du col occupe la droite et le titre passe dessus ; sur téléphone, la photo remplit l'écran.
-3. **Manifeste** (« Statement », ivoire) : le positionnement de la marque, en grand, sans photo.
-4. **Collection mise en avant** (« Product duo ») : le kimono et le sac, avec leur prix.
-5. **Section technique** (« Details », carbone) : tissage, col, coutures, coupe.
-6. **Savoir-faire** (« Image with text », ivoire) : une photo de détail et le lien vers la page.
-7. **Le fondateur** (« Film with words », carbone) : quelques mots et le film, puis le lien vers sa page. Aucun ambassadeur fictif : c'est le fondateur.
-8. **Philosophie** (« Values », bordeaux) : Performance, Precision, Discipline, Construction quality, Technical design.
-9. **Lettre d'information**, puis le **pied de page** carbone.
+1. **Barre d'annonce** (noire) : un mot encadré, le message en capitales, une petite ligne.
+2. **En-tête** : les cinq premiers liens du menu à gauche, puis « More » qui ouvre le menu entier ; l'emblème au centre ; « Need help? », recherche, compte, favoris et panier à droite.
+3. **Héros en trois volets** (« Hero, three panels ») : deux photos avec leur titre en capitales, puis un volet clair avec les vignettes des produits. Sur téléphone, les trois volets se font glisser, avec des points de repère.
+4. **Onglets** (« Tabs ») : Kimono, Sizes, Barrel bag, The founder, Questions. Un clic fait défiler jusqu'à la partie, l'onglet actif suit la page.
+5. **Les produits** (« Product grid ») : titre centré, compteur, lien « View all », puis les tuiles serrées avec nom, type et prix. Avec deux produits, deux grandes tuiles ; jusqu'à cinq colonnes au-delà.
+6. **Le kimono** (« Photo rail ») : une rangée de photos qui dépasse l'écran, à faire glisser au doigt ou à la souris.
+7. **Les tailles** (« Size picker ») : trois étapes numérotées, puis une tuile par taille. Chaque tuile reprend la ligne du guide des tailles et ajoute la taille au panier en un clic.
+8. **Le sac** (« Photo columns ») : trois photos en portrait, une ligne sous chacune.
+9. **Les détails** (« Photo columns », fond Soft) : titre à gauche, trois photos carrées avec leur texte.
+10. **Les avis** (« Reviews ») : voir plus bas. La section est livrée vide et reste invisible tant qu'aucun avis réel n'y figure.
+11. **Le fondateur** (« Film », carbone) : le titre, la phrase, le film, puis le lien vers sa page. Aucun ambassadeur fictif : c'est le fondateur.
+12. **Les cartes d'achat** (« Buy cards ») : une carte encadrée par pièce, avec la photo, le prix, les tailles et le bouton d'ajout au panier.
+13. **Les questions** (« Questions ») : livraison, retours, paiement, tailles, contact. Les réponses renvoient à vos politiques et à la page de paiement, sans rien promettre à votre place.
+14. **Pied de page** carbone : la signature, les colonnes de liens dont **Legal** (mentions légales, CGV, confidentialité), la lettre d'information, puis le nom HIDE sur toute la largeur.
 
-**Réglages du héros** (section « Hero ») :
+**Les avis.** Le thème n'écrit aucun avis et n'affiche aucune note inventée. Deux façons de remplir la section :
 
-- « Layout » : « Editorial » (photo d'un côté, titre par-dessus), « Full screen photograph » ou « Words only ».
-- « Note » : la ligne en bas de l'écran. « Show the scroll cue » : le repère de défilement.
-- **Photo :** celle livrée fait 1122 px de large. Pour un héros net sur grand écran, importez une photo d'au moins 2400 px.
+- **Une application d'avis** (Judge.me, Shopify Product Reviews, etc.) : dans l'éditeur, section « Reviews » → « Add block » → le bloc de l'application. Si l'application renseigne la note du produit (métachamp `reviews.rating`), les étoiles et le nombre d'avis s'affichent sous le titre.
+- **À la main** : un bloc « Review » par avis, avec la note, le texte, le nom du client et, si vous l'avez, sa photo. Ne saisissez que des avis réellement reçus.
+
+Une carte sans texte n'est jamais montrée aux visiteurs.
+
+**Réglages utiles :**
+
+- **Photos du héros :** celles livrées font 1122 px de large. Elles sont nettes dans un volet (un tiers d'écran) ; pour un très grand écran, importez des photos d'au moins 1600 px.
+- **Vignettes du héros :** elles viennent des photos des produits choisis dans le réglage « Products » du troisième volet.
+- **Ancres :** chaque section a un champ « Anchor name ». Avec le nom `bag`, un onglet ou un lien `#bag` y mène.
+- **Tuiles de taille :** le produit se choisit dans « Product ». Les deux lignes sous la taille viennent du guide des tailles (**Theme settings → Size guide**).
+- **Les anciennes sections** (« Hero », « Statement », « Product duo », « Details », « Values », « Newsletter ») restent disponibles dans « Add section ».
 
 ### Page collection
 
@@ -313,10 +327,11 @@ Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté.
 
 ### Partout
 
-- **En-tête :** « Menu » et le sélecteur de langue à gauche, l'emblème qui tourne au centre, sans le nom, puis recherche, compte, favoris et panier à droite. Sur un héros foncé, la barre est transparente et ses éléments passent en ivoire.
+- **En-tête :** sur ordinateur, les premiers liens du menu à gauche puis « More », l'emblème qui tourne au centre, sans le nom, puis « Need help? », recherche, compte, favoris et panier à droite. Sur téléphone, le bouton du menu à gauche. Sur un héros foncé (pages éditoriales), la barre est transparente et ses éléments passent en ivoire.
+  - **Réglages :** section « Header ». « Navigation on desktop » : « Links in the header » ou « Menu button (side panel) ». « Links shown in the header » : de 3 à 9 liens avant « More ». « Help link » : son libellé (vide pour le retirer) ; « Help link address » : sa page, le contact par défaut. « Show the language switch (FR / EN) » le remet dans l'en-tête ; le choix de langue reste dans le pied de page.
   - **Réglage :** section « Header », « Logo » : « The emblem alone, turning », « The emblem alone, still » ou « Emblem and name ». Une image de logo choisie dans **Theme settings → Logo** remplace les trois.
 - **Menu :** un tiroir carbone, liens numérotés en grandes capitales.
-- **Pied de page :** fond carbone, la signature « Built for the disciplined. », quatre colonnes, puis le nom HIDE en grand.
+- **Pied de page :** fond carbone, la signature « Built for the disciplined. », cinq colonnes dont « Legal », puis le nom HIDE sur toute la largeur. La colonne « Legal » liste le menu légal choisi dans la section, ou à défaut les politiques saisies dans **Paramètres → Politiques**.
 - **Barre du bas, sur mobile :** Accueil, Recherche, Collections, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
 - **Favoris :** le cœur sur les cartes et la fiche produit, gardés dans le navigateur du visiteur, sans compte. Pour les désactiver : **Theme settings → Favorites**.
 - **Retour en haut :** sur ordinateur, un bouton carré après un long défilement.
@@ -329,7 +344,12 @@ Volontairement discrètes.
   - **Réglages :** **Theme settings → Motion**. La fréquence est d'une fois par visite ou à chaque page.
   - Si un navigateur ne peut pas lire le film, l'emblème fixe s'affiche brièvement à la place.
   - Elle ne s'affiche pas dans l'éditeur de thème.
-- **Au défilement :** les textes montent légèrement, les photos se dévoilent.
+- **Au défilement :** les textes montent légèrement, les photos se dévoilent, les tuiles arrivent l'une après l'autre.
+- **Héros :** les trois volets apparaissent en fondu, puis les titres et les vignettes montent à leur tour. Au survol, la photo avance très légèrement.
+- **Onglets :** le soulignement glisse sous l'onglet actif ; le clic fait défiler la page en douceur.
+- **Rangées de photos :** elles se font glisser à la souris comme au doigt ; la flèche du libellé avance au survol.
+- **Tuiles de taille :** au survol, la barre « Add to bag » monte du bas de la tuile. Sur écran tactile, elle est toujours visible.
+- **Cartes d'achat :** un reflet traverse la carte une fois quand elle arrive à l'écran, puis au survol.
 - **Entre les pages :** un fondu court (**Theme settings → Motion**).
 - **Film du fondateur :** il joue en silence tant qu'il est à l'écran, et s'arrête dès qu'il en sort.
 - **Lookbook :** le mur de photographies suit le défilement. Avec « moins d'animations », ou sur écran tactile, il redevient une bande à faire glisser.
@@ -351,13 +371,15 @@ Les descriptions livrées ne décrivent que ce que montrent les photos : la coul
 
 ## 9. Typographies
 
-- **Titres :** Archivo (graisses 100 à 900, largeur variable).
-- **Textes :** Hanken Grotesk.
-- **Petits titres, prix, tailles, caractéristiques :** Geist Mono.
-- **Taille des titres et du texte :** **Theme settings → Typography**.
+- **Titres et textes :** DM Sans (police variable, graisses 100 à 1000).
+- **Navigation, onglets, barre d'annonce :** Helvetica, la police déjà présente sur l'appareil du visiteur (Arial à défaut). Rien à charger.
+- **Réglages :** **Theme settings → Typography**.
+  - « Typeface » : « DM Sans, bundled with the theme » ou « From the Shopify library, chosen below », pour choisir les vôtres dans la bibliothèque Shopify.
+  - « Heading weight » : Regular, Medium ou Bold. « Headings in capitals » : remet les titres en capitales.
+  - Taille des titres et du texte.
 - **Taille du logo :** **Theme settings → Logo**.
 
-Les trois polices sont hébergées dans le thème (`assets/`, six fichiers `.woff2`, environ 270 Ko au total ; un navigateur n'en charge que la moitié pour un texte en français ou en anglais). Elles sont sous licence libre SIL Open Font License 1.1 ; les textes de licence sont dans `brand/fonts/`.
+DM Sans est hébergée dans le thème (`assets/`, deux fichiers `.woff2`, environ 53 Ko au total ; un navigateur ne charge que le premier pour un texte en français ou en anglais). Elle est sous licence libre SIL Open Font License 1.1 ; le texte de licence est dans `brand/fonts/`.
 
 ## 10. Langues
 
@@ -378,5 +400,5 @@ Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/e
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
 - **`brand/`** : l'emblème et le logo en SVG, les licences des polices, et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date). **Le teaser date de l'ancienne direction artistique** (typographie calligraphiée) : il n'a pas été refait.
 - **`film/`** : le projet Remotion du teaser, pour changer ses textes ou ses photos et le rendre à nouveau (voir `film/README.md`). Il ne fait pas partie du thème.
-- **`tools/`** : les scripts Python qui génèrent certaines sections. Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
+- **`tools/`** : les scripts Python qui génèrent certaines sections (`gen_shop.py` pour celles de l'accueil). Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
 - **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page.

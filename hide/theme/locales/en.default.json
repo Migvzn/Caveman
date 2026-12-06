@@ -23,7 +23,8 @@
       "favorites": "Favorites",
       "fallback_shop": "Shop",
       "fallback_collections": "Collections",
-      "choose_menu": "Choose a menu for this column."
+      "choose_menu": "Choose a menu for this column.",
+      "more": "More"
     },
     "search": {
       "title": "Search",
@@ -327,6 +328,23 @@
       "password": "Password",
       "password_confirmation": "Confirm password",
       "submit": "Reset password"
+    }
+  },
+  "sections": {
+    "shop": {
+      "products_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "choose_products": "Choose products for this grid in the theme editor.",
+      "choose_product": "Choose a product in the theme editor.",
+      "rating": "Rated {{ rating }} out of 5",
+      "reviews_count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "review_placeholder": "Type a customer's review here. An empty card is never shown to visitors.",
+      "view_details": "View details"
     }
   }
 }

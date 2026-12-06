@@ -1,0 +1,284 @@
+
+{%- comment -%}
+  Photographs in a row that runs off the edge of the screen: dragged with the mouse, swiped with a finger.
+  Each one carries a short label and links to the chosen product.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign base_url = s.product.url | default: routes.all_products_collection_url
+-%}
+{%- if section.blocks.size > 0 -%}
+  <section class="rail scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
+    <div class="container">{% render 'sec-head', kicker: s.kicker, heading: s.heading, muted: s.heading_muted, text: s.text, align: s.align %}</div>
+    <div class="rail__track" data-drag-scroll tabindex="0" role="group" aria-label="{{ s.heading | default: s.kicker | escape }}">
+      {%- for block in section.blocks -%}
+        {%- assign item_url = block.settings.link | default: base_url -%}
+        <a class="rail__item" href="{{ item_url | escape }}" draggable="false" data-reveal style="--reveal-delay: {{ forloop.index0 | at_most: 5 | times: 70 }}ms" {{ block.shopify_attributes }}>
+          {% render 'media', image: block.settings.image, starter: block.settings.starter, caption: block.settings.caption, alt: block.settings.label, sizes: '(min-width: 990px) 22vw, (min-width: 750px) 30vw, 64vw', ratio: '10 / 11' %}
+          {%- if block.settings.label != blank -%}
+            <span class="rail__label">{{ block.settings.label | escape }}{% render 'icon', name: 'arrow' %}</span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Photo rail",
+  "tag": "div",
+  "class": "section-photo-rail",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small line above",
+      "default": "Kimono Signature"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The kimono."
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "Second line, muted",
+      "default": "Black, tone on tone."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Centred"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor name",
+      "info": "Lets a link jump to this section. With the name kimono, the link is #kimono."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "The photographs link to it."
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "soft",
+          "label": "Ivory, a shade deeper"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "m"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "m"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photograph",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photograph"
+        },
+        {
+          "type": "select",
+          "id": "starter",
+          "label": "Starter photograph",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "hide-gi-front.jpg",
+              "label": "Kimono, front"
+            },
+            {
+              "value": "hide-gi-back.jpg",
+              "label": "Kimono, back collar"
+            },
+            {
+              "value": "hide-gi-shoulder.jpg",
+              "label": "Kimono, shoulder embroidery"
+            },
+            {
+              "value": "hide-gi-lapel.jpg",
+              "label": "Kimono, lapel emblem"
+            },
+            {
+              "value": "hide-bag.jpg",
+              "label": "Barrel bag"
+            },
+            {
+              "value": "hide-bag-plinth.jpg",
+              "label": "Barrel bag on plinth"
+            },
+            {
+              "value": "hide-kimono-flat.jpg",
+              "label": "Kimono laid flat, on sand"
+            },
+            {
+              "value": "hide-sac-flat.jpg",
+              "label": "Barrel bag from the front, on sand"
+            },
+            {
+              "value": "hide-detail-weave.jpg",
+              "label": "Detail, weave"
+            },
+            {
+              "value": "hide-detail-collar.jpg",
+              "label": "Detail, collar"
+            },
+            {
+              "value": "hide-detail-cut.jpg",
+              "label": "Detail, cut and reinforcement"
+            },
+            {
+              "value": "hide-detail-embroidery.jpg",
+              "label": "Detail, embroidery"
+            }
+          ],
+          "default": "none",
+          "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Photograph brief",
+          "info": "Shown on the placeholder when no image is set: describe the photograph to shoot."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to link to the product chosen above."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Photo rail",
+      "blocks": [
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

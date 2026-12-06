@@ -50,9 +50,10 @@
 
     {% render 'meta-tags', title: house_title, url: house_canonical %}
 
-    {{ 'archivo-var-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {{ 'hanken-grotesk-var-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 
+    {%- unless settings.type_source == 'library' -%}
+      {{ 'dm-sans-var-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {%- endunless -%}
     {% style %}
       {% render 'theme-tokens' %}
     {% endstyle %}

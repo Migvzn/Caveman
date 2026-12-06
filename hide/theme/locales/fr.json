@@ -23,7 +23,8 @@
       "favorites": "Favoris",
       "fallback_shop": "Boutique",
       "fallback_collections": "Collections",
-      "choose_menu": "Choisissez un menu pour cette colonne."
+      "choose_menu": "Choisissez un menu pour cette colonne.",
+      "more": "Plus"
     },
     "search": {
       "title": "Recherche",
@@ -333,6 +334,25 @@
       "password": "Mot de passe",
       "password_confirmation": "Confirmer le mot de passe",
       "submit": "Réinitialiser le mot de passe"
+    }
+  },
+  "sections": {
+    "shop": {
+      "products_count": {
+        "one": "{{ count }} produit",
+        "many": "{{ count }} produits",
+        "other": "{{ count }} produits"
+      },
+      "choose_products": "Choisissez les produits de cette grille dans l'éditeur de thème.",
+      "choose_product": "Choisissez un produit dans l'éditeur de thème.",
+      "rating": "Noté {{ rating }} sur 5",
+      "reviews_count": {
+        "one": "{{ count }} avis",
+        "many": "{{ count }} avis",
+        "other": "{{ count }} avis"
+      },
+      "review_placeholder": "Saisissez ici l'avis d'un client. Une carte vide n'est jamais montrée aux visiteurs.",
+      "view_details": "Voir le détail"
     }
   }
 }

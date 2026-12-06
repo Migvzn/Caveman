@@ -165,9 +165,10 @@ write(S + 'rich-text.liquid', r'''
 # ---------------------------------------------------------------- FAQ
 write(S + 'faq.liquid', r'''
 {%- assign s = section.settings -%}
-<section class="faq scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+<section class="faq scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="container faq__grid">
     <div class="faq__head" data-reveal>
+      {%- if s.kicker != blank -%}<p class="sec-head__kicker" style="margin-bottom: 12px">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="rte" style="margin-top: 20px">{{ s.text }}</div>{%- endif -%}
     </div>
@@ -194,8 +195,10 @@ write(S + 'faq.liquid', r'''
     "name": "Questions",
     "tag": "div",
     "settings": [
+        {"type": "text", "id": "kicker", "label": "Small line above"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "Questions"},
         {"type": "richtext", "id": "text", "label": "Text"},
+        {"type": "text", "id": "anchor", "label": "Anchor name", "info": "Lets a link jump to this section. With the name faq, the link is #faq."},
         scheme("ivory"),
         *padding("m", "l")
     ],

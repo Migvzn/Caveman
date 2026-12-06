@@ -90,9 +90,11 @@
         return;
       }
       if (this.idInput) this.idInput.value = variant.id;
-      const url = new URL(window.location.href);
-      url.searchParams.set('variant', variant.id);
-      window.history.replaceState({}, '', url.toString());
+      if (this.dataset.updateUrl !== 'false') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', variant.id);
+        window.history.replaceState({}, '', url.toString());
+      }
 
       const priceSlot = $('[data-price-slot]', this);
       if (priceSlot) {
@@ -190,7 +192,7 @@
       observer.observe(target);
     }
   }
-  customElements.define('product-info', ProductInfo);
+  if (!customElements.get('product-info')) customElements.define('product-info', ProductInfo);
 
   /* ---------- Gallery ---------- */
   class MediaGallery extends HTMLElement {
@@ -280,7 +282,7 @@
       }
     }
   }
-  customElements.define('media-gallery', MediaGallery);
+  if (!customElements.get('media-gallery')) customElements.define('media-gallery', MediaGallery);
 
   /* ---------- Product recommendations ---------- */
   class ProductRecommendations extends HTMLElement {
@@ -306,5 +308,5 @@
       observer.observe(this);
     }
   }
-  customElements.define('product-recommendations', ProductRecommendations);
+  if (!customElements.get('product-recommendations')) customElements.define('product-recommendations', ProductRecommendations);
 })();

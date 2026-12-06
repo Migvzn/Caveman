@@ -1,264 +1,473 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "hero-panels",
       "settings": {
-        "layout": "split",
-        "reverse": false,
-        "height": "large",
-        "alignment": "start",
-        "starter": "hide-gi-back.jpg",
-        "caption": "The HIDE gi from behind, collar and emblem, low directional light, dark backdrop",
-        "overlay": 0,
-        "eyebrow": "HIDE — Premium Jiu-Jitsu equipment",
-        "show_wordmark": false,
-        "heading": "Built for the\ndisciplined.",
-        "subheading": "Equipment designed for those who demand more from themselves.",
-        "button_1_label": "Discover the collection",
-        "button_1_link": "/collections/all",
-        "button_2_label": "",
-        "button_2_link": "",
-        "note": "The Signature Collection",
-        "show_scroll": true,
-        "color_scheme": "carbon",
-        "overlay_header": true
+        "p1_starter": "hide-gi-back.jpg",
+        "p1_heading": "Built for\nthe disciplined",
+        "p1_sub": "The Signature Collection",
+        "p1_position": "top",
+        "p1_scheme": "burgundy",
+        "p2_starter": "hide-gi-front.jpg",
+        "p2_heading": "One kimono.\nOne bag.",
+        "p2_sub": "Black, tone on tone",
+        "p2_position": "bottom",
+        "p2_scheme": "burgundy",
+        "p3_heading": "Every angle",
+        "p3_sub": "Kimono · Barrel bag",
+        "p3_products": [
+          "kimono-signature",
+          "sac-baril"
+        ],
+        "p3_per_product": 6,
+        "p3_scheme": "soft"
       }
     },
-    "statement": {
-      "type": "statement",
-      "settings": {
-        "kicker": "Manifesto",
-        "heading": "An independent, performance-focused Jiu-Jitsu brand. Premium equipment for practitioners who demand more from their gear.",
-        "text": "<p>For experienced practitioners, competitive athletes and serious enthusiasts.</p>",
-        "button_label": "Read the philosophy",
-        "button_link": "/pages/philosophy",
-        "starter": "none",
-        "caption": "",
-        "image_caption": "",
-        "reverse": false,
-        "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l"
-      }
-    },
-    "details": {
-      "type": "details-index",
-      "blocks": {
-        "weave": {
-          "type": "detail",
-          "settings": {
-            "title": "The weave",
-            "text": "<p>The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand.</p>",
-            "spec": "[Weave and fabric weight to be confirmed]",
-            "starter": "hide-detail-weave.jpg",
-            "caption": "Macro of the weave, raking light"
-          }
-        },
-        "collar": {
-          "type": "detail",
-          "settings": {
-            "title": "The collar",
-            "text": "<p>The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
-            "spec": "[Collar construction to be confirmed]",
-            "starter": "hide-detail-collar.jpg",
-            "caption": "The collar seen from behind, quilted lines in close-up"
-          }
-        },
-        "stitching": {
-          "type": "detail",
-          "settings": {
-            "title": "The seams",
-            "text": "<p>Seams carry the load of every pull. Where a gi works hardest, reinforcement is a question of geometry as much as strength.</p>",
-            "spec": "[Reinforcement details to be confirmed]",
-            "starter": "hide-detail-cut.jpg",
-            "caption": "Knee reinforcement, stitch lines in close-up"
-          }
-        },
-        "cut": {
-          "type": "detail",
-          "settings": {
-            "title": "The cut",
-            "text": "<p>A gi should follow the body without getting in its way: room to move, and nothing loose that should not be there.</p>",
-            "spec": "[Size range and fit to be confirmed]",
-            "starter": "hide-gi-front.jpg",
-            "caption": "The full gi, front view, on a stand"
-          }
-        }
-      },
-      "block_order": [
-        "weave",
-        "collar",
-        "stitching",
-        "cut"
-      ],
-      "settings": {
-        "kicker": "Technical design",
-        "heading": "Where a gi does its work.",
-        "text": "<p>Weave, collar, seams, cut: the four places where construction decides how a gi behaves.</p>",
-        "link_label": "Construction in detail",
-        "link": "/pages/craft",
-        "color_scheme": "carbon",
-        "padding_top": "l",
-        "padding_bottom": "l"
-      }
-    },
-    "values": {
-      "type": "values",
-      "blocks": {
-        "performance": {
-          "type": "value",
-          "settings": {
-            "title": "Performance",
-            "text": "<p>Equipment is judged where it is used: on the mat, round after round.</p>",
-            "starter": "none"
-          }
-        },
-        "precision": {
-          "type": "value",
-          "settings": {
-            "title": "Precision",
-            "text": "<p>Every proportion considered. Nothing left to approximation.</p>",
-            "starter": "none"
-          }
-        },
-        "discipline": {
-          "type": "value",
-          "settings": {
-            "title": "Discipline",
-            "text": "<p>The daily return to the mat. The repetition that turns technique into instinct.</p>",
-            "starter": "none"
-          }
-        },
-        "construction": {
-          "type": "value",
-          "settings": {
-            "title": "Construction quality",
-            "text": "<p>Seams, edges and reinforcement are decided first. Decoration comes last, if at all.</p>",
-            "starter": "none"
-          }
-        },
-        "design": {
-          "type": "value",
-          "settings": {
-            "title": "Technical design",
-            "text": "<p>Each element is there for a reason. What has no function is removed.</p>",
-            "starter": "none"
-          }
-        }
-      },
-      "block_order": [
-        "performance",
-        "precision",
-        "discipline",
-        "construction",
-        "design"
-      ],
-      "settings": {
-        "kicker": "Philosophy",
-        "heading": "What the work stands on.",
-        "text": "",
-        "color_scheme": "burgundy",
-        "padding_top": "l",
-        "padding_bottom": "l"
-      }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "show_emblem": true,
-        "heading": "Stay close to the work.",
-        "text": "<p>New equipment and releases, sent to the list first.</p>",
-        "legal": "<p>You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
-        "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l"
-      }
-    },
-    "pieces": {
-      "type": "product-duo",
+    "tabs": {
+      "type": "tabs-bar",
       "blocks": {
         "kimono": {
-          "type": "piece",
+          "type": "tab",
           "settings": {
-            "product": "kimono-signature",
-            "title": "Kimono Signature",
-            "starter": "hide-kimono-flat.jpg",
-            "caption": "The kimono laid flat, soft light, sand backdrop",
-            "link": ""
+            "label": "Kimono",
+            "link": "#kimono"
           }
         },
-        "sac": {
-          "type": "piece",
+        "sizes": {
+          "type": "tab",
           "settings": {
-            "product": "sac-baril",
-            "title": "Le Sac Baril",
-            "starter": "hide-sac-flat.jpg",
-            "caption": "The barrel bag from the front, soft light, sand backdrop",
-            "link": ""
+            "label": "Sizes",
+            "link": "#sizes"
+          }
+        },
+        "bag": {
+          "type": "tab",
+          "settings": {
+            "label": "Barrel bag",
+            "link": "#bag"
+          }
+        },
+        "founder": {
+          "type": "tab",
+          "settings": {
+            "label": "The founder",
+            "link": "#founder"
+          }
+        },
+        "faq": {
+          "type": "tab",
+          "settings": {
+            "label": "Questions",
+            "link": "#faq"
           }
         }
       },
       "block_order": [
         "kimono",
-        "sac"
+        "sizes",
+        "bag",
+        "founder",
+        "faq"
       ],
       "settings": {
-        "eyebrow": "Featured collection",
-        "heading": "The Signature Collection",
-        "text": "<p>One kimono. One bag.</p>",
-        "link_label": "View the collection",
-        "ratio": "portrait",
+        "label": "On this page",
+        "color_scheme": "ivory"
+      }
+    },
+    "grid": {
+      "type": "shop-grid",
+      "settings": {
+        "kicker": "The Signature Collection",
+        "heading": "One kimono.",
+        "heading_muted": "One bag.",
+        "text": "<p><strong>A black kimono and a burgundy barrel bag.</strong></p><p>Both tone on tone.</p>",
+        "align": "center",
+        "anchor": "collection",
+        "products": [
+          "kimono-signature",
+          "sac-baril"
+        ],
+        "columns": "auto",
+        "ratio": "square",
+        "link_label": "View all",
         "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_top": "s",
+        "padding_bottom": "s"
+      }
+    },
+    "kimono": {
+      "type": "photo-rail",
+      "blocks": {
+        "flat": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-kimono-flat.jpg",
+            "label": "Laid flat"
+          }
+        },
+        "front": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-gi-front.jpg",
+            "label": "Front"
+          }
+        },
+        "shoulder": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-gi-shoulder.jpg",
+            "label": "Shoulder"
+          }
+        },
+        "back": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "label": "Back"
+          }
+        },
+        "lapel": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "label": "Lapel"
+          }
+        },
+        "collar": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-detail-collar.jpg",
+            "label": "Collar"
+          }
+        },
+        "embroidery": {
+          "type": "photo",
+          "settings": {
+            "starter": "hide-detail-embroidery.jpg",
+            "label": "Embroidery"
+          }
+        }
+      },
+      "block_order": [
+        "front",
+        "shoulder",
+        "back",
+        "lapel",
+        "flat",
+        "collar",
+        "embroidery"
+      ],
+      "settings": {
+        "kicker": "Kimono Signature",
+        "heading": "The kimono.",
+        "heading_muted": "Black, tone on tone.",
+        "text": "<p>The HIDE emblem on the chest, a tone-on-tone motif across the shoulder, and nothing more.</p>",
+        "align": "center",
+        "anchor": "kimono",
+        "product": "kimono-signature",
+        "color_scheme": "ivory",
+        "padding_top": "s",
+        "padding_bottom": "s"
+      }
+    },
+    "sizes": {
+      "type": "size-picker",
+      "blocks": {
+        "one": {
+          "type": "step",
+          "settings": {
+            "title": "Read the chart",
+            "text": "Height and weight, from A0 to A4."
+          }
+        },
+        "two": {
+          "type": "step",
+          "settings": {
+            "title": "Between two sizes?",
+            "text": "Write to us with your height and weight."
+          }
+        },
+        "three": {
+          "type": "step",
+          "settings": {
+            "title": "Add it to your bag",
+            "text": "Pick a size below: it goes straight to your bag."
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ],
+      "settings": {
+        "kicker": "Sizing",
+        "heading": "Find your size.",
+        "align": "center",
+        "anchor": "sizes",
+        "show_sizes": true,
+        "product": "kimono-signature",
+        "bar_label": "Pick your size",
+        "show_chart_note": true,
+        "color_scheme": "ivory",
+        "padding_top": "s",
+        "padding_bottom": "s"
+      }
+    },
+    "bag": {
+      "type": "photo-columns",
+      "blocks": {
+        "front": {
+          "type": "column",
+          "settings": {
+            "starter": "hide-sac-flat.jpg",
+            "title": "Tone on tone",
+            "link": "/products/sac-baril"
+          }
+        },
+        "side": {
+          "type": "column",
+          "settings": {
+            "starter": "hide-bag.jpg",
+            "title": "Two handles",
+            "link": "/products/sac-baril"
+          }
+        },
+        "plinth": {
+          "type": "column",
+          "settings": {
+            "starter": "hide-bag-plinth.jpg",
+            "title": "A zip along the top",
+            "link": "/products/sac-baril"
+          }
+        }
+      },
+      "block_order": [
+        "front",
+        "side",
+        "plinth"
+      ],
+      "settings": {
+        "kicker": "Le Sac Baril",
+        "heading": "The barrel bag.",
+        "heading_muted": "For the road to the mat.",
+        "align": "center",
+        "anchor": "bag",
+        "ratio": "portrait",
+        "caption_align": "center",
+        "color_scheme": "ivory",
+        "padding_top": "s",
+        "padding_bottom": "s"
+      }
+    },
+    "details": {
+      "type": "photo-columns",
+      "blocks": {
+        "collar": {
+          "type": "column",
+          "settings": {
+            "starter": "hide-detail-collar.jpg",
+            "kicker": "01 · Collar",
+            "title": "The collar",
+            "text": "The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused."
+          }
+        },
+        "weave": {
+          "type": "column",
+          "settings": {
+            "starter": "hide-detail-weave.jpg",
+            "kicker": "02 · Weave",
+            "title": "The weave",
+            "text": "The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand."
+          }
+        },
+        "embroidery": {
+          "type": "column",
+          "settings": {
+            "starter": "hide-detail-embroidery.jpg",
+            "kicker": "03 · Embroidery",
+            "title": "The embroidery",
+            "text": "Tonal embroidery on the shoulder. The emblem stitched on the lapel."
+          }
+        }
+      },
+      "block_order": [
+        "collar",
+        "weave",
+        "embroidery"
+      ],
+      "settings": {
+        "heading": "Judged in the details.",
+        "heading_muted": "Nothing added.",
+        "text": "<p>Edges, labels, the last details: the ones you live with longest.</p>",
+        "align": "left",
+        "anchor": "details",
+        "ratio": "square",
+        "caption_align": "left",
+        "link_label": "Craftsmanship",
+        "link_url": "/pages/craft",
+        "color_scheme": "soft",
+        "padding_top": "m",
+        "padding_bottom": "m"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "one": {
+          "type": "review",
+          "settings": {
+            "rating": 5
+          }
+        },
+        "two": {
+          "type": "review",
+          "settings": {
+            "rating": 5
+          }
+        },
+        "three": {
+          "type": "review",
+          "settings": {
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ],
+      "settings": {
+        "kicker": "Reviews",
+        "heading": "They wear it.",
+        "align": "center",
+        "anchor": "reviews",
+        "product": "kimono-signature",
+        "color_scheme": "soft",
+        "padding_top": "m",
+        "padding_bottom": "m"
       }
     },
     "founder": {
-      "type": "film-words",
+      "type": "film",
       "settings": {
         "kicker": "The founder",
         "heading": "Fighter first.",
         "text": "<p>HIDE was founded by Lorenzo Nyambit, a fighter known on the mat and in the cage as Panthère.</p>",
         "link_label": "Meet the founder",
         "link_url": "/pages/founder",
+        "anchor": "founder",
         "starter_film": true,
         "monochrome": true,
-        "caption": "",
-        "film_side": "right",
+        "width": "contained",
         "color_scheme": "carbon",
-        "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_top": "m",
+        "padding_bottom": "m"
       }
     },
-    "craft": {
-      "type": "image-with-text",
+    "buy": {
+      "type": "buy-cards",
+      "blocks": {
+        "kimono": {
+          "type": "card",
+          "settings": {
+            "product": "kimono-signature",
+            "starter": "hide-gi-front.jpg",
+            "kicker": "Kimono",
+            "title": "Kimono Signature"
+          }
+        },
+        "bag": {
+          "type": "card",
+          "settings": {
+            "product": "sac-baril",
+            "starter": "hide-bag.jpg",
+            "kicker": "Bag",
+            "title": "Le Sac Baril"
+          }
+        }
+      },
+      "block_order": [
+        "kimono",
+        "bag"
+      ],
       "settings": {
-        "kicker": "Craftsmanship",
-        "heading": "The work you see up close.",
-        "text": "<p>Tonal embroidery on the shoulder. The emblem stitched on the lapel. Edges, labels, the last details: the ones you live with longest.</p>",
-        "button_label": "Craftsmanship",
-        "button_link": "/pages/craft",
-        "provisional": false,
-        "starter": "hide-gi-shoulder.jpg",
-        "caption": "Shoulder embroidery and lapel emblem, dark backdrop",
-        "image_caption": "Shoulder embroidery, lapel emblem",
-        "ratio": "portrait",
-        "size": "large",
-        "reverse": false,
+        "align": "center",
+        "anchor": "shop",
         "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_top": "s",
+        "padding_bottom": "s"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "size": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose my size?",
+            "answer": "<p>Read the size chart above, or open the size guide from any product page. If you hesitate between two sizes, write to us with your height and weight.</p>"
+          }
+        },
+        "ship": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship, and how long does it take?",
+            "answer": "<p>Available destinations, costs and delivery times are shown at checkout for your address. See our <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>"
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange a product?",
+            "answer": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a> for the conditions and the procedure.</p>"
+          }
+        },
+        "pay": {
+          "type": "question",
+          "settings": {
+            "question": "How can I pay?",
+            "answer": "<p>The payment methods available for your country are shown at checkout. Payment is handled by Shopify's secure checkout.</p>"
+          }
+        },
+        "contact": {
+          "type": "question",
+          "settings": {
+            "question": "How do I reach you?",
+            "answer": "<p>Through the <a href=\"/pages/contact\">contact page</a>. We answer every message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "size",
+        "ship",
+        "returns",
+        "pay",
+        "contact"
+      ],
+      "settings": {
+        "heading": "Questions.",
+        "text": "<p>Can't find your answer? <a href=\"/pages/contact\">Write to us</a>.</p>",
+        "color_scheme": "ivory",
+        "padding_top": "m",
+        "padding_bottom": "l",
+        "kicker": "FAQ",
+        "anchor": "faq"
       }
     }
   },
   "order": [
     "hero",
-    "statement",
-    "pieces",
+    "tabs",
+    "grid",
+    "kimono",
+    "sizes",
+    "bag",
     "details",
-    "craft",
+    "reviews",
     "founder",
-    "values",
-    "newsletter"
+    "buy",
+    "faq"
   ]
 }

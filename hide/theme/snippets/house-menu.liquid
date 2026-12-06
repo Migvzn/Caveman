@@ -1,11 +1,13 @@
 {%- comment -%}
   The navigation built into the theme, used wherever no menu has been chosen yet.
-  set: main, collections, maison, service or search. bare: true prints the links without list items.
+  set: main, nav, collections, maison, service or search. bare: true prints the links without list items.
 {%- endcomment -%}
 {%- liquid
   case set
     when 'main'
       assign keys = 'collection,lookbook,philosophy,craft,founder,size-guide,contact'
+    when 'nav'
+      assign keys = 'collection,lookbook,founder,size-guide,contact'
     when 'collections'
       assign keys = 'collection,lookbook'
     when 'maison'

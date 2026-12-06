@@ -1,0 +1,17 @@
+{%- comment -%}
+  The heading of a section: a small line, a heading whose second line is muted, a text and a note.
+  Usage: render 'sec-head', kicker: s.kicker, heading: s.heading, muted: s.heading_muted, text: s.text, align: s.align
+{%- endcomment -%}
+{%- if kicker != blank or heading != blank or muted != blank or text != blank -%}
+  <div class="sec-head{% if align == 'left' %} sec-head--left{% endif %}" data-reveal>
+    {%- if kicker != blank -%}<p class="sec-head__kicker">{{ kicker | escape }}</p>{%- endif -%}
+    {%- if heading != blank or muted != blank -%}
+      <h2 class="sec-head__title">
+        {{- heading | escape -}}
+        {%- if muted != blank %} <span class="sec-head__muted">{{ muted | escape }}</span>{% endif -%}
+      </h2>
+    {%- endif -%}
+    {%- if text != blank -%}<div class="sec-head__text">{{ text }}</div>{%- endif -%}
+    {%- if note != blank -%}<p class="sec-head__note">{{ note | escape }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

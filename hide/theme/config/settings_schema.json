@@ -104,8 +104,59 @@
     "name": "Typography",
     "settings": [
       {
-        "type": "paragraph",
-        "content": "Headings are set in Archivo, a contemporary grotesk. Text is set in Hanken Grotesk. Labels, prices and specifications are set in Geist Mono. All three are self-hosted under the SIL Open Font License."
+        "type": "select",
+        "id": "type_source",
+        "label": "Typeface",
+        "default": "bundled",
+        "options": [
+          {
+            "value": "bundled",
+            "label": "DM Sans, bundled with the theme"
+          },
+          {
+            "value": "library",
+            "label": "From the Shopify library, chosen below"
+          }
+        ],
+        "info": "DM Sans ships with the theme under the SIL Open Font License."
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Headings (library)",
+        "default": "dm_sans_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Text (library)",
+        "default": "dm_sans_n4"
+      },
+      {
+        "type": "select",
+        "id": "type_heading_weight",
+        "label": "Heading weight",
+        "default": "700",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "type_heading_uppercase",
+        "label": "Headings in capitals",
+        "default": false
       },
       {
         "type": "range",

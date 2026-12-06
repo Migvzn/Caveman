@@ -1,0 +1,415 @@
+
+{%- comment -%}
+  The top of the shop: three panels side by side on a computer, swiped one at a time on a phone.
+  Two photographs with a few words over them, then a grid of small photographs taken from the products.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign p1_link = s.p1_link | default: routes.all_products_collection_url
+  assign p2_link = s.p2_link | default: routes.all_products_collection_url
+  assign shown = 0
+-%}
+<section class="hpan" data-panels>
+  <div class="hpan__track" data-panels-track>
+    <a class="hpan__panel hpan__panel--{{ s.p1_position }} scheme-{{ s.p1_scheme }}" href="{{ p1_link }}" data-reveal="fade">
+      {% render 'media', image: s.p1_image, starter: s.p1_starter, caption: s.p1_caption, alt: '', class: 'media--fill', sizes: '(min-width: 990px) 34vw, 100vw', loading: 'eager', priority: true %}
+      <div class="hpan__words">
+        {%- if s.p1_heading != blank -%}<h1 class="hpan__title">{{ s.p1_heading | escape | newline_to_br }}</h1>{%- endif -%}
+        {%- if s.p1_sub != blank -%}<p class="hpan__sub">{{ s.p1_sub | escape }}</p>{%- endif -%}
+      </div>
+    </a>
+    <a class="hpan__panel hpan__panel--{{ s.p2_position }} scheme-{{ s.p2_scheme }}" href="{{ p2_link }}" data-reveal="fade" style="--reveal-delay: 120ms">
+      {% render 'media', image: s.p2_image, starter: s.p2_starter, caption: s.p2_caption, alt: '', class: 'media--fill', sizes: '(min-width: 990px) 34vw, 100vw', loading: 'eager' %}
+      <div class="hpan__words">
+        {%- if s.p2_heading != blank -%}<p class="hpan__title">{{ s.p2_heading | escape | newline_to_br }}</p>{%- endif -%}
+        {%- if s.p2_sub != blank -%}<p class="hpan__sub">{{ s.p2_sub | escape }}</p>{%- endif -%}
+      </div>
+    </a>
+    <div class="hpan__panel hpan__panel--grid scheme-{{ s.p3_scheme }}" data-reveal="fade" style="--reveal-delay: 240ms">
+      <div class="hpan__words">
+        {%- if s.p3_heading != blank -%}<p class="hpan__title">{{ s.p3_heading | escape | newline_to_br }}</p>{%- endif -%}
+        {%- if s.p3_sub != blank -%}<p class="hpan__sub">{{ s.p3_sub | escape }}</p>{%- endif -%}
+      </div>
+      <ul class="hpan__thumbs" role="list">
+        {%- for item in s.p3_products -%}
+          {%- for media in item.media limit: s.p3_per_product -%}
+            {%- if shown >= 12 -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li style="--i: {{ shown }}">
+              <a href="{{ item.url }}">
+                <span class="hpan__thumb">{{ media.preview_image | image_url: width: 480 | image_tag: widths: '160, 240, 320, 480', sizes: '(min-width: 990px) 8vw, 22vw', loading: 'lazy', alt: '' }}</span>
+                <span class="hpan__thumb-label">{{ item.title | escape }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- if shown == 0 -%}
+          {%- assign starters = 'hide-kimono-flat.jpg|Kimono,hide-gi-front.jpg|Front,hide-gi-shoulder.jpg|Shoulder,hide-gi-back.jpg|Back,hide-gi-lapel.jpg|Lapel,hide-sac-flat.jpg|Bag,hide-bag.jpg|Side,hide-bag-plinth.jpg|Profile' | split: ',' -%}
+          {%- for starter in starters -%}
+            {%- assign pair = starter | split: '|' -%}
+            <li style="--i: {{ forloop.index }}">
+              <a href="{{ routes.all_products_collection_url }}">
+                <span class="hpan__thumb"><img src="{{ pair.first | asset_url }}" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+                <span class="hpan__thumb-label">{{ pair.last }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+  <div class="hpan__dots" data-panels-dots aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero, three panels",
+  "tag": "div",
+  "class": "section-hero-panels",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Three panels side by side on a computer. On a phone they are swiped one at a time. A panel is a link."
+    },
+    {
+      "type": "header",
+      "content": "First panel"
+    },
+    {
+      "type": "image_picker",
+      "id": "p1_image",
+      "label": "Photograph"
+    },
+    {
+      "type": "select",
+      "id": "p1_starter",
+      "label": "Starter photograph",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "hide-gi-front.jpg",
+          "label": "Kimono, front"
+        },
+        {
+          "value": "hide-gi-back.jpg",
+          "label": "Kimono, back collar"
+        },
+        {
+          "value": "hide-gi-shoulder.jpg",
+          "label": "Kimono, shoulder embroidery"
+        },
+        {
+          "value": "hide-gi-lapel.jpg",
+          "label": "Kimono, lapel emblem"
+        },
+        {
+          "value": "hide-bag.jpg",
+          "label": "Barrel bag"
+        },
+        {
+          "value": "hide-bag-plinth.jpg",
+          "label": "Barrel bag on plinth"
+        },
+        {
+          "value": "hide-kimono-flat.jpg",
+          "label": "Kimono laid flat, on sand"
+        },
+        {
+          "value": "hide-sac-flat.jpg",
+          "label": "Barrel bag from the front, on sand"
+        },
+        {
+          "value": "hide-detail-weave.jpg",
+          "label": "Detail, weave"
+        },
+        {
+          "value": "hide-detail-collar.jpg",
+          "label": "Detail, collar"
+        },
+        {
+          "value": "hide-detail-cut.jpg",
+          "label": "Detail, cut and reinforcement"
+        },
+        {
+          "value": "hide-detail-embroidery.jpg",
+          "label": "Detail, embroidery"
+        }
+      ],
+      "default": "hide-gi-back.jpg",
+      "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+    },
+    {
+      "type": "text",
+      "id": "p1_caption",
+      "label": "Photograph brief",
+      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot."
+    },
+    {
+      "type": "textarea",
+      "id": "p1_heading",
+      "label": "Words",
+      "default": "Built for\nthe disciplined"
+    },
+    {
+      "type": "text",
+      "id": "p1_sub",
+      "label": "Small line",
+      "default": "The Signature Collection"
+    },
+    {
+      "type": "select",
+      "id": "p1_position",
+      "label": "Words placed",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": "At the top"
+        },
+        {
+          "value": "center",
+          "label": "In the middle"
+        },
+        {
+          "value": "bottom",
+          "label": "At the bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "p1_scheme",
+      "label": "Colours",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "burgundy"
+    },
+    {
+      "type": "url",
+      "id": "p1_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Second panel"
+    },
+    {
+      "type": "image_picker",
+      "id": "p2_image",
+      "label": "Photograph"
+    },
+    {
+      "type": "select",
+      "id": "p2_starter",
+      "label": "Starter photograph",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "hide-gi-front.jpg",
+          "label": "Kimono, front"
+        },
+        {
+          "value": "hide-gi-back.jpg",
+          "label": "Kimono, back collar"
+        },
+        {
+          "value": "hide-gi-shoulder.jpg",
+          "label": "Kimono, shoulder embroidery"
+        },
+        {
+          "value": "hide-gi-lapel.jpg",
+          "label": "Kimono, lapel emblem"
+        },
+        {
+          "value": "hide-bag.jpg",
+          "label": "Barrel bag"
+        },
+        {
+          "value": "hide-bag-plinth.jpg",
+          "label": "Barrel bag on plinth"
+        },
+        {
+          "value": "hide-kimono-flat.jpg",
+          "label": "Kimono laid flat, on sand"
+        },
+        {
+          "value": "hide-sac-flat.jpg",
+          "label": "Barrel bag from the front, on sand"
+        },
+        {
+          "value": "hide-detail-weave.jpg",
+          "label": "Detail, weave"
+        },
+        {
+          "value": "hide-detail-collar.jpg",
+          "label": "Detail, collar"
+        },
+        {
+          "value": "hide-detail-cut.jpg",
+          "label": "Detail, cut and reinforcement"
+        },
+        {
+          "value": "hide-detail-embroidery.jpg",
+          "label": "Detail, embroidery"
+        }
+      ],
+      "default": "hide-gi-front.jpg",
+      "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+    },
+    {
+      "type": "text",
+      "id": "p2_caption",
+      "label": "Photograph brief",
+      "info": "Shown on the placeholder when no image is set: describe the photograph to shoot."
+    },
+    {
+      "type": "textarea",
+      "id": "p2_heading",
+      "label": "Words",
+      "default": "One kimono.\nOne bag."
+    },
+    {
+      "type": "text",
+      "id": "p2_sub",
+      "label": "Small line",
+      "default": "Black, tone on tone"
+    },
+    {
+      "type": "select",
+      "id": "p2_position",
+      "label": "Words placed",
+      "default": "center",
+      "options": [
+        {
+          "value": "top",
+          "label": "At the top"
+        },
+        {
+          "value": "center",
+          "label": "In the middle"
+        },
+        {
+          "value": "bottom",
+          "label": "At the bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "p2_scheme",
+      "label": "Colours",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "burgundy"
+    },
+    {
+      "type": "url",
+      "id": "p2_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Third panel: small photographs"
+    },
+    {
+      "type": "textarea",
+      "id": "p3_heading",
+      "label": "Words",
+      "default": "Every angle"
+    },
+    {
+      "type": "text",
+      "id": "p3_sub",
+      "label": "Small line",
+      "default": "Kimono · Barrel bag"
+    },
+    {
+      "type": "product_list",
+      "id": "p3_products",
+      "label": "Products",
+      "limit": 4,
+      "info": "Their photographs fill the grid, twelve at most, each under the product name. Until products are chosen, the photographs bundled with the theme are shown."
+    },
+    {
+      "type": "range",
+      "id": "p3_per_product",
+      "label": "Photographs per product",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "p3_scheme",
+      "label": "Colours",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "soft",
+          "label": "Ivory, a shade deeper"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "soft"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero, three panels"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+
+{%- comment -%}
+  A row of links under the hero: the parts of the page, or collections. On a phone the row scrolls sideways.
+  A link that starts with # jumps to the section of that anchor name, and is underlined while that section is on screen.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <nav class="tabs scheme-{{ section.settings.color_scheme }}" aria-label="{{ section.settings.label | default: 'Sections' | escape }}" data-tabs>
+    <div class="tabs__track">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.label != blank -%}
+          <a class="tabs__link{% if forloop.first %} is-active{% endif %}" href="{{ block.settings.link | default: '#' | escape }}" {{ block.shopify_attributes }}>
+            {{- block.settings.label | escape -}}
+            {%- if block.settings.badge != blank -%}<sup class="tabs__badge">{{ block.settings.badge | escape }}</sup>{%- endif -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Tabs",
+  "tag": "div",
+  "class": "section-tabs",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name for screen readers",
+      "default": "Sections"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Stone"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "ivory"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Tab"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link",
+          "info": "An address such as /collections/all, or an anchor such as #kimono."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Small badge",
+          "info": "A short word set above the label, such as New."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabs",
+      "blocks": [
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

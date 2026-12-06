@@ -354,9 +354,18 @@ function convertSetting(type, value) {
     case 'page': return pageDrop(demo.pages[value]);
     case 'blog': return value === demo.blog.handle ? blogDrop() : null;
     case 'image_picker': case 'video': return null;
+    case 'font_picker': return fontDrop(value);
     case 'url': return String(value).replace(/^shopify:\/\/(collections|products|pages|blogs)\//, '/$1/');
     default: return value;
   }
+}
+// A font picker value such as "helvetica_n4". Only system typefaces can be shown here: library typefaces are served by Shopify.
+function fontDrop(handle) {
+  const m = String(handle).match(/^(.*)_([ni])(\d)$/) || [null, String(handle), 'n', '4'];
+  const families = { helvetica: ['Helvetica', 'Arial, sans-serif'], arial: ['Arial', 'sans-serif'], garamond: ['Garamond', 'Baskerville, Caslon, serif'],
+    times_new_roman: ['"Times New Roman"', 'Times, serif'], mono: ['monospace', 'monospace'], sans_serif: ['sans-serif', 'sans-serif'], serif: ['serif', 'serif'] };
+  const [family, fallback] = families[m[1]] || [`"${m[1].replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase())}"`, 'sans-serif'];
+  return { family, fallback_families: fallback, weight: Number(m[3]) * 100, style: m[2] === 'i' ? 'italic' : 'normal', system: true, handle: String(handle) };
 }
 function resolveSettings(schemaSettings = [], values = {}) {
   const out = {};
@@ -671,7 +680,13 @@ const filters = {
   color_extract: () => 0,
   url_for_type: (t) => `/collections/types?q=${encodeURIComponent(t)}`,
   url_for_vendor: (v) => `/collections/vendors?q=${encodeURIComponent(v)}`,
-  font_face: () => '', font_url: () => '', font_modify: (f) => f,
+  font_face: () => '', font_url: () => '',
+  font_modify(font, prop, value) {
+    if (!font) return null;
+    if (prop === 'weight') return { ...font, weight: value === 'bold' ? 700 : value === 'normal' ? 400 : Number(value) || font.weight };
+    if (prop === 'style') return { ...font, style: value };
+    return font;
+  },
   inline_asset_content: (name) => { try { return read(`assets/${name}`); } catch { return ''; } },
   metafield_tag: (m) => (m == null ? '' : String(m)),
   metafield_text: (m) => (m == null ? '' : String(m))
@@ -856,7 +871,7 @@ function globalsFor(route, url, origin) {
   return g;
 }
 
-const RIBBON_HTML = '<div aria-hidden="true" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 10px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#211F20;color:#EAE3D8;padding:8px 10px;pointer-events:none;opacity:.88" data-preview-ribbon>Preview · demo data</div>';
+const RIBBON_HTML = '<div aria-hidden="true" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 10px/1 Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#211F20;color:#EAE3D8;padding:8px 10px;pointer-events:none;opacity:.88" data-preview-ribbon>Preview · demo data</div>';
 
 async function renderPage(route, url, origin) {
   const globals = globalsFor(route, url, origin);

@@ -35,12 +35,19 @@
             "title": "Newsletter",
             "text": "<p>New collections, exclusive releases and the philosophy behind HIDE.</p>"
           }
+        },
+        "legal": {
+          "type": "policies",
+          "settings": {
+            "title": "Legal"
+          }
         }
       },
       "block_order": [
         "collections",
         "maison",
         "service",
+        "legal",
         "newsletter"
       ],
       "settings": {

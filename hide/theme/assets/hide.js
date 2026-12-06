@@ -1083,3 +1083,101 @@
 
   document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); setupLookbooks(); });
 })();
+
+/* ---------- Shop home: panels, tabs, dragged rows ---------- */
+(() => {
+  'use strict';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The hero panels are swiped on a phone: the dots follow.
+  const setupPanels = (root) => {
+    root.querySelectorAll('[data-panels]').forEach((el) => {
+      if (el.dataset.ready) return;
+      el.dataset.ready = '1';
+      const track = el.querySelector('[data-panels-track]');
+      const dots = Array.from(el.querySelectorAll('[data-panels-dots] span'));
+      if (!track || !dots.length) return;
+      let frame;
+      track.addEventListener('scroll', () => {
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          const index = Math.round(track.scrollLeft / (track.clientWidth || 1));
+          dots.forEach((dot, i) => dot.classList.toggle('is-on', i === index));
+        });
+      }, { passive: true });
+    });
+  };
+
+  // A row that runs off the screen can be dragged with the mouse. A drag is not a click.
+  const setupDrag = (root) => {
+    root.querySelectorAll('[data-drag-scroll]').forEach((track) => {
+      if (track.dataset.ready) return;
+      track.dataset.ready = '1';
+      let startX = 0; let startLeft = 0; let moved = false; let down = false;
+      track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        down = true; moved = false; startX = event.clientX; startLeft = track.scrollLeft;
+      });
+      window.addEventListener('pointermove', (event) => {
+        if (!down) return;
+        const dx = event.clientX - startX;
+        if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
+        if (moved) track.scrollLeft = startLeft - dx;
+      });
+      const end = () => {
+        if (!down) return;
+        down = false;
+        window.setTimeout(() => track.classList.remove('is-dragging'), 0);
+      };
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+      track.addEventListener('click', (event) => {
+        if (!moved) return;
+        event.preventDefault(); event.stopPropagation(); moved = false;
+      }, true);
+      track.addEventListener('dragstart', (event) => event.preventDefault());
+    });
+  };
+
+  // Tabs that point to a part of the page scroll to it, and follow the page as it scrolls.
+  const setupTabs = (root) => {
+    root.querySelectorAll('[data-tabs]').forEach((nav) => {
+      if (nav.dataset.ready) return;
+      nav.dataset.ready = '1';
+      const track = nav.querySelector('.tabs__track');
+      const all = Array.from(nav.querySelectorAll('.tabs__link'));
+      const pairs = all
+        .filter((a) => (a.getAttribute('href') || '').length > 1 && a.getAttribute('href').charAt(0) === '#')
+        .map((a) => [a, document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))])
+        .filter((pair) => pair[1]);
+      if (!pairs.length) return;
+      const activate = (link) => {
+        all.forEach((a) => a.classList.toggle('is-active', a === link));
+        if (track && track.scrollWidth > track.clientWidth) track.scrollTo({ left: Math.max(0, link.offsetLeft - 20), behavior: reduce.matches ? 'auto' : 'smooth' });
+      };
+      pairs.forEach(([link, target]) => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        window.history.replaceState(null, '', link.getAttribute('href'));
+      }));
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const pair = pairs.find((item) => item[1] === entry.target);
+          if (pair) activate(pair[0]);
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      pairs.forEach((pair) => observer.observe(pair[1]));
+      // Back at the tabs themselves, the first one is the current one again.
+      new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) activate(all[0]);
+      }, { threshold: 1 }).observe(nav);
+    });
+  };
+
+  const init = (root) => { setupPanels(root); setupDrag(root); setupTabs(root); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init(document));
+  else init(document);
+  document.addEventListener('shopify:section:load', (event) => init(event.target));
+})();

@@ -16,6 +16,7 @@
         {%- if inline_nav -%}
         <nav class="nav-desktop" aria-label="{{ 'general.header.main_nav' | t }}">
           {%- for link in menu.links -%}
+            {%- if forloop.index > section.settings.nav_limit -%}{%- break -%}{%- endif -%}
             {%- if link.links.size > 0 -%}
               <details class="nav-desktop__item" data-dropdown>
                 <summary class="nav-desktop__link"{% if link.child_active or link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</summary>
@@ -51,6 +52,11 @@
               <a class="nav-desktop__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
             {%- endif -%}
           {%- endfor -%}
+          {%- if menu == blank or menu.links.size == 0 -%}
+            {% render 'house-menu', set: 'nav', bare: true, a_class: 'nav-desktop__link' %}
+          {%- elsif menu.links.size > section.settings.nav_limit -%}
+            <button type="button" class="nav-desktop__link nav-desktop__more" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">{{ 'general.header.more' | t }}{% render 'icon', name: 'plus' %}</button>
+          {%- endif -%}
         </nav>
         {%- endif -%}
         {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
@@ -87,6 +93,10 @@
       </a>
 
       <div class="site-header__right">
+        {%- if section.settings.help_label != blank -%}
+          {%- capture help_url -%}{% render 'house-url', page_handle: 'contact' %}{%- endcapture -%}
+          <a class="help-pill" href="{{ section.settings.help_link | default: help_url }}">{% render 'icon', name: 'help' %}{{ section.settings.help_label | escape }}</a>
+        {%- endif -%}
         <a href="{{ routes.search_url }}" class="icon-btn" aria-controls="SearchDrawer" aria-expanded="false" data-drawer-open="SearchDrawer">
           {% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'general.search.title' | t }}</span>
         </a>
@@ -261,14 +271,37 @@
           "label": "Links in the header"
         }
       ],
-      "default": "drawer"
+      "default": "inline"
+    },
+    {
+      "type": "range",
+      "id": "nav_limit",
+      "label": "Links shown in the header",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "info": "On a computer, with the links in the header. The other links of the menu stay one click away, behind More."
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Help link",
+      "default": "Need help?",
+      "info": "Shown beside the icons on a computer. Leave empty to hide it."
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Help link address",
+      "info": "Leave empty to use the contact page."
     },
     {
       "type": "checkbox",
       "id": "show_language",
       "label": "Show the language switch (FR / EN)",
       "info": "Appears when more than one language is published in Settings › Languages.",
-      "default": true
+      "default": false
     },
     {
       "type": "select",
