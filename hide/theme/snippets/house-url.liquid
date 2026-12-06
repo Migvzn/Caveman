@@ -1,0 +1,13 @@
+{%- comment -%}
+  The address of one of the house pages, by handle.
+  When the page exists in the store, its own address. Until then, the view of the same name that ships with the theme,
+  so that every link works on the day the theme is installed.
+{%- endcomment -%}
+{%- liquid
+  assign target = pages[handle]
+  if target.id != blank
+    echo target.url
+  else
+    echo routes.all_products_collection_url | append: '?view=' | append: handle
+  endif
+-%}

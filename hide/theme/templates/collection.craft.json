@@ -1,0 +1,168 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "kicker": "Our craft",
+        "title": "The patience of <em>details</em>.",
+        "intro": "<p>A gi is judged in the details. Here is what we look at, and why it matters.</p>",
+        "starter": "none",
+        "overlay": 0,
+        "overlay_header": false,
+        "color_scheme": "ivory"
+      }
+    },
+    "details": {
+      "type": "details-index",
+      "blocks": {
+        "weave": {
+          "type": "detail",
+          "settings": {
+            "title": "The weave",
+            "text": "<p>The weave decides how a gi lives on the body: how it breathes, how it answers a grip, how it falls when you stand.</p>",
+            "spec": "[Weave and fabric weight to be confirmed]",
+            "starter": "hide-detail-weave.jpg",
+            "caption": "Macro of the weave, raking light"
+          }
+        },
+        "collar": {
+          "type": "detail",
+          "settings": {
+            "title": "The collar",
+            "text": "<p>In Jiu-Jitsu the exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
+            "spec": "[Collar construction to be confirmed]",
+            "starter": "hide-detail-collar.jpg",
+            "caption": "The collar seen from behind, quilted lines in close-up"
+          }
+        },
+        "stitching": {
+          "type": "detail",
+          "settings": {
+            "title": "The stitching",
+            "text": "<p>Seams carry the tension of every pull. Where a gi works hardest, reinforcement is a matter of geometry as much as strength.</p>",
+            "spec": "[Reinforcement details to be confirmed]",
+            "starter": "hide-detail-cut.jpg",
+            "caption": "Knee reinforcement, stitch lines in close-up"
+          }
+        },
+        "embroidery": {
+          "type": "detail",
+          "settings": {
+            "title": "The embroidery",
+            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder appears only in the light, and only to those who look.</p>",
+            "spec": "[Embroidery technique to be confirmed]",
+            "starter": "hide-detail-embroidery.jpg",
+            "caption": "Shoulder embroidery, raking light"
+          }
+        },
+        "cut": {
+          "type": "detail",
+          "settings": {
+            "title": "The cut",
+            "text": "<p>A gi should follow the body without hindering it: room to move, and nothing loose that should not be there.</p>",
+            "spec": "[Size range and fit to be confirmed]",
+            "starter": "hide-gi-front.jpg",
+            "caption": "The full gi, front view, on a stand"
+          }
+        },
+        "finishing": {
+          "type": "detail",
+          "settings": {
+            "title": "The finishing",
+            "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>",
+            "spec": "[Finishing details to be confirmed]",
+            "starter": "hide-gi-lapel.jpg",
+            "caption": "Embroidered emblem on the lapel"
+          }
+        }
+      },
+      "block_order": [
+        "weave",
+        "collar",
+        "stitching",
+        "embroidery",
+        "cut",
+        "finishing"
+      ],
+      "settings": {
+        "heading": "What we look at",
+        "text": "<p>Six places where a gi reveals itself. Specifications appear here as soon as they are confirmed.</p>",
+        "link_label": "",
+        "link": "/pages/craft",
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "process": {
+      "type": "image-with-text",
+      "settings": {
+        "kicker": "Development",
+        "heading": "From sketch to the mat",
+        "text": "<p>A piece is not finished when it is drawn. It is finished when there is nothing left to correct.</p><p>[Describe the real development process here: workshops, number of samples, how and by whom each piece is tested.]</p>",
+        "starter": "hide-gi-front.jpg",
+        "image_caption": "The Signature Gi",
+        "ratio": "portrait",
+        "size": "large",
+        "reverse": false,
+        "provisional": true,
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "campaign": {
+      "type": "campaign",
+      "blocks": {
+        "one": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "alt": "The back of the gi, embroidered emblem and wordmark"
+          }
+        },
+        "two": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "alt": "Embroidered emblem on the lapel"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two"
+      ],
+      "settings": {
+        "heading": "Nothing to prove.\nEverything to master.",
+        "button_label": "",
+        "height": "medium",
+        "overlay": 35,
+        "color_scheme": "purple"
+      }
+    },
+    "specs": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Specifications",
+        "text": "<p>Composition, weight, construction and origin are published on each product page once confirmed.</p>",
+        "button_label": "Discover the collection",
+        "button_link": "/collections/all",
+        "button_style": "outline",
+        "alignment": "center",
+        "width": "narrow",
+        "provisional": false,
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "details",
+    "process",
+    "campaign",
+    "specs"
+  ]
+}

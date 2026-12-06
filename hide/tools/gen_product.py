@@ -48,8 +48,10 @@ write(S + 'main-product.liquid', r'''
   assign wide_ratio = gallery_ratio | at_least: 1 | at_most: 1.5
 -%}
 
+{%- comment -%} Only the pieces of the house are kept in the visitor's recently viewed list. {%- endcomment -%}
+{%- capture is_house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
-<product-info class="product scheme-{{ s.color_scheme }}" data-section-id="{{ section.id }}" data-product-url="{{ product.url }}" data-recent-product data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}"{% if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 600 }}"{% endif %} data-form-id="{{ product_form_id }}" data-size-unselected="{{ size_unselected }}">
+<product-info class="product scheme-{{ s.color_scheme }}" data-section-id="{{ section.id }}" data-product-url="{{ product.url }}"{% if is_house contains '1' %} data-recent-product{% endif %} data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}"{% if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 600 }}"{% endif %} data-form-id="{{ product_form_id }}" data-size-unselected="{{ size_unselected }}">
   <div class="container">
     <div class="product__grid">
 
@@ -465,16 +467,28 @@ write(S + 'product-recommendations.liquid', r'''
 {%- assign s = section.settings -%}
 <product-recommendations class="recommendations scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"
   data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.products_to_show }}&intent={{ s.intent }}">
-  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+  {%- assign shown = 0 -%}
+  {%- capture cards -%}
+    {%- if recommendations.performed -%}
+      {%- for product in recommendations.products -%}
+        {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+        {%- if house contains '1' -%}
+          {%- liquid
+            assign delay = shown | times: 90
+            assign shown = shown | plus: 1
+          -%}
+          <li>{% render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw', reveal_delay: delay %}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
     <div class="container">
       <div class="section-head">
         <div class="section-head__text"><h2 class="t-h2">{{ s.heading | escape }}</h2></div>
       </div>
       <ul class="product-grid list-reset" role="list" style="--cols-desktop: {{ s.products_to_show | at_most: 4 }}; --cols-mobile: 2">
-        {%- for product in recommendations.products -%}
-          {%- assign delay = forloop.index0 | times: 90 -%}
-          <li>{% render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw', reveal_delay: delay %}</li>
-        {%- endfor -%}
+        {{ cards }}
       </ul>
     </div>
   {%- endif -%}

@@ -263,7 +263,7 @@ Les descriptions livrées ne décrivent que ce que montrent les photos : la coul
 
 ## 9. Typographies
 
-- **Grands titres :** Pinyon Script, une calligraphie à la plume. Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
+- **Grands titres :** Carattere, une calligraphie de chancellerie, choisie pour sa lisibilité (les lettres restent ouvertes et distinctes, même en petit). Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
 - **Autres titres :** Cormorant Garamond.
 - **Textes :** Manrope.
 - **Taille du logo :** **Theme settings → Logo**.

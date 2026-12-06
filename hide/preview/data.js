@@ -22,7 +22,7 @@ const IMAGES = {
 let nextId = 9000;
 const media = (image) => ({ id: nextId++, media_type: 'image', alt: image.alt, preview_image: image, ...image });
 
-function product({ handle, title, type, price, created, options, images = [], description, tags = [] }) {
+function product({ handle, title, type, price, created, options, images = [], description, tags = [], vendor = 'HIDE' }) {
   const id = nextId++;
   const mediaList = images.map(media);
   const combos = options.reduce((acc, opt) => acc.flatMap((c) => opt.values.map((v) => [...c, v])), [[]]);
@@ -37,7 +37,7 @@ function product({ handle, title, type, price, created, options, images = [], de
     unit_price_measurement: null
   }));
   return {
-    id, handle, title, type, vendor: 'HIDE', price, price_min: price, price_max: price, price_varies: false,
+    id, handle, title, type, vendor, price, price_min: price, price_max: price, price_varies: false,
     compare_at_price: null, available: true, created, tags,
     url: `/products/${handle}`,
     description,
@@ -117,5 +117,28 @@ const blog = {
     content: '<p>Restraint is not absence. It is choosing what to leave out: an embroidery tone on tone rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth speak.</p><p>[Provisional article, to be replaced by the first chapter of the HIDE Journal.]</p>'
   }]
 };
+
+// HIDE_STORE=legacy imitates a store on the day the theme is installed: products and collections left over from an
+// earlier shop, no page and no menu created yet. It is how the catalogue filter and the built-in navigation are tested.
+if (process.env.HIDE_STORE === 'legacy') {
+  const one = [{ name: 'Title', values: ['Default'] }];
+  const old = [
+    product({ handle: 'seiko-mod-diver', title: 'Seiko Mod Diver', type: 'Montre', price: 24900, created: 5, options: one, description: '<p>Old shop.</p>', vendor: 'Migmods' }),
+    product({ handle: 'montre-automatique-noire', title: 'Montre automatique noire', type: 'Montre', price: 19900, created: 4, options: one, description: '<p>Old shop.</p>', vendor: 'Migmods' }),
+    product({ handle: 'bracelet-acier', title: 'Bracelet acier', type: 'Accessoire', price: 3900, created: 3, options: one, description: '<p>Old shop.</p>', vendor: 'Migmods' }),
+    product({ handle: 'coffret-watch-tools', title: 'Coffret Watch Tools', type: 'Outils', price: 2900, created: 6, options: one, description: '<p>Old shop.</p>', vendor: 'HIDE' })
+  ];
+  old.forEach((p) => { products.push(p); byHandle[p.handle] = p; });
+  collections.length = 0;
+  collections.push(
+    { handle: 'frontpage', title: 'Home page', description: '', products: products.map((p) => p.handle) },
+    { handle: 'montres', title: 'Montres', description: '', products: ['seiko-mod-diver', 'montre-automatique-noire'] },
+    { handle: 'accessoires', title: 'Accessoires', description: '', products: ['bracelet-acier'] },
+    { handle: 'nouveautes', title: 'Nouveautés', description: '', products: products.map((p) => p.handle) },
+    { handle: 'all', title: 'Products', description: '', products: products.map((p) => p.handle) }
+  );
+  Object.keys(menus).forEach((key) => { delete menus[key]; });
+  Object.keys(pages).forEach((key) => { delete pages[key]; });
+}
 
 module.exports = { IMAGES, products, byHandle, collections, menus, pages, blog };

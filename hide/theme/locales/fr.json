@@ -94,6 +94,22 @@
     },
     "gallery": {
       "label": "Galerie"
+    },
+    "house": {
+      "collection": "La collection",
+      "philosophy": "La philosophie",
+      "craft": "Le savoir-faire",
+      "founder": "Le fondateur",
+      "lookbook": "Le lookbook",
+      "size_guide": "Guide des tailles",
+      "contact": "Contact",
+      "faq": "Questions"
+    },
+    "catalog": {
+      "hidden_note": {
+        "one": "{{ count }} produit n'est pas listé ici : il ne correspond pas aux réglages du thème, Catalogue.",
+        "other": "{{ count }} produits ne sont pas listés ici : ils ne correspondent pas aux réglages du thème, Catalogue."
+      }
     }
   },
   "newsletter": {

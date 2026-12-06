@@ -1,5 +1,42 @@
 
 {%- assign s = section.settings -%}
+{%- assign hidden = 0 -%}
+{%- capture results_html -%}
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      {%- assign products = search.results | where: 'object_type', 'product' -%}
+      {%- assign others = search.results | where: 'object_type', 'page' -%}
+      {%- assign articles = search.results | where: 'object_type', 'article' -%}
+      {%- assign shown = 0 -%}
+      {%- capture cards -%}
+        {%- for product in products -%}
+          {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+          {%- if house contains '1' -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li>{% render 'product-card', product: product %}</li>
+          {%- else -%}
+            {%- assign hidden = hidden | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if shown > 0 -%}
+        <ul class="product-grid list-reset" role="list" style="--cols-desktop: 4; --cols-mobile: 2">{{ cards }}</ul>
+      {%- endif -%}
+      {%- if others.size > 0 or articles.size > 0 -%}
+        <ul class="list-reset" role="list" style="margin-top: 56px; border-top: 1px solid var(--line)">
+          {%- for item in others -%}
+            <li style="border-bottom: 1px solid var(--line); padding: 20px 0"><a class="t-h4" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- for item in articles -%}
+            <li style="border-bottom: 1px solid var(--line); padding: 20px 0"><a class="t-h4" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign listed = search.results_count | minus: hidden | at_least: 0 -%}
 <section class="scheme-{{ s.color_scheme }} pad-bottom-l">
   <div class="container">
     <header class="page-head">
@@ -11,34 +48,10 @@
         <button type="submit" class="icon-btn">{% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'general.search.submit' | t }}</span></button>
       </form>
       {%- if search.performed -%}
-        <p class="t-small t-soft" style="margin-top: 18px" role="status">{{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+        <p class="t-small t-soft" style="margin-top: 18px" role="status">{{ 'general.search.results_count' | t: count: listed, terms: search.terms }}</p>
       {%- endif -%}
     </header>
-    {%- if search.performed -%}
-      {%- paginate search.results by 24 -%}
-        {%- assign products = search.results | where: 'object_type', 'product' -%}
-        {%- assign others = search.results | where: 'object_type', 'page' -%}
-        {%- assign articles = search.results | where: 'object_type', 'article' -%}
-        {%- if products.size > 0 -%}
-          <ul class="product-grid list-reset" role="list" style="--cols-desktop: 4; --cols-mobile: 2">
-            {%- for product in products -%}
-              <li>{% render 'product-card', product: product %}</li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-        {%- if others.size > 0 or articles.size > 0 -%}
-          <ul class="list-reset" role="list" style="margin-top: 56px; border-top: 1px solid var(--line)">
-            {%- for item in others -%}
-              <li style="border-bottom: 1px solid var(--line); padding: 20px 0"><a class="t-h4" href="{{ item.url }}">{{ item.title | escape }}</a></li>
-            {%- endfor -%}
-            {%- for item in articles -%}
-              <li style="border-bottom: 1px solid var(--line); padding: 20px 0"><a class="t-h4" href="{{ item.url }}">{{ item.title | escape }}</a></li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-        {% render 'pagination', paginate: paginate %}
-      {%- endpaginate -%}
-    {%- endif -%}
+    {{ results_html }}
   </div>
 </section>
 

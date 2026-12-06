@@ -139,8 +139,7 @@
             </li>
           {%- endfor -%}
           {%- if menu == blank or menu.links.size == 0 -%}
-            <li class="menu-drawer__item"><a class="menu-drawer__link" href="{{ routes.all_products_collection_url }}">{{ 'general.header.fallback_shop' | t }}</a></li>
-            <li class="menu-drawer__item"><a class="menu-drawer__link" href="{{ routes.collections_url }}">{{ 'general.header.fallback_collections' | t }}</a></li>
+            {% render 'house-menu', set: 'main', li_class: 'menu-drawer__item', a_class: 'menu-drawer__link' %}
           {%- endif -%}
         </ul>
       </nav>
@@ -174,14 +173,16 @@
         <button type="button" class="icon-btn" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
       </form>
       <div id="PredictiveResults" data-results></div>
-      {%- if section.settings.search_menu.links.size > 0 -%}
-        <div class="search-drawer__suggestions" data-suggestions>
-          <span class="t-label t-soft">{{ 'general.search.suggestions' | t }}</span>
+      <div class="search-drawer__suggestions" data-suggestions>
+        <span class="t-label t-soft">{{ 'general.search.suggestions' | t }}</span>
+        {%- if section.settings.search_menu.links.size > 0 -%}
           {%- for link in section.settings.search_menu.links -%}
             <a class="link" href="{{ link.url }}">{{ link.title | escape }}</a>
           {%- endfor -%}
-        </div>
-      {%- endif -%}
+        {%- else -%}
+          {% render 'house-menu', set: 'search', a_class: 'link', bare: true %}
+        {%- endif -%}
+      </div>
     </predictive-search>
   </div>
 </hide-drawer>

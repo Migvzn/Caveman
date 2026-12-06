@@ -9,21 +9,24 @@
           "type": "menu",
           "settings": {
             "title": "Collections",
-            "menu": "hide-collections"
+            "menu": "hide-collections",
+            "fallback": "collections"
           }
         },
         "maison": {
           "type": "menu",
           "settings": {
             "title": "Maison",
-            "menu": "hide-maison"
+            "menu": "hide-maison",
+            "fallback": "maison"
           }
         },
         "service": {
           "type": "menu",
           "settings": {
             "title": "Client service",
-            "menu": "hide-service"
+            "menu": "hide-service",
+            "fallback": "service"
           }
         },
         "newsletter": {

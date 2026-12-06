@@ -30,12 +30,16 @@
         {%- for block in section.blocks -%}
           {%- liquid
             assign menu_empty = false
+            assign builtin = false
             if block.type == 'menu'
               if block.settings.menu == blank or block.settings.menu.links.size == 0
                 assign menu_empty = true
+                if block.settings.fallback != blank and block.settings.fallback != 'none'
+                  assign builtin = true
+                endif
               endif
             endif
-            if menu_empty
+            if menu_empty and builtin == false
               unless request.design_mode
                 continue
               endunless
@@ -48,11 +52,15 @@
             {%- case block.type -%}
               {%- when 'menu' -%}
                 <ul class="footer__links list-reset" role="list">
-                  {%- for link in block.settings.menu.links -%}
-                    <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
-                  {%- endfor -%}
+                  {%- if builtin -%}
+                    {% render 'house-menu', set: block.settings.fallback %}
+                  {%- else -%}
+                    {%- for link in block.settings.menu.links -%}
+                      <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                    {%- endfor -%}
+                  {%- endif -%}
                 </ul>
-                {%- if menu_empty -%}<p class="placeholder-text t-small">{{ 'general.header.choose_menu' | t }}</p>{%- endif -%}
+                {%- if menu_empty and builtin == false -%}<p class="placeholder-text t-small">{{ 'general.header.choose_menu' | t }}</p>{%- endif -%}
               {%- when 'text' -%}
                 <div class="rte t-small">{{ block.settings.text }}</div>
               {%- when 'newsletter' -%}
@@ -153,7 +161,20 @@
       "name": "Menu",
       "settings": [
         { "type": "text", "id": "title", "label": "Heading", "default": "Maison" },
-        { "type": "link_list", "id": "menu", "label": "Menu" }
+        { "type": "link_list", "id": "menu", "label": "Menu" },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Until a menu is chosen",
+          "options": [
+            { "value": "none", "label": "Hide the column" },
+            { "value": "collections", "label": "Built-in links: the collection" },
+            { "value": "maison", "label": "Built-in links: the house" },
+            { "value": "service", "label": "Built-in links: client service" }
+          ],
+          "default": "none",
+          "info": "The built-in links lead to the pages that ship with the theme, so the footer works before any menu exists."
+        }
       ]
     },
     {

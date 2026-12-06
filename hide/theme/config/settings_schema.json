@@ -117,7 +117,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Large titles use Pinyon Script, a pen calligraphy; other headings use Cormorant Garamond and text uses Manrope. All three fonts are self-hosted under the SIL Open Font License."
+        "content": "Large titles use Carattere, a chancery calligraphy chosen for its legibility; other headings use Cormorant Garamond and text uses Manrope. All three fonts are self-hosted under the SIL Open Font License."
       },
       {
         "type": "select",
@@ -126,7 +126,7 @@
         "options": [
           {
             "value": "script",
-            "label": "Calligraphy (Pinyon Script)"
+            "label": "Calligraphy (Carattere)"
           },
           {
             "value": "serif",
@@ -244,6 +244,35 @@
         "label": "Cross-fade between pages",
         "info": "Uses the browser's native View Transitions. Visitors who ask for reduced motion never see any animation.",
         "default": true
+      }
+    ]
+  },
+  {
+    "name": "Catalogue",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Keeps products that do not belong to the house, such as pieces left over from an earlier shop, out of the collection pages, the list of collections, search and recommendations. Nothing is deleted: to remove them for good, archive or delete them under Products in the admin."
+      },
+      {
+        "type": "checkbox",
+        "id": "catalog_shield",
+        "label": "List only the pieces of the house",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "catalog_vendor",
+        "label": "Vendor of the house",
+        "default": "HIDE",
+        "info": "Only products whose Vendor field reads exactly this are listed. Leave empty to skip this test."
+      },
+      {
+        "type": "text",
+        "id": "catalog_exclude",
+        "label": "Words that mark a product as foreign",
+        "default": "montre, watch, seiko, migmods, horlog",
+        "info": "Separated by commas. A product or collection whose title, type, vendor, tags or address contains one of these words is not listed."
       }
     ]
   },

@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "kicker": "Client service",
+        "title": "Size guide",
+        "intro": "<p>Find your size from your height and your weight.</p>",
+        "starter": "none",
+        "overlay": 0,
+        "overlay_header": false,
+        "color_scheme": "ivory"
+      }
+    },
+    "chart": {
+      "type": "size-guide",
+      "blocks": {
+        "measure": {
+          "type": "step",
+          "settings": {
+            "title": "Measure",
+            "text": "<p>Stand straight, without shoes. Note your height, then your weight.</p>"
+          }
+        },
+        "read": {
+          "type": "step",
+          "settings": {
+            "title": "Read the table",
+            "text": "<p>Find the line that holds both your height and your weight.</p>"
+          }
+        },
+        "between": {
+          "type": "step",
+          "settings": {
+            "title": "Between two sizes",
+            "text": "<p>Write to client service with your height and weight. We will tell you which size we would choose.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "measure",
+        "read",
+        "between"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "button_label": "Write to client service",
+        "button_link": "/pages/contact",
+        "color_scheme": "ivory",
+        "padding_top": "none",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "chart"
+  ]
+}

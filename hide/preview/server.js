@@ -282,7 +282,7 @@ function buildCollection(raw, params, basePath) {
     image: null, featured_image: products[0] ? products[0].featured_image : null,
     products, products_count: products.length, all_products_count: base.length, filters,
     sort_options: SORT_OPTIONS, sort_by: params.get('sort_by') || '', default_sort_by: 'manual',
-    all_tags: [], tags: [], all_types: [...new Set(base.map((p) => p.type))], all_vendors: ['HIDE'],
+    all_tags: [], tags: [], all_types: [...new Set(base.map((p) => p.type))], all_vendors: [...new Set(base.map((p) => p.vendor))],
     current_type: null, current_vendor: null, template_suffix: null, metafields: metafields(), next_product: null, previous_product: null
   };
 }
@@ -763,7 +763,10 @@ function resolveRoute(url) {
     const raw = demo.collections.find((c) => c.handle === seg[1]);
     if (!raw) return notFound;
     const collection = buildCollection(raw, q, p);
-    return { template: 'collection', page_type: 'collection', title: collection.title, objects: { collection }, description: stripHtml(raw.description) };
+    // Shopify renders templates/collection.<view>.json when the address carries ?view=<view>.
+    const view = q.get('view');
+    const suffix = view && /^[a-z0-9-]+$/.test(view) && fs.existsSync(path.join(THEME, `templates/collection.${view}.json`)) ? view : null;
+    return { template: 'collection', suffix, page_type: 'collection', title: collection.title, objects: { collection }, description: stripHtml(raw.description) };
   }
   if ((seg[0] === 'products' && seg.length === 2) || (seg[0] === 'collections' && seg[2] === 'products' && seg.length === 4)) {
     const raw = demo.byHandle[seg[seg.length - 1]];

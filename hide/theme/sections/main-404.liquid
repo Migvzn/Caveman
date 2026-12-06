@@ -1,5 +1,17 @@
 
 {%- assign s = section.settings -%}
+{%- comment -%}
+  A house page asked for by its own address before it exists in the store: send the visitor to the view that ships with the theme.
+{%- endcomment -%}
+<script>
+  (function () {
+    var match = window.location.pathname.match(/\/pages\/([a-z0-9-]+)\/?$/);
+    var known = ['philosophy', 'craft', 'founder', 'lookbook', 'size-guide', 'contact', 'faq'];
+    if (match && known.indexOf(match[1]) !== -1) {
+      window.location.replace({{ routes.all_products_collection_url | json }} + '?view=' + match[1]);
+    }
+  })();
+</script>
 <section class="not-found scheme-{{ s.color_scheme }}">
   <div class="container not-found__inner">
     <p class="not-found__code" aria-hidden="true">404</p>

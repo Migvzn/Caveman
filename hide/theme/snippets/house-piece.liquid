@@ -1,0 +1,30 @@
+{%- comment -%}
+  Does this product belong to the house? Prints 1 when it does and nothing when it does not: read it through capture.
+  The rules are the Catalogue settings of the theme: the vendor of the house, and words that mark a product as foreign.
+  Nothing is deleted. A product that is not listed can still be opened by its own address.
+{%- endcomment -%}
+{%- liquid
+  assign keep = true
+  if settings.catalog_shield
+    assign brand = settings.catalog_vendor | strip | downcase
+    assign vendor = product.vendor | strip | downcase
+    if brand != blank and vendor != brand
+      assign keep = false
+    endif
+    if keep and settings.catalog_exclude != blank
+      assign tags = product.tags | join: ' '
+      assign hay = product.title | append: ' ' | append: product.type | append: ' ' | append: product.vendor | append: ' ' | append: product.handle | append: ' ' | append: tags | downcase
+      assign words = settings.catalog_exclude | downcase | split: ','
+      for word in words
+        assign w = word | strip
+        if w != blank and hay contains w
+          assign keep = false
+          break
+        endif
+      endfor
+    endif
+  endif
+  if keep
+    echo '1'
+  endif
+-%}

@@ -19,7 +19,7 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ---------- 2. Tokens ---------- */
 :root {
-  --font-serif: 'Cormorant Garamond', 'Cormorant', Didot, 'Bodoni 72', Georgia, serif; --font-script: 'Pinyon Script', 'Snell Roundhand', 'Apple Chancery', cursive;
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Didot, 'Bodoni 72', Georgia, serif; --font-script: 'Carattere', 'Apple Chancery', 'Snell Roundhand', cursive;
   --font-sans: 'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   --gutter: clamp(20px, 4.4vw, 64px);
@@ -1149,12 +1149,12 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
 /* Large titles only. font-size-adjust lines the script's small letters up with the serif it replaces. */
 .type-script :is(.t-display, .t-h1, .t-h2, .hero__title, .hero__heading, .campaign__title, .statement__title, .newsletter__title, .page-head__title, .collection-hero__title, .page-hero__title, .product__title, .quote__text, .value__title) {
   font-family: var(--font-script); font-weight: 400; font-style: normal;
-  font-size-adjust: .5; line-height: 1.12; letter-spacing: 0; text-transform: none; text-wrap: balance;
-  -webkit-text-stroke: .011em currentColor; /* the script has one weight: a hairline stroke thickens it without a faux bold */
+  font-size-adjust: .44; line-height: 1.16; letter-spacing: 0; text-transform: none; text-wrap: balance;
+  -webkit-text-stroke: .006em currentColor; /* the script has one weight: a hairline stroke firms it up without a faux bold */
 }
 .type-script .section-head--center .section-head__title { text-transform: none; letter-spacing: 0; }
-.type-script .value__title { font-size-adjust: .44; }
-.type-script .footer__tagline { font-family: var(--font-script); font-style: normal; font-weight: 400; font-size: 1.75rem; line-height: 1.2; -webkit-text-stroke: .011em currentColor; }
+.type-script .value__title { font-size-adjust: .4; }
+.type-script .footer__tagline { font-family: var(--font-script); font-style: normal; font-weight: 400; font-size: 1.75rem; line-height: 1.2; -webkit-text-stroke: .006em currentColor; }
 
 .hero__wordmark .logo { --logo-w: clamp(60px, 6.4vw, 80px); }
 

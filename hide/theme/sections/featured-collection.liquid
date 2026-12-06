@@ -19,9 +19,17 @@
     {%- capture sizes -%}(min-width: 1200px) calc({{ settings.page_width }}px / {{ s.columns_desktop }}), (min-width: 750px) 33vw, {% if s.columns_mobile == 1 %}100vw{% else %}50vw{% endif %}{%- endcapture -%}
     <ul class="product-grid list-reset" role="list" style="--cols-desktop: {{ s.columns_desktop }}; --cols-mobile: {{ s.columns_mobile }}">
       {%- if collection != blank and collection.products_count > 0 -%}
-        {%- for product in collection.products limit: s.products_to_show -%}
-          {%- assign delay = forloop.index0 | modulo: s.columns_desktop | times: 90 -%}
-          <li>{% render 'product-card', product: product, sizes: sizes, reveal_delay: delay %}</li>
+        {%- assign shown = 0 -%}
+        {%- for product in collection.products -%}
+          {%- if shown >= s.products_to_show -%}{%- break -%}{%- endif -%}
+          {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+          {%- if house contains '1' -%}
+            {%- liquid
+              assign delay = shown | modulo: s.columns_desktop | times: 90
+              assign shown = shown | plus: 1
+            -%}
+            <li>{% render 'product-card', product: product, sizes: sizes, reveal_delay: delay %}</li>
+          {%- endif -%}
         {%- endfor -%}
       {%- else -%}
         {%- for i in (1..s.products_to_show) -%}

@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "kicker": "The philosophy",
+        "title": "The art of <em>restraint</em>.",
+        "intro": "<p>In Jiu-Jitsu, as in everything worth mastering, what matters most is rarely what is shown.</p>",
+        "starter": "hide-gi-back.jpg",
+        "overlay": 45,
+        "overlay_header": true,
+        "color_scheme": "purple"
+      }
+    },
+    "opening": {
+      "type": "rich-text",
+      "settings": {
+        "lead": "We did not set out to make another gi. We set out to make the one we wanted to wear: precise, quiet, and conceived for the long road from white belt to black.",
+        "alignment": "start",
+        "width": "narrow",
+        "provisional": true,
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "m"
+      }
+    },
+    "restraint": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "Restraint",
+        "text": "<p>Restraint is not absence. It is choosing what to leave out: an embroidery tone on tone rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth speak.</p>",
+        "starter": "hide-gi-shoulder.jpg",
+        "image_caption": "Tone on tone, on the shoulder",
+        "ratio": "portrait",
+        "size": "large",
+        "reverse": false,
+        "provisional": true,
+        "color_scheme": "ivory",
+        "padding_top": "m",
+        "padding_bottom": "l"
+      }
+    },
+    "quote": {
+      "type": "quote",
+      "settings": {
+        "text": "The strongest grip is the one no one sees coming.",
+        "cite": "HIDE",
+        "color_scheme": "purple",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    },
+    "precision": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "Precision",
+        "text": "<p>Jiu-Jitsu is a sport of millimetres: the angle of a frame, the depth of a collar grip, the instant the hips turn. A gi should honour that precision, in its proportions as in its finishing.</p>",
+        "starter": "hide-gi-lapel.jpg",
+        "ratio": "square",
+        "size": "small",
+        "reverse": true,
+        "provisional": true,
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "m"
+      }
+    },
+    "discipline": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "Discipline",
+        "text": "<p>Every practitioner knows the ritual: folding the gi, tying the belt, stepping onto the mat. HIDE is made for that ritual, repeated day after day until it becomes a way of being.</p>",
+        "starter": "hide-bag-plinth.jpg",
+        "ratio": "portrait",
+        "size": "large",
+        "reverse": false,
+        "provisional": true,
+        "color_scheme": "ivory",
+        "padding_top": "m",
+        "padding_bottom": "l"
+      }
+    },
+    "closing": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "A maison of Jiu-Jitsu",
+        "text": "<p>HIDE is a young maison. Its story is being written on the mats, one gi and one practitioner at a time.</p>",
+        "button_label": "Discover the collection",
+        "button_link": "/collections/all",
+        "button_style": "primary",
+        "alignment": "center",
+        "width": "narrow",
+        "provisional": false,
+        "color_scheme": "champagne",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "opening",
+    "restraint",
+    "quote",
+    "precision",
+    "discipline",
+    "closing"
+  ]
+}

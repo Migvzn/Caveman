@@ -42,8 +42,10 @@
   assign wide_ratio = gallery_ratio | at_least: 1 | at_most: 1.5
 -%}
 
+{%- comment -%} Only the pieces of the house are kept in the visitor's recently viewed list. {%- endcomment -%}
+{%- capture is_house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
-<product-info class="product scheme-{{ s.color_scheme }}" data-section-id="{{ section.id }}" data-product-url="{{ product.url }}" data-recent-product data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}"{% if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 600 }}"{% endif %} data-form-id="{{ product_form_id }}" data-size-unselected="{{ size_unselected }}">
+<product-info class="product scheme-{{ s.color_scheme }}" data-section-id="{{ section.id }}" data-product-url="{{ product.url }}"{% if is_house contains '1' %} data-recent-product{% endif %} data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}"{% if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 600 }}"{% endif %} data-form-id="{{ product_form_id }}" data-size-unselected="{{ size_unselected }}">
   <div class="container">
     <div class="product__grid">
 

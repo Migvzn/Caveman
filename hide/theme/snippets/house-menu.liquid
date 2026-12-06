@@ -1,0 +1,43 @@
+{%- comment -%}
+  The navigation built into the theme, used wherever no menu has been chosen yet.
+  set: main, collections, maison, service or search. bare: true prints the links without list items.
+{%- endcomment -%}
+{%- liquid
+  case set
+    when 'main'
+      assign keys = 'collection,lookbook,philosophy,craft,founder,size-guide,contact'
+    when 'collections'
+      assign keys = 'collection,lookbook'
+    when 'maison'
+      assign keys = 'philosophy,founder,craft,lookbook'
+    when 'service'
+      assign keys = 'contact,faq,size-guide'
+    when 'search'
+      assign keys = 'collection,lookbook,founder,size-guide'
+    else
+      assign keys = ''
+  endcase
+  assign keys = keys | split: ','
+-%}
+{%- for key in keys -%}
+  {%- liquid
+    assign label_key = key | replace: '-', '_' | prepend: 'general.house.'
+    assign current = false
+    if key == 'collection'
+      assign url = routes.all_products_collection_url
+      if template.name == 'collection' and template.suffix == blank and collection.handle == 'all'
+        assign current = true
+      endif
+    else
+      capture url
+        render 'house-url', handle: key
+      endcapture
+      if template.suffix == key
+        assign current = true
+      endif
+    endif
+  -%}
+  {%- unless bare -%}<li{% if li_class != blank %} class="{{ li_class }}"{% endif %}>{%- endunless -%}
+  <a{% if a_class != blank %} class="{{ a_class }}"{% endif %} href="{{ url }}"{% if current %} aria-current="page"{% endif %}>{{ label_key | t }}</a>
+  {%- unless bare -%}</li>{%- endunless -%}
+{%- endfor -%}

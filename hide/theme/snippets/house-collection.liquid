@@ -1,0 +1,37 @@
+{%- comment -%}
+  Does this collection belong to the house? Prints 1 when it does and nothing when it does not: read it through capture.
+  A collection is listed when it holds at least one product of the house and its name carries none of the excluded words.
+{%- endcomment -%}
+{%- liquid
+  assign keep = true
+  if settings.catalog_shield
+    if collection.handle == 'frontpage' or collection.all_products_count == 0
+      assign keep = false
+    endif
+    assign brand = settings.catalog_vendor | strip | downcase
+    if keep and brand != blank
+      assign keep = false
+      for vendor in collection.all_vendors
+        assign v = vendor | strip | downcase
+        if v == brand
+          assign keep = true
+          break
+        endif
+      endfor
+    endif
+    if keep and settings.catalog_exclude != blank
+      assign hay = collection.title | append: ' ' | append: collection.handle | downcase
+      assign words = settings.catalog_exclude | downcase | split: ','
+      for word in words
+        assign w = word | strip
+        if w != blank and hay contains w
+          assign keep = false
+          break
+        endif
+      endfor
+    endif
+  endif
+  if keep
+    echo '1'
+  endif
+-%}

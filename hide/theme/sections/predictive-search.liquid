@@ -1,25 +1,74 @@
 {%- comment -%} Rendered through the Section Rendering API by assets/hide.js (predictive search). {%- endcomment -%}
 {%- if predictive_search.performed -%}
-  {%- assign res = predictive_search.resources -%}
-  {%- assign total = res.products.size | plus: res.collections.size | plus: res.pages.size | plus: res.articles.size | plus: res.queries.size -%}
+  {%- liquid
+    assign res = predictive_search.resources
+    assign shown_products = 0
+    assign shown_collections = 0
+    assign shown_queries = 0
+    assign words = ''
+    if settings.catalog_shield
+      assign words = settings.catalog_exclude | downcase
+    endif
+    assign words = words | split: ','
+  -%}
+  {%- capture product_items -%}
+    {%- for product in res.products -%}
+      {%- if shown_products >= 4 -%}{%- break -%}{%- endif -%}
+      {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+      {%- if house contains '1' -%}
+        {%- assign shown_products = shown_products | plus: 1 -%}
+        <li class="predictive__product">
+          <a href="{{ product.url }}">
+            {% render 'media', image: product.featured_media.preview_image, alt: product.title, sizes: '(min-width: 750px) 20vw, 45vw', caption: '' %}
+            <span class="predictive__product-title">{{ product.title | escape }}</span>
+            <span class="t-small t-soft" style="display:block">{% render 'price', product: product %}</span>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture collection_items -%}
+    {%- for collection in res.collections -%}
+      {%- capture house -%}{% render 'house-collection', collection: collection %}{%- endcapture -%}
+      {%- if house contains '1' -%}
+        {%- assign shown_collections = shown_collections | plus: 1 -%}
+        <li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture query_items -%}
+    {%- for query in res.queries -%}
+      {%- liquid
+        assign keep = true
+        assign text = query.text | downcase
+        for word in words
+          assign w = word | strip
+          if w != blank and text contains w
+            assign keep = false
+          endif
+        endfor
+      -%}
+      {%- if keep -%}
+        {%- assign shown_queries = shown_queries | plus: 1 -%}
+        <li><a href="{{ query.url }}">{{ query.styled_text }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign total = shown_products | plus: shown_collections | plus: res.pages.size | plus: res.articles.size | plus: shown_queries -%}
   <div class="predictive" data-predictive-count="{{ total }}">
     {%- if total > 0 -%}
       <div class="predictive__side">
-        {%- if res.queries.size > 0 -%}
+        {%- if shown_queries > 0 -%}
           <div class="predictive__group">
             <h2 class="predictive__group-title t-label">{{ 'general.search.suggestions' | t }}</h2>
-            <ul class="predictive__list list-reset" role="list">
-              {%- for query in res.queries -%}
-                <li><a href="{{ query.url }}">{{ query.styled_text }}</a></li>
-              {%- endfor -%}
-            </ul>
+            <ul class="predictive__list list-reset" role="list">{{ query_items }}</ul>
           </div>
         {%- endif -%}
-        {%- if res.collections.size > 0 or res.pages.size > 0 or res.articles.size > 0 -%}
+        {%- if shown_collections > 0 or res.pages.size > 0 or res.articles.size > 0 -%}
           <div class="predictive__group" style="margin-top: 28px">
             <h2 class="predictive__group-title t-label">{{ 'general.search.pages' | t }}</h2>
             <ul class="predictive__list list-reset" role="list">
-              {%- for collection in res.collections -%}<li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>{%- endfor -%}
+              {{ collection_items }}
               {%- for page in res.pages -%}<li><a href="{{ page.url }}">{{ page.title | escape }}</a></li>{%- endfor -%}
               {%- for article in res.articles -%}<li><a href="{{ article.url }}">{{ article.title | escape }}</a></li>{%- endfor -%}
             </ul>
@@ -27,20 +76,10 @@
         {%- endif -%}
         <p style="margin-top: 28px"><a class="link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'general.search.view_all' | t }}{% render 'icon', name: 'arrow' %}</a></p>
       </div>
-      {%- if res.products.size > 0 -%}
+      {%- if shown_products > 0 -%}
         <div class="predictive__group">
           <h2 class="predictive__group-title t-label">{{ 'general.search.products' | t }}</h2>
-          <ul class="predictive__products list-reset" role="list">
-            {%- for product in res.products limit: 4 -%}
-              <li class="predictive__product">
-                <a href="{{ product.url }}">
-                  {% render 'media', image: product.featured_media.preview_image, alt: product.title, sizes: '(min-width: 750px) 20vw, 45vw', caption: '' %}
-                  <span class="predictive__product-title">{{ product.title | escape }}</span>
-                  <span class="t-small t-soft" style="display:block">{% render 'price', product: product %}</span>
-                </a>
-              </li>
-            {%- endfor -%}
-          </ul>
+          <ul class="predictive__products list-reset" role="list">{{ product_items }}</ul>
         </div>
       {%- endif -%}
     {%- else -%}

@@ -834,7 +834,7 @@
   };
 
   /* ---------- Recently viewed (kept in this browser only) ---------- */
-  const RECENT_KEY = 'hide:recent';
+  const RECENT_KEY = 'hide:recent:2'; /* the list started over when foreign products stopped being recorded */
   const safePath = (value) => typeof value === 'string' && /^\/(?!\/)/.test(value);
   const safeImage = (value) => typeof value === 'string' && /^(https:\/\/|\/)/.test(value);
   const setupRecentlyViewed = () => {
@@ -952,8 +952,32 @@
     });
   };
 
+  /* ---------- House pages: links that work before the pages exist in the store ---------- */
+  /* A link to a house page that has not been created yet is pointed to the view of the same name that ships with the theme. */
+  const setupHouseLinks = () => {
+    const house = HIDE.house;
+    if (!house || !Array.isArray(house.missing) || !house.missing.length) return;
+    const fix = (link) => {
+      if (!link) return;
+      const raw = link.getAttribute('href');
+      if (!raw || raw.indexOf('/pages/') === -1) return;
+      let url;
+      try { url = new URL(raw, window.location.origin); } catch (error) { return; }
+      if (url.origin !== window.location.origin) return;
+      const match = url.pathname.match(/\/pages\/([a-z0-9-]+)\/?$/);
+      if (!match || house.missing.indexOf(match[1]) === -1) return;
+      link.setAttribute('href', house.base + '?view=' + match[1] + url.hash);
+    };
+    $$('a[href*="/pages/"]').forEach(fix);
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest ? event.target.closest('a[href*="/pages/"]') : null;
+      fix(link);
+    }, true);
+  };
+
   /* ---------- Boot ---------- */
   const boot = () => {
+    setupHouseLinks();
     HIDE.observeReveal();
     syncFavorites();
     setupBottomNav();

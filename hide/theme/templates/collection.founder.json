@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "kicker": "The founder",
+        "title": "Lorenzo Nyambit",
+        "intro": "<p>Fighter, and founder of HIDE.</p>",
+        "starter": "none",
+        "overlay": 35,
+        "overlay_header": false,
+        "color_scheme": "ivory"
+      }
+    },
+    "film": {
+      "type": "film",
+      "settings": {
+        "starter_film": true,
+        "monochrome": true,
+        "caption": "Fight night",
+        "width": "contained",
+        "color_scheme": "ivory",
+        "padding_top": "none",
+        "padding_bottom": "s"
+      }
+    },
+    "profile": {
+      "type": "profile",
+      "blocks": {
+        "name": {
+          "type": "detail",
+          "settings": {
+            "label": "Name",
+            "value": "Lorenzo Nyambit"
+          }
+        },
+        "known": {
+          "type": "detail",
+          "settings": {
+            "label": "Known as",
+            "value": "Panthère"
+          }
+        },
+        "disciplines": {
+          "type": "detail",
+          "settings": {
+            "label": "Disciplines",
+            "value": "Mixed martial arts · Boxing · Grappling"
+          }
+        },
+        "club": {
+          "type": "detail",
+          "settings": {
+            "label": "Club",
+            "value": "Team Silva"
+          }
+        },
+        "grappling": {
+          "type": "detail",
+          "settings": {
+            "label": "Grappling",
+            "value": "Vice-champion of France, all belts combined"
+          }
+        },
+        "ranking": {
+          "type": "detail",
+          "settings": {
+            "label": "MMA ranking",
+            "value": "Europe, No. 12,401\nAlso ranked in Western Europe and in France"
+          }
+        }
+      },
+      "block_order": [
+        "name",
+        "known",
+        "disciplines",
+        "club",
+        "grappling",
+        "ranking"
+      ],
+      "settings": {
+        "kicker": "Panthère",
+        "heading": "Fighter first.",
+        "text": "<p>Lorenzo Nyambit is the founder of HIDE. On the mat and in the cage, he answers to another name: Panthère.</p><p>He fights in mixed martial arts, boxes, and competes in grappling, training with Team Silva. HIDE is his house, and the mat is where it begins.</p>",
+        "button_label": "Discover the collection",
+        "button_link": "/collections/all",
+        "link_label": "@pantherebjj on Instagram",
+        "link_url": "https://www.instagram.com/pantherebjj/",
+        "show_record": true,
+        "record_label": "Amateur MMA record",
+        "wins": "1",
+        "losses": "1",
+        "draws": "0",
+        "wins_label": "Win",
+        "losses_label": "Loss",
+        "draws_label": "Draw",
+        "note": "Record and ranking as listed in December 2026.",
+        "color_scheme": "ivory",
+        "padding_top": "s",
+        "padding_bottom": "m"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "film",
+    "profile"
+  ]
+}

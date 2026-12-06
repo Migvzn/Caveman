@@ -16,6 +16,27 @@ write(S + 'main-collection.liquid', r'''
       assign active_count = active_count | plus: filter.active_values.size
     endif
   endfor
+  assign per_page = s.products_per_page
+  if settings.catalog_shield
+    assign brand = settings.catalog_vendor | strip | downcase
+    assign mixed = false
+    if brand == blank
+      assign mixed = true
+    endif
+    for vendor in collection.all_vendors
+      assign v = vendor | strip | downcase
+      if v != brand
+        assign mixed = true
+      endif
+    endfor
+    if mixed
+      assign per_page = 250
+    endif
+  endif
+  assign title = collection.title
+  if collection.handle == 'all'
+    assign title = 'general.house.collection' | t
+  endif
 -%}
 <script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>
 <div class="collection scheme-{{ s.color_scheme }}">
@@ -36,7 +57,7 @@ write(S + 'main-collection.liquid', r'''
   {%- endif -%}
   <header class="collection-hero container">
     <div class="collection-hero__inner">
-      <h1 class="collection-hero__title" data-reveal>{{ collection.title | escape }}</h1>
+      <h1 class="collection-hero__title" data-reveal>{{ title | escape }}</h1>
       {%- if s.show_description and collection.description != blank -%}
         <div class="collection-hero__desc rte" data-reveal style="--reveal-delay: 120ms">{{ collection.description }}</div>
       {%- endif -%}
@@ -47,7 +68,34 @@ write(S + 'main-collection.liquid', r'''
   </header>
 
   <facet-filters class="container" data-section-id="{{ section.id }}" data-base-url="{{ collection.url }}">
-    {%- paginate collection.products by s.products_per_page -%}
+    {%- comment -%}
+      Products that do not belong to the house are left out (Theme settings, Catalogue).
+      When a collection mixes both, the page is read in one go so that the grid has no holes.
+    {%- endcomment -%}
+    {%- paginate collection.products by per_page -%}
+      {%- liquid
+        assign shown = 0
+        assign hidden = 0
+      -%}
+      {%- capture cards -%}
+        {%- for product in collection.products -%}
+          {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+          {%- if house contains '1' -%}
+            {%- liquid
+              assign delay = shown | modulo: s.columns_desktop | times: 90
+              assign eager = false
+              if shown < s.columns_desktop
+                assign eager = true
+              endif
+              assign shown = shown | plus: 1
+            -%}
+            <li>{% render 'product-card', product: product, priority: eager, reveal_delay: delay, sizes: '(min-width: 1200px) 30vw, (min-width: 750px) 33vw, 50vw' %}</li>
+          {%- else -%}
+            {%- assign hidden = hidden | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign listed = collection.products_count | minus: hidden | at_least: 0 -%}
       <div class="toolbar">
         {%- if s.enable_filtering and collection.filters.size > 0 -%}
           <button type="button" class="toolbar__btn" data-drawer-open="FacetsDrawer" aria-controls="FacetsDrawer" aria-expanded="false">
@@ -67,7 +115,7 @@ write(S + 'main-collection.liquid', r'''
           </div>
         {%- endif -%}
       </div>
-      <p class="toolbar__count" data-results-count>{{ 'collections.products_count' | t: count: collection.products_count }}</p>
+      <p class="toolbar__count" data-results-count>{{ 'collections.products_count' | t: count: listed }}</p>
 
       <div data-active-filters>
         {%- if active_count > 0 -%}
@@ -89,18 +137,9 @@ write(S + 'main-collection.liquid', r'''
       </div>
 
       <div data-results>
-        {%- if collection.products.size > 0 -%}
+        {%- if shown > 0 -%}
           <ul class="product-grid list-reset" role="list" style="--cols-desktop: {{ s.columns_desktop }}; --cols-mobile: {{ s.columns_mobile }}">
-            {%- for product in collection.products -%}
-              {%- liquid
-                assign delay = forloop.index0 | modulo: s.columns_desktop | times: 90
-                assign eager = false
-                if forloop.index <= s.columns_desktop
-                  assign eager = true
-                endif
-              -%}
-              <li>{% render 'product-card', product: product, priority: eager, reveal_delay: delay, sizes: '(min-width: 1200px) 30vw, (min-width: 750px) 33vw, 50vw' %}</li>
-            {%- endfor -%}
+            {{ cards }}
           </ul>
           {% render 'pagination', paginate: paginate %}
         {%- else -%}
@@ -108,6 +147,9 @@ write(S + 'main-collection.liquid', r'''
             <p class="t-h3">{{ 'collections.empty' | t }}</p>
             {%- if active_count > 0 -%}<a class="link" href="{{ collection.url }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>{%- endif -%}
           </div>
+        {%- endif -%}
+        {%- if hidden > 0 and request.design_mode -%}
+          <p class="provisional-note" style="margin-top: 24px">{{ 'general.catalog.hidden_note' | t: count: hidden }}</p>
         {%- endif -%}
       </div>
     {%- endpaginate -%}
@@ -196,16 +238,53 @@ write(S + 'main-list-collections.liquid', r'''
 <section class="scheme-{{ s.color_scheme }} pad-bottom-l">
   <div class="container">
     <header class="page-head"><h1 class="page-head__title" data-reveal>{{ s.heading | default: page_title | escape }}</h1></header>
-    <ul class="journal-grid list-reset" role="list">
-      {%- for collection in collections -%}
-        {%- assign delay = forloop.index0 | modulo: 3 | times: 90 -%}
-        <li class="article-card" data-reveal style="--reveal-delay: {{ delay }}ms">
-          {% render 'media', image: collection.featured_image, alt: collection.title, sizes: '(min-width: 1200px) 33vw, (min-width: 750px) 50vw, 100vw', caption: collection.title %}
-          <p class="article-card__meta t-label">{{ 'collections.products_count' | t: count: collection.products_count }}</p>
-          <h2 class="article-card__title"><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h2>
-        </li>
-      {%- endfor -%}
-    </ul>
+    {%- comment -%}
+      Only the collections of the house are listed (Theme settings, Catalogue).
+      When there is none yet, the pieces themselves are shown, so the page is never empty or foreign.
+    {%- endcomment -%}
+    {%- assign shown = 0 -%}
+    {%- capture tiles -%}
+      {%- paginate collections by 250 -%}
+        {%- for collection in collections -%}
+          {%- capture house -%}{% render 'house-collection', collection: collection %}{%- endcapture -%}
+          {%- if house contains '1' -%}
+            {%- liquid
+              assign delay = shown | modulo: 3 | times: 90
+              assign shown = shown | plus: 1
+            -%}
+            <li class="article-card" data-reveal style="--reveal-delay: {{ delay }}ms">
+              {% render 'media', image: collection.featured_image, alt: collection.title, sizes: '(min-width: 1200px) 33vw, (min-width: 750px) 50vw, 100vw', caption: collection.title %}
+              {%- if collection.all_vendors.size < 2 -%}<p class="article-card__meta t-label">{{ 'collections.products_count' | t: count: collection.products_count }}</p>{%- endif -%}
+              <h2 class="article-card__title"><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h2>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
+    {%- endcapture -%}
+    {%- if shown > 0 -%}
+      <ul class="journal-grid list-reset" role="list">{{ tiles }}</ul>
+    {%- else -%}
+      {%- assign pieces = 0 -%}
+      {%- capture cards -%}
+        {%- paginate collections.all.products by 250 -%}
+          {%- for product in collections.all.products -%}
+            {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+            {%- if house contains '1' -%}
+              {%- liquid
+                assign delay = pieces | modulo: 3 | times: 90
+                assign pieces = pieces | plus: 1
+              -%}
+              <li>{% render 'product-card', product: product, reveal_delay: delay, sizes: '(min-width: 1200px) 30vw, (min-width: 750px) 33vw, 50vw' %}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endpaginate -%}
+      {%- endcapture -%}
+      {%- if pieces > 0 -%}
+        <ul class="product-grid list-reset" role="list" style="--cols-desktop: 3; --cols-mobile: 2">{{ cards }}</ul>
+      {%- else -%}
+        <div class="empty-state"><p class="t-h3">{{ 'collections.empty' | t }}</p></div>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 </section>
 ''', {
