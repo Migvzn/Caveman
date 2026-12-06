@@ -952,6 +952,91 @@
     });
   };
 
+  /* ---------- Lookbook: the wall travels sideways while the page holds still ---------- */
+  /* On phones, on touch screens and under reduced motion it stays a strip to swipe; only the counter and the line follow. */
+  const setupLookbooks = () => {
+    $$('[data-lookbook]').forEach((section) => {
+      if (section.dataset.ready) return;
+      section.dataset.ready = 'true';
+      const track = $('[data-lookbook-track]', section);
+      const bar = $('[data-lookbook-bar]', section);
+      const current = $('[data-lookbook-current]', section);
+      const count = $$('.lookbook__figure', section).length;
+      if (!track || !count) return;
+      const roomy = window.matchMedia('(min-width: 990px) and (hover: hover) and (pointer: fine)');
+      let pinned = false;
+      let max = 0;
+      let x = 0;
+      let target = 0;
+      let frame = 0;
+
+      const report = (progress) => {
+        if (bar) bar.style.setProperty('--p', progress.toFixed(4));
+        if (current) current.textContent = String(Math.min(count, Math.round(progress * count) + 1));
+      };
+      const place = () => { track.style.transform = `translate3d(${-x.toFixed(2)}px, 0, 0)`; };
+      const span = () => Math.max(0, section.offsetHeight - window.innerHeight);
+      const read = () => {
+        const room = span();
+        const progress = room > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / room)) : 0;
+        target = progress * max;
+        report(progress);
+      };
+      const tick = () => {
+        frame = 0;
+        x += (target - x) * 0.16;
+        if (Math.abs(target - x) < 0.5) x = target;
+        place();
+        if (x !== target) frame = window.requestAnimationFrame(tick);
+      };
+      const onScroll = () => {
+        if (!pinned) return;
+        read();
+        if (!frame) frame = window.requestAnimationFrame(tick);
+      };
+      const onSwipe = () => {
+        if (pinned) return;
+        const room = track.scrollWidth - track.clientWidth;
+        report(room > 0 ? Math.min(1, Math.max(0, track.scrollLeft / room)) : 0);
+      };
+      const apply = () => {
+        const want = roomy.matches && !reducedMotion.matches;
+        if (want !== pinned) {
+          pinned = want;
+          section.classList.toggle('is-pinned', pinned);
+          if (pinned) track.scrollLeft = 0;
+          else { section.style.height = ''; track.style.transform = ''; x = 0; target = 0; }
+        }
+        if (pinned) {
+          max = Math.max(0, track.scrollWidth - track.clientWidth);
+          section.style.height = `${window.innerHeight + max}px`;
+          read();
+          x = target;
+          place();
+        } else {
+          onSwipe();
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      track.addEventListener('scroll', onSwipe, { passive: true });
+      window.addEventListener('resize', debounce(apply, 150));
+      window.addEventListener('load', apply);
+      if (roomy.addEventListener) roomy.addEventListener('change', apply);
+      if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', apply);
+      /* A control reached with the keyboard is brought into view by moving the page to where its plate stands. */
+      section.addEventListener('focusin', (event) => {
+        if (!pinned || max <= 0) return;
+        const plate = event.target.closest('[data-lookbook-plate]');
+        if (!plate) return;
+        const wanted = Math.min(max, Math.max(0, plate.offsetLeft + plate.offsetWidth - track.clientWidth + 40));
+        const top = section.getBoundingClientRect().top + window.scrollY + (wanted / max) * span();
+        window.scrollTo({ top, behavior: 'auto' });
+      });
+      apply();
+    });
+  };
+
   /* ---------- House pages: links that work before the pages exist in the store ---------- */
   /* A link to a house page that has not been created yet is pointed to the view of the same name that ships with the theme. */
   const setupHouseLinks = () => {
@@ -984,6 +1069,7 @@
     setupIntro();
     setupLogoFilm();
     setupFilms();
+    setupLookbooks();
     setupToTop();
     setupRecentlyViewed();
     if (window.location.hash === '#favorites') {
@@ -995,5 +1081,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); });
+  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); setupLookbooks(); });
 })();

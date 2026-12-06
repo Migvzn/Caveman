@@ -1,0 +1,269 @@
+
+{%- comment -%}
+  A wall of photographs, walked along sideways.
+  On phones, and for visitors who ask for less motion, it is a strip to swipe.
+  On larger screens the page holds still while the wall travels with the scroll (assets/hide.js).
+  Captions say what the photograph shows, and nothing about the piece that has not been confirmed.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign numerals = 'I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX' | split: ','
+  assign label = s.heading
+  if label == blank
+    assign label = 'general.house.lookbook' | t
+  endif
+  assign has_closing = false
+  if s.closing_heading != blank or s.closing_button_label != blank
+    assign has_closing = true
+  endif
+-%}
+{%- if section.blocks.size > 0 -%}
+  <section class="lookbook scheme-{{ s.color_scheme }}" data-lookbook aria-label="{{ label | escape }}">
+    <div class="lookbook__pin">
+      <div class="lookbook__head container">
+        {%- if s.heading != blank -%}<h2 class="lookbook__title t-label">{{ s.heading | escape }}</h2>{%- endif -%}
+        <div class="lookbook__progress" aria-hidden="true">
+          <span class="lookbook__count"><span data-lookbook-current>1</span> / {{ section.blocks.size }}</span>
+          <span class="lookbook__bar"><span data-lookbook-bar></span></span>
+        </div>
+      </div>
+      <ul class="lookbook__track list-reset" role="list" data-lookbook-track>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            case b.shape
+              when 'square'
+                assign ratio = '1 / 1'
+              when 'wide'
+                assign ratio = '3 / 2'
+              else
+                assign ratio = '4 / 5'
+            endcase
+            assign load = 'lazy'
+            if forloop.index <= 2
+              assign load = 'eager'
+            endif
+          -%}
+          <li class="lookbook__plate lookbook__plate--{{ b.shape }}" data-lookbook-plate {{ block.shopify_attributes }}>
+            <figure class="lookbook__figure">
+              {% render 'media', image: b.image, starter: b.starter, alt: b.alt, caption: b.brief, ratio: ratio, loading: load, sizes: '(min-width: 990px) 44vw, 82vw' %}
+              <figcaption class="lookbook__caption">
+                <span class="lookbook__numeral" aria-hidden="true">{{ numerals[forloop.index0] }}</span>
+                {%- if b.caption != blank -%}<span>{{ b.caption | escape }}</span>{%- endif -%}
+              </figcaption>
+            </figure>
+          </li>
+        {%- endfor -%}
+        {%- if has_closing -%}
+          <li class="lookbook__plate lookbook__plate--closing" data-lookbook-plate>
+            <div class="lookbook__closing">
+              {%- if s.closing_heading != blank -%}<p class="lookbook__closing-title t-h2">{{ s.closing_heading | escape }}</p>{%- endif -%}
+              {%- if s.closing_text != blank -%}<div class="rte">{{ s.closing_text }}</div>{%- endif -%}
+              {%- if s.closing_button_label != blank -%}
+                <a class="btn btn--primary" href="{{ s.closing_button_link | default: routes.all_products_collection_url }}">{{ s.closing_button_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Small heading",
+      "default": "The lookbook"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
+      ],
+      "default": "purple"
+    },
+    {
+      "type": "header",
+      "content": "Closing card",
+      "info": "The last stop on the wall: a few words and a button."
+    },
+    {
+      "type": "text",
+      "id": "closing_heading",
+      "label": "Heading",
+      "default": "The pieces."
+    },
+    {
+      "type": "richtext",
+      "id": "closing_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "closing_button_label",
+      "label": "Button label",
+      "default": "Discover the collection"
+    },
+    {
+      "type": "url",
+      "id": "closing_button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plate",
+      "name": "Photograph",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photograph"
+        },
+        {
+          "type": "select",
+          "id": "starter",
+          "label": "Starter photograph",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "hide-gi-front.jpg",
+              "label": "Kimono, front"
+            },
+            {
+              "value": "hide-gi-back.jpg",
+              "label": "Kimono, back collar"
+            },
+            {
+              "value": "hide-gi-shoulder.jpg",
+              "label": "Kimono, shoulder embroidery"
+            },
+            {
+              "value": "hide-gi-lapel.jpg",
+              "label": "Kimono, lapel emblem"
+            },
+            {
+              "value": "hide-bag.jpg",
+              "label": "Barrel bag"
+            },
+            {
+              "value": "hide-bag-plinth.jpg",
+              "label": "Barrel bag on plinth"
+            },
+            {
+              "value": "hide-kimono-flat.jpg",
+              "label": "Kimono laid flat, on sand"
+            },
+            {
+              "value": "hide-sac-flat.jpg",
+              "label": "Barrel bag from the front, on sand"
+            },
+            {
+              "value": "hide-detail-weave.jpg",
+              "label": "Detail, weave"
+            },
+            {
+              "value": "hide-detail-collar.jpg",
+              "label": "Detail, collar"
+            },
+            {
+              "value": "hide-detail-cut.jpg",
+              "label": "Detail, cut and reinforcement"
+            },
+            {
+              "value": "hide-detail-embroidery.jpg",
+              "label": "Detail, embroidery"
+            }
+          ],
+          "default": "none",
+          "info": "A campaign photograph bundled with the theme, used until an image is chosen."
+        },
+        {
+          "type": "text",
+          "id": "brief",
+          "label": "Photograph brief",
+          "info": "Shown on the placeholder when no image is set: describe the photograph to shoot."
+        },
+        {
+          "type": "select",
+          "id": "shape",
+          "label": "Shape",
+          "options": [
+            {
+              "value": "tall",
+              "label": "Tall (4:5)"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            },
+            {
+              "value": "wide",
+              "label": "Wide (3:2)"
+            }
+          ],
+          "default": "tall"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "info": "Say what the photograph shows. Nothing about materials or making that has not been confirmed."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Description for screen readers"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Lookbook",
+      "blocks": [
+        {
+          "type": "plate"
+        },
+        {
+          "type": "plate"
+        },
+        {
+          "type": "plate"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

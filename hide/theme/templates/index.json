@@ -218,6 +218,23 @@
         "padding_top": "l",
         "padding_bottom": "l"
       }
+    },
+    "founder": {
+      "type": "film-words",
+      "settings": {
+        "kicker": "The founder",
+        "heading": "Fighter first.",
+        "text": "<p>HIDE was founded by Lorenzo Nyambit, a fighter known on the mat and in the cage as Panthère.</p>",
+        "link_label": "Meet the founder",
+        "link_url": "/pages/founder",
+        "starter_film": true,
+        "monochrome": true,
+        "caption": "",
+        "film_side": "right",
+        "color_scheme": "ink",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
     }
   },
   "order": [
@@ -225,6 +242,7 @@
     "pieces",
     "statement",
     "details",
+    "founder",
     "values",
     "newsletter"
   ]

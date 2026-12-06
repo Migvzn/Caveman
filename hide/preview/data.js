@@ -77,13 +77,14 @@ const menus = {
   'hide-menu': [
     link('The Kimono', '/products/kimono-signature'),
     link('The Bag', '/products/sac-baril'),
+    link('The Lookbook', '/pages/lookbook'),
     link('The Philosophy', '/pages/philosophy'),
     link('The Founder', '/pages/founder'),
     link('Our Craft', '/pages/craft'),
     link('Size guide', '/pages/size-guide'),
     link('Contact', '/pages/contact')
   ],
-  'hide-collections': [link('The Kimono', '/products/kimono-signature'), link('The Bag', '/products/sac-baril'), link('The Signature Collection', '/collections/signature')],
+  'hide-collections': [link('The Kimono', '/products/kimono-signature'), link('The Bag', '/products/sac-baril'), link('The Signature Collection', '/collections/signature'), link('The Lookbook', '/pages/lookbook')],
   'hide-maison': [link('The Philosophy', '/pages/philosophy'), link('The Founder', '/pages/founder'), link('Our Craft', '/pages/craft'), link('Journal', '/blogs/journal'), link('Contact', '/pages/contact')],
   'hide-service': [link('Contact', '/pages/contact'), link('Shipping and returns', '/policies/shipping-policy'), link('Questions', '/pages/faq'), link('Size guide', '/pages/size-guide')],
   'hide-legal': [link('Legal notice', '/pages/legal-notice'), link('Terms of sale', '/policies/terms-of-service'), link('Privacy policy', '/policies/privacy-policy')]
@@ -100,6 +101,7 @@ const pages = {
   philosophy: { handle: 'philosophy', title: 'The Philosophy', template_suffix: 'philosophy', content: '' },
   craft: { handle: 'craft', title: 'Our Craft', template_suffix: 'craft', content: '' },
   founder: { handle: 'founder', title: 'The Founder', template_suffix: 'founder', content: '' },
+  lookbook: { handle: 'lookbook', title: 'The Lookbook', template_suffix: 'lookbook', content: '' },
   contact: { handle: 'contact', title: 'Contact', template_suffix: 'contact', content: '' },
   faq: { handle: 'faq', title: 'Questions', template_suffix: 'faq', content: '' },
   'size-guide': { handle: 'size-guide', title: 'Size guide', template_suffix: 'size-guide', content: '<p>Our kimonos follow the adult sizes of the discipline, from A0 to A4. Find yours with your height and weight.</p>' },

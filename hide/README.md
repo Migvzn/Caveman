@@ -19,6 +19,14 @@ Le thème officiel de HIDE, maison de kimonos de Jiu-Jitsu brésilien.
 7. **Activer la bannière cookies** de Shopify.
 8. **Retirer les données de l'ancienne boutique** (Migmods).
 
+**Ce qui marche dès l'import, sans rien créer :**
+
+- **Les menus.** Tant qu'un menu n'existe pas, le thème affiche sa navigation intégrée : la collection, le lookbook, la philosophie, le savoir-faire, le fondateur, le guide des tailles, le contact.
+- **Les pages de la maison.** Tant qu'une page n'existe pas, le thème ouvre sa version intégrée (voir « Pages »).
+- **Le catalogue.** Les produits et collections de l'ancienne boutique ne sont plus listés (voir « Retirer l'ancienne boutique »).
+
+Les étapes 4, 5 et 8 restent recommandées : elles donnent des adresses propres (`/pages/founder`) et un catalogue réellement vidé.
+
 ### Importer le thème
 
 1. Ouvrez **Boutique en ligne → Thèmes**.
@@ -80,10 +88,18 @@ Créez chaque page et choisissez le modèle indiqué dans « Modèle de thème �
 | La philosophie | `philosophy` | `page.philosophy` |
 | Notre savoir-faire | `craft` | `page.craft` |
 | Le fondateur | `founder` | `page.founder` (film, présentation, fiche de combattant) |
+| Le lookbook | `lookbook` | `page.lookbook` (mur de photographies) |
 | Contact | `contact` | `page.contact` (formulaire et FAQ) |
 | Questions fréquentes | `faq` | `page.faq` |
 | Guide des tailles | `size-guide` | `page.size-guide` |
 | Mentions légales | `legal-notice` | `page` |
+
+**Avant que ces pages existent.** Chaque page de la maison (toutes sauf les mentions légales) a une version intégrée au thème, ouverte à l'adresse `/collections/all?view=` suivie de l'identifiant, par exemple `/collections/all?view=founder`.
+
+- Les menus intégrés et tous les liens du thème y mènent d'eux-mêmes.
+- Dès qu'une page est créée avec l'identifiant du tableau, les liens pointent vers elle, sans réglage.
+- **Deux modèles distincts.** La page (`page.founder`) et sa version intégrée (`collection.founder`) se modifient séparément dans l'éditeur. Une fois vos pages créées, ne modifiez plus que les modèles `page.…`.
+- **À vérifier après l'import :** ouvrez le menu, puis « Le fondateur ». Ce mécanisme (`?view=`) est une fonction standard de Shopify, mais il n'a pas pu être essayé dans votre boutique depuis l'environnement de développement.
 
 ### Menus (Boutique en ligne → Navigation)
 
@@ -91,16 +107,17 @@ Le thème lit ces menus par leur identifiant. Créez-les avec exactement ces ide
 
 | Identifiant | Où il apparaît | Contenu conseillé |
 |---|---|---|
-| `hide-menu` | Menu burger et suggestions de recherche | Le kimono (produit), Le sac (produit), La philosophie, Le fondateur, Notre savoir-faire, Guide des tailles, Contact |
-| `hide-collections` | Pastilles des pages collection, colonne « Collections » du pied de page | Le kimono, Le sac, The Signature Collection |
-| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Le fondateur, Notre savoir-faire, Contact |
+| `hide-menu` | Menu burger et suggestions de recherche | Le kimono (produit), Le sac (produit), Le lookbook, La philosophie, Le fondateur, Notre savoir-faire, Guide des tailles, Contact |
+| `hide-collections` | Pastilles des pages collection, colonne « Collections » du pied de page | Le kimono, Le sac, The Signature Collection, Le lookbook |
+| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Le fondateur, Notre savoir-faire, Le lookbook, Contact |
 | `hide-service` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
 | `hide-legal` | Ligne légale du pied de page | Mentions légales, CGV, Politique de confidentialité |
 
 Tant qu'un menu n'existe pas :
 
-- **Menu burger :** il propose « Boutique » et « Collections ».
-- **Pied de page :** la colonne correspondante est masquée.
+- **Menu burger :** il affiche la navigation intégrée : La collection, Le lookbook, La philosophie, Le savoir-faire, Le fondateur, Guide des tailles, Contact.
+- **Recherche :** les suggestions reprennent la collection, le lookbook, le fondateur et le guide des tailles.
+- **Pied de page :** chaque colonne affiche ses liens intégrés. Réglage par colonne : bloc « Menu », « Until a menu is chosen ».
 - **Ligne légale :** elle affiche les politiques de la boutique (**Paramètres → Politiques**).
 
 ### Filtres
@@ -109,7 +126,17 @@ Avec deux produits, les filtres ne sont pas nécessaires. Quand le catalogue gra
 
 ### Retirer l'ancienne boutique (Migmods)
 
-Le thème ne lit aucun menu de l'ancienne boutique. Les produits, collections et pages, eux, sont des données de la boutique : le thème ne peut pas les supprimer. Tant qu'ils existent, ils restent visibles dans « Toutes les pièces », la page des collections et la recherche.
+Le thème ne lit aucun menu de l'ancienne boutique, et il ne liste plus ses produits ni ses collections.
+
+**Le filtre du catalogue** (**Theme settings → Catalogue**, activé par défaut) :
+
+- **Ce qui est listé :** les produits dont le champ **Fournisseur** (Vendor) est exactement `HIDE`, et dont le titre, le type, les balises ou l'adresse ne contiennent aucun des mots exclus (`montre, watch, seiko, migmods, horlog`). Les deux produits du fichier d'import ont le fournisseur `HIDE`.
+- **Où il agit :** la collection, la liste des collections, la recherche et ses suggestions, les recommandations, les « vus récemment ».
+- **Liste des collections :** seules les collections qui contiennent au moins une pièce HIDE sont affichées. S'il n'y en a aucune, la page montre directement les pièces.
+- **Dans l'éditeur de thème**, une note signale les produits écartés d'une collection. Si une vraie pièce HIDE n'apparaît pas, corrigez son champ Fournisseur, ou changez le réglage « Vendor of the house ».
+- **Ce qu'il ne fait pas :** il ne supprime rien. Un ancien produit reste accessible par son adresse directe et peut rester référencé par Google. Une collection qui mélange les deux est lue en une fois, jusqu'à 250 produits.
+
+La vraie solution reste de vider la boutique :
 
 1. **Produits :** archivez ou supprimez les anciens produits.
 2. **Collections :** supprimez les anciennes collections.
@@ -186,7 +213,9 @@ Seuls la mise en page et l'ergonomie s'inspirent de maison52.com. Les textes, ph
 
 1. **Héros sans photo :** sur fond ivoire, centrés, le petit titre « Maison de Jiu-Jitsu », le titre calligraphié, une phrase et les deux boutons. Ni photo ni emblème : le logo est dans l'en-tête.
 2. **Les deux pièces côte à côte**, avec leur prix.
-3. **Le manifeste**, **les détails**, **les valeurs**, puis **l'inscription à la lettre**.
+3. **Le manifeste** et **les détails**.
+4. **Le fondateur :** sur fond encre, quelques mots à gauche, le film à droite, et le lien vers sa page. Section « Film with words ».
+5. **Les valeurs**, puis **l'inscription à la lettre**.
 
 Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gallery strip » restent disponibles dans l'éditeur si vous voulez les remettre.
 
@@ -227,6 +256,16 @@ Ce qui n'a **pas** été repris de l'affiche du partenaire :
 
 **Droits sur le film.** Il provient d'une publication TikTok. La musique a été retirée, car sa licence ne couvre pas un site marchand. Vérifiez que vous avez l'accord de la personne ou de l'organisation qui a filmé, ainsi que celui de l'organisateur : on y voit d'autres personnes et des logos de sponsors.
 
+### Lookbook
+
+Un mur de dix photographies, sur fond pourpre, que l'on parcourt de côté.
+
+- **Sur ordinateur :** la page s'arrête et le mur défile latéralement avec la molette, jusqu'à la carte finale qui mène à la collection.
+- **Sur téléphone :** une bande à faire glisser du doigt.
+- **Repères :** un compteur (« 3 / 10 ») et une ligne de progression. Chaque photo porte un chiffre romain et une légende.
+- **Légendes :** elles disent ce que montre la photo, sans rien affirmer sur les matières ou la fabrication.
+- **Réglages :** section « Lookbook ». Chaque photo est un bloc : image, forme (haute, carrée, large) et légende.
+
 ### Partout
 
 - **En-tête :** menu burger et sélecteur de langue à gauche, l'emblème qui tourne au centre, sans le nom, puis recherche, compte, favoris et panier à droite. L'emblème prend la couleur de l'en-tête (encre sur fond clair, champagne sur une photo).
@@ -245,6 +284,7 @@ Ce qui n'a **pas** été repris de l'affiche du partenaire :
   - Elle ne s'affiche pas dans l'éditeur de thème.
 - **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent.
 - **Film du fondateur :** il joue en silence tant qu'il est à l'écran, et s'arrête dès qu'il en sort.
+- **Lookbook :** le mur de photographies suit le défilement. Avec « moins d'animations », ou sur écran tactile, il redevient une bande à faire glisser.
 - **Au survol :** cartes, boutons, liens et logo réagissent.
 - Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film, dans l'intro comme dans l'en-tête.
 
@@ -288,5 +328,5 @@ Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/e
 - **`dist/hide-theme.zip`** : l'archive prête à importer.
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
 - **`brand/`** : l'emblème et le logo en SVG, ainsi que les licences des polices.
-- **`tools/`** : les scripts Python qui génèrent certaines sections. Ils ne servent qu'au développement.
-- **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème.
+- **`tools/`** : les scripts Python qui génèrent certaines sections. Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
+- **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page.

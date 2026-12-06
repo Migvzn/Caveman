@@ -1,0 +1,185 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "kicker": "The lookbook",
+        "title": "First chapter.",
+        "intro": "<p>The Signature kimono and the barrel bag, seen closely.</p>",
+        "starter": "none",
+        "overlay": 0,
+        "overlay_header": false,
+        "color_scheme": "ivory"
+      }
+    },
+    "wall": {
+      "type": "lookbook",
+      "blocks": {
+        "front": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-front.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The Signature kimono, from the front.",
+            "alt": "The Signature kimono, front view"
+          }
+        },
+        "back": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The back collar, with the emblem and the name.",
+            "alt": "Back of the kimono, emblem and wordmark under the collar"
+          }
+        },
+        "lapel": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "brief": "",
+            "shape": "square",
+            "caption": "The emblem on the lapel.",
+            "alt": "The HIDE emblem on the lapel"
+          }
+        },
+        "shoulder": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-shoulder.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Tone on tone across the shoulder.",
+            "alt": "Tone-on-tone motif on the shoulder"
+          }
+        },
+        "weave": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-detail-weave.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The weave, up close.",
+            "alt": "Close view of the weave"
+          }
+        },
+        "collar": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-detail-collar.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The collar.",
+            "alt": "Close view of the collar"
+          }
+        },
+        "embroidery": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-detail-embroidery.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The embroidery.",
+            "alt": "Close view of the embroidery"
+          }
+        },
+        "bag": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-bag.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The barrel bag.",
+            "alt": "The barrel bag, three-quarter view"
+          }
+        },
+        "plinth": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-bag-plinth.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "The barrel bag, on its plinth.",
+            "alt": "The barrel bag on a plinth"
+          }
+        },
+        "bagfront": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-sac-flat.jpg",
+            "brief": "",
+            "shape": "square",
+            "caption": "The barrel bag, from the front.",
+            "alt": "The barrel bag in bordeaux, seen from the front"
+          }
+        }
+      },
+      "block_order": [
+        "front",
+        "back",
+        "lapel",
+        "shoulder",
+        "weave",
+        "collar",
+        "embroidery",
+        "bag",
+        "plinth",
+        "bagfront"
+      ],
+      "settings": {
+        "heading": "The lookbook",
+        "color_scheme": "purple",
+        "closing_heading": "The pieces.",
+        "closing_text": "",
+        "closing_button_label": "Discover the collection",
+        "closing_button_link": ""
+      }
+    },
+    "pieces": {
+      "type": "product-duo",
+      "blocks": {
+        "kimono": {
+          "type": "piece",
+          "settings": {
+            "product": "kimono-signature",
+            "title": "Kimono Signature",
+            "starter": "hide-kimono-flat.jpg",
+            "caption": "The kimono laid flat, soft light, sand backdrop",
+            "link": ""
+          }
+        },
+        "sac": {
+          "type": "piece",
+          "settings": {
+            "product": "sac-baril",
+            "title": "Le Sac Baril",
+            "starter": "hide-sac-flat.jpg",
+            "caption": "The barrel bag from the front, soft light, sand backdrop",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "kimono",
+        "sac"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "In these photographs",
+        "text": "<p>The Signature kimono and the barrel bag.</p>",
+        "link_label": "",
+        "ratio": "square",
+        "color_scheme": "ivory",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "wall",
+    "pieces"
+  ]
+}
