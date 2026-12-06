@@ -135,7 +135,11 @@
       "quick_add_for": "Quick add: {{ title }}",
       "add_title": "Add {{ title }} to the bag"
     },
-    "recently_viewed": "Recently viewed"
+    "recently_viewed": "Recently viewed",
+    "duo": {
+      "discover": "Discover",
+      "choose": "Choose a product for this piece in the theme editor."
+    }
   },
   "cart": {
     "title": "Your bag",

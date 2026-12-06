@@ -1,0 +1,179 @@
+<!--
+  Development fixture, not part of the theme.
+  A reconstruction of the cookie banner and preferences window that Shopify injects
+  on a live shop (default "bottom, full width" position, light colours), with the
+  same ids, classes and default rules. It lets the theme's own dressing (hide.css,
+  section 39) be reviewed in the local preview, where Shopify's script cannot run.
+-->
+<style id="shopify-pc__banner__styles">
+.shopify-pc__banner__dialog {position: fixed;z-index: 2000000;box-shadow: 0px 4px 10px rgb(63 63 68 / 40%);max-height: 90%;box-sizing: border-box;opacity: 1;padding: 32px;background-color: #fff;overflow: auto;-ms-overflow-style: none;scrollbar-width: none;border: none;text-align: left;text-align: start;bottom: 0%;width: 100%;}
+.shopify-pc__banner__dialog button {margin: 0 10px 0 0;}
+@media only screen and (max-width: 1280px) {.shopify-pc__banner__dialog button {margin: 15px 10px 0 0;}}
+.shopify-pc__banner__wrapper {display: flex;align-items: center;justify-content: space-between;flex-direction: column;}
+.shopify-pc__banner__wrapper {flex-direction: row;}
+@media only screen and (max-width: 1280px) {.shopify-pc__banner__wrapper {flex-direction: column;}}
+.shopify-pc__banner__body {margin-right: 5%;margin-bottom: 0;}
+@media only screen and (max-width: 1280px) {.shopify-pc__banner__body {margin-right: 0;margin-bottom: 10px;width: 100%;}}
+.shopify-pc__banner__btns {display: flex;min-width: 580px;flex-direction: row;}
+@media only screen and (max-width: 1280px) {.shopify-pc__banner__btns {min-width: auto;width: 100%;justify-content: flex-end;}}
+@media only screen and (max-width: 480px) {.shopify-pc__banner__btns {flex-direction: column;}.shopify-pc__banner__btns-granular :nth-child(1) {order: 3;}.shopify-pc__banner__btns-granular :nth-child(2) {order: 1;}.shopify-pc__banner__btns-granular :nth-child(3) {order: 2;}}
+.shopify-pc__banner__dialog h2 {color: #333;font-family: inherit;font-size: 120%;margin: 0 0 .5em 0;padding: 0;font-weight: bold;}
+.shopify-pc__banner__dialog p {color: #333;font-family: inherit;line-height: 1.3;margin: 0;padding: 0;}
+.shopify-pc__banner__dialog a {color: #333;text-decoration: underline;}
+.shopify-pc__banner__dialog button {border: none;text-decoration: none;font-family: inherit;padding: 8px 25px;margin: 15px 20px 0 0;font-size: 100%;flex-basis: 50%;border-radius: 2px;line-height: 120%;height: unset;text-align: center;}
+.shopify-pc__banner__dialog button:focus {outline: none;box-shadow: 0 0 0 4px #5c7ee0;}
+.shopify-pc__banner__dialog button:hover {cursor: pointer;}
+.shopify-pc__banner__dialog button.shopify-pc__banner__btn-accept {border: 1px solid #333;background: #fff;color: #000;}
+.shopify-pc__banner__dialog button.shopify-pc__banner__btn-manage-prefs {text-decoration: underline;background: transparent;border: none;color: #000;}
+.shopify-pc__banner__dialog button.shopify-pc__banner__btn-manage-prefs:focus {box-shadow: none;}
+.shopify-pc__banner__dialog button.shopify-pc__banner__btn-manage-prefs:focus span {outline: 2px solid #5c7ee0;}
+.shopify-pc__banner__dialog button.shopify-pc__banner__btn-decline {border: 1px solid #333;background: #fff;color: #000;}
+
+.shopify-pc__prefs {position: relative;}
+.shopify-pc__prefs__dialog {box-shadow: 0 5px 10px rgb(63 63 68 / 50%);position: fixed;z-index: 2000002;opacity: 1;background-color: #fff;max-height: 80%;overflow-y: auto;top: 50%;transform: translate(0, -50%);min-width: 280px;border-radius: 3px;display: flex;flex-direction: column;left: 25%;width: 50%;text-align: left;text-align: start;}
+@media only screen and (max-width: 1900px) {.shopify-pc__prefs__dialog {left: 20%;width: 60%;}}
+@media only screen and (max-width: 1600px) {.shopify-pc__prefs__dialog {left: 15%;width: 70%;}}
+@media only screen and (max-width: 1350px) {.shopify-pc__prefs__dialog {left: 5%;width: 90%;}}
+.shopify-pc__prefs__overlay {z-index: 2000001;position: fixed;top: 0;left: 0;width: 100%;height: 100%;background-color: rgba(0, 0, 0, 0.6);}
+.shopify-pc__prefs__dialog header {display: flex;flex-direction: row;justify-content: space-between;align-items: center;padding: 32px 32px 20px 32px;border-bottom: 1px solid #ccc;position: relative;background: transparent;}
+@media only screen and (max-width: 1200px) {.shopify-pc__prefs__dialog header {flex-direction: column;}}
+@media only screen and (max-width: 400px) {.shopify-pc__prefs__dialog header {padding: 15px 20px 10px 20px;}}
+.shopify-pc__prefs__dialog header h2 {color: #333;font-family: inherit;margin: 0;padding: 0 20px 0 0 !important;font-weight: 600;font-size: 130%;line-height: 1.2;width: 100%;text-align: left;text-align: start;word-break: normal;}
+@media only screen and (max-width: 1200px) {.shopify-pc__prefs__dialog header h2 {margin: 0 0 .8em 0;padding: 0 !important;text-align: center;}}
+@media only screen and (max-width: 750px) {.shopify-pc__prefs__dialog header h2 {text-align: left;text-align: start;padding: 0 25px 0 0 !important;}}
+.shopify-pc__prefs__header-close {position: absolute;top: 40px;right: 35px;width: 24px;height: 24px;padding: 0;margin: 0;background: transparent;border: none;outline: none;display: flex;justify-content: center;align-items: center;align-content: center;border-radius: 50%;min-width: 24px;}
+.shopify-pc__prefs__header-close svg {height: 12px;width: 12px;}
+@media only screen and (max-width: 1200px) {.shopify-pc__prefs__header-close {top: 20px;right: 20px;}}
+@media only screen and (max-width: 750px) {.shopify-pc__prefs__header-close {top: 30px;right: 30px;}}
+@media only screen and (max-width: 400px) {.shopify-pc__prefs__header-close {top: 15px;right: 15px;}}
+.shopify-pc__prefs__header-close:hover {cursor: pointer;}
+.shopify-pc__prefs__header-close:focus {outline: none;box-shadow: 0 0 0 3px #5c7ee0;}
+.shopify-pc__prefs__header-close svg path {fill: #333;}
+.shopify-pc__prefs__header-actions {margin: 0;display: flex;justify-content: space-around;flex-direction: row;padding: 0 50px 0 0;width: auto;}
+@media only screen and (max-width: 750px) {.shopify-pc__prefs__header-actions {flex-direction: column;width: 100%;}}
+@media only screen and (max-width: 1200px) {.shopify-pc__prefs__header-actions {padding: 0;}}
+.shopify-pc__prefs__header-actions button {text-decoration: none;font-family: inherit;padding: 8px 25px 10px 25px;margin: 0 20px 0 0;font-size: 110%;background: #fff;color: #000;border: 1px solid #333;white-space: nowrap;border-radius: 2px;line-height: 120%;height: unset;}
+@media only screen and (max-width: 750px) {.shopify-pc__prefs__header-actions button {width: 100%;margin-bottom: 15px;}}
+.shopify-pc__prefs__header-actions button.primary {background: #333;color: #fff;border: 1px solid #333;}
+.shopify-pc__prefs__header-actions button:last-child {margin-right: 0;}
+.shopify-pc__prefs__header-actions button:hover {cursor: pointer;}
+.shopify-pc__prefs__header-actions button:focus {outline: none;box-shadow: 0 0 0 4px #5c7ee0;}
+.shopify-pc__prefs__scrollable {overflow-y: auto;position: relative;}
+.shopify-pc__prefs__scrollable::-webkit-scrollbar {width: 0px;background: transparent;}
+.shopify-pc__prefs__intro h3 {color: #333;font-family: inherit;margin: 0 0 15px 0;padding: 0 !important;font-weight: 600;line-height: 1.2;text-align: left;text-align: start;}
+.shopify-pc__prefs__intro p {color: #666;font-family: inherit;margin: 0;padding: 0;}
+.shopify-pc__prefs__intro ul {margin: 0;padding: 0;}
+.shopify-pc__prefs__intro ul li {margin: 0 0 0.5em 1.7em;padding: 0;line-height: 1.2;}
+.shopify-pc__prefs__intro-main {padding: 20px 32px 0 32px;line-height: 1.5;}
+@media only screen and (max-width: 400px) {.shopify-pc__prefs__intro-main {padding: 20px 20px 0 20px;}}
+.shopify-pc__prefs__intro-main p {padding-bottom: 20px;}
+.shopify-pc__prefs__intro-main h3 {font-size: 110%;}
+.shopify-pc__prefs__intro-main p {font-size: 105%;margin: 0;padding: 0;}
+.shopify-pc__prefs__intro-explain {display: flex;flex-direction: row;justify-content: center;margin: 0;padding: 20px 32px 0 32px;color: #666;}
+@media only screen and (max-width: 700px) {.shopify-pc__prefs__intro-explain {flex-direction: column;padding-bottom: 0;}}
+@media only screen and (max-width: 400px) {.shopify-pc__prefs__intro-explain {padding: 20px 20px 0 20px;}}
+.shopify-pc__prefs__intro-explain-accept {width: 100%;padding: 0 40px 0 0;}
+.shopify-pc__prefs__intro-explain-accept li {list-style-type: disc;}
+@media only screen and (max-width: 700px) {.shopify-pc__prefs__intro-explain-accept {width: 100%;padding-right: 0;}}
+.shopify-pc__prefs__intro-explain-accept h3 {font-size: 110%;}
+.shopify-pc__prefs__options {padding: 0 32px 32px 32px;color: #333;}
+@media only screen and (max-width: 400px) {.shopify-pc__prefs__options {padding: 0 20px 15px 20px;}}
+.shopify-pc__prefs__option {margin: 0;font-size: 100%;line-height: 1.1;padding: 20px 0 0 0;}
+.shopify-pc__prefs__option:first-child {padding: 25px 0 0 0;margin: 20px 0 0 0;border-top: 1px solid #ccc;}
+.shopify-pc__prefs__option label {display: flex;gap: 20px;color: #333;cursor: pointer;font-family: inherit;margin: 0 0 5px 0;padding: 0;font-weight: 600;font-size: 110%;line-height: 1.2;}
+.shopify-pc__prefs__option label input {position: absolute;clip: rect(1px, 1px, 1px, 1px);padding: 0;border: 0;height: 1px;width: 1px;overflow: hidden;}
+.shopify-pc__prefs__option label span {order: -1;display: inline-block;background-color: #fff;width: 24px;height: 24px;}
+.shopify-pc__prefs__option label span svg {background-color: #fff;border-radius: 3px;}
+.shopify-pc__prefs__option label input[aria-readonly="true"] ~ span svg {opacity: 0.2;cursor: not-allowed;}
+.shopify-pc__prefs__option label input:focus ~ span {background-color: #5c7ee0;}
+.shopify-pc__prefs__option label input:focus ~ span svg {outline: none;border-radius: 5px;box-shadow: 0 0 0 4px #5c7ee0;}
+.shopify-pc__prefs__option p {line-height: 1.3;font-size: 100%;color: #666;margin: 0;padding: 0 0 0 45px;}
+@media only screen and (max-width: 700px) {.shopify-pc__prefs__option p {width: 100%;line-height: 1.4;}}
+</style>
+
+<section id="shopify-pc__banner" class="shopify-pc__banner__dialog" role="alertdialog" aria-modal="false" aria-labelledby="shopify-pc__banner__body-title" aria-describedby="shopify-pc__banner__body">
+  <div class="shopify-pc__banner__wrapper">
+    <div class="shopify-pc__banner__body" id="shopify-pc__banner__body">
+      <h2 id="shopify-pc__banner__body-title">Nous respectons votre vie privée</h2>
+      <p>Nous utilisons des cookies et des technologies similaires pour faire fonctionner la boutique, mesurer son audience et personnaliser votre expérience. Pour en savoir plus, consultez notre <a id="shopify-pc__banner__body-policy-link" href="/policies/privacy-policy">Politique de confidentialité</a>.</p>
+    </div>
+    <div class="shopify-pc__banner__btns shopify-pc__banner__btns-granular">
+      <button type="button" id="shopify-pc__banner__btn-manage-prefs" class="shopify-pc__banner__btn-manage-prefs"><span>Gérer les préférences</span></button>
+      <button type="button" id="shopify-pc__banner__btn-accept" class="shopify-pc__banner__btn-accept">Accepter</button>
+      <button type="button" id="shopify-pc__banner__btn-decline" class="shopify-pc__banner__btn-decline">Refuser</button>
+    </div>
+  </div>
+</section>
+
+<div id="shopify-pc__prefs" class="shopify-pc__prefs" style="display: none">
+  <div id="shopify-pc__prefs__overlay" class="shopify-pc__prefs__overlay"></div>
+  <section id="shopify-pc__prefs__dialog" class="shopify-pc__prefs__dialog" role="dialog" aria-modal="true" aria-labelledby="shopify-pc__prefs__header-title">
+    <header>
+      <button type="button" id="shopify-pc__prefs__header-close" class="shopify-pc__prefs__header-close" aria-label="Fermer">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="#333" d="M7.41 6l4.3-4.29A1 1 0 1 0 10.29.29L6 4.59 1.71.29A1 1 0 0 0 .29 1.71L4.59 6l-4.3 4.29a1 1 0 1 0 1.42 1.42L6 7.41l4.29 4.3a1 1 0 0 0 1.42-1.42z"/></svg>
+      </button>
+      <h2 id="shopify-pc__prefs__header-title">Préférences en matière de cookies</h2>
+      <div class="shopify-pc__prefs__header-actions">
+        <button type="button" id="shopify-pc__prefs__header-accept" class="shopify-pc__prefs__header-accept">Tout accepter</button>
+        <button type="button" id="shopify-pc__prefs__header-decline" class="shopify-pc__prefs__header-decline">Tout refuser</button>
+        <button type="button" id="shopify-pc__prefs__header-save" class="shopify-pc__prefs__header-save primary">Enregistrer mes choix</button>
+      </div>
+    </header>
+    <div class="shopify-pc__prefs__scrollable">
+      <div class="shopify-pc__prefs__intro">
+        <div class="shopify-pc__prefs__intro-main">
+          <h3>Vos choix</h3>
+          <p>Choisissez les cookies que vous acceptez. Vous pouvez modifier ces préférences à tout moment.</p>
+        </div>
+        <div class="shopify-pc__prefs__intro-explain">
+          <div class="shopify-pc__prefs__intro-explain-accept">
+            <h3>En acceptant, vous nous aidez à :</h3>
+            <ul><li>mémoriser vos préférences ;</li><li>mesurer l'audience de la boutique ;</li><li>vous présenter des contenus qui vous correspondent.</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="shopify-pc__prefs__options">
+        <div class="shopify-pc__prefs__option" id="shopify-pc__prefs__essential">
+          <label for="shopify-pc__prefs__essential-input">Indispensables
+            <input type="checkbox" id="shopify-pc__prefs__essential-input" checked disabled aria-readonly="true">
+            <span aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="checked" style="display: block"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5zm12.7 7.7a1 1 0 0 0-1.4-1.4L10 14.58l-2.3-2.3a1 1 0 0 0-1.4 1.42l3 3a1 1 0 0 0 1.4 0l7-7z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="unchecked" style="display: none"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5zM2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5z"/></svg>
+            </span>
+          </label>
+          <p>Nécessaires au fonctionnement de la boutique : panier, paiement, sécurité.</p>
+        </div>
+        <div class="shopify-pc__prefs__option" id="shopify-pc__prefs__preferences">
+          <label for="shopify-pc__prefs__preferences-input">Personnalisation
+            <input type="checkbox" id="shopify-pc__prefs__preferences-input" checked>
+            <span aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="checked" style="display: block"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5zm12.7 7.7a1 1 0 0 0-1.4-1.4L10 14.58l-2.3-2.3a1 1 0 0 0-1.4 1.42l3 3a1 1 0 0 0 1.4 0l7-7z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="unchecked" style="display: none"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5zM2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5z"/></svg>
+            </span>
+          </label>
+          <p>Mémorisent vos choix, comme la langue ou le pays.</p>
+        </div>
+        <div class="shopify-pc__prefs__option" id="shopify-pc__prefs__marketing">
+          <label for="shopify-pc__prefs__marketing-input">Marketing
+            <input type="checkbox" id="shopify-pc__prefs__marketing-input">
+            <span aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="checked" style="display: none"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5zm12.7 7.7a1 1 0 0 0-1.4-1.4L10 14.58l-2.3-2.3a1 1 0 0 0-1.4 1.42l3 3a1 1 0 0 0 1.4 0l7-7z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="unchecked" style="display: block"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5zM2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5z"/></svg>
+            </span>
+          </label>
+          <p>Servent à vous présenter des contenus et publicités adaptés.</p>
+        </div>
+        <div class="shopify-pc__prefs__option" id="shopify-pc__prefs__analytics">
+          <label for="shopify-pc__prefs__analytics-input">Mesure d'audience
+            <input type="checkbox" id="shopify-pc__prefs__analytics-input">
+            <span aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="checked" style="display: none"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5zm12.7 7.7a1 1 0 0 0-1.4-1.4L10 14.58l-2.3-2.3a1 1 0 0 0-1.4 1.42l3 3a1 1 0 0 0 1.4 0l7-7z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" data-icon-type="unchecked" style="display: block"><path fill="#333" fill-rule="evenodd" clip-rule="evenodd" d="M5 4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5zM2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5z"/></svg>
+            </span>
+          </label>
+          <p>Nous aident à comprendre comment la boutique est utilisée.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

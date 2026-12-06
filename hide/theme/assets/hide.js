@@ -732,23 +732,45 @@
   });
 
   /* ---------- Bottom shortcut bar ---------- */
-  // Opening animation: the emblem alone. CSS runs it; this only tidies up after it,
-  // lets a tap skip it, and removes it for good if anything stalls.
+  // Opening animation: the emblem alone, turning on film or drawn in CSS.
+  // CSS and a few inline lines run it; this tidies up after it, lets a tap
+  // skip it, and removes it for good if anything stalls.
   const setupIntro = () => {
     const intro = document.querySelector('[data-intro]');
     if (!intro) return;
     const root = document.documentElement;
+    const classes = ['has-intro', 'has-intro--video', 'is-intro-leaving'];
     if (!root.classList.contains('has-intro')) { intro.remove(); return; }
+    const exits = ['intro-out', 'intro-out-now', 'intro-fade', 'intro-fade-now'];
     let finished = false;
     const done = () => {
       if (finished) return;
       finished = true;
-      root.classList.remove('has-intro', 'is-intro-skipped');
+      root.classList.remove(...classes);
       intro.remove();
     };
-    intro.addEventListener('animationend', (e) => { if (e.animationName === 'intro-out') done(); });
-    intro.addEventListener('click', () => root.classList.add('is-intro-skipped'));
-    window.setTimeout(done, 5000);
+    intro.addEventListener('animationend', (e) => { if (e.target === intro && exits.includes(e.animationName)) done(); });
+    intro.addEventListener('click', () => root.classList.add('is-intro-leaving'));
+    window.setTimeout(done, 6500);
+  };
+
+  // Small silent films (the turning emblem): play while on screen, rest otherwise.
+  // Visitors who ask for less motion keep the still image.
+  const setupAutoplayVideos = () => {
+    const videos = $$('video[data-autoplay-video]');
+    if (!videos.length || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          const attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach((video) => { video.muted = true; observer.observe(video); });
   };
 
   /* ---------- Back to top (computer) ---------- */
@@ -842,6 +864,7 @@
     syncFavorites();
     setupBottomNav();
     setupIntro();
+    setupAutoplayVideos();
     setupToTop();
     setupRecentlyViewed();
     if (window.location.hash === '#favorites') {

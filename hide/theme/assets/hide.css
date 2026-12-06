@@ -630,6 +630,7 @@ details[open] > .menu-drawer__link .icon { transform: rotate(45deg); }
 .details__list { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
 .details__list::-webkit-scrollbar { display: none; }
 .details__item { flex: 0 0 78%; scroll-snap-align: start; }
+@media (max-width: 989px) { .details__layout .details__list { padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); } }
 .details__item-media .media { aspect-ratio: 4 / 5; margin-bottom: 18px; }
 .details__trigger { display: block; width: 100%; text-align: left; font: inherit; color: inherit; letter-spacing: inherit; line-height: inherit; }
 .details__item-title { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; line-height: 1.1; }
@@ -1164,6 +1165,7 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
   background: var(--c-purple); color: var(--c-champagne); cursor: pointer;
   animation: intro-out .85s var(--ease-in-out) 2s forwards;
 }
+/* Drawn: the emblem paints itself on purple, then the veil slides away. */
 .intro__emblem {
   display: block; width: clamp(88px, 13vw, 136px);
   -webkit-mask: linear-gradient(105deg, #000 40%, transparent 60%) 100% 0 / 320% 100% no-repeat;
@@ -1171,15 +1173,29 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
   animation: intro-paint 1.25s var(--ease-in-out) .2s both, intro-leave .7s var(--ease) 1.85s forwards;
 }
 .intro__emblem .emblem { display: block; width: 100%; }
-.has-intro.is-intro-skipped .intro, .has-intro.is-intro-skipped .intro__emblem { animation-delay: 0s, 0s; animation-duration: .45s, .3s; }
+.has-intro.is-intro-leaving .intro { animation: intro-out-now .5s var(--ease-in-out) forwards; }
 @keyframes intro-paint {
   from { -webkit-mask-position: 100% 0; mask-position: 100% 0; transform: scale(.9) rotate(-5deg); }
   to { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; }
 }
 @keyframes intro-leave { to { transform: scale(1.16); opacity: 0; } }
 @keyframes intro-out { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes intro-out-now { to { transform: translateY(-100%); visibility: hidden; } }
+/* Film: the emblem turns once on ivory, then the veil lifts. The film ends the
+   intro itself; the long delay below only catches a browser where it never does. */
+.has-intro .intro--video { background: var(--c-ivory); color: var(--c-ink); animation: intro-fade .8s var(--ease) 5s forwards; }
+.intro__video {
+  display: block; width: clamp(168px, 30vw, 264px); height: auto; aspect-ratio: 1;
+  mix-blend-mode: darken; filter: brightness(1.04);
+  transition: transform .8s var(--ease), opacity .55s var(--ease);
+}
+.has-intro.is-intro-leaving .intro--video { animation: intro-fade-now .8s var(--ease) forwards; }
+.has-intro.is-intro-leaving .intro__video { transform: scale(.92); opacity: 0; }
+@keyframes intro-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-fade-now { to { opacity: 0; visibility: hidden; } }
 /* What sits behind the intro waits for it before coming in. */
-.has-intro.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + 2200ms); }
+.has-intro--video { --intro-reveal: 3050ms; }
+.has-intro.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + var(--intro-reveal, 2200ms)); }
 
 /* ---------- 37. Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -1192,11 +1208,11 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
   .motion.type-script [data-reveal].is-revealed :is(.t-display, .t-h1, .t-h2, .hero__title, .campaign__title, .statement__title, .newsletter__title, .page-head__title, .collection-hero__title, .page-hero__title, .product__title, .quote__text, .value__title),
   .motion.type-script :is(.t-display, .t-h1, .t-h2, .hero__title, .campaign__title, .statement__title, .newsletter__title, .page-head__title, .collection-hero__title, .page-hero__title, .product__title, .quote__text, .value__title)[data-reveal].is-revealed { clip-path: inset(-45% -8% -45% -8%); }
   .has-intro.motion.type-script [data-reveal] :is(.t-display, .t-h1, .t-h2, .hero__title, .campaign__title, .statement__title, .newsletter__title, .page-head__title, .collection-hero__title, .page-hero__title, .product__title, .quote__text, .value__title),
-  .has-intro.motion.type-script :is(.t-display, .t-h1, .t-h2, .hero__title, .campaign__title, .statement__title, .newsletter__title, .page-head__title, .collection-hero__title, .page-hero__title, .product__title, .quote__text, .value__title)[data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + 2340ms), calc(var(--reveal-delay, 0ms) + 2200ms), calc(var(--reveal-delay, 0ms) + 2200ms); }
+  .has-intro.motion.type-script :is(.t-display, .t-h1, .t-h2, .hero__title, .campaign__title, .statement__title, .newsletter__title, .page-head__title, .collection-hero__title, .page-hero__title, .product__title, .quote__text, .value__title)[data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + var(--intro-reveal, 2200ms) + 140ms), calc(var(--reveal-delay, 0ms) + var(--intro-reveal, 2200ms)), calc(var(--reveal-delay, 0ms) + var(--intro-reveal, 2200ms)); }
 
   /* Opening photographs settle into place. */
   .motion .hero__media .media img, .motion .hero__media video, .motion .page-hero__media .media img { animation: settle 2.6s var(--ease) both; }
-  .has-intro.motion .hero__media .media img, .has-intro.motion .hero__media video, .has-intro.motion .page-hero__media .media img { animation-delay: 1.8s; }
+  .has-intro.motion .hero__media .media img, .has-intro.motion .hero__media video, .has-intro.motion .page-hero__media .media img { animation-delay: calc(var(--intro-reveal, 2200ms) - 400ms); }
   @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 
   /* Large photographs drift a little as the page scrolls past them. */
@@ -1346,3 +1362,237 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
   @keyframes item-in { from { opacity: 0; transform: translate3d(-14px, 0, 0); } }
   .drawer.is-open .fav-item { animation: item-in .5s var(--ease) both; }
 }
+
+/* ---------- 39. Cookie banner (Shopify's own, dressed for the house) ---------- */
+/* Shopify builds the banner, words it and records the consent; these rules only
+   dress it. They apply while the html element carries cookie-hide (Theme settings,
+   Cookie banner). They never set display on the banner or on the preferences
+   wrapper: Shopify shows and hides both itself. */
+.cookie-hide #shopify-pc__banner {
+  top: auto; right: auto; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: none; width: min(420px, calc(100vw - 32px)); min-width: 0; max-width: none; max-height: calc(100svh - 32px);
+  padding: 26px 26px 20px;
+  background: var(--c-ivory); color: var(--c-ink);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent); border-radius: 18px;
+  box-shadow: 0 28px 70px -28px color-mix(in srgb, var(--c-purple) 62%, transparent), 0 2px 10px color-mix(in srgb, var(--c-purple) 8%, transparent);
+  font-family: var(--font-sans); font-size: 1rem; text-align: left;
+  animation: cookie-in .8s var(--ease) .35s both;
+}
+.has-intro.cookie-hide #shopify-pc__banner { visibility: hidden; animation: none; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__wrapper { display: grid; gap: 20px; margin: 0; padding: 0; max-width: none; }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__body { width: auto; margin: 0; }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__body::before { content: ''; display: block; width: 28px; height: 1px; margin-bottom: 18px; background: var(--c-bordeaux); }
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__body-title {
+  margin: 0 0 10px; padding: 0; color: var(--c-ink);
+  font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: 0; text-transform: none;
+}
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__body p { margin: 0; color: color-mix(in srgb, var(--c-ink) 76%, var(--c-ivory)); font-size: .8125rem; line-height: 1.65; }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__body a { color: var(--c-bordeaux); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; width: auto; min-width: 0; margin: 0; }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__btns button {
+  order: 1; min-width: 0; min-height: 46px; margin: 0; padding: 4px 14px;
+  border: 1px solid var(--c-bordeaux); border-radius: var(--radius-btn, 999px); box-shadow: none;
+  font-family: var(--font-sans); font-size: .6875rem; font-weight: 700; line-height: 1.25; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: background-color var(--t-med) var(--ease), color var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+}
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__btns button:only-child { grid-column: 1 / -1; }
+.cookie-hide #shopify-pc__banner .shopify-pc__banner__btns button:focus-visible { outline: 2px solid var(--c-bordeaux); outline-offset: 3px; }
+/* Accept and decline: same size, same place in the row, one tap each. */
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-accept { background: var(--c-bordeaux); color: var(--c-ivory); }
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-accept:hover { background: var(--c-purple); border-color: var(--c-purple); }
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-decline { order: 2; background: transparent; color: var(--c-bordeaux); }
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-decline:hover { background: var(--c-bordeaux); color: var(--c-ivory); }
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-manage-prefs {
+  order: 3; grid-column: 1 / -1; justify-self: center; min-height: 34px; padding: 0 6px;
+  border: 0; border-radius: 4px; background: transparent; color: color-mix(in srgb, var(--c-ink) 76%, var(--c-ivory));
+  font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: none;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--c-ink) 34%, transparent);
+}
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-manage-prefs:hover { color: var(--c-ink); text-decoration-color: currentColor; }
+.cookie-hide #shopify-pc__banner #shopify-pc__banner__btn-manage-prefs span { order: 0; outline: 0; }
+@media (max-width: 480px) {
+  .cookie-hide #shopify-pc__banner { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; padding: 22px 20px 16px; border-radius: 16px; }
+  .cookie-hide #shopify-pc__banner #shopify-pc__banner__body-title { font-size: 1.375rem; }
+  .cookie-hide #shopify-pc__banner .shopify-pc__banner__wrapper { gap: 16px; }
+}
+
+/* The preferences window */
+.cookie-hide #shopify-pc__prefs__overlay { background: color-mix(in srgb, var(--c-purple) 62%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cookie-hide #shopify-pc__prefs__dialog {
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(680px, calc(100vw - 24px)); min-width: 0; max-height: min(820px, calc(100svh - 24px)); overflow: hidden;
+  background: var(--c-ivory); color: var(--c-ink);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent); border-radius: 18px;
+  box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--c-purple) 70%, transparent);
+  font-family: var(--font-sans); font-size: 1rem;
+}
+.cookie-hide #shopify-pc__prefs__dialog header {
+  display: grid; gap: 18px; flex: none; padding: 28px 28px 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent); background: transparent;
+}
+.cookie-hide #shopify-pc__prefs__dialog header h2 {
+  margin: 0; padding: 0 48px 0 0 !important; color: var(--c-ink); text-align: left;
+  font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; line-height: 1.12; letter-spacing: 0;
+}
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-close {
+  top: 22px; right: 22px; width: 38px; height: 38px; min-width: 38px;
+  border: 1px solid color-mix(in srgb, var(--c-ink) 18%, transparent); border-radius: 50%; box-shadow: none;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-close:hover { background: var(--c-champagne); border-color: transparent; }
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-close:focus-visible { outline: 2px solid var(--c-bordeaux); outline-offset: 2px; }
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-close svg path { fill: var(--c-ink); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions { display: flex; flex-flow: row wrap; justify-content: flex-start; gap: 8px; width: auto; margin: 0; padding: 0; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button {
+  flex: 1 1 auto; width: auto; min-height: 44px; margin: 0; padding: 4px 20px;
+  background: transparent; color: var(--c-bordeaux);
+  border: 1px solid var(--c-bordeaux); border-radius: var(--radius-btn, 999px); box-shadow: none;
+  font-family: var(--font-sans); font-size: .6875rem; font-weight: 700; line-height: 1.25; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+  cursor: pointer; transition: background-color var(--t-med) var(--ease), color var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+}
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button:hover { background: var(--c-bordeaux); color: var(--c-ivory); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__header-actions button:focus-visible { outline: 2px solid var(--c-bordeaux); outline-offset: 3px; }
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-accept { background: var(--c-bordeaux); color: var(--c-ivory); }
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-accept:hover { background: var(--c-purple); border-color: var(--c-purple); }
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-save { color: var(--c-ink); border-color: color-mix(in srgb, var(--c-ink) 38%, transparent); }
+.cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-save:hover { background: var(--c-ink); color: var(--c-ivory); border-color: var(--c-ink); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__scrollable { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro-main { padding: 24px 28px 0; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro-explain { padding: 18px 28px 0; color: color-mix(in srgb, var(--c-ink) 76%, var(--c-ivory)); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro h3 { margin: 0 0 10px; color: var(--c-ink); font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro p,
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro li { color: color-mix(in srgb, var(--c-ink) 76%, var(--c-ivory)); font-size: .8125rem; line-height: 1.65; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro-main p { padding-bottom: 0; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__options { padding: 0 28px 28px; color: var(--c-ink); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option { padding: 20px 0 0; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option:first-child { margin-top: 22px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label { align-items: center; gap: 14px; margin: 0 0 6px; color: var(--c-ink); font-family: var(--font-serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.2; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label span,
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label span svg { background: transparent; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label span svg path { fill: var(--c-bordeaux); }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label input:focus ~ span { background: transparent; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label input:focus ~ span svg { box-shadow: none; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option label input:focus-visible ~ span svg { outline: 2px solid var(--c-bordeaux); outline-offset: 2px; border-radius: 4px; }
+.cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__option p { padding: 0 0 0 38px; color: color-mix(in srgb, var(--c-ink) 76%, var(--c-ivory)); font-size: .8125rem; line-height: 1.6; }
+@media (max-width: 480px) {
+  .cookie-hide #shopify-pc__prefs__dialog header { padding: 22px 20px 18px; }
+  .cookie-hide #shopify-pc__prefs__dialog header h2 { font-size: 1.5rem; }
+  .cookie-hide #shopify-pc__prefs__dialog #shopify-pc__prefs__header-close { top: 16px; right: 16px; }
+  .cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro-main { padding: 20px 20px 0; }
+  .cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__intro-explain { padding: 16px 20px 0; }
+  .cookie-hide #shopify-pc__prefs__dialog .shopify-pc__prefs__options { padding: 0 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .cookie-hide #shopify-pc__banner { animation: none; } }
+
+/* ---------- 40. Split hero: the words on ivory, the piece beside them ---------- */
+.hero--split { --hero-pad: clamp(40px, 10vw, 60px); min-height: 0; grid-template-columns: minmax(0, 1fr); }
+.hero--split .hero__media { position: relative; inset: auto; z-index: 0; aspect-ratio: 1; }
+.hero--split .hero__media::after { display: none; }
+.hero--split .hero__content {
+  position: relative; align-self: center; justify-items: center; text-align: center; gap: 16px;
+  max-width: none; width: 100%; margin: 0; padding: var(--hero-pad) var(--gutter) calc(var(--hero-pad) + 8px);
+}
+.hero--split .hero__eyebrow { color: var(--fg-soft); }
+.hero--split .hero__title { font-size: calc(clamp(2.375rem, 4.3vw, 4.25rem) * var(--heading-scale, 1)); }
+.hero--split .hero__sub { max-width: 30ch; color: var(--fg-soft); }
+.hero--split .hero__actions { flex-direction: column; align-items: center; gap: 18px; margin-top: 14px; }
+.hero--split .hero__actions .btn { flex: none; }
+.hero--split .hero__actions .btn--primary { min-width: min(280px, 100%); }
+/* The second action reads as a quiet text link beside the main button. */
+.hero--split .hero__actions .btn--outline {
+  min-height: 0; padding: 0 0 5px; border: 0; border-radius: 0; background: none; color: var(--fg);
+  box-shadow: inset 0 -1px 0 var(--line-strong); transition: box-shadow var(--t-med) var(--ease);
+}
+.hero--split .hero__actions .btn--outline:hover { --btn-bg: transparent; --btn-fg: var(--fg); box-shadow: inset 0 -1px 0 var(--fg); }
+.hero--split .hero__scroll { display: none; }
+/* The emblem, turning. The film sits on the same ivory as the page, and the blend
+   mode drops its background so only the mark shows. */
+.hero__emblem { display: block; width: clamp(84px, 8.4vw, 124px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bg); isolation: isolate; }
+.hero__emblem-video { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: darken; filter: brightness(1.04); }
+/* On a phone the emblem sits as a seal on the lower edge of the photograph. */
+.hero--split .hero__emblem { width: 92px; margin-top: calc(-1 * var(--hero-pad) - 46px); margin-bottom: 6px; box-shadow: 0 0 0 1px var(--line); }
+@media (min-width: 990px) {
+  .hero--split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: min(calc(100svh - var(--header-h)), 60vw); }
+  .hero--split.hero--reverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .hero--split .hero__media { aspect-ratio: auto; min-height: 100%; }
+  .hero--split .hero__content { gap: 20px; padding: 56px clamp(32px, 5.4vw, 96px) 64px; }
+  .hero--split:not(.hero--content-center) .hero__content { justify-items: start; text-align: left; }
+  .hero--split .hero__actions { flex-direction: row; align-items: center; gap: 30px; margin-top: 18px; }
+  .hero--split .hero__emblem { width: clamp(96px, 8.4vw, 128px); margin: 0 0 10px -10px; box-shadow: none; border-radius: 0; }
+  .hero--split.hero--content-center .hero__emblem { margin-left: 0; }
+}
+
+/* ---------- 41. The pieces, side by side ---------- */
+.duo__head { margin-bottom: clamp(32px, 4.6vw, 60px); gap: 14px; }
+.duo__eyebrow { color: var(--fg-soft); }
+.duo__intro { margin-inline: auto; text-align: center; }
+.duo__list { display: grid; gap: clamp(44px, 8vw, 64px) var(--col-gap); }
+.duo__item { position: relative; display: grid; gap: 22px; align-content: start; }
+.duo__media { overflow: hidden; border-radius: var(--radius-card, 0px); }
+.duo__media .media { transition: transform 1.4s var(--ease); }
+.duo__body { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.duo__kicker { color: var(--fg-soft); }
+/* The whole tile is one target: a silent cover link sits over it, the title link names it. */
+.duo__cover { position: absolute; inset: 0; z-index: 1; }
+.duo__title a:focus-visible { outline: 0; }
+.duo__item:has(.duo__title a:focus-visible) { outline: 2px solid var(--fg); outline-offset: 6px; border-radius: var(--radius-card, 0px); }
+.duo__price { font-size: .9375rem; letter-spacing: .04em; }
+.duo__text { max-width: 44ch; color: var(--fg-soft); }
+.duo__link {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; padding-bottom: 5px;
+  font-size: .6875rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  box-shadow: inset 0 -1px 0 var(--line-strong); transition: box-shadow var(--t-med) var(--ease);
+}
+.duo__link .icon { width: 13px; height: 13px; transition: transform var(--t-med) var(--ease); }
+@media (hover: hover) {
+  .duo__item:hover .duo__media .media { transform: scale(1.035); }
+  .duo__item:hover .duo__link { box-shadow: inset 0 -1px 0 var(--fg); }
+  .duo__item:hover .duo__link .icon { transform: translateX(4px); }
+}
+@media (min-width: 750px) {
+  .duo__list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .duo--single .duo__list { grid-template-columns: minmax(0, 1fr); }
+  .duo--single .duo__item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 104px); }
+  .duo--single .duo__body { justify-items: start; gap: 14px; text-align: left; }
+}
+
+/* ---------- 42. Size chart and size guide ---------- */
+.size-chart { display: grid; gap: 18px; }
+.size-chart__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.size-chart__table th, .size-chart__table td { padding: 17px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: .9375rem; font-weight: 500; vertical-align: baseline; }
+.size-chart__table th:first-child, .size-chart__table td:first-child { padding-left: 0; }
+.size-chart__table thead th { padding-block: 12px; border-bottom-color: var(--line-strong); color: var(--fg-soft); font-size: .6875rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.size-chart__table tbody th { width: 24%; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; line-height: 1; }
+.size-chart__note { max-width: 62ch; color: var(--fg-soft); font-size: .8125rem; line-height: 1.65; }
+.dialog .size-chart + .rte, .dialog .rte + .size-chart { margin-top: 24px; }
+.size-guide__intro { margin-bottom: clamp(28px, 4vw, 44px); }
+.size-guide__steps { display: grid; gap: 28px; margin-top: clamp(52px, 7vw, 92px); }
+.size-guide__step { display: grid; gap: 10px; align-content: start; padding-top: 22px; border-top: 1px solid var(--line-strong); }
+.size-guide__num { color: var(--accent); }
+.size-guide__text { font-size: .9375rem; }
+.size-guide__cta { margin-top: clamp(40px, 6vw, 68px); text-align: center; }
+@media (min-width: 750px) { .size-guide__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); } }
+
+/* ---------- 43. Product page refinements ---------- */
+/* The gallery follows the photographs: square pictures stay square on a phone,
+   and an opening picture set wide keeps its own shape on a computer. */
+.gallery__item .media { aspect-ratio: var(--gallery-ratio, .8); }
+@media (min-width: 990px) {
+  .gallery__item .media { aspect-ratio: 4 / 5; }
+  .gallery__item--wide .media { aspect-ratio: var(--wide-ratio, 1); }
+}
+/* A single colour is stated, not offered as a choice. */
+.option--single .option__values { display: none; }
+.option--single .option__legend { margin-bottom: 0; }
+
+/* ---------- 44. Bag and windows ---------- */
+/* The bag drawer keeps its side margins (the list reset would otherwise remove them). */
+.drawer .cart-items { padding: 0 var(--gutter); }
+@media (min-width: 750px) { .drawer .cart-items { padding: 0 32px; } }
+.cart-item .media { border-radius: var(--radius-card, 0px); }
+.cart-page__summary-inner { border-radius: calc(var(--radius-card, 0px) * 2.5); }
+/* Windows (size guide, zoom aside): a sheet from below on a phone, a card on a computer. */
+.dialog__panel { border-radius: calc(var(--radius-card, 0px) * 2.8) calc(var(--radius-card, 0px) * 2.8) 0 0; }
+@media (min-width: 750px) { .dialog__panel { border-radius: calc(var(--radius-card, 0px) * 2.8); } }
+

@@ -2,9 +2,13 @@
 {%- liquid
   assign s = section.settings
   assign overlay = s.overlay | divided_by: 100.0
+  assign overlay_header = s.overlay_header
+  if s.layout == 'split'
+    assign overlay_header = false
+  endif
 -%}
 <section class="hero hero--{{ s.layout }} hero--h-{{ s.height }}{% if s.reverse %} hero--reverse{% endif %} hero--content-{{ s.alignment }} scheme-{{ s.color_scheme }}"
-  {%- if s.overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+  {%- if overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
   <div class="hero__media">
     {%- if s.video != blank -%}
       <div class="media media--fill">
@@ -21,6 +25,16 @@
   </div>
 
   <div class="hero__content">
+    {%- if s.show_emblem -%}
+      <span class="hero__emblem" data-reveal="fade" aria-hidden="true">
+        <video class="hero__emblem-video" muted loop playsinline preload="metadata" width="480" height="480" poster="{{ 'hide-emblem-poster.jpg' | asset_url }}" data-autoplay-video>
+          <source src="{{ 'hide-emblem-loop.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </span>
+    {%- endif -%}
+    {%- if s.eyebrow != blank -%}
+      <p class="hero__eyebrow t-label" data-reveal="fade" style="--reveal-delay: 60ms">{{ s.eyebrow | escape }}</p>
+    {%- endif -%}
     <h1 class="hero__heading">
       {%- if s.show_wordmark -%}
         <span class="hero__wordmark" data-reveal="fade">{% render 'logo', layout: 'wordmark' %}</span>
@@ -68,7 +82,7 @@
         }
       ],
       "default": "split",
-      "info": "On mobile both layouts become a full-screen photograph."
+      "info": "Split: the header stays solid, and on mobile the photograph sits above the words."
     },
     {
       "type": "checkbox",
@@ -163,6 +177,14 @@
           "label": "Barrel bag on plinth"
         },
         {
+          "value": "hide-kimono-flat.jpg",
+          "label": "Kimono laid flat, on sand"
+        },
+        {
+          "value": "hide-sac-flat.jpg",
+          "label": "Barrel bag from the front, on sand"
+        },
+        {
           "value": "hide-detail-weave.jpg",
           "label": "Detail, weave"
         },
@@ -202,6 +224,18 @@
     {
       "type": "header",
       "content": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_emblem",
+      "label": "Show the turning emblem above the heading",
+      "default": false,
+      "info": "The short film of the emblem bundled with the theme. Visitors who ask for less motion see a still image."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading"
     },
     {
       "type": "checkbox",

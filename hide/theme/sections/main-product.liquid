@@ -18,12 +18,28 @@
   if media_count == 0
     assign media_count = 4
   endif
+  assign has_size_guide = false
   assign size_guide_page = nil
+  assign size_guide_label = 'products.product.size_guide' | t
   for block in section.blocks
-    if block.type == 'size_guide' and block.settings.page != blank
+    if block.type == 'size_guide'
+      assign has_size_guide = true
       assign size_guide_page = block.settings.page
+      if block.settings.label != blank
+        assign size_guide_label = block.settings.label
+      endif
     endif
   endfor
+  assign media_parity = product.media.size | modulo: 2
+  assign wide_first = false
+  if media_parity == 1
+    assign wide_first = true
+  endif
+  assign gallery_ratio = 0.8
+  if product.featured_media
+    assign gallery_ratio = product.featured_media.aspect_ratio | at_least: 0.8 | at_most: 1
+  endif
+  assign wide_ratio = gallery_ratio | at_least: 1 | at_most: 1.5
 -%}
 
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
@@ -32,23 +48,29 @@
     <div class="product__grid">
 
       <div class="product__media">
-        <media-gallery class="gallery" data-count="{{ media_count }}">
+        <media-gallery class="gallery" data-count="{{ media_count }}" style="--gallery-ratio: {{ gallery_ratio }}; --wide-ratio: {{ wide_ratio }}">
           <ul class="gallery__track list-reset" role="list" data-track aria-label="{{ 'products.product.gallery' | t }}">
             {%- for media in product.media -%}
               {%- liquid
                 assign loading = 'lazy'
                 assign priority = 'auto'
                 assign media_alt = media.alt | default: product.title
+                assign item_class = 'gallery__item'
+                assign item_sizes = '(min-width: 990px) 30vw, 100vw'
                 if forloop.first
                   assign loading = 'eager'
                   assign priority = 'high'
+                  if wide_first
+                    assign item_class = 'gallery__item gallery__item--wide'
+                    assign item_sizes = '(min-width: 990px) 60vw, 100vw'
+                  endif
                 endif
               -%}
-              <li class="gallery__item" data-media-id="{{ media.id }}">
+              <li class="{{ item_class }}" data-media-id="{{ media.id }}">
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
                     <div class="media">
-                      {{- media | image_url: width: 2400 | image_tag: widths: '450, 600, 800, 1000, 1200, 1500, 1800, 2400', sizes: '(min-width: 990px) 56vw, 100vw', loading: loading, fetchpriority: priority, alt: media_alt -}}
+                      {{- media | image_url: width: 2400 | image_tag: widths: '450, 600, 800, 1000, 1200, 1500, 1800, 2400', sizes: item_sizes, loading: loading, fetchpriority: priority, alt: media_alt -}}
                     </div>
                     <button type="button" class="gallery__zoom" data-zoom-src="{{ media | image_url: width: 2800 }}" data-zoom-alt="{{ media_alt | escape }}">
                       <span class="visually-hidden">{{ 'products.product.zoom' | t: index: forloop.index }}</span>
@@ -104,6 +126,8 @@
               <div class="product__block product__short rte" {{ block.shopify_attributes }}>
                 {%- if block.settings.text != blank -%}
                   {{ block.settings.text }}
+                {%- elsif block.settings.full -%}
+                  {{ product.description }}
                 {%- else -%}
                   <p>{{ product.description | strip_html | truncatewords: block.settings.words }}</p>
                 {%- endif -%}
@@ -129,12 +153,12 @@
                       endif
                       assign option_index = forloop.index0
                     -%}
-                    <fieldset class="option" data-option-index="{{ option_index }}"{% if is_size %} data-size-option{% endif %} style="{% unless forloop.first %}margin-top: 24px{% endunless %}">
+                    <fieldset class="option{% if option.values.size == 1 %} option--single{% endif %}" data-option-index="{{ option_index }}"{% if is_size %} data-size-option{% endif %} style="{% unless forloop.first %}margin-top: 24px{% endunless %}">
                       <legend class="option__legend t-label">
                         <span class="option__legend-name">{{ option.name | escape }}
                           <span class="option__legend-value" data-selected-value>{% if unselected %}{{ 'products.product.choose' | t }}{% else %}{{ option.selected_value | escape }}{% endif %}</span>
                         </span>
-                        {%- if is_size and size_guide_page != blank -%}
+                        {%- if is_size and has_size_guide -%}
                           <button type="button" class="size-guide-link" data-dialog-open="SizeGuide-{{ section.id }}">{{ 'products.product.size_guide' | t }}</button>
                         {%- endif -%}
                       </legend>
@@ -234,46 +258,81 @@
               </ul>
 
             {%- when 'specs' -%}
-              <details class="product__block accordion__item accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-                <summary class="accordion__summary">{{ block.settings.title | escape }}<span class="accordion__icon"></span></summary>
-                <div class="accordion__content">
-                  <table class="specs">
-                    <tbody>
-                      {%- for i in (1..8) -%}
-                        {%- assign label_key = 'label_' | append: i -%}
-                        {%- assign value_key = 'value_' | append: i -%}
-                        {%- assign spec_value = block.settings[value_key] -%}
-                        {%- if block.settings[label_key] != blank and spec_value != blank -%}
-                          {%- assign first_char = spec_value | strip | slice: 0 -%}
-                          <tr>
-                            <th scope="row">{{ block.settings[label_key] | escape }}</th>
-                            <td{% if first_char == '[' %} class="placeholder-text"{% endif %}>{{ spec_value }}</td>
-                          </tr>
-                        {%- endif -%}
-                      {%- endfor -%}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
+              {%- liquid
+                assign spec_rows = 0
+                for i in (1..8)
+                  assign label_key = 'label_' | append: i
+                  assign value_key = 'value_' | append: i
+                  assign spec_value = block.settings[value_key] | strip
+                  assign first_char = spec_value | slice: 0
+                  if block.settings[label_key] != blank and spec_value != blank
+                    if first_char != '[' or request.design_mode
+                      assign spec_rows = spec_rows | plus: 1
+                    endif
+                  endif
+                endfor
+              -%}
+              {%- if spec_rows > 0 -%}
+                <details class="product__block accordion__item accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary class="accordion__summary">{{ block.settings.title | escape }}<span class="accordion__icon"></span></summary>
+                  <div class="accordion__content">
+                    <table class="specs">
+                      <tbody>
+                        {%- for i in (1..8) -%}
+                          {%- liquid
+                            assign label_key = 'label_' | append: i
+                            assign value_key = 'value_' | append: i
+                            assign spec_value = block.settings[value_key] | strip
+                            assign first_char = spec_value | slice: 0
+                            assign spec_show = false
+                            if block.settings[label_key] != blank and spec_value != blank
+                              assign spec_show = true
+                              if first_char == '['
+                                assign spec_show = request.design_mode
+                              endif
+                            endif
+                          -%}
+                          {%- if spec_show -%}
+                            <tr>
+                              <th scope="row">{{ block.settings[label_key] | escape }}</th>
+                              <td{% if first_char == '[' %} class="placeholder-text"{% endif %}>{{ spec_value }}</td>
+                            </tr>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              {%- endif -%}
 
             {%- when 'collapsible' -%}
-              <details class="product__block accordion__item accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
-                <summary class="accordion__summary">{{ block.settings.title | escape }}<span class="accordion__icon"></span></summary>
-                <div class="accordion__content rte">
-                  {%- case block.settings.source -%}
-                    {%- when 'description' -%}{{ product.description }}
-                    {%- when 'page' -%}{{ block.settings.page.content }}
-                    {%- else -%}{{ block.settings.content }}
-                  {%- endcase -%}
-                </div>
-              </details>
+              {%- liquid
+                case block.settings.source
+                  when 'description'
+                    assign tab_content = product.description
+                  when 'page'
+                    assign tab_content = block.settings.page.content
+                  else
+                    assign tab_content = block.settings.content
+                endcase
+                assign tab_plain = tab_content | strip_html | strip
+                assign tab_first = tab_plain | slice: 0
+                assign tab_show = true
+                if tab_plain == blank
+                  assign tab_show = false
+                elsif tab_first == '['
+                  assign tab_show = request.design_mode
+                endif
+              -%}
+              {%- if tab_show -%}
+                <details class="product__block accordion__item accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary class="accordion__summary">{{ block.settings.title | escape }}<span class="accordion__icon"></span></summary>
+                  <div class="accordion__content rte">{{ tab_content }}</div>
+                </details>
+              {%- endif -%}
 
             {%- when 'size_guide' -%}
-              {%- if block.settings.page != blank -%}
-                <p class="product__block product__block--tight" {{ block.shopify_attributes }}>
-                  <button type="button" class="link" data-dialog-open="SizeGuide-{{ section.id }}">{% render 'icon', name: 'ruler' %}{{ block.settings.label | escape }}</button>
-                </p>
-              {%- endif -%}
+              {%- comment -%} Nothing shows here: this block switches on the size guide window, opened from the size option. {%- endcomment -%}
 
             {%- when '@app' -%}
               <div class="product__block">{% render block %}</div>
@@ -305,14 +364,17 @@
     </div>
   </dialog>
 
-  {%- if size_guide_page != blank -%}
+  {%- if has_size_guide -%}
     <dialog class="dialog" id="SizeGuide-{{ section.id }}" aria-labelledby="SizeGuideTitle-{{ section.id }}">
       <div class="dialog__panel scheme-ivory">
         <div class="dialog__head">
-          <h2 class="t-h3" id="SizeGuideTitle-{{ section.id }}">{{ size_guide_page.title | escape }}</h2>
+          <h2 class="t-h3" id="SizeGuideTitle-{{ section.id }}">{{ size_guide_label | escape }}</h2>
           <button type="button" class="icon-btn dialog__close" data-dialog-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
         </div>
-        <div class="rte" style="max-width: none">{{ size_guide_page.content }}</div>
+        {% render 'size-chart' %}
+        {%- if size_guide_page != blank and size_guide_page.content != blank -%}
+          <div class="rte" style="max-width: none; margin-top: 24px">{{ size_guide_page.content }}</div>
+        {%- endif -%}
       </div>
     </dialog>
   {%- endif -%}
@@ -413,7 +475,14 @@
           "type": "richtext",
           "id": "text",
           "label": "Text",
-          "info": "Leave empty to show the start of the product description. Can be connected to a metafield."
+          "info": "Leave empty to use the product description. Can be connected to a metafield."
+        },
+        {
+          "type": "checkbox",
+          "id": "full",
+          "label": "Show the whole description",
+          "default": true,
+          "info": "Untick to show only its first words."
         },
         {
           "type": "range",
@@ -651,7 +720,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Write confirmed values only, or connect product metafields. Values in [brackets] are shown as placeholders."
+          "content": "Write confirmed values only, or connect product metafields. Values in [brackets] show in the theme editor only: visitors never see them."
         },
         {
           "type": "text",
@@ -802,10 +871,14 @@
       "limit": 1,
       "settings": [
         {
+          "type": "paragraph",
+          "content": "Adds a Size guide link next to the size option. It opens the size table kept in Theme settings > Size guide."
+        },
+        {
           "type": "page",
           "id": "page",
-          "label": "Size guide page",
-          "info": "Its content opens in a window. Also adds a link next to the size option."
+          "label": "Extra page content",
+          "info": "Optional. The content of this page is added under the table."
         },
         {
           "type": "text",

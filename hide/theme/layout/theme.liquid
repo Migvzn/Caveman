@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.heading_style != 'serif' %} type-script{% endif %}">
+<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.heading_style != 'serif' %} type-script{% endif %}{% if settings.cookie_banner_style %} cookie-hide{% endif %}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -85,7 +85,7 @@
       try {
         var introSeen = {% if settings.intro_frequency == 'always' %}false{% else %}window.sessionStorage.getItem('hide:intro'){% endif %};
         if (!introSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('has-intro');
+          document.documentElement.classList.add('has-intro'{% if settings.intro_style != 'drawn' %}, 'has-intro--video'{% endif %});
           window.sessionStorage.setItem('hide:intro', '1');
         }
       } catch (e) {}
@@ -130,7 +130,33 @@
     <a class="skip-link btn btn--primary" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
 
     {%- if settings.intro_enabled -%}{%- unless request.design_mode -%}
-      <div class="intro" data-intro aria-hidden="true"><span class="intro__emblem">{% render 'emblem' %}</span></div>
+      {%- if settings.intro_style != 'drawn' -%}
+    <div class="intro intro--video" data-intro aria-hidden="true">
+      <video class="intro__video" muted playsinline preload="none" width="720" height="720" data-intro-video
+        data-src="{{ 'hide-emblem-intro.mp4' | asset_url }}" data-poster="{{ 'hide-emblem-poster.jpg' | asset_url }}"></video>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var video = document.querySelector('[data-intro-video]');
+        if (!video || !root.classList.contains('has-intro')) return;
+        var left = false;
+        var leave = function () { if (left) return; left = true; root.classList.add('is-intro-leaving'); };
+        var later = function (ms) { window.setTimeout(leave, ms); };
+        video.muted = true;
+        video.poster = video.getAttribute('data-poster');
+        video.addEventListener('ended', leave);
+        video.addEventListener('error', function () { later(900); });
+        video.src = video.getAttribute('data-src');
+        var attempt;
+        try { attempt = video.play(); } catch (e) { later(1100); }
+        if (attempt && attempt.catch) attempt.catch(function () { later(1100); });
+        later(4400);
+      })();
+    </script>
+  {%- else -%}
+    <div class="intro" data-intro aria-hidden="true"><span class="intro__emblem">{% render 'emblem' %}</span></div>
+  {%- endif -%}
     {%- endunless -%}{%- endif -%}
 
     {% sections 'header-group' %}

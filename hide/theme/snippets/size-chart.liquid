@@ -1,0 +1,41 @@
+{%- comment -%}
+  The size table of the house, read from Theme settings, Size guide.
+  One row per line, columns separated by a vertical bar; the first line is the header.
+  Usage: render 'size-chart'
+{%- endcomment -%}
+{%- liquid
+  assign chart_rows = settings.size_chart | newline_to_br | split: '<br />'
+  assign chart_head = chart_rows.first | strip | split: '|'
+-%}
+{%- if chart_rows.size > 1 -%}
+  <div class="size-chart">
+    <table class="size-chart__table">
+      <thead>
+        <tr>
+          {%- for cell in chart_head -%}
+            <th scope="col">{{ cell | strip | escape }}</th>
+          {%- endfor -%}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in chart_rows offset: 1 -%}
+          {%- assign row_text = row | strip -%}
+          {%- if row_text == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign cells = row_text | split: '|' -%}
+          <tr>
+            {%- for cell in cells -%}
+              {%- if forloop.first -%}
+                <th scope="row">{{ cell | strip | escape }}</th>
+              {%- else -%}
+                <td>{{ cell | strip | escape }}</td>
+              {%- endif -%}
+            {%- endfor -%}
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    {%- if settings.size_chart_note != blank -%}
+      <p class="size-chart__note">{{ settings.size_chart_note | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

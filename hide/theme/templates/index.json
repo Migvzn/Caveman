@@ -3,38 +3,24 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "layout": "full",
+        "layout": "split",
         "reverse": false,
         "height": "large",
-        "alignment": "center",
-        "starter": "hide-gi-shoulder.jpg",
-        "caption": "A practitioner in the HIDE gi, low directional light, dark backdrop",
-        "overlay": 35,
-        "show_wordmark": true,
+        "alignment": "start",
+        "starter": "hide-kimono-flat.jpg",
+        "caption": "The Signature kimono laid flat, soft light, sand backdrop",
+        "overlay": 0,
+        "show_wordmark": false,
         "heading": "The art of Jiu-Jitsu.",
         "subheading": "Precision in every detail. Excellence in every movement.",
         "button_1_label": "Discover the collection",
         "button_1_link": "/collections/all",
         "button_2_label": "Our philosophy",
         "button_2_link": "/pages/philosophy",
-        "color_scheme": "purple",
-        "overlay_header": true
-      }
-    },
-    "signature": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "The Signature Collection",
-        "text": "<p>Few pieces, considered at length.</p>",
-        "collection": "signature",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "link_label": "View all",
         "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l",
-        "heading_align": "center"
+        "overlay_header": false,
+        "show_emblem": true,
+        "eyebrow": "The Signature Collection"
       }
     },
     "statement": {
@@ -183,45 +169,6 @@
         "padding_bottom": "l"
       }
     },
-    "campaign": {
-      "type": "campaign",
-      "blocks": {
-        "one": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-lapel.jpg",
-            "alt": "The HIDE emblem embroidered on the lapel"
-          }
-        },
-        "two": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-front.jpg",
-            "alt": "The Signature Gi, front view"
-          }
-        },
-        "three": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-bag-plinth.jpg",
-            "alt": "The barrel bag on a travertine plinth"
-          }
-        }
-      },
-      "block_order": [
-        "one",
-        "two",
-        "three"
-      ],
-      "settings": {
-        "heading": "The art is in the details.",
-        "button_label": "Discover the collection",
-        "button_link": "/collections/all",
-        "height": "large",
-        "overlay": 35,
-        "color_scheme": "purple"
-      }
-    },
     "newsletter": {
       "type": "newsletter",
       "settings": {
@@ -234,110 +181,52 @@
         "padding_bottom": "l"
       }
     },
-    "lookbook": {
-      "type": "gallery-strip",
+    "pieces": {
+      "type": "product-duo",
       "blocks": {
-        "photo_1": {
-          "type": "image",
+        "kimono": {
+          "type": "piece",
           "settings": {
-            "starter": "hide-gi-front.jpg",
-            "alt": "The Signature gi, front view"
+            "product": "kimono-signature",
+            "title": "",
+            "starter": "hide-kimono-flat.jpg",
+            "caption": "The kimono laid flat, soft light, sand backdrop",
+            "link": ""
           }
         },
-        "photo_2": {
-          "type": "image",
+        "sac": {
+          "type": "piece",
           "settings": {
-            "starter": "hide-detail-weave.jpg",
-            "alt": "Close-up of the weave"
-          }
-        },
-        "photo_3": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-bag-plinth.jpg",
-            "alt": "The barrel bag on a plinth"
-          }
-        },
-        "photo_4": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-detail-collar.jpg",
-            "alt": "The collar, close-up"
-          }
-        },
-        "photo_5": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-shoulder.jpg",
-            "alt": "Embroidery on the shoulder"
-          }
-        },
-        "photo_6": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-detail-embroidery.jpg",
-            "alt": "Tone-on-tone embroidery"
-          }
-        },
-        "photo_7": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-back.jpg",
-            "alt": "The gi seen from behind"
-          }
-        },
-        "photo_8": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-detail-cut.jpg",
-            "alt": "Detail of the cut"
-          }
-        },
-        "photo_9": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-lapel.jpg",
-            "alt": "The lapel"
-          }
-        },
-        "photo_10": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-bag.jpg",
-            "alt": "The barrel bag"
+            "product": "sac-baril",
+            "title": "",
+            "starter": "hide-sac-flat.jpg",
+            "caption": "The barrel bag from the front, soft light, sand backdrop",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "photo_1",
-        "photo_2",
-        "photo_3",
-        "photo_4",
-        "photo_5",
-        "photo_6",
-        "photo_7",
-        "photo_8",
-        "photo_9",
-        "photo_10"
+        "kimono",
+        "sac"
       ],
       "settings": {
-        "rows": "2",
-        "height": 260,
-        "speed": 70,
+        "eyebrow": "",
+        "heading": "The Signature Collection",
+        "text": "<p>Two pieces, considered at length.</p>",
+        "link_label": "",
+        "ratio": "square",
         "color_scheme": "ivory",
-        "padding_top": "s",
-        "padding_bottom": "m"
+        "padding_top": "l",
+        "padding_bottom": "l"
       }
     }
   },
   "order": [
     "hero",
-    "signature",
+    "pieces",
     "statement",
     "details",
     "values",
-    "campaign",
-    "lookbook",
     "newsletter"
   ]
 }

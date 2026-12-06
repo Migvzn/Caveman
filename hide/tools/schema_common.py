@@ -18,6 +18,8 @@ STARTERS = [
     {"value": "hide-gi-lapel.jpg", "label": "Kimono, lapel emblem"},
     {"value": "hide-bag.jpg", "label": "Barrel bag"},
     {"value": "hide-bag-plinth.jpg", "label": "Barrel bag on plinth"},
+    {"value": "hide-kimono-flat.jpg", "label": "Kimono laid flat, on sand"},
+    {"value": "hide-sac-flat.jpg", "label": "Barrel bag from the front, on sand"},
     {"value": "hide-detail-weave.jpg", "label": "Detail, weave"},
     {"value": "hide-detail-collar.jpg", "label": "Detail, collar"},
     {"value": "hide-detail-cut.jpg", "label": "Detail, cut and reinforcement"},

@@ -9,10 +9,12 @@ const img = (file, width, height, alt = '') => ({
 });
 
 const IMAGES = {
-  front: img('hide-gi-front.jpg', 1122, 1402, 'The Signature Gi, front view'),
-  back: img('hide-gi-back.jpg', 1122, 1402, 'Back of the gi, emblem and wordmark embroidered under the collar'),
-  shoulder: img('hide-gi-shoulder.jpg', 1122, 1402, 'Tone-on-tone embroidery on the shoulder'),
-  lapel: img('hide-gi-lapel.jpg', 887, 887, 'Embroidered emblem on the lapel'),
+  kimonoFlat: img('hide-kimono-flat.jpg', 1254, 1254, 'The Signature kimono in black, laid flat'),
+  front: img('hide-gi-front.jpg', 1122, 1402, 'The Signature kimono, front view'),
+  back: img('hide-gi-back.jpg', 1122, 1402, 'Back of the kimono, emblem and wordmark under the collar'),
+  shoulder: img('hide-gi-shoulder.jpg', 1122, 1402, 'Tone-on-tone motif on the shoulder'),
+  lapel: img('hide-gi-lapel.jpg', 887, 887, 'The HIDE emblem on the lapel'),
+  sacFlat: img('hide-sac-flat.jpg', 1254, 1254, 'The barrel bag in bordeaux, seen from the front'),
   bag: img('hide-bag.jpg', 1122, 1402, 'The barrel bag, three-quarter view'),
   bagPlinth: img('hide-bag-plinth.jpg', 1122, 1402, 'The barrel bag on a travertine plinth')
 };
@@ -47,55 +49,40 @@ function product({ handle, title, type, price, created, options, images = [], de
   };
 }
 
+// The house sells two pieces. Prices are placeholders chosen for the demo.
 const products = [
   product({
-    handle: 'kimono-signature-noir', title: 'Kimono Signature', type: 'Kimono', price: 39000, created: 4,
+    handle: 'kimono-signature', title: 'Kimono Signature', type: 'Kimono', price: 39000, created: 2,
     options: [{ name: 'Colour', values: ['Noir'] }, { name: 'Size', values: ['A0', 'A1', 'A2', 'A3', 'A4'] }],
-    images: [IMAGES.front, IMAGES.shoulder, IMAGES.back, IMAGES.lapel],
-    description: '<p>The Signature Gi in black. Tone-on-tone embroidery on the shoulder, the HIDE emblem on the lapel and under the collar. A gi conceived for the long road, from white belt to black.</p><p>[Product description to be completed with confirmed information.]</p>'
+    images: [IMAGES.kimonoFlat, IMAGES.front, IMAGES.shoulder, IMAGES.back, IMAGES.lapel],
+    description: '<p>The Signature kimono, in black. The HIDE emblem on the chest, a tone-on-tone motif across the shoulder, and nothing more. A piece conceived for the long road, from white belt to black.</p>'
   }),
   product({
-    handle: 'sac-baril', title: 'Le Sac Baril', type: 'Bag', price: 26000, created: 3,
+    handle: 'sac-baril', title: 'Le Sac Baril', type: 'Bag', price: 26000, created: 1,
     options: [{ name: 'Colour', values: ['Bordeaux'] }],
-    images: [IMAGES.bag, IMAGES.bagPlinth],
-    description: '<p>The barrel bag in bordeaux jacquard, with leather-look handles and a full-length zip. Made to carry the gi, the belt and the ritual.</p><p>[Materials and dimensions to be confirmed.]</p>'
-  }),
-  product({
-    handle: 'kimono-signature-ivoire', title: 'Kimono Signature Ivoire', type: 'Kimono', price: 39000, created: 2,
-    options: [{ name: 'Colour', values: ['Ivoire'] }, { name: 'Size', values: ['A0', 'A1', 'A2', 'A3', 'A4'] }],
-    images: [],
-    description: '<p>The Signature Gi in ivory. [Photographs and description to come.]</p>'
-  }),
-  product({
-    handle: 'ceinture', title: 'La Ceinture', type: 'Belt', price: 9000, created: 1,
-    options: [{ name: 'Colour', values: ['Noir'] }, { name: 'Size', values: ['A1', 'A2', 'A3', 'A4'] }],
-    images: [],
-    description: '<p>The belt. [Photographs and description to come.]</p>'
+    images: [IMAGES.sacFlat, IMAGES.bag, IMAGES.bagPlinth],
+    description: '<p>The barrel bag, in bordeaux. The house motif tone on tone, two handles, a zip along the top. A companion for the road to the mat.</p>'
   })
 ];
 
 const byHandle = Object.fromEntries(products.map((p) => [p.handle, p]));
 
 const collections = [
-  { handle: 'signature', title: 'The Signature Collection', description: '<p>Few pieces, considered at length. The first chapter of the maison.</p>', products: products.map((p) => p.handle) },
-  { handle: 'kimonos', title: 'Kimonos', description: '<p>The gi, in its essential forms.</p>', products: ['kimono-signature-noir', 'kimono-signature-ivoire'] },
-  { handle: 'accessories', title: 'Accessories', description: '<p>For the ritual around the mat.</p>', products: ['sac-baril', 'ceinture'] },
+  { handle: 'signature', title: 'The Signature Collection', description: '<p>Two pieces, considered at length. The first chapter of the maison.</p>', products: products.map((p) => p.handle) },
   { handle: 'all', title: 'All pieces', description: '', products: products.map((p) => p.handle) }
 ];
 
 const link = (title, url, links = []) => ({ title, url, links, active: false, current: false, child_active: false });
 const menus = {
   'hide-menu': [
-    link('Collections', '/collections/all', [
-      link('The Signature Collection', '/collections/signature'),
-      link('Kimonos', '/collections/kimonos'),
-      link('Accessories', '/collections/accessories')
-    ]),
+    link('The Kimono', '/products/kimono-signature'),
+    link('The Bag', '/products/sac-baril'),
     link('The Philosophy', '/pages/philosophy'),
     link('Our Craft', '/pages/craft'),
-    link('Journal', '/blogs/journal')
+    link('Size guide', '/pages/size-guide'),
+    link('Contact', '/pages/contact')
   ],
-  'hide-collections': [link('The Signature Collection', '/collections/signature'), link('Kimonos', '/collections/kimonos'), link('Accessories', '/collections/accessories'), link('All pieces', '/collections/all')],
+  'hide-collections': [link('The Kimono', '/products/kimono-signature'), link('The Bag', '/products/sac-baril'), link('The Signature Collection', '/collections/signature')],
   'hide-maison': [link('The Philosophy', '/pages/philosophy'), link('Our Craft', '/pages/craft'), link('Journal', '/blogs/journal'), link('Contact', '/pages/contact')],
   'hide-service': [link('Contact', '/pages/contact'), link('Shipping and returns', '/policies/shipping-policy'), link('Questions', '/pages/faq'), link('Size guide', '/pages/size-guide')],
   'hide-legal': [link('Legal notice', '/pages/legal-notice'), link('Terms of sale', '/policies/terms-of-service'), link('Privacy policy', '/policies/privacy-policy')]
@@ -113,7 +100,7 @@ const pages = {
   craft: { handle: 'craft', title: 'Our Craft', template_suffix: 'craft', content: '' },
   contact: { handle: 'contact', title: 'Contact', template_suffix: 'contact', content: '' },
   faq: { handle: 'faq', title: 'Questions', template_suffix: 'faq', content: '' },
-  'size-guide': { handle: 'size-guide', title: 'Size guide', template_suffix: 'size-guide', content: sizeTable },
+  'size-guide': { handle: 'size-guide', title: 'Size guide', template_suffix: 'size-guide', content: '<p>Our kimonos follow the adult sizes of the discipline, from A0 to A4. Find yours with your height and weight.</p>' },
   'legal-notice': { handle: 'legal-notice', title: 'Legal notice', template_suffix: null, content: '<p>[Legal notice to be completed: company name, registration, address, publisher, host.]</p>' }
 };
 Object.values(pages).forEach((p) => { p.url = `/pages/${p.handle}`; });

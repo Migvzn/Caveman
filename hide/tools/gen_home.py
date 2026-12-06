@@ -7,9 +7,13 @@ write(S + 'hero.liquid', r'''
 {%- liquid
   assign s = section.settings
   assign overlay = s.overlay | divided_by: 100.0
+  assign overlay_header = s.overlay_header
+  if s.layout == 'split'
+    assign overlay_header = false
+  endif
 -%}
 <section class="hero hero--{{ s.layout }} hero--h-{{ s.height }}{% if s.reverse %} hero--reverse{% endif %} hero--content-{{ s.alignment }} scheme-{{ s.color_scheme }}"
-  {%- if s.overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+  {%- if overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
   <div class="hero__media">
     {%- if s.video != blank -%}
       <div class="media media--fill">
@@ -26,6 +30,16 @@ write(S + 'hero.liquid', r'''
   </div>
 
   <div class="hero__content">
+    {%- if s.show_emblem -%}
+      <span class="hero__emblem" data-reveal="fade" aria-hidden="true">
+        <video class="hero__emblem-video" muted loop playsinline preload="metadata" width="480" height="480" poster="{{ 'hide-emblem-poster.jpg' | asset_url }}" data-autoplay-video>
+          <source src="{{ 'hide-emblem-loop.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </span>
+    {%- endif -%}
+    {%- if s.eyebrow != blank -%}
+      <p class="hero__eyebrow t-label" data-reveal="fade" style="--reveal-delay: 60ms">{{ s.eyebrow | escape }}</p>
+    {%- endif -%}
     <h1 class="hero__heading">
       {%- if s.show_wordmark -%}
         <span class="hero__wordmark" data-reveal="fade">{% render 'logo', layout: 'wordmark' %}</span>
@@ -59,7 +73,7 @@ write(S + 'hero.liquid', r'''
         {"type": "select", "id": "layout", "label": "Layout", "options": [
             {"value": "split", "label": "Split: words and photograph side by side"},
             {"value": "full", "label": "Full screen photograph"}], "default": "split",
-         "info": "On mobile both layouts become a full-screen photograph."},
+         "info": "Split: the header stays solid, and on mobile the photograph sits above the words."},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (split layout)", "default": False},
         {"type": "select", "id": "height", "label": "Height", "options": [
             {"value": "large", "label": "Full screen"}, {"value": "medium", "label": "Four fifths of the screen"}], "default": "large"},
@@ -73,6 +87,9 @@ write(S + 'hero.liquid', r'''
         caption("caption", "A practitioner in the HIDE gi, low directional light, dark backdrop"),
         {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 15},
         {"type": "header", "content": "Text"},
+        {"type": "checkbox", "id": "show_emblem", "label": "Show the turning emblem above the heading", "default": False,
+         "info": "The short film of the emblem bundled with the theme. Visitors who ask for less motion see a still image."},
+        {"type": "text", "id": "eyebrow", "label": "Small heading"},
         {"type": "checkbox", "id": "show_wordmark", "label": "Show the HIDE wordmark", "default": True},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The art of Jiu-Jitsu."},
         {"type": "text", "id": "subheading", "label": "Subheading", "default": "Precision in every detail. Excellence in every movement."},
@@ -197,6 +214,17 @@ write(S + 'statement.liquid', r'''
 
 # ------------------------------------------------------------------ DETAILS INDEX
 write(S + 'details-index.liquid', r'''
+{%- liquid
+  assign show_section = true
+  if section.settings.only_type != blank and product
+    assign wanted_type = section.settings.only_type | downcase | strip
+    assign actual_type = product.type | downcase | strip
+    if wanted_type != actual_type
+      assign show_section = false
+    endif
+  endif
+-%}
+{%- if show_section -%}
 {%- assign s = section.settings -%}
 <section class="details scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container">
@@ -230,7 +258,9 @@ write(S + 'details-index.liquid', r'''
                 {%- if block.settings.text != blank -%}<div class="details__item-text rte">{{ block.settings.text }}</div>{%- endif -%}
                 {%- if block.settings.spec != blank -%}
                   {%- assign first_char = block.settings.spec | strip | slice: 0 -%}
-                  <p class="details__item-spec t-small{% if first_char == '[' %} placeholder-text{% endif %}">{{ block.settings.spec | escape }}</p>
+                  {%- if first_char != '[' or request.design_mode -%}
+                    <p class="details__item-spec t-small{% if first_char == '[' %} placeholder-text{% endif %}">{{ block.settings.spec | escape }}</p>
+                  {%- endif -%}
                 {%- endif -%}
               </div>
             </div>
@@ -240,10 +270,12 @@ write(S + 'details-index.liquid', r'''
     </details-index>
   </div>
 </section>
+{%- endif -%}
 ''', {
     "name": "Details",
     "tag": "div",
     "settings": [
+        {"type": "text", "id": "only_type", "label": "Only on products of this type", "info": "On a product page, show this section only when the product type matches, for example Kimono. Leave empty to show it everywhere."},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The details"},
         {"type": "richtext", "id": "text", "label": "Text", "default": "<p>What you notice in the first second, and what you only understand after a hundred rounds.</p>"},
         {"type": "text", "id": "link_label", "label": "Link label", "default": "Our craft"},

@@ -138,7 +138,11 @@
       "quick_add_for": "Ajout rapide : {{ title }}",
       "add_title": "Ajouter {{ title }} au panier"
     },
-    "recently_viewed": "Vus récemment"
+    "recently_viewed": "Vus récemment",
+    "duo": {
+      "discover": "Découvrir",
+      "choose": "Choisissez un produit pour cette pièce dans l'éditeur de thème."
+    }
   },
   "cart": {
     "title": "Votre panier",

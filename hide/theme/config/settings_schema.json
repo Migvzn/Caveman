@@ -216,6 +216,23 @@
         "default": "session"
       },
       {
+        "type": "select",
+        "id": "intro_style",
+        "label": "Intro style",
+        "options": [
+          {
+            "value": "video",
+            "label": "The emblem turning (film)"
+          },
+          {
+            "value": "drawn",
+            "label": "The emblem drawn on purple"
+          }
+        ],
+        "default": "video",
+        "info": "The film is bundled with the theme. If a browser cannot play it, the still emblem shows briefly instead."
+      },
+      {
         "type": "checkbox",
         "id": "reveal_on_scroll",
         "label": "Reveal content on scroll",
@@ -323,6 +340,28 @@
     ]
   },
   {
+    "name": "Size guide",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "One size table for the whole shop. It opens from the size option on the product page and shows on the size guide page. The values supplied with the theme are indicative: replace them with the measurements of your own pieces."
+      },
+      {
+        "type": "textarea",
+        "id": "size_chart",
+        "label": "Size table",
+        "info": "One row per line, columns separated by a vertical bar |. The first line is the header.",
+        "default": "Size | Height | Weight\nA0 | 155 – 163 cm | 50 – 60 kg\nA1 | 163 – 173 cm | 60 – 75 kg\nA2 | 173 – 182 cm | 75 – 88 kg\nA3 | 182 – 190 cm | 88 – 102 kg\nA4 | 190 – 198 cm | 102 – 115 kg"
+      },
+      {
+        "type": "text",
+        "id": "size_chart_note",
+        "label": "Note under the table",
+        "default": "Indicative guide, to be confirmed. Between two sizes? Write to client service with your height and weight."
+      }
+    ]
+  },
+  {
     "name": "Favorites",
     "settings": [
       {
@@ -371,6 +410,22 @@
         "type": "text",
         "id": "social_facebook",
         "label": "Facebook"
+      }
+    ]
+  },
+  {
+    "name": "Cookie banner",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The banner comes from Shopify: switch it on and edit its words in Settings > Customer privacy > Cookie banner. The theme only changes how it looks."
+      },
+      {
+        "type": "checkbox",
+        "id": "cookie_banner_style",
+        "label": "Dress the cookie banner in the HIDE style",
+        "default": true,
+        "info": "A small card at the bottom left, in the colours and type of the theme. Untick to keep the look chosen in the Shopify admin."
       }
     ]
   }

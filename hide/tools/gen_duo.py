@@ -1,0 +1,118 @@
+import sys; sys.path.insert(0, '/home/user/Caveman/hide/tools')
+from schema_common import *
+S = '/home/user/Caveman/hide/theme/sections/'
+
+# Product duo: the house pieces shown large, side by side.
+# On a product page the piece being viewed is left out, so one piece remains
+# and the section becomes a wide invitation to the other one.
+write(S + 'product-duo.liquid', r'''
+{%- liquid
+  assign s = section.settings
+  assign visible = 0
+  for block in section.blocks
+    assign piece = block.settings.product
+    if product and piece != blank and piece.handle == product.handle
+      continue
+    endif
+    assign visible = visible | plus: 1
+  endfor
+  assign link_label = s.link_label
+  if link_label == blank
+    assign link_label = 'products.duo.discover' | t
+  endif
+  assign tile_ratio = '1 / 1'
+  if s.ratio == 'portrait'
+    assign tile_ratio = '4 / 5'
+  endif
+-%}
+{%- if visible > 0 -%}
+  <section class="duo{% if visible == 1 %} duo--single{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+    <div class="container">
+      {%- if visible > 1 -%}
+        {%- if s.heading != blank or s.eyebrow != blank -%}
+          <div class="section-head section-head--center duo__head" data-reveal>
+            {%- if s.eyebrow != blank -%}<p class="t-label duo__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+            {%- if s.heading != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2>{%- endif -%}
+            {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+      <ul class="duo__list list-reset" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign piece = block.settings.product
+            if product and piece != blank and piece.handle == product.handle
+              continue
+            endif
+            assign tile_title = block.settings.title
+            assign tile_url = block.settings.link
+            assign tile_image = block.settings.image
+            if piece != blank
+              assign tile_title = block.settings.title | default: piece.title
+              assign tile_url = piece.url
+              if tile_image == blank
+                assign tile_image = piece.featured_media.preview_image
+              endif
+            endif
+            if tile_url == blank
+              assign tile_url = routes.all_products_collection_url
+            endif
+          -%}
+          <li class="duo__item" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 140 }}ms" {{ block.shopify_attributes }}>
+            <a class="duo__cover" href="{{ tile_url }}" tabindex="-1" aria-hidden="true"></a>
+            <div class="duo__media">
+              {% render 'media', image: tile_image, starter: block.settings.starter, caption: block.settings.caption, alt: '', sizes: '(min-width: 750px) 50vw, 100vw', ratio: tile_ratio %}
+            </div>
+            <div class="duo__body">
+              {%- if visible == 1 and s.heading != blank -%}
+                <p class="duo__kicker t-label">{{ s.heading | escape }}</p>
+              {%- elsif piece != blank and piece.type != blank -%}
+                <p class="duo__kicker t-label">{{ piece.type | escape }}</p>
+              {%- endif -%}
+              <h3 class="duo__title {% if visible == 1 %}t-h2{% else %}t-h3{% endif %}"><a href="{{ tile_url }}">{{ tile_title | escape }}</a></h3>
+              {%- if piece != blank -%}
+                <div class="duo__price">{% render 'price', product: piece %}</div>
+                {%- if visible == 1 and piece.description != blank -%}
+                  <p class="duo__text">{{ piece.description | strip_html | truncatewords: 30 }}</p>
+                {%- endif -%}
+              {%- elsif request.design_mode -%}
+                <p class="duo__price t-small placeholder-text">{{ 'products.duo.choose' | t }}</p>
+              {%- endif -%}
+              <span class="duo__link" aria-hidden="true">{{ link_label | escape }}{% render 'icon', name: 'arrow' %}</span>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+''', {
+    "name": "Product duo",
+    "tag": "div",
+    "class": "section-product-duo",
+    "max_blocks": 4,
+    "settings": [
+        {"type": "paragraph", "content": "The pieces of the house, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."},
+        {"type": "text", "id": "eyebrow", "label": "Small heading"},
+        {"type": "text", "id": "heading", "label": "Heading", "default": "The Signature Collection"},
+        {"type": "richtext", "id": "text", "label": "Text"},
+        {"type": "text", "id": "link_label", "label": "Link label", "info": "Leave empty to use the translated default."},
+        {"type": "select", "id": "ratio", "label": "Photograph shape", "options": [
+            {"value": "square", "label": "Square"}, {"value": "portrait", "label": "Portrait"}], "default": "square"},
+        scheme("ivory"),
+        *padding("l", "l")
+    ],
+    "blocks": [{
+        "type": "piece", "name": "Piece",
+        "settings": [
+            {"type": "product", "id": "product", "label": "Product", "info": "Its name, price and first photograph are used."},
+            {"type": "text", "id": "title", "label": "Name", "info": "Leave empty to use the product name."},
+            {"type": "image_picker", "id": "image", "label": "Photograph", "info": "Leave empty to use the product photograph."},
+            starter(),
+            caption(),
+            {"type": "url", "id": "link", "label": "Link", "info": "Used until a product is chosen."}
+        ]
+    }],
+    "presets": [{"name": "Product duo", "blocks": [{"type": "piece"}, {"type": "piece"}]}]
+})
+print('product duo written')

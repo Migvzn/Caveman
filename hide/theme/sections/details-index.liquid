@@ -1,4 +1,15 @@
 
+{%- liquid
+  assign show_section = true
+  if section.settings.only_type != blank and product
+    assign wanted_type = section.settings.only_type | downcase | strip
+    assign actual_type = product.type | downcase | strip
+    if wanted_type != actual_type
+      assign show_section = false
+    endif
+  endif
+-%}
+{%- if show_section -%}
 {%- assign s = section.settings -%}
 <section class="details scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container">
@@ -32,7 +43,9 @@
                 {%- if block.settings.text != blank -%}<div class="details__item-text rte">{{ block.settings.text }}</div>{%- endif -%}
                 {%- if block.settings.spec != blank -%}
                   {%- assign first_char = block.settings.spec | strip | slice: 0 -%}
-                  <p class="details__item-spec t-small{% if first_char == '[' %} placeholder-text{% endif %}">{{ block.settings.spec | escape }}</p>
+                  {%- if first_char != '[' or request.design_mode -%}
+                    <p class="details__item-spec t-small{% if first_char == '[' %} placeholder-text{% endif %}">{{ block.settings.spec | escape }}</p>
+                  {%- endif -%}
                 {%- endif -%}
               </div>
             </div>
@@ -42,12 +55,19 @@
     </details-index>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Details",
   "tag": "div",
   "settings": [
+    {
+      "type": "text",
+      "id": "only_type",
+      "label": "Only on products of this type",
+      "info": "On a product page, show this section only when the product type matches, for example Kimono. Leave empty to show it everywhere."
+    },
     {
       "type": "text",
       "id": "heading",
@@ -213,6 +233,14 @@
             {
               "value": "hide-bag-plinth.jpg",
               "label": "Barrel bag on plinth"
+            },
+            {
+              "value": "hide-kimono-flat.jpg",
+              "label": "Kimono laid flat, on sand"
+            },
+            {
+              "value": "hide-sac-flat.jpg",
+              "label": "Barrel bag from the front, on sand"
             },
             {
               "value": "hide-detail-weave.jpg",
