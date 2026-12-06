@@ -183,13 +183,13 @@ Seuls la mise en page et l'ergonomie s'inspirent de maison52.com. Les textes, ph
 
 ### Accueil
 
-1. **Héros en deux colonnes :** à gauche, sur fond ivoire, l'emblème qui tourne, le titre calligraphié, une phrase et le bouton. À droite, le kimono à plat. Sur mobile, la photo passe au-dessus et l'emblème se pose en sceau sur son bord.
+1. **Héros sans photo :** sur fond ivoire, centrés, le petit titre « Maison de Jiu-Jitsu », le titre calligraphié, une phrase et les deux boutons. Ni photo ni emblème : le logo est dans l'en-tête.
 2. **Les deux pièces côte à côte**, avec leur prix.
 3. **Le manifeste**, **les détails**, **les valeurs**, puis **l'inscription à la lettre**.
 
 Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gallery strip » restent disponibles dans l'éditeur si vous voulez les remettre.
 
-**Réglages du héros** (section « Hero ») : disposition « Split », photo, « Show the turning emblem above the heading », petit titre (« Small heading »), textes et boutons.
+**Réglages du héros** (section « Hero ») : « Layout » sur « Words only, on a plain ground », petit titre (« Small heading »), textes et boutons. Pour remettre une photo, choisissez « Split: words and photograph side by side » ou « Full screen photograph », puis une image.
 
 ### Fiche produit
 
@@ -208,7 +208,8 @@ Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gall
 
 ### Partout
 
-- **En-tête :** menu burger et sélecteur de langue à gauche, logo au centre, recherche, compte, favoris et panier à droite.
+- **En-tête :** menu burger et sélecteur de langue à gauche, l'emblème qui tourne au centre, sans le nom, puis recherche, compte, favoris et panier à droite. L'emblème prend la couleur de l'en-tête (encre sur fond clair, champagne sur une photo).
+  - **Réglage :** section « Header », « Logo » : « The emblem alone, turning », « The emblem alone, still » ou « Emblem and name ». Une image de logo choisie dans **Theme settings → Logo** remplace les trois.
 - **Barre du bas, sur mobile :** Accueil, Recherche, Collections, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
 - **Favoris :** le cœur sur les cartes et la fiche produit, gardés dans le navigateur du visiteur, sans compte. Pour les désactiver : **Theme settings → Favorites**.
 - **Cartes produit :** galerie avec points, cœur, ajout rapide par taille (survol sur ordinateur, bouton « + » sur mobile).
@@ -223,7 +224,7 @@ Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gall
   - Elle ne s'affiche pas dans l'éditeur de thème.
 - **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent.
 - **Au survol :** cartes, boutons, liens et logo réagissent.
-- Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film.
+- Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film, dans l'intro comme dans l'en-tête.
 
 ## 8. Caractéristiques techniques : à compléter, jamais à inventer
 

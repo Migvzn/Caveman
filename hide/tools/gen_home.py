@@ -8,12 +8,13 @@ write(S + 'hero.liquid', r'''
   assign s = section.settings
   assign overlay = s.overlay | divided_by: 100.0
   assign overlay_header = s.overlay_header
-  if s.layout == 'split'
+  if s.layout != 'full'
     assign overlay_header = false
   endif
 -%}
 <section class="hero hero--{{ s.layout }} hero--h-{{ s.height }}{% if s.reverse %} hero--reverse{% endif %} hero--content-{{ s.alignment }} scheme-{{ s.color_scheme }}"
   {%- if overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+  {%- unless s.layout == 'text' -%}
   <div class="hero__media">
     {%- if s.video != blank -%}
       <div class="media media--fill">
@@ -28,15 +29,9 @@ write(S + 'hero.liquid', r'''
       {% render 'media', image: s.image, starter: s.starter, caption: s.caption, class: 'media--fill', sizes: hero_sizes, loading: 'eager', priority: true %}
     {%- endif -%}
   </div>
+  {%- endunless -%}
 
   <div class="hero__content">
-    {%- if s.show_emblem -%}
-      <span class="hero__emblem" data-reveal="fade" aria-hidden="true">
-        <video class="hero__emblem-video" muted loop playsinline preload="metadata" width="480" height="480" poster="{{ 'hide-emblem-poster.jpg' | asset_url }}" data-autoplay-video>
-          <source src="{{ 'hide-emblem-loop.mp4' | asset_url }}" type="video/mp4">
-        </video>
-      </span>
-    {%- endif -%}
     {%- if s.eyebrow != blank -%}
       <p class="hero__eyebrow t-label" data-reveal="fade" style="--reveal-delay: 60ms">{{ s.eyebrow | escape }}</p>
     {%- endif -%}
@@ -63,7 +58,7 @@ write(S + 'hero.liquid', r'''
       </div>
     {%- endif -%}
   </div>
-  {%- if s.height == 'large' -%}<span class="hero__scroll" aria-hidden="true"></span>{%- endif -%}
+  {%- if s.height == 'large' or s.layout == 'text' -%}<span class="hero__scroll" aria-hidden="true"></span>{%- endif -%}
 </section>
 ''', {
     "name": "Hero",
@@ -71,9 +66,10 @@ write(S + 'hero.liquid', r'''
     "class": "section-hero",
     "settings": [
         {"type": "select", "id": "layout", "label": "Layout", "options": [
+            {"value": "text", "label": "Words only, on a plain ground"},
             {"value": "split", "label": "Split: words and photograph side by side"},
-            {"value": "full", "label": "Full screen photograph"}], "default": "split",
-         "info": "Split: the header stays solid, and on mobile the photograph sits above the words."},
+            {"value": "full", "label": "Full screen photograph"}], "default": "text",
+         "info": "Words only: no photograph, the heading carries the page. Split: on mobile the photograph sits above the words."},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (split layout)", "default": False},
         {"type": "select", "id": "height", "label": "Height", "options": [
             {"value": "large", "label": "Full screen"}, {"value": "medium", "label": "Four fifths of the screen"}], "default": "large"},
@@ -87,8 +83,6 @@ write(S + 'hero.liquid', r'''
         caption("caption", "A practitioner in the HIDE gi, low directional light, dark backdrop"),
         {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 15},
         {"type": "header", "content": "Text"},
-        {"type": "checkbox", "id": "show_emblem", "label": "Show the turning emblem above the heading", "default": False,
-         "info": "The short film of the emblem bundled with the theme. Visitors who ask for less motion see a still image."},
         {"type": "text", "id": "eyebrow", "label": "Small heading"},
         {"type": "checkbox", "id": "show_wordmark", "label": "Show the HIDE wordmark", "default": True},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The art of Jiu-Jitsu."},

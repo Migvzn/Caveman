@@ -65,8 +65,25 @@
         {%- endif -%}
       </div>
 
-      <a href="{{ routes.root_url }}" class="site-header__logo">
-        {% render 'logo' %}<span class="visually-hidden">{{ shop.name }}</span>
+      {%- liquid
+        assign logo_style = section.settings.logo_style | default: 'film'
+        if settings.logo != blank
+          assign logo_style = 'lockup'
+        endif
+      -%}
+      <a href="{{ routes.root_url }}" class="site-header__logo site-header__logo--{{ logo_style }}">
+        {%- if logo_style == 'film' -%}
+          <span class="logo-film" data-logo-film>
+            {% render 'emblem', class: 'logo-film__still' %}
+            <canvas class="logo-film__canvas" width="192" height="192" aria-hidden="true"></canvas>
+            <video class="logo-film__video" muted loop playsinline preload="metadata" crossorigin="anonymous" tabindex="-1" aria-hidden="true" width="192" height="192" src="{{ 'hide-emblem-mark.mp4' | asset_url }}"></video>
+          </span>
+        {%- elsif logo_style == 'emblem' -%}
+          {% render 'logo', layout: 'emblem' %}
+        {%- else -%}
+          {% render 'logo' %}
+        {%- endif -%}
+        <span class="visually-hidden">{{ shop.name }}</span>
       </a>
 
       <div class="site-header__right">
@@ -98,7 +115,7 @@
   <div class="drawer__overlay" data-drawer-close></div>
   <div class="drawer__panel scheme-{{ section.settings.drawer_scheme }}" role="dialog" aria-modal="true" aria-label="{{ 'general.header.menu' | t }}" tabindex="-1">
     <div class="drawer__head">
-      <a href="{{ routes.root_url }}" class="site-header__logo">{% render 'logo' %}<span class="visually-hidden">{{ shop.name }}</span></a>
+      <a href="{{ routes.root_url }}" class="site-header__logo">{% if logo_style == 'lockup' %}{% render 'logo' %}{% else %}{% render 'logo', layout: 'emblem' %}{% endif %}<span class="visually-hidden">{{ shop.name }}</span></a>
       <button type="button" class="icon-btn drawer__close" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
     </div>
     <div class="drawer__body">
@@ -196,27 +213,75 @@
 {
   "name": "Header",
   "class": "section-header",
-  "enabled_on": { "groups": ["header"] },
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Create a menu for HIDE under Online Store > Navigation, then choose it here. Until then, the header shows Shop and Collections." },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Create a menu for HIDE under Online Store > Navigation, then choose it here. Until then, the header shows Shop and Collections."
+    },
+    {
+      "type": "select",
+      "id": "logo_style",
+      "label": "Logo",
+      "options": [
+        {
+          "value": "film",
+          "label": "The emblem alone, turning"
+        },
+        {
+          "value": "emblem",
+          "label": "The emblem alone, still"
+        },
+        {
+          "value": "lockup",
+          "label": "Emblem and name"
+        }
+      ],
+      "default": "film",
+      "info": "The turning emblem is a short film bundled with the theme, drawn in the colour of the header. Visitors who ask for less motion see the still emblem. A logo image set in Theme settings replaces all three."
+    },
     {
       "type": "select",
       "id": "desktop_nav",
       "label": "Navigation on desktop",
       "options": [
-        { "value": "drawer", "label": "Menu button (side panel)" },
-        { "value": "inline", "label": "Links in the header" }
+        {
+          "value": "drawer",
+          "label": "Menu button (side panel)"
+        },
+        {
+          "value": "inline",
+          "label": "Links in the header"
+        }
       ],
       "default": "drawer"
     },
-    { "type": "checkbox", "id": "show_language", "label": "Show the language switch (FR / EN)", "info": "Appears when more than one language is published in Settings › Languages.", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "Show the language switch (FR / EN)",
+      "info": "Appears when more than one language is published in Settings › Languages.",
+      "default": true
+    },
     {
       "type": "select",
       "id": "sticky",
       "label": "Sticky header",
       "options": [
-        { "value": "always", "label": "Always visible" },
-        { "value": "scroll-up", "label": "Hide while scrolling down" }
+        {
+          "value": "always",
+          "label": "Always visible"
+        },
+        {
+          "value": "scroll-up",
+          "label": "Hide while scrolling down"
+        }
       ],
       "default": "scroll-up"
     },
@@ -225,11 +290,26 @@
       "id": "color_scheme",
       "label": "Colour scheme",
       "options": [
-        { "value": "ivory", "label": "Ivory" },
-        { "value": "champagne", "label": "Champagne" },
-        { "value": "bordeaux", "label": "Bordeaux" },
-        { "value": "purple", "label": "Imperial purple" },
-        { "value": "ink", "label": "Ink" }
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        },
+        {
+          "value": "ink",
+          "label": "Ink"
+        }
       ],
       "default": "ivory",
       "info": "Over a full-screen hero the header stays transparent until the visitor scrolls."
@@ -239,35 +319,91 @@
       "id": "drawer_scheme",
       "label": "Menu panel colour scheme",
       "options": [
-        { "value": "ivory", "label": "Ivory" },
-        { "value": "champagne", "label": "Champagne" },
-        { "value": "bordeaux", "label": "Bordeaux" },
-        { "value": "purple", "label": "Imperial purple" }
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "value": "bordeaux",
+          "label": "Bordeaux"
+        },
+        {
+          "value": "purple",
+          "label": "Imperial purple"
+        }
       ],
       "default": "ivory"
     },
-    { "type": "header", "content": "Dropdown image" },
-    { "type": "image_picker", "id": "menu_image", "label": "Image" },
+    {
+      "type": "header",
+      "content": "Dropdown image"
+    },
+    {
+      "type": "image_picker",
+      "id": "menu_image",
+      "label": "Image"
+    },
     {
       "type": "select",
       "id": "menu_starter",
       "label": "Starter photograph",
       "info": "Used until an image is chosen above.",
       "options": [
-        { "value": "none", "label": "None" },
-        { "value": "hide-gi-front.jpg", "label": "Kimono, front" },
-        { "value": "hide-gi-back.jpg", "label": "Kimono, back collar" },
-        { "value": "hide-gi-shoulder.jpg", "label": "Kimono, shoulder embroidery" },
-        { "value": "hide-gi-lapel.jpg", "label": "Kimono, lapel emblem" },
-        { "value": "hide-bag.jpg", "label": "Barrel bag" },
-        { "value": "hide-bag-plinth.jpg", "label": "Barrel bag on plinth" }
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "hide-gi-front.jpg",
+          "label": "Kimono, front"
+        },
+        {
+          "value": "hide-gi-back.jpg",
+          "label": "Kimono, back collar"
+        },
+        {
+          "value": "hide-gi-shoulder.jpg",
+          "label": "Kimono, shoulder embroidery"
+        },
+        {
+          "value": "hide-gi-lapel.jpg",
+          "label": "Kimono, lapel emblem"
+        },
+        {
+          "value": "hide-bag.jpg",
+          "label": "Barrel bag"
+        },
+        {
+          "value": "hide-bag-plinth.jpg",
+          "label": "Barrel bag on plinth"
+        }
       ],
       "default": "none"
     },
-    { "type": "text", "id": "menu_image_caption", "label": "Caption" },
-    { "type": "url", "id": "menu_image_link", "label": "Image link" },
-    { "type": "header", "content": "Search" },
-    { "type": "link_list", "id": "search_menu", "label": "Suggested links", "info": "Shown under the search field before the visitor types." }
+    {
+      "type": "text",
+      "id": "menu_image_caption",
+      "label": "Caption"
+    },
+    {
+      "type": "url",
+      "id": "menu_image_link",
+      "label": "Image link"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "link_list",
+      "id": "search_menu",
+      "label": "Suggested links",
+      "info": "Shown under the search field before the visitor types."
+    }
   ]
 }
 {% endschema %}

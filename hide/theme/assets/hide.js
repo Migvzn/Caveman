@@ -754,23 +754,68 @@
     window.setTimeout(done, 6500);
   };
 
-  // Small silent films (the turning emblem): play while on screen, rest otherwise.
-  // Visitors who ask for less motion keep the still image.
-  const setupAutoplayVideos = () => {
-    const videos = $$('video[data-autoplay-video]');
-    if (!videos.length || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        if (entry.isIntersecting) {
-          const attempt = video.play();
-          if (attempt && attempt.catch) attempt.catch(() => {});
-        } else {
-          video.pause();
+  // The turning emblem in the header. The film shows the mark in black on a
+  // light ground; each frame is redrawn on a small canvas with the ground made
+  // transparent and the mark in the header's own text colour, so it sits on any
+  // background. The still emblem stays in place for visitors who ask for less
+  // motion, and whenever the film cannot be played or read.
+  const setupLogoFilm = () => {
+    const wrap = document.querySelector('[data-logo-film]');
+    if (!wrap || reducedMotion.matches) return;
+    const video = wrap.querySelector('video');
+    const canvas = wrap.querySelector('canvas');
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+    if (!video || !ctx) return;
+    const size = canvas.width;
+    let ink = [41, 35, 33];
+    let inkSource = '';
+    let failed = false;
+    let lastTime = -1;
+    const readInk = () => {
+      const value = getComputedStyle(wrap).color;
+      if (value === inkSource) return;
+      inkSource = value;
+      const parts = value.match(/[\d.]+/g);
+      if (parts && parts.length >= 3) ink = [Number(parts[0]), Number(parts[1]), Number(parts[2])];
+    };
+    const paint = () => {
+      if (failed || video.readyState < 2) return;
+      readInk();
+      if (video.currentTime === lastTime && inkSource === wrap.dataset.inked) return;
+      lastTime = video.currentTime;
+      wrap.dataset.inked = inkSource;
+      try {
+        ctx.drawImage(video, 0, 0, size, size);
+        const frame = ctx.getImageData(0, 0, size, size);
+        const px = frame.data;
+        for (let i = 0; i < px.length; i += 4) {
+          const light = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
+          const alpha = light >= 228 ? 0 : light <= 38 ? 255 : (228 - light) * 255 / 190;
+          px[i] = ink[0]; px[i + 1] = ink[1]; px[i + 2] = ink[2]; px[i + 3] = alpha;
         }
-      });
-    }, { threshold: 0.25 });
-    videos.forEach((video) => { video.muted = true; observer.observe(video); });
+        ctx.putImageData(frame, 0, 0);
+        wrap.classList.add('is-playing');
+      } catch (error) {
+        failed = true;
+        wrap.classList.remove('is-playing');
+        video.pause();
+      }
+    };
+    const next = () => {
+      if (failed) return;
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tick);
+      else window.requestAnimationFrame(tick);
+    };
+    const tick = () => { paint(); next(); };
+    const play = () => {
+      if (failed || document.hidden) return;
+      video.muted = true;
+      const attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(() => {});
+    };
+    video.addEventListener('playing', next, { once: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
+    play();
   };
 
   /* ---------- Back to top (computer) ---------- */
@@ -864,7 +909,7 @@
     syncFavorites();
     setupBottomNav();
     setupIntro();
-    setupAutoplayVideos();
+    setupLogoFilm();
     setupToTop();
     setupRecentlyViewed();
     if (window.location.hash === '#favorites') {

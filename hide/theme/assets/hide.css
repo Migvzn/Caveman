@@ -1500,18 +1500,12 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
 .hero--split .hero__actions .btn { flex: none; }
 .hero--split .hero__actions .btn--primary { min-width: min(280px, 100%); }
 /* The second action reads as a quiet text link beside the main button. */
-.hero--split .hero__actions .btn--outline {
+:is(.hero--split, .hero--text) .hero__actions .btn--outline {
   min-height: 0; padding: 0 0 5px; border: 0; border-radius: 0; background: none; color: var(--fg);
   box-shadow: inset 0 -1px 0 var(--line-strong); transition: box-shadow var(--t-med) var(--ease);
 }
-.hero--split .hero__actions .btn--outline:hover { --btn-bg: transparent; --btn-fg: var(--fg); box-shadow: inset 0 -1px 0 var(--fg); }
+:is(.hero--split, .hero--text) .hero__actions .btn--outline:hover { --btn-bg: transparent; --btn-fg: var(--fg); box-shadow: inset 0 -1px 0 var(--fg); }
 .hero--split .hero__scroll { display: none; }
-/* The emblem, turning. The film sits on the same ivory as the page, and the blend
-   mode drops its background so only the mark shows. */
-.hero__emblem { display: block; width: clamp(84px, 8.4vw, 124px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bg); isolation: isolate; }
-.hero__emblem-video { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: darken; filter: brightness(1.04); }
-/* On a phone the emblem sits as a seal on the lower edge of the photograph. */
-.hero--split .hero__emblem { width: 92px; margin-top: calc(-1 * var(--hero-pad) - 46px); margin-bottom: 6px; box-shadow: 0 0 0 1px var(--line); }
 @media (min-width: 990px) {
   .hero--split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: min(calc(100svh - var(--header-h)), 60vw); }
   .hero--split.hero--reverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
@@ -1519,9 +1513,33 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
   .hero--split .hero__content { gap: 20px; padding: 56px clamp(32px, 5.4vw, 96px) 64px; }
   .hero--split:not(.hero--content-center) .hero__content { justify-items: start; text-align: left; }
   .hero--split .hero__actions { flex-direction: row; align-items: center; gap: 30px; margin-top: 18px; }
-  .hero--split .hero__emblem { width: clamp(96px, 8.4vw, 128px); margin: 0 0 10px -10px; box-shadow: none; border-radius: 0; }
-  .hero--split.hero--content-center .hero__emblem { margin-left: 0; }
 }
+
+/* Words only: no photograph, the calligraphy carries the page. */
+.hero--text { min-height: min(74svh, 780px); grid-template-columns: minmax(0, 1fr); }
+.hero--text .hero__content {
+  align-self: center; justify-items: center; text-align: center; gap: clamp(16px, 2vw, 26px);
+  max-width: none; width: 100%; margin: 0; padding: clamp(64px, 9vw, 120px) var(--gutter) clamp(96px, 11vw, 150px);
+}
+.hero--text .hero__eyebrow { color: var(--fg-soft); }
+.hero--text .hero__title { font-size: calc(clamp(3.25rem, 8.2vw, 7.5rem) * var(--heading-scale, 1)); padding-bottom: .16em; }
+.hero--text .hero__sub { max-width: 32ch; color: var(--fg-soft); }
+.hero--text .hero__actions { flex-direction: column; align-items: center; justify-content: center; gap: 20px 32px; margin-top: clamp(14px, 2vw, 26px); }
+.hero--text .hero__actions .btn { flex: none; }
+.hero--text .hero__actions .btn--primary { min-width: min(280px, 100%); }
+.hero--text .hero__scroll { display: block; left: 50%; bottom: 0; height: clamp(44px, 6vw, 68px); }
+@media (min-width: 750px) { .hero--text .hero__actions { flex-direction: row; } }
+
+/* The turning emblem in the header: a still mark, replaced by the film once it plays. */
+.site-header__logo--film { line-height: 0; }
+.logo-film { position: relative; display: block; width: calc(var(--logo-w, 72px) * .36 + 32px); aspect-ratio: 1; color: inherit; }
+.logo-film .logo-film__still { position: absolute; top: 5%; left: 50%; height: 90%; aspect-ratio: 91.56 / 100; transform: translateX(-50%); transition: opacity .5s var(--ease); }
+.logo-film .logo-film__still svg { display: block; width: 100%; height: 100%; }
+.logo-film__canvas, .logo-film__video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.logo-film__canvas { opacity: 0; transition: opacity .5s var(--ease); }
+.logo-film__video { opacity: 0; pointer-events: none; }
+.logo-film.is-playing .logo-film__canvas { opacity: 1; }
+.logo-film.is-playing .logo-film__still { opacity: 0; }
 
 /* ---------- 41. The pieces, side by side ---------- */
 .duo__head { margin-bottom: clamp(32px, 4.6vw, 60px); gap: 14px; }
