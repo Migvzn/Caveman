@@ -1,0 +1,236 @@
+{%- comment -%}
+  A portrait in words: a short presentation on one side, a record and a list of facts on the other.
+  Every fact is a block, so nothing is shown that has not been entered.
+  A value written between square brackets is a note for the team: it shows in the editor only.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign external = false
+  if s.link_url contains '://'
+    unless s.link_url contains shop.domain or s.link_url contains shop.permanent_domain
+      assign external = true
+    endunless
+  endif
+-%}
+<section class="profile scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+  <div class="container profile__layout">
+    <div class="profile__intro" data-reveal>
+      {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="profile__heading t-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte profile__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank or s.link_label != blank -%}
+        <div class="profile__actions">
+          {%- if s.button_label != blank -%}<a class="btn btn--primary" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+          {%- if s.link_label != blank and s.link_url != blank -%}<a class="profile__link" href="{{ s.link_url }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ s.link_label | escape }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="profile__card" data-reveal style="--reveal-delay: 120ms">
+      {%- if s.show_record -%}
+        <div class="profile__record">
+          {%- if s.record_label != blank -%}<p class="profile__record-label t-label">{{ s.record_label | escape }}</p>{%- endif -%}
+          <dl class="profile__figures">
+            <div><dt class="t-label">{{ s.wins_label | escape }}</dt><dd class="profile__figure">{{ s.wins | escape }}</dd></div>
+            <div><dt class="t-label">{{ s.losses_label | escape }}</dt><dd class="profile__figure">{{ s.losses | escape }}</dd></div>
+            <div><dt class="t-label">{{ s.draws_label | escape }}</dt><dd class="profile__figure">{{ s.draws | escape }}</dd></div>
+          </dl>
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="profile__details">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign b = block.settings
+              assign first = b.value | strip | slice: 0
+              assign show = true
+              if b.value == blank
+                assign show = false
+              endif
+              if first == '[' and request.design_mode != true
+                assign show = false
+              endif
+            -%}
+            {%- if show -%}
+              <div class="profile__row" {{ block.shopify_attributes }}>
+                <dt>{{ b.label | escape }}</dt>
+                <dd>{{ b.value | escape | newline_to_br }}</dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if s.note != blank -%}<p class="profile__note">{{ s.note | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Profile",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Presentation"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Second link label"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Second link",
+      "info": "A link to another site opens in a new tab."
+    },
+    {
+      "type": "header",
+      "content": "Record"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_record",
+      "label": "Show the record",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "record_label",
+      "label": "Record title",
+      "default": "Record"
+    },
+    {
+      "type": "text",
+      "id": "wins",
+      "label": "Wins",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "losses",
+      "label": "Losses",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "draws",
+      "label": "Draws",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "wins_label",
+      "label": "Label under the first figure",
+      "default": "Wins"
+    },
+    {
+      "type": "text",
+      "id": "losses_label",
+      "label": "Label under the second figure",
+      "default": "Losses"
+    },
+    {
+      "type": "text",
+      "id": "draws_label",
+      "label": "Label under the third figure",
+      "default": "Draws"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under the list",
+      "info": "For example the date the record was last checked."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "champagne", "label": "Champagne" },
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "purple", "label": "Imperial purple" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "s", "label": "Small" },
+        { "value": "m", "label": "Medium" },
+        { "value": "l", "label": "Large" }
+      ],
+      "default": "m"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "s", "label": "Small" },
+        { "value": "m", "label": "Medium" },
+        { "value": "l", "label": "Large" }
+      ],
+      "default": "m"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Value",
+          "info": "Enter confirmed facts only. A value between square brackets is a note for the team and is not shown to visitors."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Profile" }
+  ]
+}
+{% endschema %}

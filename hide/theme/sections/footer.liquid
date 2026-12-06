@@ -41,7 +41,7 @@
               endunless
             endif
           -%}
-          <div class="footer__col" {{ block.shopify_attributes }}>
+          <div class="footer__col{% if block.type == 'newsletter' %} footer__col--wide{% endif %}" {{ block.shopify_attributes }}>
             {%- if block.settings.title != blank -%}
               <h2 class="footer__col-title t-label">{{ block.settings.title | escape }}</h2>
             {%- endif -%}

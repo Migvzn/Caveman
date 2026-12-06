@@ -903,6 +903,55 @@
     }
   };
 
+  /* ---------- Films: silent loops that run while they are on screen ---------- */
+  const setupFilms = () => {
+    const films = document.querySelectorAll('[data-film]');
+    if (!films.length) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || !!(navigator.connection && navigator.connection.saveData);
+    films.forEach((wrap) => {
+      const video = wrap.querySelector('video');
+      const toggle = wrap.querySelector('[data-film-toggle]');
+      if (!video) return;
+      video.muted = true;
+      video.playsInline = true;
+      video.removeAttribute('autoplay');
+      let wanted = !calm;
+      let inView = false;
+      const sync = () => {
+        const playing = !video.paused;
+        wrap.classList.toggle('is-playing', playing);
+        if (toggle) toggle.setAttribute('aria-label', playing ? toggle.dataset.labelPause : toggle.dataset.labelPlay);
+      };
+      const play = () => {
+        const attempt = video.play();
+        if (attempt && attempt.catch) attempt.catch(sync);
+      };
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          wanted = video.paused;
+          if (wanted) play(); else video.pause();
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView && wanted) play(); else video.pause();
+          });
+        }, { threshold: 0.35 }).observe(wrap);
+      } else if (wanted) {
+        play();
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) video.pause(); else if (inView && wanted) play();
+      });
+      sync();
+    });
+  };
+
   /* ---------- Boot ---------- */
   const boot = () => {
     HIDE.observeReveal();
@@ -910,6 +959,7 @@
     setupBottomNav();
     setupIntro();
     setupLogoFilm();
+    setupFilms();
     setupToTop();
     setupRecentlyViewed();
     if (window.location.hash === '#favorites') {

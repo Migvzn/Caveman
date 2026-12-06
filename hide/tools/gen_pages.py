@@ -3,7 +3,7 @@ from schema_common import *
 S = '/home/user/Caveman/hide/theme/sections/'
 
 PROVISIONAL = {"type": "checkbox", "id": "provisional", "label": "Mark as provisional text", "default": False,
-               "info": "Shows a small dashed label so the team knows this text still has to be written."}
+               "info": "Shows a small dashed label in the theme editor, so the team knows this text still has to be written. Visitors do not see it."}
 
 # ---------------------------------------------------------------- PAGE HERO
 write(S + 'page-hero.liquid', r'''
@@ -65,10 +65,10 @@ write(S + 'image-with-text.liquid', r'''
       {%- if s.image_caption != blank -%}<figcaption class="iwt__caption t-label">{{ s.image_caption | escape }}</figcaption>{%- endif -%}
     </figure>
     <div class="iwt__text" data-reveal style="--reveal-delay: 120ms">
-      {%- if s.provisional -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
+      {%- if s.provisional and request.design_mode -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
       {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="iwt__title t-h2">{{ s.heading }}</h2>{%- endif -%}
-      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte">{% render 'team-notes', html: s.text %}</div>{%- endif -%}
       {%- if s.button_label != blank -%}<a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
     </div>
   </div>
@@ -127,11 +127,11 @@ write(S + 'rich-text.liquid', r'''
 <section class="rich-text rich-text--{{ s.alignment }} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container container--{{ s.width }}">
     <div class="rich-text__inner" data-reveal>
-      {%- if s.provisional -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
+      {%- if s.provisional and request.design_mode -%}<span class="provisional-note">{{ 'general.placeholder.provisional' | t }}</span>{%- endif -%}
       {%- if s.kicker != blank -%}<p class="t-label t-soft">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.lead != blank -%}<p class="rich-text__lead">{{ s.lead | escape | newline_to_br }}</p>{%- endif -%}
-      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte">{% render 'team-notes', html: s.text %}</div>{%- endif -%}
       {%- if s.button_label != blank -%}<a class="btn btn--{{ s.button_style }}" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
     </div>
   </div>

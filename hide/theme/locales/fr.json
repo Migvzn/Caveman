@@ -11,7 +11,9 @@
       "close": "Fermer",
       "next": "Suivant",
       "previous": "Précédent",
-      "back_to_top": "Retour en haut"
+      "back_to_top": "Retour en haut",
+      "play_film": "Lire le film",
+      "pause_film": "Mettre le film en pause"
     },
     "header": {
       "menu": "Menu",

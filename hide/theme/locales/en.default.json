@@ -11,7 +11,9 @@
       "close": "Close",
       "next": "Next",
       "previous": "Previous",
-      "back_to_top": "Back to top"
+      "back_to_top": "Back to top",
+      "play_film": "Play the film",
+      "pause_film": "Pause the film"
     },
     "header": {
       "menu": "Menu",

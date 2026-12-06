@@ -1,0 +1,23 @@
+{%- comment -%}
+  Rich text as visitors see it. A paragraph written between square brackets is a note for the team:
+  it shows in the theme editor only.
+  Usage: render 'team-notes', html: section.settings.text
+{%- endcomment -%}
+{%- liquid
+  if request.design_mode
+    echo html
+  else
+    assign parts = html | split: '</p>'
+    for part in parts
+      assign plain = part | strip_html | strip
+      assign first = plain | slice: 0
+      if first == '['
+        continue
+      endif
+      echo part
+      if part contains '<p'
+        echo '</p>'
+      endif
+    endfor
+  endif
+-%}

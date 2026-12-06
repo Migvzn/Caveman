@@ -79,6 +79,7 @@ Créez chaque page et choisissez le modèle indiqué dans « Modèle de thème �
 |---|---|---|
 | La philosophie | `philosophy` | `page.philosophy` |
 | Notre savoir-faire | `craft` | `page.craft` |
+| Le fondateur | `founder` | `page.founder` (film, présentation, fiche de combattant) |
 | Contact | `contact` | `page.contact` (formulaire et FAQ) |
 | Questions fréquentes | `faq` | `page.faq` |
 | Guide des tailles | `size-guide` | `page.size-guide` |
@@ -90,9 +91,9 @@ Le thème lit ces menus par leur identifiant. Créez-les avec exactement ces ide
 
 | Identifiant | Où il apparaît | Contenu conseillé |
 |---|---|---|
-| `hide-menu` | Menu burger et suggestions de recherche | Le kimono (produit), Le sac (produit), La philosophie, Notre savoir-faire, Guide des tailles, Contact |
+| `hide-menu` | Menu burger et suggestions de recherche | Le kimono (produit), Le sac (produit), La philosophie, Le fondateur, Notre savoir-faire, Guide des tailles, Contact |
 | `hide-collections` | Pastilles des pages collection, colonne « Collections » du pied de page | Le kimono, Le sac, The Signature Collection |
-| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Notre savoir-faire, Contact |
+| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Le fondateur, Notre savoir-faire, Contact |
 | `hide-service` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
 | `hide-legal` | Ligne légale du pied de page | Mentions légales, CGV, Politique de confidentialité |
 
@@ -206,6 +207,26 @@ Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gall
 - **Ajout au panier :** le tiroir « Your bag » s'ouvre à droite, avec la pièce, la taille, la quantité et le bouton « Checkout ».
 - **Page panier :** la même liste, une note de commande et le récapitulatif.
 
+### Page « Le fondateur »
+
+Le modèle `page.founder` présente Lorenzo Nyambit, dit Panthère, en trois sections.
+
+1. **Titre :** « The founder », son nom calligraphié, une phrase.
+2. **Film** (section « Film ») : le montage de soirée de combat fourni, 17 secondes, en boucle.
+   - Il est livré **sans le son** et affiché **en noir et blanc** ; décochez « Show the film in black and white » pour la couleur.
+   - Il ne démarre que lorsqu'il est à l'écran. Un bouton rond permet de le mettre en pause.
+   - Sur mobile il occupe toute la largeur. Pour le remplacer, choisissez une vidéo dans le champ « Film ».
+3. **Présentation et fiche** (section « Profile ») : le texte, le bilan en trois chiffres et une liste de faits. Chaque fait est un bloc « Fact » : vous pouvez en ajouter, en retirer ou les corriger dans l'éditeur.
+
+Ce que la fiche affiche, d'après vos informations : nom, surnom, disciplines, club (Team Silva), vice-champion de France de grappling, bilan MMA amateur 1-1-0, classement Europe n° 12 401 (aussi classé en Europe de l'Ouest et en France), et le lien Instagram `@pantherebjj`. Une note précise « Record and ranking as listed in December 2026 » : mettez la date à jour quand le bilan change.
+
+Ce qui n'a **pas** été repris de l'affiche du partenaire :
+
+- **« Champion du monde UFC »** et le palmarès **« 10-3-0 »**. Ils contredisent la fiche de combattant que vous avez fournie (bilan amateur 1-1-0). Un titre inexact sur une boutique est une publicité trompeuse ; ajoutez un bloc « Fact » si vous pouvez le justifier.
+- La série en cours et les champs « N/A » (naissance, ville) de la fiche.
+
+**Droits sur le film.** Il provient d'une publication TikTok. La musique a été retirée, car sa licence ne couvre pas un site marchand. Vérifiez que vous avez l'accord de la personne ou de l'organisation qui a filmé, ainsi que celui de l'organisateur : on y voit d'autres personnes et des logos de sponsors.
+
 ### Partout
 
 - **En-tête :** menu burger et sélecteur de langue à gauche, l'emblème qui tourne au centre, sans le nom, puis recherche, compte, favoris et panier à droite. L'emblème prend la couleur de l'en-tête (encre sur fond clair, champagne sur une photo).
@@ -223,6 +244,7 @@ Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gall
   - Si un navigateur ne peut pas lire le film, l'emblème fixe s'affiche brièvement à la place.
   - Elle ne s'affiche pas dans l'éditeur de thème.
 - **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent.
+- **Film du fondateur :** il joue en silence tant qu'il est à l'écran, et s'arrête dès qu'il en sort.
 - **Au survol :** cartes, boutons, liens et logo réagissent.
 - Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film, dans l'intro comme dans l'en-tête.
 
@@ -232,7 +254,8 @@ Le thème n'affiche **aucun faux avis, aucun faux compteur, aucune fausse ruptur
 
 Certains blocs contiennent des **emplacements marqués entre crochets**, par exemple `[Composition to be confirmed]`.
 
-- **Vos visiteurs ne les voient pas.** Une ligne encore entre crochets n'est affichée que dans l'éditeur de thème, pour vous rappeler qu'elle reste à remplir.
+- **Vos visiteurs ne les voient pas.** Une ligne ou un paragraphe encore entre crochets n'est affiché que dans l'éditeur de thème, pour vous rappeler qu'il reste à remplir.
+- L'étiquette **« Provisional text »** des pages Philosophie et Savoir-faire fonctionne de la même façon : visible dans l'éditeur, jamais par vos visiteurs. Relisez ces textes avant d'ouvrir la boutique.
 - Remplacez-les seulement par des informations confirmées.
 - Pour des valeurs propres à chaque produit, créez des champs méta (**Paramètres → Données personnalisées → Produits**), par exemple `custom.composition`, puis reliez-les dans l'éditeur avec l'icône **« Connecter une source dynamique »**.
 

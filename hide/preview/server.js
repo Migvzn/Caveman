@@ -905,7 +905,7 @@ async function renderSectionsFor(pageUrl, ids, origin) {
 /* HTTP                                                                  */
 /* ------------------------------------------------------------------ */
 const MIME = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
-  '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.ico': 'image/x-icon' };
+  '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.ico': 'image/x-icon', '.mp4': 'video/mp4' };
 
 function body(req) {
   return new Promise((resolve) => {

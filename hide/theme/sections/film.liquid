@@ -1,0 +1,123 @@
+{%- comment -%}
+  A short silent film, played in a loop while it is on screen.
+  Plays without sound. Visitors can pause it, and it stays still for visitors who ask for less motion.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign has_film = false
+  if s.video != blank or s.starter_film
+    assign has_film = true
+  endif
+-%}
+{%- if has_film -%}
+  <section class="film film--{{ s.width }}{% if s.monochrome %} film--mono{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+    <div class="film__wrap{% if s.width == 'contained' %} container{% endif %}">
+      <figure class="film__figure" data-film data-reveal>
+        <div class="film__frame">
+          {%- if s.video != blank -%}
+            {{ s.video | video_tag: image_size: '1600x', loop: true, muted: true, controls: false }}
+          {%- else -%}
+            <video muted loop playsinline preload="none" width="1024" height="576" poster="{{ 'hide-founder-film.jpg' | asset_url }}" src="{{ 'hide-founder-film.mp4' | asset_url }}"></video>
+          {%- endif -%}
+          <button type="button" class="film__toggle" data-film-toggle data-label-play="{{ 'general.accessibility.play_film' | t | escape }}" data-label-pause="{{ 'general.accessibility.pause_film' | t | escape }}" aria-label="{{ 'general.accessibility.play_film' | t | escape }}">
+            <svg class="film__icon film__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z"/></svg>
+            <svg class="film__icon film__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg>
+          </button>
+        </div>
+        {%- if s.caption != blank -%}<figcaption class="film__caption t-label">{{ s.caption | escape }}</figcaption>{%- endif -%}
+      </figure>
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <section class="film scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+    <div class="container"><p class="provisional-note">{{ 'general.placeholder.provisional' | t }}</p></div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Film",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Film",
+      "info": "A short film without sound works best: it plays silently, in a loop, while it is on screen."
+    },
+    {
+      "type": "checkbox",
+      "id": "starter_film",
+      "label": "Use the film bundled with the theme",
+      "default": true,
+      "info": "Shown until a film is chosen above. Untick it to hide the section when no film is chosen."
+    },
+    {
+      "type": "checkbox",
+      "id": "monochrome",
+      "label": "Show the film in black and white",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Width on computer",
+      "options": [
+        { "value": "contained", "label": "Within the page, rounded" },
+        { "value": "full", "label": "Edge to edge" }
+      ],
+      "default": "contained",
+      "info": "On mobile the film always runs edge to edge."
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "champagne", "label": "Champagne" },
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "purple", "label": "Imperial purple" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "s", "label": "Small" },
+        { "value": "m", "label": "Medium" },
+        { "value": "l", "label": "Large" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "s", "label": "Small" },
+        { "value": "m", "label": "Medium" },
+        { "value": "l", "label": "Large" }
+      ],
+      "default": "s"
+    }
+  ],
+  "presets": [
+    { "name": "Film" }
+  ]
+}
+{% endschema %}
