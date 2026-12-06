@@ -3,52 +3,73 @@
 Le thème officiel de HIDE, maison de kimonos de Jiu-Jitsu brésilien.
 
 - **Archive à importer :** `dist/hide-theme.zip`. Le contenu du dossier `theme/` est à la racine de l'archive.
+- **Kit boutique :** `store/` contient le fichier d'import des deux produits, leurs photos et le logo pour la page de paiement.
 - **Paiement :** le checkout Shopify natif. Aucun checkout personnalisé.
 
-## 1. Importer le thème
+## 1. Mise en route
 
-1. Dans l'admin Shopify, ouvrez **Boutique en ligne → Thèmes**.
+À faire dans l'admin Shopify, dans cet ordre. Chaque étape est détaillée plus bas.
+
+1. **Importer le thème** (`dist/hide-theme.zip`) et le publier.
+2. **Importer les deux produits** (`store/hide-products.csv`).
+3. **Créer la collection** « The Signature Collection ».
+4. **Créer les pages**, dont le guide des tailles.
+5. **Créer les menus.**
+6. **Habiller la page de paiement** (logo et couleurs).
+7. **Activer la bannière cookies** de Shopify.
+8. **Retirer les données de l'ancienne boutique** (Migmods).
+
+### Importer le thème
+
+1. Ouvrez **Boutique en ligne → Thèmes**.
 2. Dans « Bibliothèque de thèmes », cliquez **Ajouter un thème → Importer un fichier ZIP** et choisissez `hide-theme.zip`.
-3. Une fois l'import terminé, cliquez **Personnaliser** pour vérifier le rendu, puis **Publier** quand tout est prêt.
+3. Cliquez **Personnaliser** pour vérifier le rendu, puis **Publier**.
 
 Avec Shopify CLI, depuis le dossier `theme/` : `shopify theme push --unpublished`, puis `shopify theme dev` pour un aperçu local.
 
 **Chaque ZIP importé crée un nouveau thème.** Les réglages faits dans l'éditeur sur un import précédent ne sont pas repris : publiez le dernier import, puis supprimez les anciens.
 
-### Retirer l'ancienne boutique (Migmods)
+## 2. Les deux produits
 
-Le thème ne lit plus aucun menu de l'ancienne boutique. Les produits, collections et pages, eux, sont des données de la boutique : le thème ne peut pas les supprimer. Tant qu'ils existent, ils restent visibles dans « Toutes les pièces », la page des collections et la recherche.
+| Produit | Identifiant | Type | Options | Prix (fictif) |
+|---|---|---|---|---|
+| Kimono Signature | `kimono-signature` | Kimono | Colour : Noir · Size : A0 à A4 | 390,00 € |
+| Le Sac Baril | `sac-baril` | Bag | Colour : Bordeaux | 260,00 € |
 
-À faire dans l'admin Shopify :
+**Les prix sont fictifs.** Les produits sont importés actifs : une commande passée sur la boutique serait une vraie commande. Corrigez les prix avant d'ouvrir la boutique, ou gardez-la protégée par mot de passe (**Boutique en ligne → Préférences**) d'ici là.
 
-1. **Produits :** archivez ou supprimez les anciens produits (montres, etc.).
-2. **Collections :** supprimez les anciennes collections.
-3. **Pages et articles de blog :** supprimez ceux de l'ancienne boutique.
-4. **Navigation :** supprimez les anciens menus, puis créez ceux de HIDE (tableau ci-dessous).
-5. **Thèmes :** publiez HIDE, puis supprimez l'ancien thème.
-6. **Paramètres → Général :** vérifiez le nom de la boutique. **Préférences :** vérifiez le titre et la description de la page d'accueil.
+### Import par fichier
 
-## 2. Ce qu'il faut créer dans l'admin
+1. Ouvrez **Produits → Importer** et choisissez `store/hide-products.csv`.
+2. Vérifiez l'aperçu, puis lancez l'import. Les photos sont téléchargées par Shopify depuis les liens du fichier.
+3. Ouvrez chaque produit pour vérifier les photos, le prix et les tailles.
 
-### Menus (Boutique en ligne → Navigation)
+Ce que le fichier ne fixe pas, volontairement :
 
-Le thème lit ces menus par leur identifiant (*handle*). Créez-les avec exactement ces identifiants : ils sont propres à HIDE, pour ne jamais afficher un menu de l'ancienne boutique.
+- **Stock :** non suivi. Le thème n'affiche donc ni rupture ni stock bas. Activez le suivi dans chaque variante quand vous aurez vos quantités.
+- **Poids :** laissé à 0. Renseignez-le avant de régler vos tarifs de livraison.
+- **Composition, grammage, fabrication :** absents. Ajoutez-les seulement quand ils sont confirmés (voir « Caractéristiques techniques »).
 
-| Identifiant | Où il apparaît | Contenu conseillé |
-|---|---|---|
-| `hide-menu` | Menu burger (panneau gauche) et suggestions de recherche | Collections, Kimonos, Accessoires, La philosophie, Journal, Contact |
-| `hide-collections` | Pastilles en haut des pages collection, colonne « Collections » du pied de page | The Signature Collection, Kimonos, Accessoires, Toutes les pièces |
-| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Notre savoir-faire, Journal, Contact |
-| `hide-service` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
-| `hide-legal` | Ligne légale en bas du pied de page | Mentions légales, CGV, Politique de confidentialité |
+### Création à la main
 
-Tant qu'un menu n'existe pas :
+Si l'import échoue, créez les deux produits avec les valeurs du tableau. Les photos sont dans `store/photos/` et `theme/assets/`.
 
-- **Menu burger :** il propose « Boutique » et « Collections ».
-- **Pied de page :** la colonne correspondante est masquée.
-- **Ligne légale :** elle affiche les politiques de la boutique (**Paramètres → Politiques**).
+- L'identifiant se règle en bas de la fiche, dans « Référencement naturel → Ancre d'URL ».
+- Le **type de produit** doit être `Kimono` pour le kimono : c'est lui qui affiche la section « The details » sur sa fiche, et pas sur celle du sac.
+- L'option de taille doit s'appeler `Size` ou `Taille`.
 
-Vous pouvez aussi choisir un autre menu dans l'éditeur, dans les sections « Header » et « Footer ».
+### Si vos identifiants sont différents
+
+L'accueil et la fiche produit retrouvent les deux pièces par leur identifiant. Avec d'autres identifiants, choisissez les produits dans l'éditeur :
+
+- **Accueil :** section « Product duo », un bloc « Piece » par pièce.
+- **Fiche produit :** section « Product duo », intitulée « Complete the ritual ». Elle montre l'autre pièce, jamais celle que l'on regarde.
+
+## 3. Ce qu'il faut créer dans l'admin
+
+### Collection
+
+Créez une collection automatisée **The Signature Collection**, identifiant `signature`, avec la condition « Balise du produit est égale à `Signature` ». Les deux produits importés portent cette balise.
 
 ### Pages (Boutique en ligne → Pages)
 
@@ -60,89 +81,188 @@ Créez chaque page et choisissez le modèle indiqué dans « Modèle de thème �
 | Notre savoir-faire | `craft` | `page.craft` |
 | Contact | `contact` | `page.contact` (formulaire et FAQ) |
 | Questions fréquentes | `faq` | `page.faq` |
-| Guide des tailles | `size-guide` | `page.size-guide` (ouvert aussi en fenêtre depuis la fiche produit) |
+| Guide des tailles | `size-guide` | `page.size-guide` |
 | Mentions légales | `legal-notice` | `page` |
 
-### Collections
+### Menus (Boutique en ligne → Navigation)
 
-- **`signature`** est la collection mise en avant sur l'accueil (« The Signature Collection »). Vous pouvez en choisir une autre dans l'éditeur.
-- `kimonos` et `accessories` sont proposées dans les menus. Toute collection fonctionne avec le modèle `collection`.
+Le thème lit ces menus par leur identifiant. Créez-les avec exactement ces identifiants : ils sont propres à HIDE, pour ne jamais afficher un menu de l'ancienne boutique.
+
+| Identifiant | Où il apparaît | Contenu conseillé |
+|---|---|---|
+| `hide-menu` | Menu burger et suggestions de recherche | Le kimono (produit), Le sac (produit), La philosophie, Notre savoir-faire, Guide des tailles, Contact |
+| `hide-collections` | Pastilles des pages collection, colonne « Collections » du pied de page | Le kimono, Le sac, The Signature Collection |
+| `hide-maison` | Colonne « Maison » du pied de page | La philosophie, Notre savoir-faire, Contact |
+| `hide-service` | Colonne « Service client » du pied de page | Contact, Livraison et retours, Questions, Guide des tailles |
+| `hide-legal` | Ligne légale du pied de page | Mentions légales, CGV, Politique de confidentialité |
+
+Tant qu'un menu n'existe pas :
+
+- **Menu burger :** il propose « Boutique » et « Collections ».
+- **Pied de page :** la colonne correspondante est masquée.
+- **Ligne légale :** elle affiche les politiques de la boutique (**Paramètres → Politiques**).
 
 ### Filtres
 
-Installez l'application gratuite **Search & Discovery**. Activez les filtres Disponibilité, Prix, Taille et Couleur : la page collection les affiche tels quels, sans réglage dans le thème.
+Avec deux produits, les filtres ne sont pas nécessaires. Quand le catalogue grandira, installez l'application gratuite **Search & Discovery** et activez Disponibilité, Prix, Taille et Couleur : la page collection les affiche sans réglage dans le thème.
 
-### Produits
+### Retirer l'ancienne boutique (Migmods)
 
-- **Option de taille :** nommée « Taille » ou « Size ». C'est elle qui donne les boutons de taille sur la fiche produit et l'**ajout rapide** sur les cartes : au survol sur ordinateur, derrière le bouton « + » sur mobile. Un produit sans variante s'ajoute d'un seul appui sur « + ».
-- **Option de couleur :** nommée « Couleur », « Coloris » ou « Colour ». Chaque valeur devient une pastille de couleur. Les couleurs se règlent dans **Theme settings → Product cards → Colour swatches** (les réglages du thème sont libellés en anglais dans l'éditeur).
-- **Galerie des cartes :** jusqu'à 4 photos par produit, que l'on fait glisser sur mobile. Sur ordinateur, la deuxième photo apparaît au survol.
-- **Badge promotion :** il s'affiche seulement si un « prix avant réduction » est renseigné. Le pourcentage est calculé, jamais inventé.
+Le thème ne lit aucun menu de l'ancienne boutique. Les produits, collections et pages, eux, sont des données de la boutique : le thème ne peut pas les supprimer. Tant qu'ils existent, ils restent visibles dans « Toutes les pièces », la page des collections et la recherche.
 
-### Caractéristiques techniques : à compléter, jamais à inventer
+1. **Produits :** archivez ou supprimez les anciens produits.
+2. **Collections :** supprimez les anciennes collections.
+3. **Pages et articles de blog :** supprimez ceux de l'ancienne boutique.
+4. **Navigation :** supprimez les anciens menus.
+5. **Thèmes :** publiez HIDE, puis supprimez l'ancien thème.
+6. **Paramètres → Général :** vérifiez le nom de la boutique. **Préférences :** vérifiez le titre et la description de la page d'accueil.
 
-Le bloc « Détails et caractéristiques » de la fiche produit contient des **emplacements volontairement marqués entre crochets**, par exemple `[Composition to be confirmed]`, `[Country of manufacture to be confirmed]`.
+## 4. Guide des tailles
 
-- Remplacez-les seulement par des informations confirmées.
-- Pour remplir les valeurs produit par produit, créez des champs méta produit (**Paramètres → Données personnalisées → Produits**), par exemple `custom.composition`, `custom.grammage` ou `custom.fabrication`.
-- Dans l'éditeur, reliez chaque valeur à son champ méta avec l'icône **« Connecter une source dynamique »**.
-- Supprimez une ligne plutôt que d'y laisser une information non vérifiée.
+Un seul tableau sert toute la boutique. Il s'affiche à deux endroits :
 
-Le thème n'affiche **aucun faux avis, aucun faux compteur, aucune fausse rupture de stock**. Le stock bas n'apparaît que si l'inventaire Shopify est suivi, avec un seuil réglable.
+- **sur la fiche produit**, dans une fenêtre ouverte par le lien « Size guide », à côté des tailles ;
+- **sur la page Guide des tailles** (modèle `page.size-guide`), suivi de trois conseils et d'un bouton vers le contact.
 
-## 3. Le design (inspiré de la structure de maison52.com)
+**Les valeurs livrées sont indicatives.** Ce sont les fourchettes de taille et de poids courantes en Jiu-Jitsu brésilien, pas les mesures de vos kimonos. Remplacez-les par celles de votre fabricant.
+
+| Taille | Hauteur | Poids |
+|---|---|---|
+| A0 | 155 – 163 cm | 50 – 60 kg |
+| A1 | 163 – 173 cm | 60 – 75 kg |
+| A2 | 173 – 182 cm | 75 – 88 kg |
+| A3 | 182 – 190 cm | 88 – 102 kg |
+| A4 | 190 – 198 cm | 102 – 115 kg |
+
+**Pour le modifier :** **Theme settings → Size guide → Size table**. Une ligne par taille, les colonnes séparées par une barre verticale `|`. La première ligne donne les en-têtes ; vous pouvez ajouter des colonnes. La note sous le tableau se règle juste en dessous.
+
+Le lien « Size guide » n'apparaît que sur les produits qui ont une option de taille. Pour le retirer, supprimez le bloc « Size guide » de la fiche produit dans l'éditeur.
+
+## 5. Page de paiement
+
+La page de paiement est celle de Shopify. Elle ne se modifie pas depuis le thème : son habillage se règle dans l'admin.
+
+1. Ouvrez **Paramètres → Paiement → Personnaliser**.
+2. **Logo :** importez `store/checkout-logo-ink.png` (fond transparent, pour un en-tête clair). `store/checkout-logo-ivory.png` sert pour un en-tête foncé.
+3. **Couleurs :**
+
+| Réglage | Valeur |
+|---|---|
+| Arrière-plan | `#F7F3EC` (ivoire) |
+| Récapitulatif de commande | `#E9DFCE` (champagne) |
+| Accent et boutons | `#501C32` (bordeaux) |
+| Texte | `#292321` (brun encre) |
+
+4. **Polices :** choisissez un serif pour les titres et une police sans empattement pour le texte. Les polices du thème ne sont pas proposées sur la page de paiement.
+5. Enregistrez. Le même éditeur habille la page de remerciement et les pages du compte client.
+
+Le panier du site (tiroir et page « Your bag ») mène à cette page par le bouton « Checkout ».
+
+## 6. Bannière cookies
+
+La bannière est celle de Shopify : c'est elle qui recueille et enregistre le consentement. Le thème ne fait que l'habiller.
+
+1. Ouvrez **Paramètres → Confidentialité des clients → Bannière de cookies** et activez-la pour les régions voulues.
+2. Les textes et la politique de confidentialité liée se règlent au même endroit.
+3. L'emplacement choisi dans l'admin n'a pas d'effet : le thème place la bannière en bas à gauche.
+
+Ce que fait le thème :
+
+- **Une carte discrète** en bas à gauche, aux couleurs de HIDE. Sur mobile, elle occupe la largeur de l'écran.
+- **« Accepter » et « Refuser »** sont côte à côte, de la même taille. « Gérer les préférences » est un lien en dessous.
+- **La fenêtre des préférences** reprend le même habillage.
+- La carte attend la fin de l'intro pour apparaître.
+
+Pour revenir à l'apparence de Shopify : **Theme settings → Cookie banner**, décochez « Dress the cookie banner in the HIDE style ».
+
+L'habillage a été mis au point sur une reconstitution de la bannière (`preview/fixtures/`), car le script de Shopify ne tourne que sur une vraie boutique. Vérifiez le rendu une fois la bannière activée.
+
+## 7. Le design
 
 Seuls la mise en page et l'ergonomie s'inspirent de maison52.com. Les textes, photos, logo, couleurs et typographies sont ceux de HIDE.
 
-- **En-tête :** menu burger et sélecteur de langue FR / EN à gauche, logo HIDE au centre (emblème et nom), recherche, compte, favoris et panier à droite. Il est transparent sur la grande photo d'accueil, puis devient ivoire au défilement.
-- **Barre du bas, sur mobile :** une barre flottante arrondie avec Accueil, Recherche, Collections, Favoris et Panier, avec compteurs.
-  - Elle apparaît dès que l'on fait défiler la page, et le visiteur peut la masquer avec la petite croix.
-  - Elle s'efface quand la barre d'achat de la fiche produit est affichée.
-  - **Réglages :** section « Bottom shortcut bar » du pied de page. 5 raccourcis au maximum, avec l'action, l'icône et le libellé ; options « Afficher après défilement », « Masquable » et « Aussi sur ordinateur ».
-- **Favoris :** le cœur sur les cartes et la fiche produit. Ils sont gardés dans le navigateur du visiteur, sans compte, et listés dans le panneau Favoris. Un message confirme l'ajout, avec un bouton « Voir ». Vous pouvez désactiver les favoris dans **Theme settings → Favorites → Enable favorites**.
-- **Cartes produit :** galerie avec points, cœur, badge, ajout rapide par taille (survol sur ordinateur, bouton « + » sur mobile).
-- **Pages collection :** pastilles de collections, grand titre centré, barre « Filtrer | Trier ».
-- **Fiche produit :** photos en grille 2 × 2, informations centrées, bouton « Ajouter aux favoris », barre d'achat flottante.
-- **Vus récemment :** une bande en bas de la fiche produit rappelle les pièces déjà consultées. Elle est gardée dans le navigateur du visiteur et reste masquée tant qu'il n'y a rien à montrer (section « Recently viewed »).
-- **Retour en haut :** sur ordinateur, un bouton rond apparaît en bas à droite après un long défilement.
-- **Accueil :** une bande de photos qui défile lentement (section « Gallery strip »). Elle s'arrête au survol et devient fixe si le visiteur a demandé moins d'animations.
-- **Pied de page :** grande signature « HIDE ©année » en bas (option « show_signature »).
-- **Boutons et champs :** boutons arrondis (pilule) et champs de formulaire aux angles adoucis par défaut. Passez-les en carré dans **Theme settings → Layout → Button shape**.
+### Accueil
+
+1. **Héros en deux colonnes :** à gauche, sur fond ivoire, l'emblème qui tourne, le titre calligraphié, une phrase et le bouton. À droite, le kimono à plat. Sur mobile, la photo passe au-dessus et l'emblème se pose en sceau sur son bord.
+2. **Les deux pièces côte à côte**, avec leur prix.
+3. **Le manifeste**, **les détails**, **les valeurs**, puis **l'inscription à la lettre**.
+
+Il n'y a plus de carrousel sur l'accueil. Les sections « Campaign » et « Gallery strip » restent disponibles dans l'éditeur si vous voulez les remettre.
+
+**Réglages du héros** (section « Hero ») : disposition « Split », photo, « Show the turning emblem above the heading », petit titre (« Small heading »), textes et boutons.
+
+### Fiche produit
+
+- **Photos :** la première en grand, les suivantes en grille. Sur mobile, on les fait glisser.
+- **Informations :** titre, prix, description complète, couleur, tailles avec le lien « Size guide », bouton d'ajout, favoris, réassurance.
+- **Une seule couleur :** elle est simplement indiquée, sans bouton à choisir.
+- **Barre d'achat flottante :** elle apparaît quand le bouton d'ajout sort de l'écran.
+- **« The details » :** sur le kimono seulement. Le réglage « Only on products of this type » de la section « Details » vaut `Kimono`.
+- **« Complete the ritual » :** l'autre pièce.
+- **Vus récemment :** les pièces déjà consultées, gardées dans le navigateur du visiteur.
+
+### Panier
+
+- **Ajout au panier :** le tiroir « Your bag » s'ouvre à droite, avec la pièce, la taille, la quantité et le bouton « Checkout ».
+- **Page panier :** la même liste, une note de commande et le récapitulatif.
+
+### Partout
+
+- **En-tête :** menu burger et sélecteur de langue à gauche, logo au centre, recherche, compte, favoris et panier à droite.
+- **Barre du bas, sur mobile :** Accueil, Recherche, Collections, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
+- **Favoris :** le cœur sur les cartes et la fiche produit, gardés dans le navigateur du visiteur, sans compte. Pour les désactiver : **Theme settings → Favorites**.
+- **Cartes produit :** galerie avec points, cœur, ajout rapide par taille (survol sur ordinateur, bouton « + » sur mobile).
+- **Retour en haut :** sur ordinateur, un bouton rond après un long défilement.
+- **Boutons et champs :** arrondis par défaut. Pour des angles droits : **Theme settings → Layout → Button shape**.
 
 ### Animations
 
-- **Intro :** à l'ouverture du site, l'emblème seul se dessine sur fond pourpre, puis laisse place à la page (environ 2 secondes ; un clic la passe).
-  - **Réglages :** **Theme settings → Motion → Logo intro**, avec la fréquence : une fois par visite (par défaut) ou à chaque page.
+- **Intro :** à l'ouverture, le film de l'emblème qui tourne, sur fond ivoire, environ 3 secondes. Un clic la passe.
+  - **Réglages :** **Theme settings → Motion**. « Intro style » propose le film ou l'emblème dessiné sur fond pourpre ; la fréquence est d'une fois par visite ou à chaque page.
+  - Si un navigateur ne peut pas lire le film, l'emblème fixe s'affiche brièvement à la place.
   - Elle ne s'affiche pas dans l'éditeur de thème.
-- **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent et glissent légèrement.
-- **Au survol :** cartes, boutons, liens du pied de page et logo réagissent.
-- Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système.
+- **Au défilement :** les titres calligraphiés s'écrivent, les photos se dévoilent.
+- **Au survol :** cartes, boutons, liens et logo réagissent.
+- Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film.
 
-## 4. Typographies
+## 8. Caractéristiques techniques : à compléter, jamais à inventer
 
-- **Grands titres :** Pinyon Script, une calligraphie à la plume, légèrement épaissie pour la lisibilité. Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
-- **Autres titres :** Cormorant Garamond, en graisses 500 à 600.
-- **Textes :** Manrope, en graisses 500 à 700.
-- **Taille du logo :** **Theme settings → Logo** (72 px sur ordinateur et 52 px sur mobile par défaut).
+Le thème n'affiche **aucun faux avis, aucun faux compteur, aucune fausse rupture de stock**. Le stock bas n'apparaît que si l'inventaire Shopify est suivi.
+
+Certains blocs contiennent des **emplacements marqués entre crochets**, par exemple `[Composition to be confirmed]`.
+
+- **Vos visiteurs ne les voient pas.** Une ligne encore entre crochets n'est affichée que dans l'éditeur de thème, pour vous rappeler qu'elle reste à remplir.
+- Remplacez-les seulement par des informations confirmées.
+- Pour des valeurs propres à chaque produit, créez des champs méta (**Paramètres → Données personnalisées → Produits**), par exemple `custom.composition`, puis reliez-les dans l'éditeur avec l'icône **« Connecter une source dynamique »**.
+
+Les descriptions livrées ne décrivent que ce que montrent les photos : la couleur, l'emblème, le motif, les anses, la fermeture.
+
+## 9. Typographies
+
+- **Grands titres :** Pinyon Script, une calligraphie à la plume. Pour revenir au serif : **Theme settings → Typography → Display headings → Serif**.
+- **Autres titres :** Cormorant Garamond.
+- **Textes :** Manrope.
+- **Taille du logo :** **Theme settings → Logo**.
 
 Les trois polices sont hébergées dans le thème (`assets/`), sous licence libre SIL Open Font License 1.1 ; le texte de la licence est dans `brand/fonts/OFL.txt`.
 
-## 5. Langues
+## 10. Langues
 
-Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/en.default.json`).
+Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/en.default.json`). Les textes de contenu livrés (accueil, descriptions) sont en anglais, comme dans le brief.
 
 - Ajoutez le français dans **Paramètres → Langues** pour que le sélecteur FR / EN apparaisse dans l'en-tête.
-- Les textes de contenu (titres des sections, etc.) se traduisent avec l'application gratuite **Translate & Adapt**.
+- Les textes de contenu se traduisent avec l'application gratuite **Translate & Adapt**.
 
-## 6. Photos à remplacer
+## 11. Photos
 
-- **Photos de départ :** les visuels de campagne fournis sont livrés comme photos de départ. Choisissez vos propres images dans chaque section, avec le champ « Image ».
-- **Emplacements vides :** une zone sans photo affiche un **emplacement clairement marqué** (« Photograph to come »), avec le brief de la photo à réaliser.
+- **Photos de départ :** les visuels fournis sont livrés comme photos de départ. Choisissez vos propres images dans chaque section, avec le champ « Image ».
+- **Emplacements vides :** une zone sans photo affiche un emplacement marqué « Photograph to come », avec le brief de la photo à réaliser.
 
-## 7. Contenu de ce dossier
+## 12. Contenu de ce dossier
 
 - **`theme/`** : le thème Shopify, c'est-à-dire le contenu du ZIP.
 - **`dist/hide-theme.zip`** : l'archive prête à importer.
+- **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
 - **`brand/`** : l'emblème et le logo en SVG, ainsi que les licences des polices.
 - **`tools/`** : les scripts Python qui génèrent certaines sections. Ils ne servent qu'au développement.
-- **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration et la QA automatisée (`node qa.js`). Il ne sert qu'au développement et ne fait pas partie du thème.
+- **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème.

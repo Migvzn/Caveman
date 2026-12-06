@@ -186,7 +186,7 @@
           "type": "piece",
           "settings": {
             "product": "kimono-signature",
-            "title": "",
+            "title": "Kimono Signature",
             "starter": "hide-kimono-flat.jpg",
             "link": ""
           }
@@ -195,7 +195,7 @@
           "type": "piece",
           "settings": {
             "product": "sac-baril",
-            "title": "",
+            "title": "Le Sac Baril",
             "starter": "hide-sac-flat.jpg",
             "link": ""
           }
