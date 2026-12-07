@@ -392,13 +392,16 @@
     },
     "nc_stack": {
       "title": "La",
-      "title_bold": "collection",
+      "title_bold": "maison",
       "c1_title": "Le",
-      "c1_bold": "kimono.",
-      "c1_text": "Du A0 au A4.",
-      "c2_title": "Le",
-      "c2_bold": "sac.",
-      "c2_text": "",
+      "c1_bold": "lookbook",
+      "c1_text": "Le kimono Signature et le sac baril, photographiés en détail",
+      "c2_title": "La",
+      "c2_bold": "fabrication",
+      "c2_text": "Un kimono se juge dans les détails. Voici ce que nous regardons, et pourquoi cela compte.",
+      "c3_title": "Le",
+      "c3_bold": "fondateur",
+      "c3_text": "Combattant, et fondateur de HIDE",
       "cta": "Découvrir"
     },
     "announcement": {

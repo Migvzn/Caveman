@@ -82,12 +82,13 @@
               {%- if s.stagger -%}{% render 'view-tag' %}{%- endif -%}
             </div>
             <div class="duo__body">
+              {%- assign duo_title_class = 't-h3' -%}
               {%- if visible == 1 and s.heading != blank -%}
-                <p class="duo__kicker t-label">{{ s.heading | escape }}</p>
-              {%- elsif piece != blank and piece.type != blank -%}
-                <p class="duo__kicker t-label">{{ piece.type | escape }}</p>
+                <h2 class="duo__lead t-h2">{{ s.heading | escape }}</h2>
+              {%- elsif visible == 1 -%}
+                {%- assign duo_title_class = 't-h2' -%}
               {%- endif -%}
-              <h3 class="duo__title {% if visible == 1 %}t-h2{% else %}t-h3{% endif %}"><a href="{{ tile_url }}">{{ tile_title | escape }}</a></h3>
+              <h3 class="duo__title {{ duo_title_class }}"><a href="{{ tile_url }}">{{ tile_title | escape }}</a></h3>
               {%- if piece != blank -%}
                 {%- if piece.price > 0 -%}<div class="duo__price">{% render 'price', product: piece %}</div>{%- endif -%}
                 {%- liquid

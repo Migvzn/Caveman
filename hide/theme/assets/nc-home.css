@@ -1,6 +1,6 @@
 /* Home: hero card and stacked cards */
 .nch { padding: 8px var(--gutter) 0; }
-.nch__card { display: grid; border-radius: var(--radius-card); overflow: hidden; background: var(--c-stone); color: var(--c-carbon); box-shadow: 0 24px 48px -22px rgba(0,0,0,.2), 0 56px 112px -48px rgba(0,0,0,.2); }
+.nch__card { display: grid; border-radius: var(--radius-card); overflow: hidden; background: var(--c-stone); color: var(--c-carbon); box-shadow: 0 24px 48px -22px color-mix(in srgb, var(--c-carbon) 22%, transparent), 0 56px 112px -48px color-mix(in srgb, var(--c-carbon) 22%, transparent); }
 .nch__media { position: relative; order: -1; aspect-ratio: 4 / 5; max-height: 58svh; width: 100%; background: var(--c-stone); overflow: hidden; }
 .nch__media img, .nch__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .nch__film { opacity: 0; transition: opacity 400ms var(--ease, cubic-bezier(.23, 1, .32, 1)); }
@@ -21,7 +21,7 @@
 .nch__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .nch__dashes { display: flex; gap: 6px; }
 .nch__dash { display: flex; align-items: center; width: 36px; height: 44px; padding: 0; }
-.nch__dash span { display: block; width: 100%; height: 2px; background: rgba(23,21,20,.22); overflow: hidden; position: relative; }
+.nch__dash span { display: block; width: 100%; height: 2px; background: color-mix(in srgb, var(--c-carbon) 22%, transparent); overflow: hidden; position: relative; }
 .nch__dash span::after { content: ''; position: absolute; inset: 0; background: var(--c-carbon); transform: scaleX(0); transform-origin: left; }
 .nch__dash.is-active span::after { animation: nch-fill 5s linear forwards; }
 .nch[data-paused] .nch__dash.is-active span::after { animation-play-state: paused; }

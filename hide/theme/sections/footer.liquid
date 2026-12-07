@@ -62,7 +62,7 @@
               endunless
             endif
           -%}
-          <div class="footer__col scheme-ivory{% if block.type == 'newsletter' %} footer__col--wide{% endif %}" {{ block.shopify_attributes }}>
+          <div class="footer__col{% if block.type == 'newsletter' %} footer__col--wide{% endif %}" {{ block.shopify_attributes }}>
             {%- if block.settings.title != blank -%}
               <h2 class="footer__col-title t-label">{{ block.settings.title | escape }}</h2>
             {%- endif -%}
@@ -154,7 +154,7 @@
 
     {%- if section.settings.show_signature -%}
       <div class="footer__signature" aria-hidden="true" data-reveal>
-        {% render 'logo', layout: 'wordmark', class: 'footer__signature-mark' %}<span class="footer__signature-year">&copy;{{ 'now' | date: '%Y' }}</span>
+        {% render 'logo', layout: 'wordmark', class: 'footer__signature-mark' %}
       </div>
     {%- endif -%}
   </div>

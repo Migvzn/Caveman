@@ -386,13 +386,16 @@
     },
     "nc_stack": {
       "title": "The",
-      "title_bold": "collection",
+      "title_bold": "house",
       "c1_title": "The",
-      "c1_bold": "kimono.",
-      "c1_text": "A0 to A4.",
-      "c2_title": "The",
-      "c2_bold": "bag.",
-      "c2_text": "",
+      "c1_bold": "lookbook",
+      "c1_text": "The Signature kimono and the barrel bag, photographed up close",
+      "c2_title": "How it is",
+      "c2_bold": "made",
+      "c2_text": "A kimono is judged in its details. Here is what we look at, and why it matters.",
+      "c3_title": "The",
+      "c3_bold": "founder",
+      "c3_text": "Fighter, and founder of HIDE",
       "cta": "Discover"
     },
     "announcement": {

@@ -94,7 +94,7 @@ strong, b { font-weight: 700; }
 .cart-toggle__label { font-size: 13px; letter-spacing: 0; }
 
 /* 7. Tiroirs ------------------------------------------------------------------ */
-.drawer__overlay { background: rgba(0, 0, 0, .32); }
+.drawer__overlay { background: color-mix(in srgb, var(--c-carbon) 34%, transparent); }
 .drawer .drawer__panel { transition-duration: 220ms; transition-timing-function: var(--ease-sheet); }
 .drawer.is-open .drawer__panel { transition-duration: 380ms; }
 .menu-drawer__link { font-weight: 400; letter-spacing: -0.02em; }
@@ -264,3 +264,44 @@ input::placeholder, textarea::placeholder, .search-form__input::placeholder { co
   .cart-page .cart-item__remove { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   button.details__trigger { min-height: 44px; align-content: center; }
 }
+
+/* 19. Relecture, deuxième série : largeur, pied de page, numéros, liens, tailles ---- */
+/* Au-delà de la largeur de page, le contenu reste centré au lieu de s'étirer. */
+.nch, .ncs { max-width: calc(var(--page-width) + var(--gutter) * 2); margin-inline: auto; }
+.hshop__grid { max-width: var(--page-width); margin-inline: auto; }
+.footer > .container { max-width: calc(var(--page-width) + 16px); margin-inline: auto; }
+/* Une respiration entre la carte de tête et la boutique. */
+.hshop.hshop { padding-top: clamp(32px, 3.4vw, 48px); }
+
+/* Pied de page : des colonnes à plat sur le fond, séparées par un trait. Pas de carte dans la carte. */
+.footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; padding-inline: 16px; }
+.footer__col { padding: 16px 0 24px; border-top: 1px solid var(--line); border-radius: 0; background: none; color: inherit; }
+.footer__col--wide { grid-column: 1 / -1; }
+@media (min-width: 750px) { .footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 990px) { .footer__cols { padding: 24px 24px 0 0; } }
+
+/* Pas de numéros sur ce qui n'est pas une suite d'étapes : menu, détails, principes. */
+.menu-drawer__link::before, .details__trigger::before, .value::before { content: none; }
+.menu-drawer__link { grid-template-columns: minmax(0, 1fr) auto; }
+.details__trigger { grid-template-columns: minmax(0, 1fr); }
+
+/* Liens de texte : un soulignement, pas de flèche. */
+.link .icon-arrow, .arrow-link .icon-arrow, .duo__link .icon-arrow { display: none; }
+.link, .arrow-link, .duo__link { font-size: 13px; }
+.arrow-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* La barre de tri ne glisse plus : on n'anime pas une position. */
+.toolbar { transition: none; }
+
+/* Titres de section plus présents, noms de produits lisibles. */
+.t-h2, h2 { font-size: calc(clamp(28px, 2.8vw, 40px) * var(--heading-scale, 1)); line-height: 1.08; }
+.card__title { font-size: 15px; }
+.card__meta { font-size: 12px; }
+.reassurance__title { font-size: 13px; }
+.duo__lead { grid-column: 1 / -1; margin-bottom: 8px; }
+
+/* Deux blocs image et texte qui se suivent sur le même fond : un seul espace entre eux, pas deux. */
+.shopify-section:has(> .iwt.scheme-ivory) + .shopify-section > .iwt.scheme-ivory,
+.shopify-section:has(> .iwt.scheme-stone) + .shopify-section > .iwt.scheme-stone,
+.shopify-section:has(> .iwt.scheme-burgundy) + .shopify-section > .iwt.scheme-burgundy,
+.shopify-section:has(> .iwt.scheme-carbon) + .shopify-section > .iwt.scheme-carbon { padding-top: 0; }

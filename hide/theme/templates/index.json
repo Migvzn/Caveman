@@ -62,23 +62,35 @@
         "c1": {
           "type": "card",
           "settings": {
-            "words": "kimono",
-            "starter": "hide-gi-front.jpg",
+            "words": "",
+            "link": "/pages/lookbook",
+            "starter": "hide-gi-shoulder.jpg",
             "color_scheme": "stone"
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "words": "bag, sac",
-            "starter": "hide-bag.jpg",
+            "words": "",
+            "link": "/pages/craft",
+            "starter": "hide-gi-lapel.jpg",
             "color_scheme": "burgundy"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "words": "",
+            "link": "/pages/founder",
+            "starter": "hide-founder-film.jpg",
+            "color_scheme": "carbon"
           }
         }
       },
       "block_order": [
         "c1",
-        "c2"
+        "c2",
+        "c3"
       ]
     },
     "philosophy": {
@@ -87,7 +99,7 @@
         "label": "Philosophie",
         "heading": "L’excellence est une discipline",
         "text": "",
-        "link_label": "La maison",
+        "link_label": "Notre philosophie",
         "link": "/pages/philosophy",
         "color_scheme": "stone",
         "padding_top": "l",

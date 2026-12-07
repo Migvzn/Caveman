@@ -822,7 +822,7 @@ function resolveRoute(url) {
     if (!article) return notFound;
     return { template: 'article', page_type: 'article', title: article.title, objects: { blog, article } };
   }
-  if (p === '/cart') return { template: 'cart', page_type: 'cart', title: 'Your cart' };
+  if (p === '/cart') return { template: 'cart', page_type: 'cart', title: 'Votre panier' };
   if (p === '/search') {
     const terms = q.get('q') || '';
     const results = search(terms, (q.get('type') || 'product,page,article').split(','));
@@ -877,7 +877,7 @@ function globalsFor(route, url, origin) {
     articles: keyed(demo.blog.articles.map(articleDrop)),
     template: track({ name: route.template.split('/').pop(), suffix: route.suffix || null, directory: route.template.includes('/') ? route.template.split('/')[0] : null }, 'template'),
     page_title: route.title === 'HIDE' ? 'HIDE' : route.title,
-    page_description: route.description || 'HIDE — Built for the disciplined.',
+    page_description: route.description || '',
     canonical_url: `${origin}${url.pathname}`,
     current_tags: null, current_page: Number(url.searchParams.get('page') || 1), handle: (objects.product || objects.collection || objects.page || {}).handle || '',
     content_for_header: '', powered_by_link: '<a href="https://www.shopify.com" target="_blank" rel="nofollow">Powered by Shopify</a>',

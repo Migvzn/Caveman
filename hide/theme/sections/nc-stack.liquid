@@ -16,7 +16,7 @@
         assign starter = blank
       endif
       if title == blank and bold == blank and text == blank
-        if k > 2
+        if k > 3
           continue
         endif
         assign key = 'sections.nc_stack.c' | append: k
@@ -116,6 +116,7 @@
           "label": "Starter photograph",
           "options": [
             { "value": "none", "label": "None" },
+            { "value": "hide-founder-film.jpg", "label": "Founder film, still" },
             { "value": "hide-gi-front.jpg", "label": "Kimono, front" },
             { "value": "hide-gi-back.jpg", "label": "Kimono, back collar" },
             { "value": "hide-gi-shoulder.jpg", "label": "Kimono, shoulder embroidery" },

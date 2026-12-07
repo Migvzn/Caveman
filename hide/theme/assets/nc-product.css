@@ -150,7 +150,8 @@ details[open] > .accordion__content { animation: pdp-acc 300ms var(--ease); }
   padding: 0; border: 0; overflow: hidden; background: var(--bg); color: var(--fg);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
-.size-sheet::backdrop { background: rgba(0, 0, 0, .32); }
+/* The veil behind the sheet: the colour is written out because older browsers do not pass variables to ::backdrop. */
+.size-sheet::backdrop { background: color-mix(in srgb, #171514 34%, transparent); }
 .size-sheet[open] { animation: pdp-sheet-in 350ms var(--ease-sheet, cubic-bezier(.32, .72, 0, 1)); }
 .size-sheet.is-closing { animation: pdp-sheet-out 250ms var(--ease-sheet, cubic-bezier(.32, .72, 0, 1)) forwards; }
 @keyframes pdp-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
@@ -205,3 +206,8 @@ details[open] > .accordion__content { animation: pdp-acc 300ms var(--ease); }
 }
 @keyframes pdp-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pdp-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Relecture : le nom et le prix portent la colonne d'achat. */
+.product__title { font-size: clamp(24px, 2vw, 28px); line-height: 1.15; }
+.product .price, .product .price--lg { font-size: 18px; }
+@media (min-width: 990px) { .product__info { width: min(440px, 100%); } }

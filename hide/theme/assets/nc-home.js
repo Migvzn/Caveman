@@ -6,7 +6,7 @@
     const dashes = [...root.querySelectorAll('[data-nch-dash]')];
     const text = root.querySelector('[data-nch-text]');
     let cur = 0;
-    let hold = { pointer: false, focus: false, hidden: document.hidden, away: false };
+    let hold = { pointer: false, focus: false, hidden: document.hidden, away: false, user: false };
     const sync = () => { root.toggleAttribute('data-paused', Object.values(hold).some(Boolean)); };
     const show = (i) => {
       cur = (i + msgs.length) % msgs.length;
@@ -44,7 +44,7 @@
     const start = () => { if (inView && wanted && !document.hidden) play(); };
     video.addEventListener('play', label);
     video.addEventListener('pause', label);
-    toggle.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    toggle.addEventListener('click', () => { wanted = video.paused; hold.user = !wanted; sync(); if (wanted) play(); else video.pause(); });
     new IntersectionObserver((en) => { inView = en[en.length - 1].isIntersecting; if (inView) start(); else video.pause(); }, { threshold: 0.35 }).observe(wrap);
     document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else start(); });
     label();
