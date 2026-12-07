@@ -13,7 +13,13 @@
       <thead>
         <tr>
           {%- for cell in chart_head -%}
-            <th scope="col">{{ cell | strip | escape }}</th>
+            {%- assign head_text = cell | strip -%}
+            {%- case head_text -%}
+              {%- when 'Size' -%}{%- assign head_text = 'products.size_chart.size' | t -%}
+              {%- when 'Height' -%}{%- assign head_text = 'products.size_chart.height' | t -%}
+              {%- when 'Weight' -%}{%- assign head_text = 'products.size_chart.weight' | t -%}
+            {%- endcase -%}
+            <th scope="col">{{ head_text | escape }}</th>
           {%- endfor -%}
         </tr>
       </thead>
@@ -22,7 +28,7 @@
           {%- assign row_text = row | strip -%}
           {%- if row_text == blank -%}{%- continue -%}{%- endif -%}
           {%- assign cells = row_text | split: '|' -%}
-          <tr>
+          <tr data-size="{{ cells.first | strip | escape }}">
             {%- for cell in cells -%}
               {%- if forloop.first -%}
                 <th scope="row">{{ cell | strip | escape }}</th>
@@ -34,8 +40,14 @@
         {%- endfor -%}
       </tbody>
     </table>
-    {%- if settings.size_chart_note != blank -%}
-      <p class="size-chart__note">{{ settings.size_chart_note | escape }}</p>
-    {%- endif -%}
+    <script type="application/json" data-size-rows>[
+      {%- for row in chart_rows offset: 1 -%}
+        {%- assign row_text = row | strip -%}
+        {%- if row_text == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign cells = row_text | split: '|' -%}
+        [{%- for cell in cells -%}{{ cell | strip | replace: '<', '&lt;' | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+      {%- endfor -%}
+    []]</script>
+    <p class="size-chart__note">{%- if settings.size_chart_note != blank -%}{{ settings.size_chart_note | escape }}{%- else -%}{{ 'products.size_chart.note' | t }}{%- endif -%}</p>
   </div>
 {%- endif -%}

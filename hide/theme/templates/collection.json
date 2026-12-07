@@ -22,14 +22,14 @@
           "type": "image",
           "settings": {
             "starter": "hide-gi-back.jpg",
-            "alt": "The back of the HIDE gi, emblem and wordmark embroidered under the collar"
+            "alt": "Le dos du kimono HIDE, emblème et logotype brodés sous le col"
           }
         },
         "two": {
           "type": "image",
           "settings": {
             "starter": "hide-gi-shoulder.jpg",
-            "alt": "Tone-on-tone embroidery on the shoulder"
+            "alt": "Broderie ton sur ton sur l’épaule"
           }
         }
       },
@@ -38,8 +38,8 @@
         "two"
       ],
       "settings": {
-        "heading": "Judged in\nthe details",
-        "button_label": "Craftsmanship",
+        "heading": "Jugé dans\nles détails",
+        "button_label": "Savoir-faire",
         "button_link": "/pages/craft",
         "height": "medium",
         "overlay": 35,

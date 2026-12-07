@@ -148,7 +148,6 @@
 
       this.atc.classList.add('is-busy');
       this.atc.setAttribute('aria-busy', 'true');
-      if (this.atcLabel) this.atcLabel.textContent = strings.adding;
       if (this.error) this.error.hidden = true;
 
       try {
@@ -181,14 +180,14 @@
     }
 
     setupSticky() {
-      const target = $('[data-buy-block]', this);
+      const target = $('[data-atc]', this);
       if (!this.sticky || !target || !('IntersectionObserver' in window)) return;
       const observer = new IntersectionObserver(([entry]) => {
         const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
         this.sticky.classList.toggle('is-visible', show);
         this.sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
         if (this.stickyButton) this.stickyButton.tabIndex = show ? 0 : -1;
-      });
+      }, { rootMargin: '0px 0px 99999px 0px' });
       observer.observe(target);
     }
   }

@@ -1,82 +1,122 @@
-{%- liquid
-  assign s = section.settings
--%}
-{%- if s.text != blank -%}
-  {%- capture inner -%}
-    {%- if s.badge != blank -%}<span class="announcement__badge">{{ s.badge | escape }}</span>{%- endif -%}
-    <span class="announcement__text">{{ s.text | escape }}</span>
-    {%- if s.detail != blank -%}<span class="announcement__detail">{{ s.detail | escape }}</span>{%- endif -%}
-  {%- endcapture -%}
-  <div class="announcement scheme-{{ s.color_scheme }}">
-    {%- if s.link != blank -%}
-      <a href="{{ s.link }}">{{ inner }}</a>
-    {%- else -%}
-      <p>{{ inner }}</p>
+{%- comment -%}
+  Announcement bar: up to four short messages that take turns.
+  A blank message at position 1, 2 or 3 shows the house line of that position, in the language of the page.
+  Without script the first message stays. With reduced motion the messages do not rotate.
+{%- endcomment -%}
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign line = block.settings.text
+      if line == blank and forloop.index <= 3
+        assign key = 'sections.announcement.m' | append: forloop.index
+        assign line = key | t
+      endif
+    -%}
+    {%- if line != blank -%}
+      <li class="announcement__item" data-announce-item {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}">{{ line | escape }}</a>
+        {%- else -%}
+          <span>{{ line | escape }}</span>
+        {%- endif -%}
+      </li>
     {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if items != blank -%}
+  <div class="announcement scheme-{{ section.settings.color_scheme }}" data-announce data-interval="{{ section.settings.interval }}">
+    <ul class="announcement__list list-reset" role="list">{{ items }}</ul>
   </div>
+  <script>
+    (function () {
+      var bar = document.currentScript.previousElementSibling;
+      if (!bar || !bar.hasAttribute('data-announce')) return;
+      var items = bar.querySelectorAll('[data-announce-item]');
+      if (!items.length) return;
+      var current = 0;
+      var paused = false;
+      var show = function (index) {
+        items[current].classList.remove('is-active');
+        current = index;
+        items[current].classList.add('is-active');
+      };
+      bar.querySelector('ul').classList.add('is-live');
+      items[0].classList.add('is-active');
+      bar.addEventListener('shopify:block:select', function (event) {
+        paused = true;
+        for (var k = 0; k < items.length; k++) if (items[k] === event.target) show(k);
+      });
+      bar.addEventListener('shopify:block:deselect', function () { paused = false; });
+      if (items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      bar.addEventListener('pointerenter', function () { paused = true; });
+      bar.addEventListener('pointerleave', function () { paused = false; });
+      bar.addEventListener('focusin', function () { paused = true; });
+      bar.addEventListener('focusout', function () { paused = false; });
+      window.setInterval(function () {
+        if (paused || document.hidden) return;
+        show((current + 1) % items.length);
+      }, (parseFloat(bar.getAttribute('data-interval')) || 4) * 1000);
+    })();
+  </script>
 {%- endif -%}
 
 {% schema %}
 {
   "name": "Announcement bar",
-  "enabled_on": {
-    "groups": [
-      "header"
-    ]
-  },
+  "class": "section-announcement",
+  "max_blocks": 4,
   "settings": [
     {
-      "type": "text",
-      "id": "badge",
-      "label": "Badge",
-      "info": "A short word in a small frame, before the message."
-    },
-    {
-      "type": "text",
-      "id": "text",
-      "label": "Message",
-      "info": "Leave empty to hide the bar. State only what is true for your store."
-    },
-    {
-      "type": "text",
-      "id": "detail",
-      "label": "Small line",
-      "info": "Shown after the message, smaller."
-    },
-    {
-      "type": "url",
-      "id": "link",
-      "label": "Link"
+      "type": "range",
+      "id": "interval",
+      "label": "Seconds per message",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "unit": "s",
+      "default": 4
     },
     {
       "type": "select",
       "id": "color_scheme",
-      "label": "Colour scheme",
+      "label": "Colours",
       "options": [
-        {
-          "value": "ivory",
-          "label": "Ivory"
-        },
-        {
-          "value": "stone",
-          "label": "Beige"
-        },
-        {
-          "value": "burgundy",
-          "label": "Burgundy"
-        },
-        {
-          "value": "carbon",
-          "label": "Carbon"
-        }
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "stone", "label": "Stone" },
+        { "value": "burgundy", "label": "Burgundy" },
+        { "value": "carbon", "label": "Carbon" }
       ],
       "default": "carbon"
     }
   ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "info": "Left blank, the first three messages show the house lines: free shipping, sizes, secure payment."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
-      "name": "Announcement bar"
+      "name": "Announcement bar",
+      "blocks": [{ "type": "message" }, { "type": "message" }, { "type": "message" }]
     }
-  ]
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
 }
 {% endschema %}

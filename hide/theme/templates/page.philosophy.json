@@ -3,9 +3,9 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "The House",
-        "title": "Excellence is a discipline",
-        "intro": "<p>HIDE is an independent, performance-focused Jiu-Jitsu brand developing premium equipment for practitioners who demand more from their gear.</p>",
+        "kicker": "La Maison",
+        "title": "L’excellence est une discipline",
+        "intro": "<p>HIDE est une marque indépendante de jiu-jitsu brésilien, centrée sur la performance, qui développe un équipement haut de gamme pour les pratiquants qui exigent davantage de leur matériel.</p>",
         "starter": "none",
         "overlay": 45,
         "overlay_header": true,
@@ -15,7 +15,7 @@
     "opening": {
       "type": "rich-text",
       "settings": {
-        "lead": "We did not set out to make another gi. We set out to make the one we wanted to train in: precise, restrained, and built for the long road from white belt to black.",
+        "lead": "Nous ne voulions pas faire un kimono de plus. Nous voulions faire celui dans lequel nous voulions nous entraîner : précis, sobre, et conçu pour le long chemin de la ceinture blanche à la ceinture noire.",
         "alignment": "start",
         "width": "narrow",
         "provisional": true,
@@ -27,10 +27,10 @@
     "restraint": {
       "type": "image-with-text",
       "settings": {
-        "heading": "What to leave out",
-        "text": "<p>Design is choosing what to leave out: tonal embroidery rather than a logo across the back, one colour rather than five, and the confidence to let the cut and the cloth do the work.</p>",
+        "heading": "Ce qu’il faut laisser de côté",
+        "text": "<p>Concevoir, c’est choisir ce qu’on laisse de côté : une broderie ton sur ton plutôt qu’un logo sur tout le dos, une couleur plutôt que cinq, et l’assurance de laisser la coupe et le tissu faire le travail.</p>",
         "starter": "hide-gi-shoulder.jpg",
-        "image_caption": "Tone on tone, on the shoulder",
+        "image_caption": "Ton sur ton, sur l’épaule",
         "ratio": "portrait",
         "size": "large",
         "reverse": false,
@@ -38,13 +38,13 @@
         "color_scheme": "ivory",
         "padding_top": "m",
         "padding_bottom": "l",
-        "kicker": "Technical design"
+        "kicker": "Conception technique"
       }
     },
     "quote": {
       "type": "quote",
       "settings": {
-        "text": "The strongest grip is the one no one sees coming.",
+        "text": "La prise la plus forte est celle que personne ne voit venir.",
         "cite": "HIDE",
         "color_scheme": "carbon",
         "padding_top": "l",
@@ -54,8 +54,8 @@
     "precision": {
       "type": "image-with-text",
       "settings": {
-        "heading": "A sport of millimetres",
-        "text": "<p>The angle of a frame, the depth of a collar grip, the instant the hips turn. A gi should answer to the same precision, in its proportions as in its finishing.</p>",
+        "heading": "Un sport de millimètres",
+        "text": "<p>L’angle d’un cadre, la profondeur d’une prise de col, l’instant où les hanches tournent. Un kimono doit répondre à la même précision, dans ses proportions comme dans sa finition.</p>",
         "starter": "hide-gi-lapel.jpg",
         "ratio": "square",
         "size": "small",
@@ -64,15 +64,15 @@
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "m",
-        "kicker": "Precision",
-        "image_caption": "The emblem, on the lapel"
+        "kicker": "Précision",
+        "image_caption": "L’emblème, sur le revers"
       }
     },
     "discipline": {
       "type": "image-with-text",
       "settings": {
-        "heading": "The same ritual, every day",
-        "text": "<p>Folding the gi, tying the belt, stepping onto the mat. HIDE is made for that ritual, repeated until it becomes a way of working.</p>",
+        "heading": "Le même rituel, chaque jour",
+        "text": "<p>Plier le kimono, nouer la ceinture, monter sur le tapis. HIDE est fait pour ce rituel, répété jusqu’à devenir une manière de travailler.</p>",
         "starter": "hide-bag-plinth.jpg",
         "ratio": "portrait",
         "size": "large",
@@ -82,15 +82,15 @@
         "padding_top": "m",
         "padding_bottom": "l",
         "kicker": "Discipline",
-        "image_caption": "The barrel bag"
+        "image_caption": "Le sac baril"
       }
     },
     "closing": {
       "type": "rich-text",
       "settings": {
-        "heading": "A young brand",
-        "text": "<p>HIDE is young and independent. Its story is being written on the mats, one gi and one practitioner at a time.</p>",
-        "button_label": "Discover the collection",
+        "heading": "Une jeune marque",
+        "text": "<p>HIDE est jeune et indépendante. Son histoire s’écrit sur les tapis, un kimono et un pratiquant à la fois.</p>",
+        "button_label": "Découvrir la collection",
         "button_link": "/collections/all",
         "button_style": "primary",
         "alignment": "start",
@@ -99,7 +99,7 @@
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l",
-        "kicker": "Independent"
+        "kicker": "Indépendante"
       }
     },
     "pillars": {
@@ -109,15 +109,15 @@
           "type": "value",
           "settings": {
             "title": "Performance",
-            "text": "<p>Equipment is judged where it is used: on the mat, round after round.</p>",
+            "text": "<p>Un équipement se juge là où il est utilisé : sur le tapis, round après round.</p>",
             "starter": "none"
           }
         },
         "precision": {
           "type": "value",
           "settings": {
-            "title": "Precision",
-            "text": "<p>Every proportion considered. Nothing left to approximation.</p>",
+            "title": "Précision",
+            "text": "<p>Chaque proportion est pensée. Rien n’est laissé à l’approximation.</p>",
             "starter": "none"
           }
         },
@@ -125,23 +125,23 @@
           "type": "value",
           "settings": {
             "title": "Discipline",
-            "text": "<p>The daily return to the mat. The repetition that turns technique into instinct.</p>",
+            "text": "<p>Le retour quotidien sur le tapis. La répétition qui transforme la technique en instinct.</p>",
             "starter": "none"
           }
         },
         "construction": {
           "type": "value",
           "settings": {
-            "title": "Construction quality",
-            "text": "<p>Seams, edges and reinforcement are decided first. Decoration comes last, if at all.</p>",
+            "title": "Qualité de construction",
+            "text": "<p>Les coutures, les bords et les renforts sont décidés en premier. La décoration vient en dernier, si elle vient.</p>",
             "starter": "none"
           }
         },
         "design": {
           "type": "value",
           "settings": {
-            "title": "Technical design",
-            "text": "<p>Each element is there for a reason. What has no function is removed.</p>",
+            "title": "Conception technique",
+            "text": "<p>Chaque élément est là pour une raison. Ce qui n’a pas de fonction est retiré.</p>",
             "starter": "none"
           }
         }
@@ -154,8 +154,8 @@
         "design"
       ],
       "settings": {
-        "kicker": "Five principles",
-        "heading": "What the work stands on",
+        "kicker": "Cinq principes",
+        "heading": "Ce sur quoi repose le travail",
         "text": "",
         "color_scheme": "burgundy",
         "padding_top": "l",

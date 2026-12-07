@@ -57,11 +57,14 @@ const STRIP_RE = /\{%-?\s*(schema|javascript|stylesheet)\s*-?%\}[\s\S]*?\{%-?\s*
 
 const sectionCache = new Map();
 function sectionFile(type) {
-  if (!sectionCache.has(type)) {
+  // Re-parsed when the file changes, so an edited section shows without a restart.
+  const mtime = fs.statSync(path.join(THEME, `sections/${type}.liquid`)).mtimeMs;
+  const hit = sectionCache.get(type);
+  if (!hit || hit.mtime !== mtime) {
     const src = read(`sections/${type}.liquid`);
     const m = src.match(SCHEMA_RE);
     const schema = m ? JSON.parse(m[1]) : {};
-    sectionCache.set(type, { schema, tpl: engine.parse(src.replace(STRIP_RE, ''), `sections/${type}.liquid`) });
+    sectionCache.set(type, { mtime, schema, tpl: engine.parse(src.replace(STRIP_RE, ''), `sections/${type}.liquid`) });
   }
   return sectionCache.get(type);
 }

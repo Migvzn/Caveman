@@ -127,14 +127,14 @@
         "options": [
           {
             "value": "bundled",
-            "label": "Anton and Plus Jakarta Sans (bundled)"
+            "label": "HIDE Grotesk (bundled)"
           },
           {
             "value": "library",
             "label": "From the Shopify library, chosen below"
           }
         ],
-        "info": "Anton and Plus Jakarta Sans ship with the theme under the SIL Open Font License."
+        "info": "HIDE Grotesk ships with the theme in two weights, 400 and 700. It is TeX Gyre Heros under the GUST Font License."
       },
       {
         "type": "font_picker",
@@ -167,14 +167,14 @@
             "label": "Bold"
           }
         ],
-        "info": "Applies to a typeface chosen from the library. Anton has a single weight."
+        "info": "Applies to a typeface chosen from the library. Titles are set light, with their last words in bold."
       },
       {
         "type": "checkbox",
         "id": "type_heading_uppercase",
         "label": "Headings in capitals",
-        "default": true,
-        "info": "Anton is drawn for capitals; turn this off only with another typeface."
+        "default": false,
+        "info": "Off by default: the theme sets its titles in lowercase."
       },
       {
         "type": "range",
@@ -223,7 +223,8 @@
           {
             "value": "soft",
             "label": "Slightly softened"
-          }
+          },
+          { "value": "round", "label": "Rounded" }
         ],
         "default": "square",
         "info": "Applies to buttons, fields and photographs."
@@ -277,7 +278,7 @@
         "type": "checkbox",
         "id": "reveal_on_scroll",
         "label": "Reveal content on scroll",
-        "default": true
+        "default": false
       },
       {
         "type": "checkbox",
@@ -405,7 +406,7 @@
         "type": "richtext",
         "id": "cart_assurance",
         "label": "Message under the checkout button",
-        "default": "<p>Secure checkout. Shipping and taxes calculated at checkout.</p>"
+        "default": ""
       }
     ]
   },
@@ -414,7 +415,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "One size table for the whole shop, on the product page and the size guide page. The supplied values are indicative: replace them with your own."
+        "content": "One size table for the whole shop, on the product page and the size guide page. One size per line, columns separated by a vertical bar."
       },
       {
         "type": "textarea",
@@ -427,7 +428,7 @@
         "type": "text",
         "id": "size_chart_note",
         "label": "Note under the table",
-        "default": "Indicative guide, to be confirmed. Between two sizes? Write to us with your height and weight."
+        "default": ""
       }
     ]
   },

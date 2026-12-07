@@ -38,7 +38,7 @@
         "buy": {
           "type": "buy_buttons",
           "settings": {
-            "show_quantity": true,
+            "show_quantity": false,
             "show_dynamic_checkout": false
           }
         },
@@ -46,13 +46,9 @@
           "type": "assurance",
           "settings": {
             "icon_1": "lock",
-            "text_1": "Secure checkout",
             "icon_2": "truck",
-            "text_2": "Shipping costs and delivery times shown at checkout",
             "icon_3": "return",
-            "text_3": "Returns: <a href=\"/policies/refund-policy\">read our return policy</a>",
-            "icon_4": "chat",
-            "text_4": "A question about sizing? <a href=\"/pages/contact\">Write to us</a>"
+            "icon_4": "chat"
           }
         },
         "specs": {
@@ -95,7 +91,7 @@
         "size_guide": {
           "type": "size_guide",
           "settings": {
-            "label": "Size guide"
+            "label": ""
           }
         }
       },
@@ -104,13 +100,13 @@
         "price",
         "text",
         "variants",
+        "size_guide",
         "availability",
         "buy",
         "assurance",
         "specs",
         "care",
-        "shipping",
-        "size_guide"
+        "shipping"
       ],
       "settings": {
         "require_size": true,
@@ -216,12 +212,19 @@
         "padding_top": "l",
         "padding_bottom": "l"
       }
+    },
+    "reviews": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "main",
     "details",
     "pair",
+    "reviews",
     "recent"
   ]
 }

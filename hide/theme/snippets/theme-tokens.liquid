@@ -1,8 +1,8 @@
 {%- comment -%}
   The typefaces and the colours of the house, as CSS.
   Rendered inside a style tag by layout/theme.liquid, layout/password.liquid and templates/gift_card.liquid.
-  Anton (headings) and Plus Jakarta Sans (text) ship with the theme, under the SIL Open Font License.
-  The theme settings can swap them for typefaces of the Shopify library, served by Shopify.
+  HIDE Grotesk ships with the theme in two weights, 400 and 700. It is TeX Gyre Heros under the GUST Font License,
+  cut down to Latin and renamed. The theme settings can swap it for typefaces of the Shopify library, served by Shopify.
 {%- endcomment -%}
 {%- if settings.type_source == 'library' -%}
   {%- liquid
@@ -14,28 +14,24 @@
       assign heading_weight = heading_font.weight
     endif
     assign body_font = settings.type_body_font
-    assign body_medium = body_font | font_modify: 'weight', '500'
     assign body_bold = body_font | font_modify: 'weight', 'bold'
+    assign heading_bold = heading_font | font_modify: 'weight', 'bold'
   -%}
   {{ heading_face | font_face: font_display: 'swap' }}
+  {%- if heading_bold != blank %}{{ heading_bold | font_face: font_display: 'swap' }}{% endif -%}
   {{ body_font | font_face: font_display: 'swap' }}
-  {%- if body_medium != blank %}{{ body_medium | font_face: font_display: 'swap' }}{% endif -%}
   {%- if body_bold != blank %}{{ body_bold | font_face: font_display: 'swap' }}{% endif %}
   :root {
     --font-display: {{ heading_font.family }}, {{ heading_font.fallback_families }};
     --font-sans: {{ body_font.family }}, {{ body_font.fallback_families }};
-    --weight-display: {{ heading_weight | default: 500 }};
+    --weight-display: {{ heading_weight | default: 400 }};
   }
 {%- else -%}
-  @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'anton-latin.woff2' | asset_url }}) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'anton-latin-ext.woff2' | asset_url }}) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url({{ 'plus-jakarta-sans-var-latin.woff2' | asset_url }}) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url({{ 'plus-jakarta-sans-var-latin-ext.woff2' | asset_url }}) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-  @font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 200 800; font-display: swap; src: url({{ 'plus-jakarta-sans-var-italic-latin.woff2' | asset_url }}) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 200 800; font-display: swap; src: url({{ 'plus-jakarta-sans-var-italic-latin-ext.woff2' | asset_url }}) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: 'HIDE Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url({{ 'hide-grotesk-400.woff2' | asset_url }}) format('woff2'); }
+  @font-face { font-family: 'HIDE Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url({{ 'hide-grotesk-700.woff2' | asset_url }}) format('woff2'); }
   :root {
-    --font-display: 'Anton', Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Narrow', sans-serif;
-    --font-sans: 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-display: 'HIDE Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-sans: 'HIDE Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --weight-display: 400;
   }
 {%- endif %}
@@ -55,8 +51,25 @@
   --card-ratio: {{ settings.card_ratio }}%;
   --logo-width: {{ settings.logo_width }}px;
   --logo-width-mobile: {{ settings.logo_width_mobile }}px;
-  --radius-btn: {% if settings.button_shape == 'soft' %}2px{% else %}0px{% endif %};
-  --radius-card: {% if settings.button_shape == 'soft' %}2px{% else %}0px{% endif %};
-  --radius-field: {% if settings.button_shape == 'soft' %}2px{% else %}0px{% endif %};
+  {%- case settings.button_shape -%}
+    {%- when 'round' %}
+  --radius-s: 8px;
+  --radius-media: 10px;
+  --radius-btn: 12px;
+  --radius-field: 12px;
+  --radius-card: 18px;
+    {%- when 'soft' %}
+  --radius-s: 2px;
+  --radius-media: 2px;
+  --radius-btn: 2px;
+  --radius-field: 2px;
+  --radius-card: 2px;
+    {%- else %}
+  --radius-s: 0px;
+  --radius-media: 0px;
+  --radius-btn: 0px;
+  --radius-field: 0px;
+  --radius-card: 0px;
+  {%- endcase %}
   --card-media-bg: {{ settings.color_stone }};
 }

@@ -5,12 +5,28 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "",
-        "link": "",
-        "color_scheme": "carbon",
-        "badge": "",
-        "detail": ""
-      }
+        "interval": 4,
+        "color_scheme": "carbon"
+      },
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {}
+        },
+        "m2": {
+          "type": "message",
+          "settings": {}
+        },
+        "m3": {
+          "type": "message",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
     },
     "header": {
       "type": "header",
@@ -27,7 +43,7 @@
         "help_label": "",
         "nav_limit": 4,
         "favorites_display": "auto",
-        "header_style": "blend",
+        "header_style": "solid",
         "cart_button": true
       }
     }

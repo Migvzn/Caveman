@@ -2,9 +2,12 @@
   <div class="drawer__overlay" data-drawer-close></div>
   <div class="drawer__panel scheme-{{ section.settings.color_scheme }}" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1" data-cart-count-value="{{ cart.item_count }}" data-cart-count-label="{{ 'cart.items_count' | t: count: cart.item_count | escape }}">
     <div class="drawer__head">
-      <h2 id="CartDrawerTitle" class="t-label cart-drawer__title">{{ 'cart.title' | t }} <span class="t-soft">({{ cart.item_count }})</span></h2>
+      <h2 id="CartDrawerTitle" class="cart-drawer__title">{{ 'cart.title' | t }} <span class="cart-drawer__count">{{ cart.item_count }}</span></h2>
       <button type="button" class="icon-btn drawer__close" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
     </div>
+    {%- if cart.item_count > 0 -%}
+      <p class="cart-ship">{% render 'icon', name: 'truck' %}<span>{{ 'cart.shipping_free' | t }}</span></p>
+    {%- endif -%}
     <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="drawer__body" novalidate>
       {%- if cart.item_count > 0 -%}
         <cart-items>
@@ -13,19 +16,20 @@
               {% render 'cart-line', item: item, index: forloop.index %}
             {%- endfor -%}
           </ul>
+          {% render 'cart-suggest', limit: 1 %}
         </cart-items>
       {%- else -%}
         <div class="cart-empty">
-          <span class="cart-empty__emblem">{% render 'emblem' %}</span>
-          <p class="t-lead t-soft">{{ 'cart.empty' | t }}</p>
+          <p class="cart-empty__msg">{{ 'cart.empty' | t }}</p>
           <a href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue' | t }}</a>
+          {% render 'cart-suggest', limit: 2 %}
         </div>
       {%- endif -%}
     </form>
     {%- if cart.item_count > 0 -%}
       <div class="drawer__foot">
         {% render 'cart-summary', form_id: 'CartDrawerForm' %}
-        <p class="text-center" style="margin-top: 14px"><a href="{{ routes.cart_url }}" class="text-link t-small">{{ 'cart.view' | t }}</a></p>
+        <p class="cart-foot-link"><a href="{{ routes.cart_url }}" class="text-link">{{ 'cart.view' | t }}</a></p>
       </div>
     {%- endif -%}
   </div>

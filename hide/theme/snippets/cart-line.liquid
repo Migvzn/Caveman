@@ -39,10 +39,10 @@
     {%- endfor -%}
     <div class="cart-item__row">
       <quantity-input class="qty">
-        <button type="button" data-step="-1" aria-label="{{ 'cart.quantity_decrease' | t: product: item.product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
+        <button type="button" class="qty__btn" data-step="-1" aria-label="{{ 'cart.quantity_decrease' | t: product: item.product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
         <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-line="{{ index }}"
           aria-label="{{ 'cart.quantity_for' | t: product: item.product.title | escape }}">
-        <button type="button" data-step="1" aria-label="{{ 'cart.quantity_increase' | t: product: item.product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+        <button type="button" class="qty__btn" data-step="1" aria-label="{{ 'cart.quantity_increase' | t: product: item.product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
       </quantity-input>
       <a href="{{ item.url_to_remove }}" class="cart-item__remove" data-remove-line="{{ index }}">{{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.product.title | escape }}</span></a>
     </div>

@@ -1,0 +1,31 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="apps{% if section.settings.include_margins %} container{% endif %}">
+    {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Apps",
+  "tag": "section",
+  "class": "section-apps",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "label": "Keep the page margins",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,178 @@
+/* ==========================================================================
+   HIDE — couche système
+   Chargée après hide.css. Une grotesque en deux graisses, des bas de casse,
+   des angles arrondis, des marges de 16 px, des photos bord à bord.
+   Seuls transform et opacity sont animés.
+   ========================================================================== */
+
+/* 1. Jetons ---------------------------------------------------------------- */
+:root {
+  --gutter: 16px;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --t-fast: 160ms;
+  --t-med: 300ms;
+  --t-slow: 500ms;
+}
+
+/* 2. Texte ----------------------------------------------------------------- */
+body {
+  font-size: calc(15px * var(--body-scale, 1));
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, .t-display, .t-h1, .t-h2, .t-h3, .t-h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display, 400);
+  text-transform: none;
+  text-wrap: balance;
+}
+.t-display { font-size: calc(clamp(44px, 6.1vw, 88px) * var(--heading-scale, 1)); line-height: 1; letter-spacing: -0.035em; }
+.t-h1, h1 { font-size: calc(clamp(34px, 3.6vw, 48px) * var(--heading-scale, 1)); line-height: 1.04; letter-spacing: -0.03em; }
+.t-h2, h2 { font-size: calc(clamp(26px, 2.4vw, 32px) * var(--heading-scale, 1)); line-height: 1.1; letter-spacing: -0.025em; }
+.t-h3, h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+.t-h4, h4 { font-size: 16px; line-height: 1.3; font-weight: 700; letter-spacing: 0; }
+.t-label { font-size: 13px; line-height: 1.4; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.t-lead { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.45; }
+.t-small { font-size: 13px; line-height: 1.45; }
+
+/* La fin d'un titre passe en gras. Plus de lettres au trait. */
+:is(h1, h2, h3, .t-display, .t-h1, .t-h2, .t-h3) :is(em, strong, b),
+.t-outline,
+.sec-head__muted,
+.principles__title em {
+  font-style: normal;
+  font-weight: 700;
+  color: inherit;
+  -webkit-text-stroke: 0;
+  -webkit-text-fill-color: currentColor;
+}
+strong, b { font-weight: 700; }
+
+/* 3. Boutons, liens, champs ------------------------------------------------- */
+.btn {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, transform 120ms var(--ease);
+}
+.btn--primary { font-weight: 700; }
+.btn--tall { min-height: 56px; }
+.btn:active { transform: scale(.985); }
+.icon-btn { border-radius: var(--radius-s); }
+.input, .select, .textarea { border-radius: var(--radius-field); font-size: 16px; }
+.input, .select { min-height: 50px; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* 4. Ce que le système ne garde pas ----------------------------------------- */
+.orbs, .orb, .hero__down { display: none; }
+.hero__film-toggle { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--c-ivory); color: var(--c-carbon); }
+.drawer__panel, .bottom-nav, .sticky-buy, .to-top { box-shadow: none; }
+
+/* 5. Bandeau d'annonce ------------------------------------------------------- */
+.announcement { display: grid; place-items: center; min-height: 34px; padding: 0 var(--gutter); font-size: 13px; line-height: 1.2; text-align: center; }
+.announcement__list { display: grid; width: 100%; }
+.announcement__item { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; min-height: 34px; opacity: 0; visibility: hidden; transition: opacity 180ms ease, visibility 0s 180ms; }
+.announcement__list:not(.is-live) .announcement__item:first-child,
+.announcement__item.is-active { opacity: 1; visibility: visible; transition: opacity 300ms ease 120ms, visibility 0s; }
+.announcement__item a { display: inline-flex; align-items: center; min-height: 34px; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .announcement__item { transition: none; } }
+
+/* 6. En-tête ------------------------------------------------------------------ */
+.site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav-desktop { gap: 28px; }
+.nav-desktop__link { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--fg); opacity: 1; }
+.site-header__menu-label { font-size: 15px; color: var(--fg); }
+.site-header--cartpill #CartToggle { border-radius: var(--radius-btn); }
+.cart-toggle__label { font-size: 13px; letter-spacing: 0; }
+
+/* 7. Tiroirs ------------------------------------------------------------------ */
+.drawer__overlay { background: rgba(0, 0, 0, .32); }
+.drawer .drawer__panel { transition-duration: 220ms; transition-timing-function: var(--ease-sheet); }
+.drawer.is-open .drawer__panel { transition-duration: 380ms; }
+.menu-drawer__link { font-weight: 400; letter-spacing: -0.02em; }
+@media (min-width: 750px) { .drawer--left .drawer__panel { width: min(480px, 100%); } }
+
+/* 8. Cartes produit et grilles ------------------------------------------------- */
+.card__media, .card__visual { border-radius: 0; }
+.card__info { padding: 12px var(--gutter) 0; }
+.card__title { font-family: var(--font-sans); font-size: 13px; line-height: 1.35; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.card__price { font-size: 16px; line-height: 1.3; }
+.card__meta { font-size: 13px; color: var(--fg-soft); }
+.card__badge { border-radius: var(--radius-s); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.card__dots { gap: 4px; }
+.card__dots i { width: 24px; height: 2px; border-radius: 0; }
+.card__fav, .card__plus { border-radius: var(--radius-s); }
+.card__size { border-radius: var(--radius-s); }
+
+/* La boutique de l'accueil : photos bord à bord, 2 px entre elles. */
+.hshop > .container { max-width: none; padding-inline: 0; }
+.hshop__title, .hshop__tabs, .hshop__more { padding-inline: var(--gutter); }
+.hshop__title { margin-bottom: 20px; }
+.hshop__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.hshop__tab { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: transparent; color: var(--fg); font-size: 15px; letter-spacing: 0; text-transform: none; transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease; }
+.hshop__tab[aria-pressed='true'] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.hshop__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 2px; }
+.hshop__grid:has(> .hshop__item:nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 750px) {
+  .hshop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hshop__grid:has(> .hshop__item:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hshop__grid:has(> .hshop__item:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.hshop__item { display: flex; flex-direction: column; min-width: 0; }
+.hshop__more { margin-top: 32px; }
+.shop-buy { display: grid; gap: 8px; margin-top: auto; padding: 14px var(--gutter) 0; }
+.shop-buy__sizes { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; }
+.shop-buy__size { min-height: 48px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: transparent; color: var(--fg); font-size: 15px; letter-spacing: 0; transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease; }
+.shop-buy__size[aria-pressed='true'] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.shop-buy__size:disabled { color: var(--fg-faint); }
+.shop-buy__add { min-height: 50px; border-radius: var(--radius-btn); }
+@media (hover: hover) { .shop-buy__size:not(:disabled):hover, .hshop__tab:hover { border-color: var(--fg); } }
+
+/* 9. Collection ----------------------------------------------------------------- */
+.product-grid { gap: 32px 2px; margin-inline: calc(var(--gutter) * -1); }
+.collection-hero__title, .page-hero__title { font-size: calc(clamp(44px, 6.1vw, 88px) * var(--heading-scale, 1)); line-height: 1; letter-spacing: -0.035em; }
+.pill, .facet-pill { border-radius: var(--radius-btn); }
+.toolbar__btn, .toolbar__sort, .toolbar__sort .select { font-size: 15px; }
+.toolbar__sort label, .toolbar__count { font-size: 13px; color: var(--fg-soft); }
+.quick-links .pill { font-size: 15px; }
+
+/* 10. Pied de page : un bloc bordeaux, des cartes claires ------------------------ */
+.footer { margin: 48px 8px 0; padding: 8px 0 0; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.footer > .container { max-width: none; padding-inline: 8px; }
+.footer__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; border: 0; }
+.footer__brand { padding: 24px 16px 16px; }
+.footer__tagline { font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.025em; }
+.footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.footer__col { padding: 20px; border-radius: var(--radius-card); background: var(--bg); color: var(--fg); }
+.footer__col-title { margin-bottom: 12px; font-size: 13px; color: var(--fg-soft); }
+.footer__links a { font-size: 15px; }
+.footer__bottom { padding: 20px 16px; border: 0; font-size: 13px; }
+@media (min-width: 990px) {
+  .footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); align-items: stretch; }
+  .footer__brand { padding: 24px; }
+}
+
+/* 11. Barre du bas (téléphone) ---------------------------------------------------- */
+.bottom-nav { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--c-ivory); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bottom-nav__label { font-size: 11px; letter-spacing: 0; text-transform: none; }
+
+/* 12. Introduction : une seconde, sur l'accueil seulement -------------------------- */
+.has-intro .intro { animation-duration: .3s; animation-delay: 1s; }
+.has-intro .intro--video { animation-duration: .3s; animation-delay: 1.4s; }
+.has-intro.is-intro-leaving .intro,
+.has-intro.is-intro-leaving .intro--video { animation-duration: .3s; animation-delay: 0s; }
+.has-intro--video { --intro-reveal: 0ms; }
+
+/* 13. Mouvement réduit --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+  .drawer .drawer__panel { transition-duration: 1ms; }
+}

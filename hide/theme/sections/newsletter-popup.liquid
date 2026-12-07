@@ -1,0 +1,146 @@
+{%- liquid
+  assign s = section.settings
+  assign pt = request.page_type
+  assign skip = false
+  if pt == 'cart' or pt == 'password' or pt == 'gift_card' or pt == 'captcha' or pt == 'policy' or pt == '404'
+    assign skip = true
+  endif
+  assign pt_start = pt | slice: 0, 10
+  if pt_start == 'customers/'
+    assign skip = true
+  endif
+-%}
+{%- if s.enabled and skip == false -%}
+  {%- assign t_title = 'sections.newsletter_popup.title' | t -%}
+  {%- if s.heading != blank -%}{%- assign t_title = s.heading | escape -%}{%- endif -%}
+  {%- assign t_bold = 'sections.newsletter_popup.title_bold' | t -%}
+  {%- if s.heading_bold != blank -%}{%- assign t_bold = s.heading_bold | escape -%}{%- endif -%}
+  {%- assign t_text = 'sections.newsletter_popup.text' | t -%}
+  {%- if s.text != blank -%}{%- assign t_text = s.text | escape -%}{%- endif -%}
+  {%- assign has_media = true -%}
+  {%- if s.image == blank and s.starter == 'none' -%}{%- assign has_media = false -%}{%- endif -%}
+  {%- assign starter = s.starter | default: 'hide-gi-shoulder.jpg' -%}
+  {%- assign posted = false -%}
+  {%- assign has_error = false -%}
+  {%- capture panel -%}
+    {%- form 'customer', id: 'NcpForm' -%}
+      {%- if form.posted_successfully? -%}{%- assign posted = true -%}{%- endif -%}
+      {%- if form.errors -%}{%- assign has_error = true -%}{%- endif -%}
+      {%- unless form.posted_successfully? -%}
+        <div class="ncp__state ncp__state--form">
+          <h2 class="ncp__title" id="NcpTitle">{{ t_title }} <strong>{{ t_bold }}</strong></h2>
+          <p class="ncp__text">{{ t_text }}</p>
+          <input type="hidden" name="contact[tags]" value="newsletter,prospect">
+          <div class="ncp__field">
+            <label for="NcpEmail" class="visually-hidden">{{ 'sections.newsletter_popup.label' | t }}</label>
+            <input id="NcpEmail" class="ncp__input" type="email" name="contact[email]" value="{{ form.email }}" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="{{ 'sections.newsletter_popup.placeholder' | t }}">
+            <button type="submit" class="ncp__submit">{% render 'icon', name: 'arrow' %}<span class="visually-hidden">{{ 'sections.newsletter_popup.submit' | t }}</span></button>
+          </div>
+          {%- if form.errors -%}
+            <p class="ncp__error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+          <p class="ncp__legal">{{ 'sections.newsletter_popup.legal' | t }}</p>
+          <button type="button" class="ncp__decline" data-ncp-close>{{ 'sections.newsletter_popup.decline' | t }}</button>
+        </div>
+      {%- endunless -%}
+    {%- endform -%}
+    {%- if posted -%}
+      <div class="ncp__state ncp__state--done" role="status">
+        <h2 class="ncp__title" id="NcpTitle">{{ 'sections.newsletter_popup.success_title' | t }} <strong>{{ 'sections.newsletter_popup.success_bold' | t }}</strong></h2>
+        <p class="ncp__text">{{ 'sections.newsletter_popup.success_text' | t }}</p>
+        <button type="button" class="btn" style="--btn-bg: var(--c-ivory, #F8F5EF); --btn-fg: var(--c-burgundy, #451522); --btn-border: var(--c-ivory, #F8F5EF);" data-ncp-close>{{ 'sections.newsletter_popup.close' | t }}</button>
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <link rel="stylesheet" href="{{ 'nc-popup.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{{ 'nc-popup.css' | asset_url }}"></noscript>
+
+  <div class="ncp" id="NewsletterPopup" data-ncp data-delay="{{ s.delay | default: 10 }}" data-days="{{ s.dismiss_days | default: 30 }}"{% if posted %} data-posted{% endif %}{% if has_error %} data-error{% endif %}{% if request.design_mode %} data-design-mode{% endif %} hidden>
+    <div class="ncp__veil" data-ncp-close></div>
+    <div class="ncp__card{% unless has_media %} ncp__card--text{% endunless %}" role="dialog" aria-modal="true" aria-labelledby="NcpTitle" tabindex="-1">
+      <button type="button" class="ncp__close" data-ncp-close aria-label="{{ 'sections.newsletter_popup.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      <div class="ncp__panel">
+        {{ panel }}
+      </div>
+      {%- if has_media -%}
+        <div class="ncp__media">
+          {%- if s.image != blank -%}
+            <img src="{{ s.image | image_url: width: 900 }}" srcset="{{ s.image | image_url: width: 450 }} 450w, {{ s.image | image_url: width: 900 }} 900w" sizes="(min-width: 750px) 440px, 100vw" loading="lazy" alt="{{ s.image.alt | escape }}" width="900" height="1125">
+          {%- else -%}
+            <img src="{{ starter | asset_url }}" loading="lazy" alt="" width="900" height="1125">
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script src="{{ 'nc-popup.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sign-up pop-up",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show the pop-up",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Delay before it appears",
+      "min": 3,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "dismiss_days",
+      "label": "Days before it comes back after being closed",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_bold",
+      "label": "Heading, bold part"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "starter",
+      "label": "Theme image (used when no image is chosen)",
+      "options": [
+        { "value": "hide-gi-shoulder.jpg", "label": "Gi, shoulder" },
+        { "value": "hide-gi-lapel.jpg", "label": "Gi, lapel" },
+        { "value": "hide-gi-front.jpg", "label": "Gi, front" },
+        { "value": "hide-gi-back.jpg", "label": "Gi, back" },
+        { "value": "hide-bag.jpg", "label": "Bag" },
+        { "value": "none", "label": "No image" }
+      ],
+      "default": "hide-gi-shoulder.jpg"
+    }
+  ]
+}
+{% endschema %}

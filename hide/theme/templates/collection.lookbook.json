@@ -4,8 +4,8 @@
       "type": "page-hero",
       "settings": {
         "kicker": "Journal — Lookbook",
-        "title": "Seen closely",
-        "intro": "<p>The Signature kimono and the barrel bag, photographed in detail</p>",
+        "title": "Vu de près",
+        "intro": "<p>Le kimono Signature et le sac baril, photographiés en détail</p>",
         "starter": "none",
         "overlay": 0,
         "overlay_header": true,
@@ -21,8 +21,8 @@
             "starter": "hide-gi-front.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The Signature kimono, from the front",
-            "alt": "The Signature kimono, front view"
+            "caption": "Le kimono Signature, vu de face",
+            "alt": "Le kimono Signature, vue de face"
           }
         },
         "back": {
@@ -31,8 +31,8 @@
             "starter": "hide-gi-back.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The back collar, with the emblem and the name",
-            "alt": "Back of the kimono, emblem and wordmark under the collar"
+            "caption": "Le col arrière, avec l’emblème et le nom",
+            "alt": "Dos du kimono, emblème et logotype sous le col"
           }
         },
         "lapel": {
@@ -41,8 +41,8 @@
             "starter": "hide-gi-lapel.jpg",
             "brief": "",
             "shape": "square",
-            "caption": "The emblem on the lapel",
-            "alt": "The HIDE emblem on the lapel"
+            "caption": "L’emblème sur le revers",
+            "alt": "L’emblème HIDE sur le revers"
           }
         },
         "shoulder": {
@@ -51,8 +51,8 @@
             "starter": "hide-gi-shoulder.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "Tone on tone across the shoulder",
-            "alt": "Tone-on-tone motif on the shoulder"
+            "caption": "Ton sur ton sur l’épaule",
+            "alt": "Motif ton sur ton sur l’épaule"
           }
         },
         "weave": {
@@ -61,8 +61,8 @@
             "starter": "hide-detail-weave.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The weave, up close",
-            "alt": "Close view of the weave"
+            "caption": "Le tissage, de près",
+            "alt": "Vue rapprochée du tissage"
           }
         },
         "collar": {
@@ -71,8 +71,8 @@
             "starter": "hide-detail-collar.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The collar",
-            "alt": "Close view of the collar"
+            "caption": "Le col",
+            "alt": "Vue rapprochée du col"
           }
         },
         "embroidery": {
@@ -81,8 +81,8 @@
             "starter": "hide-detail-embroidery.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The embroidery",
-            "alt": "Close view of the embroidery"
+            "caption": "La broderie",
+            "alt": "Vue rapprochée de la broderie"
           }
         },
         "bag": {
@@ -91,8 +91,8 @@
             "starter": "hide-bag.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The barrel bag",
-            "alt": "The barrel bag, three-quarter view"
+            "caption": "Le sac baril",
+            "alt": "Le sac baril, vue de trois quarts"
           }
         },
         "plinth": {
@@ -101,8 +101,8 @@
             "starter": "hide-bag-plinth.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The barrel bag, on its plinth",
-            "alt": "The barrel bag on a plinth"
+            "caption": "Le sac baril, sur son socle",
+            "alt": "Le sac baril sur un socle"
           }
         },
         "bagfront": {
@@ -111,8 +111,8 @@
             "starter": "hide-sac-flat.jpg",
             "brief": "",
             "shape": "square",
-            "caption": "The barrel bag, from the front",
-            "alt": "The barrel bag in burgundy, seen from the front"
+            "caption": "Le sac baril, vu de face",
+            "alt": "Le sac baril bordeaux, vu de face"
           }
         }
       },
@@ -131,9 +131,9 @@
       "settings": {
         "heading": "Lookbook",
         "color_scheme": "carbon",
-        "closing_heading": "The collection",
+        "closing_heading": "La collection",
         "closing_text": "",
-        "closing_button_label": "Discover the collection",
+        "closing_button_label": "Découvrir la collection",
         "closing_button_link": ""
       }
     },
@@ -146,7 +146,7 @@
             "product": "kimono-signature",
             "title": "Kimono Signature",
             "starter": "hide-kimono-flat.jpg",
-            "caption": "The kimono laid flat, soft light, sand backdrop",
+            "caption": "Le kimono posé à plat, lumière douce, fond sable",
             "link": "/products/kimono-signature"
           }
         },
@@ -156,7 +156,7 @@
             "product": "sac-baril",
             "title": "Le Sac Baril",
             "starter": "hide-sac-flat.jpg",
-            "caption": "The barrel bag from the front, soft light, sand backdrop",
+            "caption": "Le sac baril vu de face, lumière douce, fond sable",
             "link": "/products/sac-baril"
           }
         }
@@ -166,9 +166,9 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "In these photographs",
-        "heading": "The Signature Collection",
-        "text": "<p>The Signature kimono and the barrel bag</p>",
+        "eyebrow": "Dans ces photographies",
+        "heading": "La collection Signature",
+        "text": "<p>Le kimono Signature et le sac baril</p>",
         "link_label": "",
         "ratio": "portrait",
         "color_scheme": "ivory",

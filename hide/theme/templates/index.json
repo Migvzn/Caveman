@@ -1,29 +1,26 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "nc-hero",
+      "blocks": {
+        "m1": {
+          "type": "message"
+        },
+        "m2": {
+          "type": "message"
+        },
+        "m3": {
+          "type": "message"
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
       "settings": {
-        "layout": "emblem",
-        "reverse": false,
-        "height": "short",
-        "alignment": "center",
-        "starter_film": true,
-        "starter_film_name": "bag",
-        "starter": "none",
-        "caption": "A slow film of the product, wide",
-        "overlay": 35,
-        "eyebrow": "",
-        "show_wordmark": false,
-        "heading": "Built for those who go beyond",
-        "subheading": "",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_2_label": "",
-        "button_2_link": "",
-        "note": "",
-        "show_scroll": true,
-        "color_scheme": "carbon",
-        "overlay_header": true
+        "video_starter": "hide-kimono-turn.mp4",
+        "image_starter": "hide-gi-front.jpg"
       }
     },
     "shop": {
@@ -59,24 +56,30 @@
         "padding_bottom": "l"
       }
     },
-    "equipment": {
-      "type": "feature-offset",
-      "settings": {
-        "label": "HIDE Equipment",
-        "heading": "The barrel bag",
-        "heading_outline": "",
-        "text": "<p>The barrel bag, in burgundy. The HIDE motif tone on tone, two handles, a zip along the top.</p>",
-        "link_label": "Discover the bag",
-        "link": "/products/sac-baril",
-        "starter": "hide-bag-plinth.jpg",
-        "caption": "The burgundy barrel bag standing on a plinth",
-        "reverse": false,
-        "grayscale": true,
-        "color_scheme": "carbon",
-        "show_orbs": true,
-        "padding_top": "l",
-        "padding_bottom": "l"
-      }
+    "stack": {
+      "type": "nc-stack",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "words": "kimono",
+            "starter": "hide-gi-front.jpg",
+            "color_scheme": "stone"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "words": "bag, sac",
+            "starter": "hide-bag.jpg",
+            "color_scheme": "burgundy"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
     },
     "philosophy": {
       "type": "principles",
@@ -135,97 +138,6 @@
         "design"
       ]
     },
-    "statement": {
-      "type": "manifesto",
-      "settings": {
-        "label": "The standard",
-        "name": "HIDE",
-        "role": "Beyond performance",
-        "show_emblem": true,
-        "color_scheme": "burgundy",
-        "padding_top": "l",
-        "padding_bottom": "l"
-      },
-      "blocks": {
-        "one": {
-          "type": "statement",
-          "settings": {
-            "quote": "Not made for everyone.",
-            "text": "HIDE is built around a pursuit of excellence."
-          }
-        },
-        "two": {
-          "type": "statement",
-          "settings": {
-            "quote": "Every detail matters. Every movement has a purpose.",
-            "text": ""
-          }
-        },
-        "three": {
-          "type": "statement",
-          "settings": {
-            "quote": "Every piece is designed to meet a higher standard.",
-            "text": ""
-          }
-        }
-      },
-      "block_order": [
-        "one",
-        "two",
-        "three"
-      ]
-    },
-    "campaign": {
-      "type": "editorial",
-      "settings": {
-        "heading": "Beyond",
-        "heading_outline": "performance",
-        "text": "<p>The Signature Collection, seen up close</p>",
-        "link_label": "View the lookbook",
-        "link": "/pages/lookbook",
-        "color_scheme": "carbon",
-        "show_orbs": false,
-        "padding_top": "l",
-        "padding_bottom": "l"
-      },
-      "blocks": {
-        "back": {
-          "type": "photograph",
-          "settings": {
-            "starter": "hide-gi-back.jpg",
-            "caption": "The kimono from behind, collar and emblem",
-            "alt": "The kimono from behind, collar and emblem",
-            "label": "",
-            "link": ""
-          }
-        },
-        "shoulder": {
-          "type": "photograph",
-          "settings": {
-            "starter": "hide-gi-shoulder.jpg",
-            "caption": "Shoulder embroidery",
-            "alt": "Shoulder embroidery",
-            "label": "",
-            "link": ""
-          }
-        },
-        "bag": {
-          "type": "photograph",
-          "settings": {
-            "starter": "hide-bag.jpg",
-            "caption": "The barrel bag",
-            "alt": "The barrel bag",
-            "label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "back",
-        "shoulder",
-        "bag"
-      ]
-    },
     "newsletter": {
       "type": "newsletter",
       "settings": {
@@ -244,10 +156,8 @@
   "order": [
     "hero",
     "shop",
-    "equipment",
+    "stack",
     "philosophy",
-    "statement",
-    "campaign",
     "newsletter"
   ]
 }

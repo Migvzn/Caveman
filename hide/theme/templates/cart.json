@@ -13,32 +13,32 @@
           "type": "item",
           "settings": {
             "icon": "lock",
-            "title": "Secure payment",
-            "text": "<p>Encrypted checkout operated by Shopify</p>"
+            "title": "Paiement sécurisé",
+            "text": "<p>Paiement chiffré, opéré par Shopify</p>"
           }
         },
         "ship": {
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Shipping",
-            "text": "<p>Costs and delivery times are calculated at checkout for your address</p>"
+            "title": "Livraison",
+            "text": "<p>Livraison offerte en France et en Europe. Les délais s’affichent au paiement pour votre adresse</p>"
           }
         },
         "ret": {
           "type": "item",
           "settings": {
             "icon": "return",
-            "title": "Returns",
-            "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a></p>"
+            "title": "Retours",
+            "text": "<p>Consultez notre <a href=\"/policies/refund-policy\">politique de retour</a></p>"
           }
         },
         "help": {
           "type": "item",
           "settings": {
             "icon": "chat",
-            "title": "Client services",
-            "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order</p>"
+            "title": "Service client",
+            "text": "<p><a href=\"/pages/contact\">Écrivez-nous</a> pour toute question sur les tailles ou une commande</p>"
           }
         }
       },

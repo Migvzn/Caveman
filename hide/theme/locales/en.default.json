@@ -157,6 +157,7 @@
       "gallery": "Product images",
       "zoom": "Zoom image {{ index }}",
       "zoom_dialog": "Zoomed image",
+      "show_image": "Show image {{ index }}",
       "quantity": "Quantity",
       "quantity_decrease": "Decrease quantity",
       "quantity_increase": "Increase quantity",
@@ -169,6 +170,28 @@
       "add_title": "Add {{ title }} to the bag"
     },
     "recently_viewed": "Recently viewed",
+    "assurance": {
+      "shipping": "Free shipping in France and Europe",
+      "payment": "Secure payment",
+      "returns": "Returns: see the policy"
+    },
+    "advisor": {
+      "open": "Find my size",
+      "title": "Find my size",
+      "height": "Height (cm)",
+      "weight": "Weight (kg)",
+      "result": "Your size: {{ size }}",
+      "choose": "Choose {{ size }}",
+      "between": "Your height matches {{ height_size }}, your weight {{ weight_size }}. Between two sizes, write to us.",
+      "outside": "These measurements fall outside the chart. Write to us.",
+      "contact": "Write to us"
+    },
+    "size_chart": {
+      "size": "Size",
+      "height": "Height",
+      "weight": "Weight",
+      "note": "Between two sizes? Write to us with your height and weight."
+    },
     "duo": {
       "discover": "Discover",
       "choose": "Choose a product for this block in the theme editor.",
@@ -176,6 +199,10 @@
     }
   },
   "cart": {
+    "note_taxes_included": "Secure checkout. Taxes included.",
+    "note_taxes_later": "Secure checkout. Taxes calculated at the next step.",
+    "shipping_free": "Free shipping in France and Europe",
+    "suggest_title": "You may also like",
     "title": "Your bag",
     "empty": "Your bag is empty",
     "continue": "Discover the collection",
@@ -343,6 +370,49 @@
     }
   },
   "sections": {
+    "nc_hero": {
+      "m1_title": "Built for those who",
+      "m1_bold": "go beyond.",
+      "m1_text": "The HIDE kimono and bag. Free shipping in France and Europe.",
+      "m2_title": "Not made for",
+      "m2_bold": "everyone.",
+      "m2_text": "Two pieces. The kimono, A0 to A4, and the bag.",
+      "m3_title": "Excellence is",
+      "m3_bold": "a discipline.",
+      "m3_text": "Buy from this page: choose your size, add to bag.",
+      "cta": "Shop the collection",
+      "go_to": "Message {{ number }}"
+    },
+    "nc_stack": {
+      "title": "The",
+      "title_bold": "collection",
+      "c1_title": "The",
+      "c1_bold": "kimono.",
+      "c1_text": "A0 to A4.",
+      "c2_title": "The",
+      "c2_bold": "bag.",
+      "c2_text": "",
+      "cta": "Discover"
+    },
+    "announcement": {
+      "m1": "Free shipping in France and Europe",
+      "m2": "Kimono sizes A0 to A4",
+      "m3": "Secure payment"
+    },
+    "newsletter_popup": {
+      "title": "Early access to",
+      "title_bold": "every release.",
+      "text": "Receive HIDE releases before they go online.",
+      "label": "Email address",
+      "placeholder": "Your email",
+      "submit": "Sign up",
+      "legal": "Unsubscribe at any time.",
+      "decline": "No thanks",
+      "success_title": "You're",
+      "success_bold": "on the list.",
+      "success_text": "We'll write to you before the next release.",
+      "close": "Close"
+    },
     "shop": {
       "products_count": {
         "one": "{{ count }} product",

@@ -16,7 +16,7 @@
         "maison": {
           "type": "menu",
           "settings": {
-            "title": "The House",
+            "title": "La Maison",
             "menu": "",
             "fallback": "maison"
           }
@@ -24,7 +24,7 @@
         "service": {
           "type": "menu",
           "settings": {
-            "title": "Client services",
+            "title": "Service client",
             "menu": "",
             "fallback": "service"
           }
@@ -32,15 +32,15 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "title": "Enter the HIDE world",
-            "text": "<p>Upcoming collections, news and launches</p>",
+            "title": "Entrez dans l’univers HIDE",
+            "text": "<p>Prochaines collections, actualités et lancements</p>",
             "hide_on_home": true
           }
         },
         "legal": {
           "type": "policies",
           "settings": {
-            "title": "Legal information"
+            "title": "Informations légales"
           }
         }
       },
@@ -52,8 +52,8 @@
         "newsletter"
       ],
       "settings": {
-        "color_scheme": "carbon",
-        "tagline": "Beyond performance",
+        "color_scheme": "burgundy",
+        "tagline": "Au-delà de la performance",
         "legal_menu": "",
         "show_localization": true,
         "show_payment_icons": true

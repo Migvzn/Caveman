@@ -160,6 +160,7 @@
       "gallery": "Images du produit",
       "zoom": "Agrandir l'image {{ index }}",
       "zoom_dialog": "Image agrandie",
+      "show_image": "Afficher l'image {{ index }}",
       "quantity": "Quantité",
       "quantity_decrease": "Diminuer la quantité",
       "quantity_increase": "Augmenter la quantité",
@@ -172,6 +173,28 @@
       "add_title": "Ajouter {{ title }} au panier"
     },
     "recently_viewed": "Vus récemment",
+    "assurance": {
+      "shipping": "Livraison offerte en France et en Europe",
+      "payment": "Paiement sécurisé",
+      "returns": "Retours : voir les conditions"
+    },
+    "advisor": {
+      "open": "Trouver ma taille",
+      "title": "Trouver ma taille",
+      "height": "Stature (cm)",
+      "weight": "Poids (kg)",
+      "result": "Votre taille : {{ size }}",
+      "choose": "Choisir {{ size }}",
+      "between": "Votre stature correspond à {{ height_size }}, votre poids à {{ weight_size }}. Entre deux tailles, écrivez-nous.",
+      "outside": "Ces mesures sortent du tableau. Écrivez-nous.",
+      "contact": "Nous écrire"
+    },
+    "size_chart": {
+      "size": "Taille",
+      "height": "Stature",
+      "weight": "Poids",
+      "note": "Entre deux tailles ? Écrivez-nous avec votre stature et votre poids."
+    },
     "duo": {
       "discover": "Découvrir",
       "choose": "Choisissez un produit pour ce bloc dans l'éditeur de thème.",
@@ -179,6 +202,10 @@
     }
   },
   "cart": {
+    "note_taxes_included": "Paiement sécurisé. Taxes incluses.",
+    "note_taxes_later": "Paiement sécurisé. Taxes calculées à l'étape suivante.",
+    "shipping_free": "Livraison offerte en France et en Europe",
+    "suggest_title": "Vous aimerez aussi",
     "title": "Votre panier",
     "empty": "Votre panier est vide",
     "continue": "Découvrir la collection",
@@ -349,6 +376,49 @@
     }
   },
   "sections": {
+    "nc_hero": {
+      "m1_title": "Conçu pour ceux qui",
+      "m1_bold": "vont plus loin.",
+      "m1_text": "Le kimono et le sac HIDE. Livraison offerte en France et en Europe.",
+      "m2_title": "Pas fait pour",
+      "m2_bold": "tout le monde.",
+      "m2_text": "Deux pièces. Le kimono, du A0 au A4, et le sac.",
+      "m3_title": "L'excellence est",
+      "m3_bold": "une discipline.",
+      "m3_text": "Achetez depuis cette page : choisissez votre taille, ajoutez au panier.",
+      "cta": "Voir la collection",
+      "go_to": "Message {{ number }}"
+    },
+    "nc_stack": {
+      "title": "La",
+      "title_bold": "collection",
+      "c1_title": "Le",
+      "c1_bold": "kimono.",
+      "c1_text": "Du A0 au A4.",
+      "c2_title": "Le",
+      "c2_bold": "sac.",
+      "c2_text": "",
+      "cta": "Découvrir"
+    },
+    "announcement": {
+      "m1": "Livraison offerte en France et en Europe",
+      "m2": "Kimono du A0 au A4",
+      "m3": "Paiement sécurisé"
+    },
+    "newsletter_popup": {
+      "title": "Accès en",
+      "title_bold": "avant-première.",
+      "text": "Recevez les sorties HIDE avant leur mise en ligne.",
+      "label": "Adresse e-mail",
+      "placeholder": "Votre e-mail",
+      "submit": "S'inscrire",
+      "legal": "Désinscription à tout moment.",
+      "decline": "Non merci",
+      "success_title": "C'est",
+      "success_bold": "noté.",
+      "success_text": "Nous vous écrirons avant la prochaine sortie.",
+      "close": "Fermer"
+    },
     "shop": {
       "products_count": {
         "one": "{{ count }} produit",

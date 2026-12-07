@@ -3,9 +3,9 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Craftsmanship",
-        "title": "Judged in the details",
-        "intro": "<p>A gi is judged in the details. Here is what we look at, and why it matters.</p>",
+        "kicker": "Savoir-faire",
+        "title": "Jugé dans les détails",
+        "intro": "<p>Un kimono se juge dans les détails. Voici ce que nous regardons, et pourquoi cela compte.</p>",
         "starter": "none",
         "overlay": 0,
         "overlay_header": false,
@@ -18,61 +18,61 @@
         "weave": {
           "type": "detail",
           "settings": {
-            "title": "The weave",
-            "text": "<p>The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand.</p>",
-            "spec": "[Weave and fabric weight to be confirmed]",
+            "title": "Le tissage",
+            "text": "<p>Le tissage décide du comportement d’un kimono sur le corps : comment il respire, comment il répond à une prise, comment il tombe quand vous vous tenez debout.</p>",
+            "spec": "[Tissage et poids du tissu à confirmer]",
             "starter": "hide-detail-weave.jpg",
-            "caption": "Macro of the weave, raking light"
+            "caption": "Macro du tissage, lumière rasante"
           }
         },
         "collar": {
           "type": "detail",
           "settings": {
-            "title": "The collar",
-            "text": "<p>The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
-            "spec": "[Collar construction to be confirmed]",
+            "title": "Le col",
+            "text": "<p>L’échange commence au col. Son épaisseur, sa rigidité et sa finition façonnent chaque prise, donnée ou refusée.</p>",
+            "spec": "[Construction du col à confirmer]",
             "starter": "hide-detail-collar.jpg",
-            "caption": "The collar seen from behind, quilted lines in close-up"
+            "caption": "Le col vu de dos, lignes matelassées en gros plan"
           }
         },
         "stitching": {
           "type": "detail",
           "settings": {
-            "title": "The seams",
-            "text": "<p>Seams carry the load of every pull. Where a gi works hardest, reinforcement is a question of geometry as much as strength.</p>",
-            "spec": "[Reinforcement details to be confirmed]",
+            "title": "Les coutures",
+            "text": "<p>Les coutures portent la charge de chaque traction. Là où un kimono travaille le plus, le renfort est une question de géométrie autant que de résistance.</p>",
+            "spec": "[Détails des renforts à confirmer]",
             "starter": "hide-detail-cut.jpg",
-            "caption": "Knee reinforcement, stitch lines in close-up"
+            "caption": "Renfort du genou, lignes de couture en gros plan"
           }
         },
         "embroidery": {
           "type": "detail",
           "settings": {
-            "title": "The embroidery",
-            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder shows only in the light.</p>",
-            "spec": "[Embroidery technique to be confirmed]",
+            "title": "La broderie",
+            "text": "<p>Ton sur ton, au plus près du tissu. Le motif sur l’épaule ne se montre qu’à la lumière.</p>",
+            "spec": "[Technique de broderie à confirmer]",
             "starter": "hide-detail-embroidery.jpg",
-            "caption": "Shoulder embroidery, raking light"
+            "caption": "Broderie de l’épaule, lumière rasante"
           }
         },
         "cut": {
           "type": "detail",
           "settings": {
-            "title": "The cut",
-            "text": "<p>A gi should follow the body without getting in its way: room to move, and nothing loose that should not be there.</p>",
-            "spec": "[Size range and fit to be confirmed]",
+            "title": "La coupe",
+            "text": "<p>Un kimono doit suivre le corps sans le gêner : de la place pour bouger, et rien de flottant qui n’a pas lieu d’être.</p>",
+            "spec": "[Gamme de tailles et coupe à confirmer]",
             "starter": "hide-gi-front.jpg",
-            "caption": "The full gi, front view, on a stand"
+            "caption": "Le kimono entier, vue de face, sur un support"
           }
         },
         "finishing": {
           "type": "detail",
           "settings": {
-            "title": "The finishing",
-            "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>",
-            "spec": "[Finishing details to be confirmed]",
+            "title": "La finition",
+            "text": "<p>L’emblème sur le revers, les bords, les étiquettes. Les derniers détails sont ceux avec lesquels vous vivez le plus longtemps.</p>",
+            "spec": "[Détails de finition à confirmer]",
             "starter": "hide-gi-lapel.jpg",
-            "caption": "Embroidered emblem on the lapel"
+            "caption": "Emblème brodé sur le revers"
           }
         }
       },
@@ -85,8 +85,8 @@
         "finishing"
       ],
       "settings": {
-        "heading": "Six points of construction",
-        "text": "<p>Six places where a gi shows how it was built. Specifications appear here as soon as they are confirmed.</p>",
+        "heading": "Six points de construction",
+        "text": "<p>Six endroits où un kimono montre comment il a été construit. Les caractéristiques apparaissent ici dès qu’elles sont confirmées.</p>",
         "link_label": "",
         "link": "/pages/craft",
         "color_scheme": "carbon",
@@ -98,11 +98,11 @@
     "process": {
       "type": "image-with-text",
       "settings": {
-        "kicker": "Development",
-        "heading": "From sketch to the mat",
-        "text": "<p>A product is not finished when it is drawn. It is finished when there is nothing left to correct.</p><p>[Describe the real development process here: workshops, number of samples, how and by whom each piece is tested.]</p>",
+        "kicker": "Développement",
+        "heading": "Du croquis au tapis",
+        "text": "<p>Un produit n’est pas terminé quand il est dessiné. Il est terminé quand il n’y a plus rien à corriger.</p><p>[Décrire ici le véritable processus de développement : ateliers, nombre d’échantillons, comment et par qui chaque pièce est testée.]</p>",
         "starter": "hide-gi-front.jpg",
-        "image_caption": "The Signature kimono",
+        "image_caption": "Le kimono Signature",
         "ratio": "portrait",
         "size": "large",
         "reverse": false,
@@ -119,14 +119,14 @@
           "type": "image",
           "settings": {
             "starter": "hide-gi-back.jpg",
-            "alt": "The back of the gi, embroidered emblem and wordmark"
+            "alt": "Le dos du kimono, emblème brodé et logotype"
           }
         },
         "two": {
           "type": "image",
           "settings": {
             "starter": "hide-gi-lapel.jpg",
-            "alt": "Embroidered emblem on the lapel"
+            "alt": "Emblème brodé sur le revers"
           }
         }
       },
@@ -135,7 +135,7 @@
         "two"
       ],
       "settings": {
-        "heading": "Nothing to prove.\nEverything to master.",
+        "heading": "Rien à prouver.\nTout à maîtriser.",
         "button_label": "",
         "height": "medium",
         "overlay": 35,
@@ -145,9 +145,9 @@
     "specs": {
       "type": "rich-text",
       "settings": {
-        "heading": "Specifications",
-        "text": "<p>Composition, weight, construction and origin are published on each product page once confirmed</p>",
-        "button_label": "Discover the collection",
+        "heading": "Caractéristiques",
+        "text": "<p>La composition, le poids, la construction et l’origine sont publiés sur chaque page produit une fois confirmés</p>",
+        "button_label": "Découvrir la collection",
         "button_link": "/collections/all",
         "button_style": "outline",
         "alignment": "start",
@@ -156,7 +156,7 @@
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l",
-        "kicker": "Verified data only"
+        "kicker": "Données vérifiées uniquement"
       }
     }
   },

@@ -20,7 +20,7 @@
   endif
   assign has_size_guide = false
   assign size_guide_page = nil
-  assign size_guide_label = 'products.product.size_guide' | t
+  assign size_guide_label = 'products.advisor.open' | t
   for block in section.blocks
     if block.type == 'size_guide'
       assign has_size_guide = true
@@ -44,13 +44,24 @@
 
 {%- comment -%} Only the pieces of the house are kept in the visitor's recently viewed list. {%- endcomment -%}
 {%- capture is_house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+{{ 'nc-product.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'nc-product.js' | asset_url }}" defer="defer"></script>
 <product-info class="product scheme-{{ s.color_scheme }}" data-section-id="{{ section.id }}" data-product-url="{{ product.url }}"{% if is_house contains '1' %} data-recent-product{% endif %} data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}"{% if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 600 }}"{% endif %} data-form-id="{{ product_form_id }}" data-size-unselected="{{ size_unselected }}">
   <div class="container">
     <div class="product__grid">
 
       <div class="product__media">
         <media-gallery class="gallery" data-count="{{ media_count }}" style="--gallery-ratio: {{ gallery_ratio }}; --wide-ratio: {{ wide_ratio }}">
+          {%- if product.media.size > 1 -%}
+            <div class="gallery__thumbs" data-thumbs>
+              {%- for media in product.media -%}
+                <button type="button" class="gallery__thumb" data-thumb="{{ forloop.index0 }}" aria-label="{{ 'products.product.show_image' | t: index: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                  {{- media.preview_image | image_url: width: 150 | image_tag: widths: '75, 150', sizes: '72px', loading: 'lazy', alt: '' -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
           <ul class="gallery__track list-reset" role="list" data-track aria-label="{{ 'products.product.gallery' | t }}">
             {%- for media in product.media -%}
               {%- liquid
@@ -92,9 +103,8 @@
               {%- endfor -%}
             {%- endfor -%}
           </ul>
-          <div class="gallery__progress" aria-hidden="true">
-            <span data-counter>1 / {{ media_count }}</span>
-            <span class="gallery__bar" style="--w: calc(100% / {{ media_count }})"><span></span></span>
+          <div class="gallery__dashes" aria-hidden="true">
+            {%- for i in (1..media_count) -%}<span{% if forloop.first %} class="is-active"{% endif %}></span>{%- endfor -%}
           </div>
         </media-gallery>
       </div>
@@ -160,11 +170,9 @@
                         <span class="option__legend-name">{{ option.name | escape }}
                           <span class="option__legend-value" data-selected-value>{% if unselected %}{{ 'products.product.choose' | t }}{% else %}{{ option.selected_value | escape }}{% endif %}</span>
                         </span>
-                        {%- if is_size and has_size_guide -%}
-                          <button type="button" class="size-guide-link" data-dialog-open="SizeGuide-{{ section.id }}">{{ 'products.product.size_guide' | t }}</button>
-                        {%- endif -%}
                       </legend>
                       <div class="option__values">
+                        {%- if is_size and option.values.size > 1 -%}<span class="size-mark" aria-hidden="true"></span>{%- endif -%}
                         {%- for value in option.values -%}
                           {%- assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
                           <div class="option__value{% if value.available == false %} is-unavailable{% endif %}">
@@ -181,6 +189,9 @@
                           </div>
                         {%- endfor -%}
                       </div>
+                      {%- if is_size and has_size_guide -%}
+                        <button type="button" class="advisor-open" data-advisor-open aria-haspopup="dialog">{% render 'icon', name: 'ruler' %}<span>{{ size_guide_label | escape }}</span></button>
+                      {%- endif -%}
                     </fieldset>
                   {%- endfor -%}
                   <script type="application/json" data-variants>{{ product.variants | json }}</script>
@@ -221,8 +232,8 @@
                       <button type="button" data-step="1" aria-label="{{ 'products.product.quantity_increase' | t }}">{% render 'icon', name: 'plus' %}</button>
                     </quantity-input>
                   {%- endif -%}
-                  <button type="submit" name="add" class="btn btn--primary btn--tall atc{% unless block.settings.show_quantity %} btn--block{% endunless %}" data-atc
-                    {%- unless current_variant.available %} disabled{% endunless %} style="{% unless block.settings.show_quantity %}grid-column: 1 / -1{% endunless %}">
+                  <button type="submit" name="add" class="btn btn--primary atc" data-atc
+                    {%- unless current_variant.available %} disabled{% endunless %}>
                     <span class="atc__label" data-atc-label>
                       {%- if current_variant.available == false -%}
                         {{ 'products.product.sold_out' | t }}
@@ -234,29 +245,40 @@
                     </span>
                     <span class="atc__progress" aria-hidden="true"></span>
                   </button>
+                  {%- if settings.enable_favorites -%}
+                    <button type="button" class="fav-btn" aria-pressed="false" data-favorite-toggle
+                      data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}" data-url="{{ product.url }}" data-price="{{ product.price | money | strip_html | escape }}"
+                      {%- if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 300 }}"{% endif %}>
+                      {% render 'icon', name: 'heart' %}<span data-favorite-label>{{ 'general.favorites.add' | t }}</span>
+                    </button>
+                  {%- endif -%}
                   {%- if block.settings.show_dynamic_checkout -%}
                     <div class="buy__dynamic">{{ form | payment_button }}</div>
                   {%- endif -%}
                   <p class="buy__error form-message form-message--error" role="alert" data-form-error hidden></p>
                 {%- endform -%}
-                {%- if settings.enable_favorites -%}
-                  <button type="button" class="btn btn--outline btn--block fav-btn" aria-pressed="false" data-favorite-toggle
-                    data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}" data-url="{{ product.url }}" data-price="{{ product.price | money | strip_html | escape }}"
-                    {%- if product.featured_media %} data-image="{{ product.featured_media.preview_image | image_url: width: 300 }}"{% endif %}>
-                    {% render 'icon', name: 'heart' %}<span data-favorite-label>{{ 'general.favorites.add' | t }}</span>
-                  </button>
-                {%- endif -%}
               </div>
 
             {%- when 'assurance' -%}
               <ul class="product__block assurance list-reset" role="list" {{ block.shopify_attributes }}>
-                {%- for i in (1..4) -%}
-                  {%- assign text_key = 'text_' | append: i -%}
-                  {%- assign icon_key = 'icon_' | append: i -%}
-                  {%- if block.settings[text_key] != blank -%}
-                    <li class="assurance__item">{% render 'icon', name: block.settings[icon_key] %}<span>{% render 'safe-rte', html: block.settings[text_key] %}</span></li>
-                  {%- endif -%}
-                {%- endfor -%}
+                {%- if block.settings.text_2 != blank -%}
+                  <li class="assurance__item">{% render 'icon', name: block.settings.icon_2 %}<span>{% render 'safe-rte', html: block.settings.text_2 %}</span></li>
+                {%- else -%}
+                  <li class="assurance__item">{% render 'icon', name: 'truck' %}<span>{{ 'products.assurance.shipping' | t }}</span></li>
+                {%- endif -%}
+                {%- if block.settings.text_1 != blank -%}
+                  <li class="assurance__item">{% render 'icon', name: block.settings.icon_1 %}<span>{% render 'safe-rte', html: block.settings.text_1 %}</span></li>
+                {%- else -%}
+                  <li class="assurance__item">{% render 'icon', name: 'lock' %}<span>{{ 'products.assurance.payment' | t }}</span></li>
+                {%- endif -%}
+                {%- if block.settings.text_3 != blank -%}
+                  <li class="assurance__item">{% render 'icon', name: block.settings.icon_3 %}<span>{% render 'safe-rte', html: block.settings.text_3 %}</span></li>
+                {%- elsif shop.refund_policy != blank -%}
+                  <li class="assurance__item">{% render 'icon', name: 'return' %}<span><a href="{{ shop.refund_policy.url }}">{{ 'products.assurance.returns' | t }}</a></span></li>
+                {%- endif -%}
+                {%- if block.settings.text_4 != blank -%}
+                  <li class="assurance__item">{% render 'icon', name: block.settings.icon_4 %}<span>{% render 'safe-rte', html: block.settings.text_4 %}</span></li>
+                {%- endif -%}
               </ul>
 
             {%- when 'specs' -%}
@@ -369,12 +391,23 @@
   </dialog>
 
   {%- if has_size_guide -%}
-    <dialog class="dialog" id="SizeGuide-{{ section.id }}" aria-labelledby="SizeGuideTitle-{{ section.id }}">
-      <div class="dialog__panel scheme-ivory">
-        <div class="dialog__head">
-          <h2 class="t-h3" id="SizeGuideTitle-{{ section.id }}">{{ size_guide_label | escape }}</h2>
-          <button type="button" class="icon-btn dialog__close" data-dialog-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
+    {%- capture contact_url -%}{% render 'house-url', page_handle: 'contact' %}{%- endcapture -%}
+    <dialog class="size-sheet scheme-ivory" id="SizeGuide-{{ section.id }}" aria-labelledby="SizeGuideTitle-{{ section.id }}" data-advisor
+      data-s-result="{{ 'products.advisor.result' | t: size: '__SIZE__' | escape }}"
+      data-s-choose="{{ 'products.advisor.choose' | t: size: '__SIZE__' | escape }}"
+      data-s-between="{{ 'products.advisor.between' | t: height_size: '__H__', weight_size: '__W__' | escape }}"
+      data-s-outside="{{ 'products.advisor.outside' | t | escape }}"
+      data-s-contact="{{ 'products.advisor.contact' | t | escape }}"
+      data-s-soldout="{{ 'products.product.sold_out' | t | escape }}"
+      data-contact-url="{{ contact_url | strip }}">
+      <button type="button" class="size-sheet__close" data-sheet-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
+      <div class="size-sheet__body">
+        <h2 class="size-sheet__title" id="SizeGuideTitle-{{ section.id }}">{{ 'products.advisor.title' | t }}</h2>
+        <div class="advisor__form" data-advisor-form>
+          <label class="advisor__field"><span>{{ 'products.advisor.height' | t }}</span><input type="number" inputmode="numeric" min="120" max="230" data-advisor-height autocomplete="off"></label>
+          <label class="advisor__field"><span>{{ 'products.advisor.weight' | t }}</span><input type="number" inputmode="numeric" min="30" max="200" data-advisor-weight autocomplete="off"></label>
         </div>
+        <div class="advisor__result" aria-live="polite" data-advisor-result></div>
         {% render 'size-chart' %}
         {%- if size_guide_page != blank and size_guide_page.content != blank -%}
           <div class="rte" style="max-width: none; margin-top: 24px">{{ size_guide_page.content }}</div>
@@ -533,7 +566,7 @@
           "type": "checkbox",
           "id": "show_quantity",
           "label": "Show quantity selector",
-          "default": true
+          "default": false
         },
         {
           "type": "checkbox",
@@ -583,8 +616,7 @@
         {
           "type": "inline_richtext",
           "id": "text_1",
-          "label": "Line 1",
-          "default": "Secure checkout"
+          "label": "Line 1"
         },
         {
           "type": "select",
@@ -621,8 +653,7 @@
         {
           "type": "inline_richtext",
           "id": "text_2",
-          "label": "Line 2",
-          "default": "Shipping costs and delivery times shown at checkout"
+          "label": "Line 2"
         },
         {
           "type": "select",
@@ -659,8 +690,7 @@
         {
           "type": "inline_richtext",
           "id": "text_3",
-          "label": "Line 3",
-          "default": "Returns: <a href=\"/policies/refund-policy\">read our return policy</a>"
+          "label": "Line 3"
         },
         {
           "type": "select",
@@ -697,8 +727,7 @@
         {
           "type": "inline_richtext",
           "id": "text_4",
-          "label": "Line 4",
-          "default": "A question about sizing? <a href=\"/pages/contact\">Write to us</a>"
+          "label": "Line 4"
         }
       ]
     },
@@ -883,8 +912,7 @@
         {
           "type": "text",
           "id": "label",
-          "label": "Link label",
-          "default": "Size guide"
+          "label": "Trigger label"
         }
       ]
     }

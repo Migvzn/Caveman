@@ -7,13 +7,18 @@
     </div>
   {%- endfor -%}
   <div class="cart-summary__row">
-    <span class="t-label">{{ 'cart.subtotal' | t }}</span>
+    <span class="cart-summary__label">{{ 'cart.subtotal' | t }}</span>
     <span class="cart-summary__total">{{ cart.total_price | money_with_currency }}</span>
   </div>
+  {%- comment -%} The note of the theme settings when it is filled, else one line that follows the tax setting of the shop. {%- endcomment -%}
   {%- if settings.cart_assurance != blank -%}
     <div class="cart-summary__note">{{ settings.cart_assurance }}</div>
+  {%- elsif cart.taxes_included -%}
+    <p class="cart-summary__note">{{ 'cart.note_taxes_included' | t }}</p>
+  {%- else -%}
+    <p class="cart-summary__note">{{ 'cart.note_taxes_later' | t }}</p>
   {%- endif -%}
-  <button type="submit" name="checkout" form="{{ form_id }}" class="btn btn--primary btn--block btn--tall"{% if cart.item_count == 0 %} disabled{% endif %}>
+  <button type="submit" name="checkout" form="{{ form_id }}" class="btn btn--primary btn--block btn--tall cart-summary__checkout"{% if cart.item_count == 0 %} disabled{% endif %}>
     {% render 'icon', name: 'lock' %}{{ 'cart.checkout' | t }}
   </button>
 </div>

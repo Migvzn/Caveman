@@ -3,9 +3,9 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "The founder",
+        "kicker": "Le fondateur",
         "title": "Lorenzo Nyambit",
-        "intro": "<p>Fighter, and founder of HIDE</p>",
+        "intro": "<p>Combattant, et fondateur de HIDE</p>",
         "starter": "none",
         "overlay": 35,
         "overlay_header": true,
@@ -17,7 +17,7 @@
       "settings": {
         "starter_film": true,
         "monochrome": true,
-        "caption": "Fight night",
+        "caption": "Soirée de combat",
         "width": "contained",
         "color_scheme": "carbon",
         "padding_top": "none",
@@ -30,14 +30,14 @@
         "name": {
           "type": "detail",
           "settings": {
-            "label": "Name",
+            "label": "Nom",
             "value": "Lorenzo Nyambit"
           }
         },
         "known": {
           "type": "detail",
           "settings": {
-            "label": "Known as",
+            "label": "Connu sous le nom de",
             "value": "Panthère"
           }
         },
@@ -45,7 +45,7 @@
           "type": "detail",
           "settings": {
             "label": "Disciplines",
-            "value": "Mixed martial arts · Boxing · Grappling"
+            "value": "Arts martiaux mixtes · Boxe · Grappling"
           }
         },
         "club": {
@@ -59,14 +59,14 @@
           "type": "detail",
           "settings": {
             "label": "Grappling",
-            "value": "Vice-champion of France, all belts combined"
+            "value": "Vice-champion de France, toutes ceintures confondues"
           }
         },
         "ranking": {
           "type": "detail",
           "settings": {
-            "label": "MMA ranking",
-            "value": "Europe, No. 12,401\nAlso ranked in Western Europe and in France"
+            "label": "Classement MMA",
+            "value": "Europe, n° 12 401\nÉgalement classé en Europe de l’Ouest et en France"
           }
         }
       },
@@ -80,21 +80,21 @@
       ],
       "settings": {
         "kicker": "Panthère",
-        "heading": "Fighter first",
-        "text": "<p>Lorenzo Nyambit is the founder of HIDE. On the mat and in the cage, he answers to another name: Panthère.</p><p>He fights in mixed martial arts, boxes, and competes in grappling, training with Team Silva. HIDE is his brand, and the mat is where it begins.</p>",
-        "button_label": "Discover the collection",
+        "heading": "Combattant avant tout",
+        "text": "<p>Lorenzo Nyambit est le fondateur de HIDE. Sur le tapis et dans la cage, il répond à un autre nom : Panthère.</p><p>Il combat en arts martiaux mixtes, boxe, et fait de la compétition en grappling, en s’entraînant avec la Team Silva. HIDE est sa marque, et le tapis est l’endroit où tout commence.</p>",
+        "button_label": "Découvrir la collection",
         "button_link": "/collections/all",
-        "link_label": "@pantherebjj on Instagram",
+        "link_label": "@pantherebjj sur Instagram",
         "link_url": "https://www.instagram.com/pantherebjj/",
         "show_record": true,
-        "record_label": "Amateur MMA record",
+        "record_label": "Palmarès MMA amateur",
         "wins": "1",
         "losses": "1",
         "draws": "0",
-        "wins_label": "Win",
-        "losses_label": "Loss",
-        "draws_label": "Draw",
-        "note": "Record and ranking as listed in December 2026",
+        "wins_label": "Victoire",
+        "losses_label": "Défaite",
+        "draws_label": "Nul",
+        "note": "Palmarès et classement tels qu’affichés en décembre 2026",
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
@@ -104,9 +104,9 @@
       "type": "statement",
       "settings": {
         "kicker": "HIDE",
-        "heading": "Built for those who go beyond",
-        "text": "<p>Precision in every detail. Performance without compromise.</p>",
-        "button_label": "Discover the collection",
+        "heading": "Conçu pour ceux qui vont plus loin",
+        "text": "<p>La précision dans chaque détail. La performance sans compromis.</p>",
+        "button_label": "Découvrir la collection",
         "button_link": "/collections/all",
         "starter": "none",
         "caption": "",

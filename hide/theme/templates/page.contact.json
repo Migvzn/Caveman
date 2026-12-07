@@ -4,8 +4,8 @@
       "type": "page-hero",
       "settings": {
         "kicker": "Contact",
-        "title": "Write to us",
-        "intro": "<p>Sizing advice, an order, a return: we answer every message</p>",
+        "title": "Écrivez-nous",
+        "intro": "<p>Conseil de taille, commande, retour : nous répondons à chaque message</p>",
         "starter": "none",
         "overlay": 0,
         "overlay_header": false,
@@ -15,8 +15,8 @@
     "form": {
       "type": "contact-form",
       "settings": {
-        "heading": "Send a message",
-        "text": "<p>Give your height and weight for sizing advice, or your order number for anything about a delivery</p>",
+        "heading": "Envoyer un message",
+        "text": "<p>Indiquez votre taille et votre poids pour un conseil de taille, ou votre numéro de commande pour toute question sur une livraison</p>",
         "color_scheme": "ivory",
         "padding_top": "s",
         "padding_bottom": "l"
@@ -28,43 +28,43 @@
         "size": {
           "type": "question",
           "settings": {
-            "question": "How do I choose my size?",
-            "answer": "<p>Each product page links to the size guide. If you hesitate between two sizes, write to us with your height and weight.</p>"
+            "question": "Comment choisir ma taille ?",
+            "answer": "<p>Chaque page produit renvoie au guide des tailles. Si vous hésitez entre deux tailles, écrivez-nous avec votre taille et votre poids.</p>"
           }
         },
         "shrink": {
           "type": "question",
           "settings": {
-            "question": "Will the gi shrink after washing?",
-            "answer": "<p>[To be confirmed with the manufacturer: pre-shrunk fabric or not, expected shrinkage, washing advice.]</p>"
+            "question": "Le kimono rétrécit-il au lavage ?",
+            "answer": "<p>[À confirmer avec le fabricant : tissu pré-rétréci ou non, rétrécissement attendu, conseils de lavage.]</p>"
           }
         },
         "ship": {
           "type": "question",
           "settings": {
-            "question": "Where do you ship, and how long does it take?",
-            "answer": "<p>Available destinations, costs and delivery times are shown at checkout for your address. See our <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>"
+            "question": "Où livrez-vous, et en combien de temps ?",
+            "answer": "<p>Nous livrons en France et en Europe, et la livraison est offerte. Les délais s’affichent au paiement pour votre adresse. Consultez notre <a href=\"/policies/shipping-policy\">politique d’expédition</a>.</p>"
           }
         },
         "returns": {
           "type": "question",
           "settings": {
-            "question": "Can I return or exchange a product?",
-            "answer": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a> for the conditions and the procedure.</p>"
+            "question": "Puis-je retourner ou échanger un produit ?",
+            "answer": "<p>Consultez notre <a href=\"/policies/refund-policy\">politique de retour</a> pour les conditions et la procédure.</p>"
           }
         },
         "ibjjf": {
           "type": "question",
           "settings": {
-            "question": "Can I compete in this gi?",
-            "answer": "<p>[To be confirmed: compliance with the federation rules you compete under.]</p>"
+            "question": "Puis-je faire de la compétition avec ce kimono ?",
+            "answer": "<p>[À confirmer : conformité aux règles de la fédération sous laquelle vous concourez.]</p>"
           }
         },
         "care": {
           "type": "question",
           "settings": {
-            "question": "How should I care for my gi?",
-            "answer": "<p>[Care instructions to be confirmed with the manufacturer.]</p>"
+            "question": "Comment entretenir mon kimono ?",
+            "answer": "<p>[Instructions d’entretien à confirmer avec le fabricant.]</p>"
           }
         }
       },
@@ -77,7 +77,7 @@
         "care"
       ],
       "settings": {
-        "heading": "Common questions",
+        "heading": "Questions fréquentes",
         "text": "",
         "color_scheme": "ivory",
         "padding_top": "l",
