@@ -2454,3 +2454,62 @@ a, button, summary, label, [role='button'] { touch-action: manipulation; }
 @media (min-width: 990px) and (prefers-reduced-motion: no-preference) {
   .details__item.is-active .details__item-body > div { animation: unfold .5s var(--ease) both; }
 }
+
+/* ---------- 54. The shop on the page: tabs, pieces, a size and a button ---------- */
+/* The short hero: the shop begins on the first screen. */
+.hero--h-short { min-height: max(50svh, 320px); }
+.hero--h-short.hero--emblem .hero__content { padding-bottom: clamp(24px, 5svh, 48px); gap: 8px; }
+.hero--h-short .hero__emblem.logo-film { width: min(46vw, 24svh, 280px); }
+.hero--h-short .hero__line { font-size: calc(clamp(1.25rem, 4.4vw, 2.25rem) * var(--heading-scale, 1)); }
+@media (min-width: 750px) {
+  .hero--h-short { min-height: max(58svh, 440px); }
+  .hero--h-short .hero__emblem.logo-film { width: min(36vw, 30svh, 360px); }
+}
+
+.hshop__title { margin-bottom: 24px; padding-top: 48px; }
+.hshop__tabs { display: flex; gap: clamp(24px, 3vw, 40px); margin-bottom: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.hshop__tabs::-webkit-scrollbar { display: none; }
+.hshop__tab {
+  position: relative; flex: none; display: inline-flex; align-items: center; min-height: 56px;
+  font-family: var(--font-sans); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--fg-soft); transition: color var(--t-fast);
+}
+.hshop__tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform var(--t-med) var(--ease); }
+.hshop__tab:hover, .hshop__tab[aria-pressed='true'] { color: var(--fg); }
+.hshop__tab[aria-pressed='true']::after { transform: scaleX(1); }
+
+.hshop__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 12px; }
+.hshop__item { display: flex; flex-direction: column; min-width: 0; }
+.hshop__item[hidden] { display: none; }
+.hshop__more { display: flex; justify-content: center; margin-top: 48px; }
+@media (min-width: 750px) {
+  /* The pieces stand in the middle of the page, and so do their tabs. */
+  .hshop__tabs { justify-content: center; margin-bottom: 32px; }
+  .hshop__grid { grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; gap: 64px 32px; }
+  .hshop__more { margin-top: 64px; }
+}
+@media (min-width: 1200px) { .hshop__grid { grid-template-columns: repeat(auto-fit, minmax(0, 400px)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hshop__grid.is-swapping .hshop__item:not([hidden]) { animation: unfold .5s var(--ease) both; }
+}
+
+/* Under a card: the sizes on one line, then the button. The button sits at the foot of its cell, so two cards of a row keep theirs level. */
+.shop-buy { display: grid; gap: 8px; margin-top: auto; padding-top: 16px; }
+.shop-buy__sizes { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; }
+.shop-buy__size {
+  min-height: 40px; padding: 0; border: 1px solid var(--line-strong); border-radius: calc(var(--radius-card, 0px) / 1.5);
+  font-family: var(--font-sans); font-size: .75rem; letter-spacing: .04em; font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.shop-buy__size:hover:not(:disabled) { border-color: var(--fg); }
+.shop-buy__size[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.shop-buy__size:disabled { color: var(--fg-faint); cursor: not-allowed; background-image: linear-gradient(to top right, transparent calc(50% - .5px), var(--line-strong) 50%, transparent calc(50% + .5px)); }
+.shop-buy.is-asking .shop-buy__size:not(:disabled) { border-color: var(--fg); }
+.shop-buy__add { padding-inline: 8px; }
+.shop-buy__add[aria-busy='true'] { opacity: .6; cursor: progress; }
+.shop-buy__add:disabled:not([aria-busy]) { opacity: .5; cursor: not-allowed; }
+@media (min-width: 750px) {
+  .shop-buy { gap: 12px; }
+  .shop-buy__sizes { gap: 8px; }
+  .shop-buy__size { min-height: 48px; }
+}

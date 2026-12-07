@@ -250,8 +250,13 @@ Le système (Anton et Plus Jakarta Sans, mots en contour, grille décalée, éti
 
 Sept temps, puis le pied de page. Chaque temps est une section de l'éditeur de thème, à déplacer, masquer ou dupliquer.
 
-1. **Héros** (« Hero », disposition « A film fills the screen; the emblem turns over it, large, with one line beneath ») : votre film du sac en plein écran, l'emblème qui tourne par-dessus, en grand et en blanc, sans fond ni cadre, et une seule phrase dessous : « Built for those who go beyond ».
-2. **Signature collection** (« Product duo », ivoire) : les deux pièces en grand, la seconde placée plus bas que la première. Sous chaque photo : le type, le nom, le prix, la couleur et les tailles (une taille épuisée est barrée). Tout vient de la fiche Shopify du produit ; aucun badge. Au survol, la photo grossit légèrement et une étiquette ronde « View » apparaît.
+1. **Héros** (« Hero », disposition « A film fills the screen; the emblem turns over it, large, with one line beneath ») : votre film du sac, l'emblème qui tourne par-dessus, en blanc, sans fond ni cadre, et une seule phrase dessous : « Built for those who go beyond ». Il occupe la moitié de l'écran pour que la boutique commence dès le premier écran. Pour le remettre en plein écran : section « Hero » → « Height » → « Full screen ».
+2. **La boutique** (« Shop on the page », ivoire) : on achète sans quitter l'accueil.
+   - **Onglets :** « All », « Kimonos », « Equipment ». Un onglet trie les pièces déjà affichées ; un onglet qui ne montrerait rien n'est pas dessiné.
+   - **Pièces :** deux par rangée sur téléphone, centrées sur ordinateur. Photo, nom, prix et couleur viennent de la fiche Shopify ; aucun badge inventé.
+   - **Achat :** sous chaque pièce, ses tailles puis un bouton. Le kimono : on choisit une taille, le bouton passe de « Select a size » à « Add to bag ». Le sac : « Add to bag » directement. Le panier s'ouvre aussitôt, avec le bouton de paiement Shopify.
+   - **Honnêteté des stocks :** une taille épuisée est barrée, un produit indisponible affiche « Sold out » et ne peut pas être ajouté. Un produit sans prix et indisponible n'affiche pas « 0,00 ». Tout cela est lu dans Shopify.
+   - **« View all »** mène à la collection.
 3. **HIDE Equipment** (« Feature, offset photo », carbone) : le sac baril sur son socle, un carré bordeaux décalé derrière la photo, et le lien vers sa fiche.
 4. **Philosophie** (« Principles », beige) : « Excellence is a discipline » et cinq principes, chacun précédé d'un filet qui s'allonge au survol. Aucune histoire de fondation, aucun lieu de fabrication, aucun engagement qui n'ait été confirmé.
 5. **Manifeste** (« Manifesto », bordeaux) : « Not made for everyone. » puis les phrases suivantes de votre brief, une à la fois. Elles sont signées HIDE : ce sont les mots de la maison, pas des avis de clients. N'y mettez pas d'avis.
@@ -274,8 +279,12 @@ Le **pied de page** carbone suit : la signature, Instagram, les colonnes Collect
 **Réglages utiles :**
 
 - **Photos :** celles livrées font 1122 px de large. Pour un très grand écran, importez des photos d'au moins 1600 px.
-- **Liens de l'accueil :** « View the collection » mène à la collection, « Discover the bag » à `/products/sac-baril`, « The house » à `/pages/philosophy`, « View the lookbook » à `/pages/lookbook`. Si vos identifiants diffèrent, corrigez-les dans la section concernée.
-- **Les produits de la section 2** se choisissent dans chaque bloc « Product ». Tant qu'un produit n'est pas trouvé, le bloc garde sa photo et son nom, sans prix.
+- **Liens de l'accueil :** « View all » mène à la collection, « Discover the bag » à `/products/sac-baril`, « The house » à `/pages/philosophy`, « View the lookbook » à `/pages/lookbook`. Si vos identifiants diffèrent, corrigez-les dans la section concernée.
+- **La boutique de l'accueil** (section « Shop on the page ») :
+  - « Collection » : laissée vide, toute la boutique est listée (les produits écartés dans **Theme settings → Catalogue** restent masqués). « Pieces to show » : de 2 à 24.
+  - Un bloc « Tab » par onglet : son nom, puis une collection, ou à défaut des mots cherchés dans le nom, le type et les étiquettes des produits (« kimono », « bag, sac »).
+  - **Pour que l'achat fonctionne, chaque produit doit avoir un prix et du stock dans Shopify.** Sans cela le bouton affiche « Sold out ».
+- **La section « Product duo »** (les deux pièces en grand, la seconde plus bas, étiquette ronde « View ») a quitté l'accueil : elle montrait les mêmes deux pièces que la boutique. Elle reste disponible dans « Add section » et sur les fiches produit.
 - **Les sections de la version « boutique »** (« Hero, three panels », « Tabs », « Product grid », « Photo rail », « Size picker », « Photo columns », « Reviews », « Buy cards », « Questions ») restent disponibles dans « Add section ».
 
 **Les avis.** La section « Reviews » n'est plus sur l'accueil ; elle reste disponible. Le thème n'écrit aucun avis et n'affiche aucune note inventée. Deux façons de la remplir :

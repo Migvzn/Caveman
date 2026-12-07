@@ -1,0 +1,288 @@
+{%- comment -%}
+  The shop on the page. Tabs, then the pieces of the house: two to a row on a phone, each with its sizes and its
+  button, so that a visitor buys without leaving the page.
+  The tabs sort the pieces already on the page. A tab that would show nothing is not drawn.
+  Products set aside in Theme settings > Catalogue stay hidden, as everywhere else.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign collection = s.collection
+  if collection == blank
+    assign collection = collections.all
+  endif
+  assign used_tabs = ' '
+  assign shown = 0
+-%}
+{%- capture sizes -%}(min-width: 990px) 420px, (min-width: 750px) 45vw, 50vw{%- endcapture -%}
+{%- capture items -%}
+  {%- for product in collection.products limit: 50 -%}
+    {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+    {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
+    {%- if house contains '1' -%}
+      {%- liquid
+        assign delay = shown | modulo: 4 | times: 90
+        assign shown = shown | plus: 1
+        assign priority = false
+        if shown <= 2
+          assign priority = true
+        endif
+        assign item_tabs = ' '
+        assign tags = product.tags | join: ' '
+        assign hay = product.title | append: ' ' | append: product.type | append: ' ' | append: product.handle | append: ' ' | append: tags | downcase
+        for block in section.blocks
+          assign tab_index = forloop.index
+          assign match = false
+          if block.settings.collection != blank
+            for c in product.collections
+              if c.handle == block.settings.collection.handle
+                assign match = true
+                break
+              endif
+            endfor
+          elsif block.settings.words != blank
+            assign words = block.settings.words | downcase | split: ','
+            for word in words
+              assign w = word | strip
+              if w != blank and hay contains w
+                assign match = true
+                break
+              endif
+            endfor
+          endif
+          if match
+            assign marker = ' ' | append: tab_index | append: ' '
+            assign item_tabs = item_tabs | append: tab_index | append: ' '
+            unless used_tabs contains marker
+              assign used_tabs = used_tabs | append: tab_index | append: ' '
+            endunless
+          endif
+        endfor
+      -%}
+      <li class="hshop__item" data-shop-item data-tabs="{{ item_tabs | strip }}">
+        {% render 'product-card', product: product, sizes: sizes, priority: priority, reveal_delay: delay, quick: false %}
+        {% render 'shop-buy', product: product %}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign has_tabs = false
+  if section.blocks.size > 0
+    if used_tabs != ' ' or request.design_mode
+      assign has_tabs = true
+    endif
+  endif
+-%}
+<section id="{{ s.anchor | default: 'shop' | handle }}" class="hshop scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}" data-home-shop>
+  <div class="container">
+    {%- if s.heading != blank -%}
+      <h2 class="t-h2 hshop__title" data-reveal>{{ s.heading | escape }}</h2>
+    {%- else -%}
+      <h2 class="visually-hidden">{{ 'sections.shop.title' | t }}</h2>
+    {%- endif -%}
+
+    {%- if shown > 0 -%}
+      {%- if has_tabs -%}
+        <div class="hshop__tabs" role="group" aria-label="{{ 'sections.shop.tabs' | t | escape }}">
+          <button type="button" class="hshop__tab" data-shop-tab="all" aria-pressed="true">{{ s.all_label | default: 'All' | escape }}</button>
+          {%- for block in section.blocks -%}
+            {%- assign marker = ' ' | append: forloop.index | append: ' ' -%}
+            {%- if block.settings.label != blank -%}
+              {%- if used_tabs contains marker or request.design_mode -%}
+                <button type="button" class="hshop__tab" data-shop-tab="{{ forloop.index }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</button>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <ul class="hshop__grid list-reset" role="list" data-shop-grid>
+        {{ items }}
+      </ul>
+
+      {%- if s.link_label != blank -%}
+        <p class="hshop__more"><a class="btn btn--outline" href="{{ collection.url }}">{{ s.link_label | escape }}</a></p>
+      {%- endif -%}
+    {%- elsif request.design_mode -%}
+      <p class="provisional-note">{{ 'sections.shop.choose_products' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop on the page",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Pieces"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Left empty, every product of the store is listed. Products set aside in Theme settings, Catalogue, stay hidden."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Pieces to show",
+      "min": 2,
+      "max": 24,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "Name of the first tab",
+      "default": "All"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Button under the pieces",
+      "default": "View all",
+      "info": "It leads to the collection. Leave it empty to hide the button."
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Optional. Without it, the tabs open the section."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "default": "shop",
+      "info": "A link to #shop scrolls to this section."
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Beige"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Name",
+          "default": "Kimonos"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection shown by this tab"
+        },
+        {
+          "type": "text",
+          "id": "words",
+          "label": "Or words to look for",
+          "default": "kimono",
+          "info": "Used when no collection is chosen. Separated by commas, looked for in the name, the type and the tags of each product."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop on the page",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Kimonos",
+            "words": "kimono"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Equipment",
+            "words": "bag, sac"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

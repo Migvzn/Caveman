@@ -364,7 +364,9 @@
         "other": "{{ count }} avis"
       },
       "review_placeholder": "Saisissez ici l'avis d'un client. Une carte vide n'est jamais montrée aux visiteurs.",
-      "view_details": "Voir le détail"
+      "view_details": "Voir le détail",
+      "title": "Boutique",
+      "tabs": "Trier les pièces"
     }
   }
 }

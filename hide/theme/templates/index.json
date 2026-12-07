@@ -5,7 +5,7 @@
       "settings": {
         "layout": "emblem",
         "reverse": false,
-        "height": "large",
+        "height": "short",
         "alignment": "center",
         "starter_film": true,
         "starter_film_name": "bag",
@@ -26,47 +26,37 @@
         "overlay_header": true
       }
     },
-    "collection": {
-      "type": "product-duo",
+    "shop": {
+      "type": "home-shop",
       "blocks": {
-        "kimono": {
-          "type": "piece",
+        "kimonos": {
+          "type": "tab",
           "settings": {
-            "product": "kimono-signature",
-            "title": "Kimono Signature",
-            "starter": "hide-kimono-flat.jpg",
-            "caption": "The kimono laid flat, soft light, sand backdrop",
-            "link": "/products/kimono-signature"
+            "label": "Kimonos",
+            "words": "kimono"
           }
         },
-        "sac": {
-          "type": "piece",
+        "equipment": {
+          "type": "tab",
           "settings": {
-            "product": "sac-baril",
-            "title": "Le Sac Baril",
-            "starter": "hide-sac-flat.jpg",
-            "caption": "The barrel bag from the front, soft light, sand backdrop",
-            "link": "/products/sac-baril"
+            "label": "Equipment",
+            "words": "bag, sac"
           }
         }
       },
       "block_order": [
-        "kimono",
-        "sac"
+        "kimonos",
+        "equipment"
       ],
       "settings": {
-        "eyebrow": "The collection",
-        "heading": "Signature",
-        "text": "<p>One kimono. One bag.</p>",
-        "link_label": "",
-        "ratio": "portrait",
+        "limit": 8,
+        "all_label": "All",
+        "link_label": "View all",
+        "heading": "",
+        "anchor": "shop",
         "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l",
-        "all_label": "View the collection",
-        "all_link": "/collections/all",
-        "heading_outline": "collection",
-        "stagger": true
+        "padding_top": "none",
+        "padding_bottom": "l"
       }
     },
     "equipment": {
@@ -253,7 +243,7 @@
   },
   "order": [
     "hero",
-    "collection",
+    "shop",
     "equipment",
     "philosophy",
     "statement",

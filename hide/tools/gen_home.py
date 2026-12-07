@@ -123,7 +123,7 @@ write(S + 'hero.liquid', r'''
          "info": "On a phone the photograph always fills the screen, with the words over its foot."},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (editorial layout)", "default": False},
         {"type": "select", "id": "height", "label": "Height", "options": [
-            {"value": "large", "label": "Full screen"}, {"value": "medium", "label": "Four fifths of the screen"}], "default": "large"},
+            {"value": "large", "label": "Full screen"}, {"value": "medium", "label": "Four fifths of the screen"}, {"value": "short", "label": "Half the screen, the next section shows"}], "default": "large"},
         {"type": "select", "id": "alignment", "label": "Text position", "options": [
             {"value": "start", "label": "Left"}, {"value": "center", "label": "Centre"}], "default": "start"},
         {"type": "header", "content": "Media"},

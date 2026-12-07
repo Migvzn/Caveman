@@ -3,7 +3,8 @@
   Image area: swipeable gallery (up to four images, with dots), heart for
   favorites, honest badges (sold out, real markdown only) and quick add:
   sizes on hover on a computer, behind a plus button on a touch screen.
-  Parameters: product, sizes, priority (true for above-the-fold), reveal_delay
+  Parameters: product, sizes, priority (true for above-the-fold), reveal_delay,
+  quick (false leaves the quick add out: the caller puts its own buttons under the card)
   Usage: render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, 50vw'
 {%- endcomment -%}
 {%- liquid
@@ -103,7 +104,7 @@
       </button>
     {%- endif -%}
 
-    {%- if settings.card_quick_add and size_index != nil and product.available and product.variants.size > 1 -%}
+    {%- if settings.card_quick_add and quick != false and size_index != nil and product.available and product.variants.size > 1 -%}
       {%- assign base = product.selected_or_first_available_variant -%}
       <div class="card__quick">
         <span class="card__quick-label">{{ 'products.product.quick_add' | t }}</span>
@@ -127,7 +128,7 @@
       </div>
     {%- endif -%}
 
-    {%- if settings.card_quick_add and product.available -%}
+    {%- if settings.card_quick_add and quick != false and product.available -%}
       {%- if size_index != nil and product.variants.size > 1 -%}
         <button type="button" class="card__plus" data-quick-toggle aria-expanded="false" aria-label="{{ 'products.product.quick_add_for' | t: title: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
       {%- elsif product.variants.size == 1 -%}
@@ -138,7 +139,8 @@
 
   <div class="card__info">
     <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
-    <div class="card__price">{% render 'price', product: product %}</div>
+    {%- comment -%} A piece with no price yet, and not for sale, shows no "0.00". {%- endcomment -%}
+    <div class="card__price">{% if product.price > 0 or product.available %}{% render 'price', product: product %}{% endif %}</div>
     {%- if settings.card_show_swatches and color_option -%}
       <div class="card__meta">
         {%- for value in color_option.values -%}

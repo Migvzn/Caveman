@@ -356,7 +356,9 @@
         "other": "{{ count }} reviews"
       },
       "review_placeholder": "Type a customer's review here. An empty card is never shown to visitors.",
-      "view_details": "View details"
+      "view_details": "View details",
+      "title": "Shop",
+      "tabs": "Sort the pieces"
     }
   }
 }

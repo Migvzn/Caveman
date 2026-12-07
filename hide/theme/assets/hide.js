@@ -747,6 +747,41 @@
     }
   });
 
+  /* ---------- The shop on the page: tabs, then a size and a button ---------- */
+  // A size is chosen first; the button then carries its variant and the quick add above takes it from there.
+  document.addEventListener('click', (event) => {
+    const size = event.target.closest('[data-shop-size]');
+    if (size) {
+      const buy = size.closest('[data-shop-buy]');
+      $$('[data-shop-size]', buy).forEach((other) => other.setAttribute('aria-pressed', String(other === size)));
+      const add = $('[data-shop-add]', buy);
+      if (add) { add.dataset.quickAdd = size.dataset.shopSize; add.textContent = add.dataset.labelAdd; }
+      buy.classList.remove('is-asking');
+      return;
+    }
+    const tab = event.target.closest('[data-shop-tab]');
+    if (!tab) return;
+    const shop = tab.closest('[data-home-shop]');
+    const key = tab.dataset.shopTab;
+    $$('[data-shop-tab]', shop).forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+    $$('[data-shop-item]', shop).forEach((item) => {
+      item.hidden = key !== 'all' && !` ${item.dataset.tabs} `.includes(` ${key} `);
+    });
+    const grid = $('[data-shop-grid]', shop);
+    if (grid) { grid.classList.remove('is-swapping'); void grid.offsetWidth; grid.classList.add('is-swapping'); }
+  });
+  // The button pressed before a size: it points at the sizes instead of adding anything.
+  document.addEventListener('click', (event) => {
+    const add = event.target.closest('[data-shop-add]');
+    if (!add || add.dataset.quickAdd) return;
+    event.preventDefault();
+    const buy = add.closest('[data-shop-buy]');
+    buy.classList.add('is-asking');
+    const first = $('[data-shop-size]:not(:disabled)', buy);
+    if (first) first.focus({ preventScroll: true });
+    HIDE.announce(add.dataset.labelSelect);
+  }, true);
+
   /* ---------- Bottom shortcut bar ---------- */
   // Opening animation: the emblem alone, turning on film or drawn in CSS.
   // CSS and a few inline lines run it; this tidies up after it, lets a tap

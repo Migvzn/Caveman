@@ -1,0 +1,47 @@
+{%- comment -%}
+  Under a product card: the sizes, then one button, so that a piece goes into the bag without leaving the page.
+  A piece with a single variant has the button alone. A sold-out size is struck through and cannot be chosen:
+  availability is read from the product, nothing is invented.
+  The button carries the variant once a size is chosen; the quick add of the theme does the rest.
+  Parameters: product
+  Usage: render 'shop-buy', product: product
+{%- endcomment -%}
+{%- liquid
+  assign size_index = nil
+  assign size_count = 0
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname == 'size' or oname == 'taille' or oname == 'talla' or oname == 'tamanho'
+      assign size_index = forloop.index0
+      assign size_count = option.values.size
+    endif
+  endfor
+  assign base = product.selected_or_first_available_variant
+  assign size_cols = size_count | at_most: 5
+-%}
+<div class="shop-buy" data-shop-buy>
+  {%- if product.available == false -%}
+    <button type="button" class="btn btn--outline btn--block shop-buy__add" disabled>{{ 'products.product.sold_out' | t }}</button>
+  {%- elsif size_index != nil and product.variants.size > 1 -%}
+    <div class="shop-buy__sizes" role="group" aria-label="{{ 'products.product.select_size' | t | escape }}: {{ product.title | escape }}" style="--n: {{ size_cols }}">
+      {%- for variant in product.variants -%}
+        {%- liquid
+          assign match = true
+          for value in variant.options
+            if forloop.index0 != size_index and value != base.options[forloop.index0]
+              assign match = false
+            endif
+          endfor
+        -%}
+        {%- if match -%}
+          <button type="button" class="shop-buy__size" data-shop-size="{{ variant.id }}" aria-pressed="false"{% unless variant.available %} disabled{% endunless %}>{{ variant.options[size_index] | escape }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <button type="button" class="btn btn--primary btn--block shop-buy__add" data-shop-add data-label-add="{{ 'products.product.add_to_cart' | t | escape }}" data-label-select="{{ 'products.product.select_size' | t | escape }}">{{ 'products.product.select_size' | t }}</button>
+  {%- elsif product.variants.size == 1 -%}
+    <button type="button" class="btn btn--primary btn--block shop-buy__add" data-quick-add="{{ base.id }}" aria-label="{{ 'products.product.add_title' | t: title: product.title | escape }}">{{ 'products.product.add_to_cart' | t }}</button>
+  {%- else -%}
+    <a class="btn btn--outline btn--block shop-buy__add" href="{{ product.url }}">{{ 'sections.shop.view_details' | t }}</a>
+  {%- endif -%}
+</div>
