@@ -12,18 +12,18 @@ colors:
   pierre: "#E9DFD0"     # surfaces, fond des photos produit
   bordeaux: "#451522"   # couleur de marque, bouton principal
   prune: "#681F35"      # survol et appui du bordeaux
-  carbone: "#171514"    # texte, barre du bas sur téléphone
+  carbone: "#171514"    # texte, fond des pages sombres (fondateur, lookbook)
 typography:
   family: "HIDE Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif"
   weights: [400, 700]
   display: { size: "44–88px", line: 1.0, tracking: "-0.035em", weight: 400 }
   h1: { size: "34–48px", line: 1.04, tracking: "-0.03em", weight: 400 }
-  h2: { size: "26–32px", line: 1.1, tracking: "-0.025em", weight: 400 }
+  h2: { size: "28–40px", line: 1.08, tracking: "-0.025em", weight: 400 }
   h3: { size: "22px", line: 1.2, tracking: "-0.01em", weight: 400 }
   h4: { size: "16px", line: 1.3, tracking: "0", weight: 700 }
   body: { size: "16px", line: 1.5, tracking: "0", weight: 400 }
   lead: { size: "16–18px", line: 1.45 }
-  small: { size: "13px", line: 1.45 }
+  small: { size: "12–13px", line: 1.45 }
 rounded: { s: 8px, media: 10px, button: 12px, field: 12px, card: 18px, round: 50% }
 spacing:
   gutter: 16px
@@ -57,14 +57,14 @@ dans le même envoi.
 
 Une boutique courte, où l'on achète dès l'accueil. La page reste calme pour que
 le produit porte la couleur et le détail : fond ivoire, texte carbone, un seul
-bordeaux pour l'action principale et pour deux grands aplats (la carte de tête
-et le pied de page). Un seul caractère, deux graisses. Des coins arrondis
-nets, des surfaces plates, des traits fins.
+bordeaux pour l'action principale et pour de rares grands aplats (le pied de
+page, une carte de l'accueil, un bandeau de déclaration). Un seul caractère,
+deux graisses. Des coins arrondis nets, des surfaces plates, des traits fins.
 
 Ce qui rend le site reconnaissable, et qu'on ne retire pas :
 
 - l'emblème HIDE qui tourne dans l'en-tête, seul, sans le nom écrit à côté ;
-- la carte bordeaux posée contre l'image en tête de l'accueil ;
+- la carte posée contre l'image en tête de l'accueil ;
 - la boutique dans l'accueil : onglets, tailles, ajout au panier sans quitter la page ;
 - la petite barre de navigation en bas de l'écran sur téléphone ;
 - la fin du titre de tête en gras, une seule fois par page.
@@ -78,9 +78,9 @@ style : on passe par les variables.
 |---|---|---|
 | `--c-ivory` | `#F8F5EF` | Fond de page. Texte sur bordeaux et sur carbone. |
 | `--c-stone` | `#E9DFD0` | Surfaces : fond des photos produit, cartes, champs au repos. |
-| `--c-burgundy` | `#451522` | Bouton principal, carte de tête, pied de page. |
+| `--c-burgundy` | `#451522` | Bouton principal, pied de page, un aplat par page au plus. |
 | `--c-plum` | `#681F35` | Survol et appui du bordeaux. Jamais en aplat. |
-| `--c-carbon` | `#171514` | Texte. Barre du bas sur téléphone. |
+| `--c-carbon` | `#171514` | Texte. Fond des pages sombres (fondateur, lookbook). |
 
 Quatre fonds possibles pour une section, par les classes `scheme-ivory`,
 `scheme-stone`, `scheme-burgundy` et `scheme-carbon`. Chacune règle `--bg`,
@@ -93,8 +93,11 @@ Les tons dérivés sont calculés, pas ajoutés : texte secondaire `--fg-soft`
 
 Contraste : tout texte courant atteint 4,5 pour 1 sur son fond. `--fg-faint` ne
 sert qu'à du texte de 18 px et plus ou à un état désactivé. Le rouge et le vert
-ne sont pas dans la palette : une erreur s'écrit en toutes lettres à côté du
-champ, sur fond pierre avec un trait carbone.
+ne sont pas dans la palette : une erreur s'écrit en toutes lettres sous le
+champ, dans la couleur du texte, précédée d'un tiret, sans fond ni cadre.
+
+Une couleur écrite en dur ne reste qu'à un endroit où une variable ne passe
+pas partout : le voile derrière une fenêtre (`::backdrop`).
 
 ## Typography
 
@@ -106,12 +109,15 @@ d'italique, pas de capitales forcées, pas d'espacement élargi.
 |---|---|---|---|---|
 | Titre de tête (`.t-display`) | 44 à 88 px | 1 | −0,035 em | 400 |
 | Titre de page (`h1`) | 34 à 48 px | 1,04 | −0,03 em | 400 |
-| Titre de section (`h2`) | 26 à 32 px | 1,1 | −0,025 em | 400 |
+| Titre de section (`h2`) | 28 à 40 px | 1,08 | −0,025 em | 400 |
 | Sous-titre (`h3`) | 22 px | 1,2 | −0,01 em | 400 |
 | Intitulé (`h4`) | 16 px | 1,3 | 0 | 700 |
 | Texte | 16 px | 1,5 | 0 | 400 |
 | Chapeau (`.t-lead`) | 16 à 18 px | 1,45 | 0 | 400 |
-| Petit texte, libellé | 13 px | 1,45 | 0 | 400 |
+| Petit texte, libellé | 12 à 13 px | 1,45 | 0 | 400 |
+| Nom du produit sur sa fiche | 24 à 28 px | 1,15 | — | 400 |
+| Prix sur la fiche | 18 px | — | 0 | 400 |
+| Nom du produit sur une carte | 15 px | — | 0 | 400 |
 | Bouton | 15 px | — | 0 | 400, 700 pour le principal |
 
 Règles :
@@ -119,28 +125,33 @@ Règles :
 - La hiérarchie vient de la taille et de la place, pas de la graisse. Un titre a
   une seule graisse. Exception unique : la fin du titre de tête de l'accueil
   passe en 700.
-- Une majuscule en début de phrase seulement. Les titres, boutons et libellés
-  ne finissent pas par un point.
+- Une majuscule en début de phrase seulement. Boutons et libellés ne finissent
+  pas par un point. Un titre peut en porter un quand il est une phrase (titre
+  de tête, bandeau de déclaration).
 - Pas de petite ligne au-dessus d'un titre pour l'annoncer. Si l'information
   compte, elle va dans le titre ou dans la phrase qui suit.
 - Pas de numéros « 01, 02, 03 » sur ce qui n'est pas une suite d'étapes.
 - Pas de flèche collée au texte d'un lien, pas de points médians pour séparer
   des informations : une virgule ou une ligne par information.
-- Rien sous 13 px. Un paragraphe ne dépasse pas 62 caractères par ligne.
+- Rien sous 12 px. Un paragraphe ne dépasse pas 62 caractères par ligne.
 - Les prix s'écrivent avec des chiffres alignés (`tabular-nums`).
 
 ## Layout
 
-- Contenu centré, 1520 px au plus, marge de 16 px de chaque côté. Les sections
-  en pleine largeur (image de tête, bandeau) vont d'un bord à l'autre.
+- Contenu centré, 1520 px au plus, marge de 16 px de chaque côté. Sur un très
+  grand écran, la tête de l'accueil, la boutique, les cartes et le pied de page
+  restent dans cette largeur ; seul le fond d'une section va d'un bord à
+  l'autre.
 - Grille de 12 colonnes à partir de 990 px. Trois points de rupture : 750, 990
   et 1200 px. Tout se lit à 320 px de large sans défilement horizontal.
 - Espacements sur une échelle : 8, 16, 24, 40, 64, 96 px. Entre sections :
   `--pad-s` (32 à 48 px), `--pad-m` (48 à 80 px), `--pad-l` (64 à 120 px).
   Deux sections qui se suivent sur le même fond se lisent comme une seule page.
 - L'accueil, dans l'ordre : bandeau d'annonce, en-tête, carte et image de tête,
-  boutique, cartes empilées, philosophie, pied de page. On peut acheter sans
-  dépasser le deuxième écran.
+  boutique, « La maison » (trois cartes empilées : lookbook, fabrication,
+  fondateur), philosophie, pied de page. On peut acheter sans dépasser le
+  deuxième écran. Les deux produits n'y paraissent qu'une fois, dans la
+  boutique.
 - Sur téléphone, tout s'empile dans l'ordre de lecture ; la barre du bas reste
   visible, sauf sur la fiche produit où la barre d'achat prend sa place.
 - Zones tactiles de 44 px au moins, 8 px entre deux zones voisines.
@@ -151,9 +162,10 @@ Le site est plat. La profondeur vient du changement de fond et d'un trait fin.
 
 - Séparation : un trait de 1 px en `--line`. Pas de bordure autour d'une carte
   produit : son fond pierre suffit.
-- Deux ombres seulement, pour ce qui flotte vraiment au-dessus de la page : la
-  barre du bas sur téléphone, et les fenêtres (accès en avant-première, guide
-  des tailles, panier). Elles sont neutres, tirées du carbone.
+- Trois ombres seulement, pour ce qui est posé au-dessus de la page : la carte
+  de tête de l'accueil, la barre du bas sur téléphone, et les fenêtres (accès
+  en avant-première, guide des tailles, panier). Elles sont neutres, tirées du
+  carbone.
 - Pas de flou d'arrière-plan, pas de verre dépoli, pas de lueur, pas de reflet.
 - Un dégradé ne sert qu'à garder un texte lisible sur une photo (voile carbone
   du bas vers le haut). Jamais d'une teinte à une autre, jamais en décor.
@@ -165,10 +177,10 @@ Le site est plat. La profondeur vient du changement de fond et d'un trait fin.
 | Variable | Valeur | Pour |
 |---|---|---|
 | `--radius-s` | 8 px | Pastilles de taille, boutons d'icône |
-| `--radius-media` | 10 px | Photos dans une carte |
+| `--radius-media` | 10 px | Photos dans un texte ou une galerie |
 | `--radius-btn` | 12 px | Boutons |
 | `--radius-field` | 12 px | Champs |
-| `--radius-card` | 18 px | Cartes, fenêtres, barre du bas, pied de page |
+| `--radius-card` | 18 px | Cartes (photo de la carte produit comprise), fenêtres, barre du bas, pied de page |
 | — | 50 % | Pastilles de couleur, emblème |
 
 Un rayon intérieur est plus petit que le rayon du bloc qui le contient. Aucune
@@ -177,32 +189,41 @@ forme en gélule pour un bouton de texte.
 ## Components
 
 **En-tête.** 60 px de haut, 68 px à partir de 990 px, fond ivoire, un trait en
-bas. L'emblème seul au centre ; il tourne lentement et s'arrête si le visiteur
-a demandé moins d'animations. Liens à gauche, recherche, compte et panier à
-droite. Sur téléphone : menu, emblème, panier.
+bas ; sur les pages sombres (fondateur, lookbook), il prend le fond carbone et
+tout son texte passe en ivoire. L'emblème seul au centre ; il tourne lentement
+et s'arrête si le visiteur a demandé moins d'animations. Liens et choix de la
+langue (FR, EN) à gauche, recherche, compte et panier à droite. Sur
+téléphone : menu, langue, emblème, recherche, panier. Le choix de la langue
+prend la couleur du texte de l'en-tête, jamais une couleur fixe.
 
-**Barre du bas (téléphone).** Fond carbone, coins de 18 px, 440 px au plus,
-flottant à 10 px du bord. Cinq entrées au plus, chacune une icône de 20 px et
-un mot. Cachée sur la fiche produit.
+**Barre du bas (téléphone).** Fond ivoire, un trait, une ombre, coins de 18 px,
+440 px au plus, flottant à 10 px du bord. Cinq entrées au plus, chacune une
+icône de 20 px et un mot de 12 px. L'entrée de la page en cours est en
+carbone, les autres un ton en dessous. Cachée sur la fiche produit.
 
-**Bandeau d'annonce.** Une ligne de 13 px. S'il fait défiler plusieurs
-messages, un bouton visible permet de l'arrêter.
+**Bandeau d'annonce.** Une ligne de petit texte sur fond carbone. S'il fait
+défiler plusieurs messages, un bouton pause visible permet de l'arrêter.
 
-**Tête de l'accueil.** Une carte bordeaux (titre de tête, une phrase, un bouton
-principal, un lien) posée contre une grande photo. Le titre, la phrase et le
-bouton sont visibles sans défiler à 1280 × 800 et sur un téléphone de 390 px.
+**Tête de l'accueil.** Une carte pierre (titre de tête, une phrase, un bouton
+principal, trois traits de progression) posée contre une grande image ou un
+film. Le titre change toutes les quelques secondes ; sa fin est en gras. Un
+bouton rond sur l'image met en pause le film et le titre ensemble. Le titre,
+la phrase et le bouton sont visibles sans défiler à 1280 × 800 et sur un
+téléphone de 390 px.
 
 **Boutons.** 50 px de haut (56 px pour l'achat), coins de 12 px, texte de 15 px.
 Principal : fond bordeaux, texte ivoire en 700, survol prune. Secondaire :
 contour d'un trait, fond transparent. Un seul bouton principal par écran. À
 l'appui, le bouton se resserre de 1,5 %. Pendant un ajout au panier, il
-indique l'attente puis la réussite, sans changer de largeur.
+indique l'attente, sans changer de largeur ; le panier s'ouvre ensuite. Un
+lien de texte est souligné d'un trait fin, sans flèche.
 
 **Champs.** 50 px de haut, coins de 12 px, texte de 16 px (pas de zoom sur
 iPhone). Le libellé est au-dessus du champ, jamais dedans. L'erreur s'affiche
-sous le champ concerné.
+sous le champ concerné, en texte. Au clavier, le champ actif porte un contour
+visible.
 
-**Carte produit.** Photo en 4 pour 5 sur fond pierre, coins de 10 px. Dessous :
+**Carte produit.** Photo en 4 pour 5 sur fond pierre, coins de 18 px. Dessous :
 nom, prix, puis les tailles en pastilles et le bouton d'ajout. Pas de badge
 inventé, pas de compteur, pas de note tant qu'une application d'avis n'est pas
 installée.
@@ -215,11 +236,14 @@ l'écran sur ordinateur. Nom, prix, couleur, tailles, lien « Trouver ma
 taille », bouton d'achat, puis des volets repliés (livraison et retours,
 détails, entretien). Sur téléphone, une barre d'achat reste en bas de l'écran.
 
-**Guide des tailles.** Fenêtre qui monte du bas sur téléphone, panneau à droite
-sur ordinateur. Tableau A0 à A4 ; la taille conseillée est marquée d'un trait.
+**Guide des tailles.** Fenêtre qui monte du bas sur téléphone, fenêtre centrée
+de 560 px sur ordinateur. Tableau A0 à A4 ; la taille conseillée est marquée
+d'un trait.
 
 **Cartes empilées.** Chaque carte prend la place de la précédente au
-défilement. Une photo, un titre, une phrase, un lien.
+défilement. Une photo, un titre, une phrase, un bouton. Chaque carte a son
+fond (pierre, bordeaux, carbone). Pas de numéro sur les cartes, sauf si le
+réglage « Number the cards » est coché pour une vraie suite d'étapes.
 
 **Panier.** Panneau à droite. Une ligne par article : photo, nom, couleur et
 taille sur deux lignes, quantité, prix. En bas : total, mention de livraison,
@@ -230,8 +254,10 @@ du visiteur, jamais pendant le chargement. Un titre, une phrase, un champ
 e-mail, un bouton. Aucune remise promise. Se ferme par la croix, par la touche
 Échap ou par un clic à côté, et ne revient pas.
 
-**Pied de page.** Un bloc bordeaux aux coins de 18 px : liens, inscription à la
-lettre, langue, mentions. Pas de carte claire posée dedans.
+**Pied de page.** Un bloc bordeaux aux coins de 18 px : la phrase de marque,
+des colonnes de liens séparées par un trait, l'inscription à la lettre, le
+pays, la langue, les mentions, puis le nom HIDE en très grand. Pas de carte
+posée dedans, et l'année n'est écrite qu'une fois.
 
 ## Motion
 
@@ -241,8 +267,9 @@ lettre, langue, mentions. Pas de carte claire posée dedans.
 - On n'anime que `transform` et `opacity`. Les couleurs d'un bouton changent en
   160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
 - L'intro dure une seconde, sur l'accueil seulement, une fois par visite.
-- Une section apparaît une fois, en montant de quelques pixels. Rien ne boucle,
-  à part l'emblème.
+- Une section apparaît une fois, en montant de quelques pixels. Ce qui tourne
+  en boucle a un bouton pause : le film et le titre de tête, les messages du
+  bandeau. L'emblème, lui, s'arrête avec « réduire les animations ».
 - Avec « réduire les animations », tout apparaît d'un coup et l'emblème
   s'arrête. Sans JavaScript, tout le contenu reste visible.
 
@@ -278,3 +305,9 @@ lettre, langue, mentions. Pas de carte claire posée dedans.
 - Le délai de retour n'est pas décidé : le site renvoie à la page de politique.
 - Les avis attendent une application : un emplacement est prévu sur la fiche
   produit, vide pour l'instant.
+- Le bouton « retour » du téléphone ne ferme pas encore un panneau ouvert
+  (menu, panier, guide des tailles) : il revient à la page précédente.
+- `theme/assets/hide.css` garde quelques couleurs écrites en dur dans des
+  sections qui ne sont plus affichées et dans des masques d'image.
+- Les titres et descriptions pour les moteurs de recherche se règlent dans
+  l'administration de Shopify, page par page ; le thème les affiche tels quels.

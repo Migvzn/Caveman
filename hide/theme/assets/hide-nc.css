@@ -243,8 +243,10 @@ input::placeholder, textarea::placeholder, .search-form__input::placeholder { co
 
 /* Sélecteur de langue : 12px, élément inactif lisible. */
 .lang-switch { font-size: 12px; }
-.lang-switch__item { opacity: 1; color: var(--fg-soft); }
-.lang-switch__item:hover, .lang-switch__item[aria-current='true'] { color: var(--fg); }
+/* La couleur suit celle de l'en-tête, clair ou posé sur une page sombre. */
+.lang-switch__item { opacity: 1; color: color-mix(in srgb, currentColor 65%, transparent); }
+.lang-switch__item:hover,
+.lang-switch__item[aria-current='true'] { color: inherit; }
 
 /* Petits textes portés à 12px. */
 .card__size, .card__quick-label, .availability, .duo__link, .link, .newsletter__submit, .footer__signature-year { font-size: 12px; }

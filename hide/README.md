@@ -126,7 +126,7 @@ Le thème fonctionne sans aucun menu : il affiche alors sa navigation intégrée
 - **En-tête :** Nouveautés, Kimonos, Équipement, La Maison.
 - **Menu du téléphone :** les mêmes, puis Le fondateur, La fabrication, Le lookbook, Guide des tailles, Contact.
 - **Recherche :** les suggestions reprennent Kimonos, Équipement, La Maison et Guide des tailles.
-- **Pied de page :** des colonnes de liens en cartes. La colonne des mentions légales liste les politiques de la boutique (**Paramètres → Politiques**).
+- **Pied de page :** des colonnes de liens séparées par un trait. La colonne des mentions légales liste les politiques de la boutique (**Paramètres → Politiques**).
 
 Où mènent les liens intégrés :
 
@@ -242,12 +242,24 @@ Direction : la structure suit le brief du 7 décembre 2026, c'est-à-dire les pr
 | **Couleurs** | Ivoire `#F8F5EF` pour le fond, noir carbone `#171514` pour le texte, bordeaux profond `#451522` pour les boutons et un grand bloc par page, prune `#681F35` au survol, beige `#E9DFD0`. Réglables dans **Theme settings → Colours**. |
 | **Styles** | Le second style « Navy and sage » reste disponible en bas de **Theme settings** (« Theme style »). Il ne change que les couleurs. |
 | **Police** | Une seule famille, « HIDE Grotesk » (`assets/hide-grotesk-400.woff2` et `hide-grotesk-700.woff2`), voir « 9. Typographies ». |
-| **Titres** | Graisse 400, avec les derniers mots en 700. Tailles : 88, 48, 32, 22, 16, 15 et 13 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
+| **Titres** | Graisse 400. Seule la fin du titre de tête de l'accueil passe en 700. Tailles : 88, 48, 40, 22, 16, 15 et 13 px ; rien sous 12 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
 | **Coins** | 8 px pour les petits éléments, 10 px pour les images, 12 px pour les boutons et les champs, 18 px pour les cartes. Réglage : **Theme settings → Layout → Corners** : « Rounded » (« Soft » donne 2 px, « Square » aucun arrondi). |
 | **Boutons** | 50 px de haut, 56 px pour l'achat, pleins bordeaux. |
 | **Grille** | Marges de page de 16 px. Grilles de produits : 2 px entre les photos, 1 ou 2 colonnes sur téléphone, 2 à 4 sur ordinateur. |
 | **Espacements** | Trois rythmes de section, S / M / L : 32-48, 48-80 et 64-120 px. |
 | **Seuils** | Inchangés : 750, 990 et 1200 px. |
+
+### Les skills de design
+
+Cinq outils sont rangés dans `.claude/` à la racine du dépôt et ont servi à relire le site : `hallmark` (relecture de chaque écran contre ses règles), `huashu-design` (sa méthode : regarder ses propres captures, nommer les défauts, corriger, recommencer), `ui-ux-pro-max` (ergonomie et accessibilité), `security-review` (tiré d'ECC, pour la sécurité) et deux fiches d'Awesome Design MD comme modèles de forme pour `DESIGN.md`. Aucun de leurs scripts n'a été lancé : ils ont été lus. Leurs conseils de style ne passent pas avant `DESIGN.md` ; ceux qui proposaient du doré ou du verre dépoli ont été écartés.
+
+Ce que cette relecture a changé :
+
+- **Titres :** plus de petite ligne au-dessus des titres, plus de numéros « 01, 02 », plus de flèches ni de points médians, une seule graisse par titre.
+- **Accueil :** les produits n'y paraissent plus trois fois ; les cartes mènent au lookbook, à la fabrication et au fondateur.
+- **Grand écran :** la page ne s'étire plus au-delà de 1520 px.
+- **Accessibilité :** contour visible au clavier, zones tactiles de 44 px, textes de 12 px au moins, boutons pause, annonce des erreurs de formulaire, retour du focus après une fenêtre.
+- **Sécurité :** les valeurs saisies par le visiteur (tri, note du panier, formulaires, adresses) sont échappées avant d'être réaffichées.
 
 ### Accueil
 
@@ -255,13 +267,14 @@ Le modèle `templates/index.json` contient, dans l'ordre :
 
 1. **Héros** (section `nc-hero`) : une carte de texte à côté d'une grande image ou d'un film (empilés sur téléphone). Jusqu'à quatre messages défilent, chacun avec un titre, un texte et un bouton ; des tirets montrent l'avancement et un bouton met en pause.
 2. **La boutique** (`home-shop`) : les onglets « Tout », « Kimonos » et « Équipement ». Chaque produit montre ses tailles et son bouton d'ajout : on achète depuis l'accueil, sans ouvrir de fiche.
-3. **« La collection »** (`nc-stack`) : deux grandes cartes (le kimono sur beige, le sac sur bordeaux) qui glissent l'une sur l'autre au défilement. Chaque carte montre, par ordre de priorité, l'image choisie dans le bloc, sa photo de départ (réglage « Starter photograph », réglée par défaut), puis la photo du produit trouvé si la photo de départ est sur « None ».
-4. **Les cinq principes.**
-5. **La lettre d'information.**
+3. **« La maison »** (`nc-stack`) : trois grandes cartes qui glissent l'une sur l'autre au défilement et mènent au lookbook (beige), à la fabrication (bordeaux) et au fondateur (carbone). Les deux produits ne paraissent donc qu'une fois sur l'accueil, dans la boutique. Chaque carte montre, par ordre de priorité, l'image choisie dans le bloc, sa photo de départ (réglage « Starter photograph », réglée par défaut), puis la photo du produit choisi dans le bloc si la photo de départ est sur « None ». Le réglage « Number the cards » ajoute un numéro aux cartes ; il est décoché.
+4. **Les cinq principes**, avec le lien « Notre philosophie ».
+
+La section de la lettre d'information reste dans le modèle, désactivée : l'inscription est déjà dans le pied de page, juste en dessous. Pour la remettre : éditeur de thème, section « Newsletter », icône de l'œil.
 
 Les sections `equipment`, `statement` et `campaign` ont quitté le modèle de l'accueil mais restent disponibles dans l'éditeur, comme toutes les anciennes sections.
 
-**Bandeau d'annonce.** Jusqu'à quatre messages, un seul à la fois, qui change toutes les 4 secondes (réglable de 3 à 8 s) ; il s'arrête sous le pointeur ou au focus. Par défaut : « Livraison offerte en France et en Europe », « Kimono du A0 au A4 », « Paiement sécurisé ».
+**Bandeau d'annonce.** Jusqu'à quatre messages, un seul à la fois, qui change toutes les 4 secondes (réglable de 3 à 8 s) ; il s'arrête sous le pointeur ou au focus, et un bouton pause à droite l'arrête pour de bon. Par défaut : « Livraison offerte en France et en Europe », « Kimono du A0 au A4 », « Paiement sécurisé ».
 
 **Intro.** Le film de l'emblème, une seconde, sur l'accueil seulement, une fois par visite. Jamais sur une fiche produit, et sautée si l'appareil demande moins d'animations. Réglage : **Theme settings → Motion** (« Intro style »).
 
@@ -342,14 +355,14 @@ Le dossier `brand/` contient une proposition de monogramme, « le H croisé » :
 
 ### Partout
 
-- **En-tête :** une barre ivoire simple, avec un filet. Sur ordinateur : les liens à gauche (Nouveautés, Kimonos, Équipement, La Maison), l'emblème tournant au centre, sans le nom HIDE, puis le sélecteur FR / EN (visible quand la boutique a deux langues publiées), la recherche, le compte et le sac. Sur téléphone : menu, emblème, recherche, sac, plus la barre du bas.
-- **Pied de page :** un bloc bordeaux aux coins hauts arrondis, des colonnes de liens en cartes ivoire, une carte de lettre d'information et le grand mot HIDE.
+- **En-tête :** une barre ivoire simple, avec un filet. Sur ordinateur : les liens à gauche (Nouveautés, Kimonos, Équipement, La Maison), l'emblème tournant au centre, sans le nom HIDE, puis le sélecteur FR / EN (visible quand la boutique a deux langues publiées), la recherche, le compte et le sac. Sur téléphone : menu, langue, emblème, recherche, sac, plus la barre du bas. Sur les pages sombres (fondateur, lookbook), l'en-tête passe en carbone et son texte en ivoire.
+- **Pied de page :** un bloc bordeaux aux coins arrondis, des colonnes de liens séparées par un trait, l'inscription à la lettre d'information, le pays, la langue et le grand mot HIDE.
 - **Favoris :** gardés dans le navigateur du visiteur, sans compte (**Theme settings → Favorites**).
 
 ### Animations
 
 - Seuls la position et l'opacité bougent. Durées : 160, 300 et 500 ms ; les tiroirs s'ouvrent en 380 ms et se ferment en 220 ms.
-- Aucune apparition au défilement. Rien ne tourne en boucle, sauf l'emblème et le film du héros (qui a un bouton de pause).
+- Rien ne tourne en boucle sans bouton pause : le film et le titre du héros s'arrêtent ensemble avec le bouton rond, les messages du bandeau avec le leur. L'emblème s'arrête quand l'appareil demande moins d'animations.
 - Tout s'arrête quand l'appareil demande moins d'animations.
 
 **Textes encore à remplir par la marque.** Chaque texte entre crochets (« [… à confirmer] ») dans la page du savoir-faire, la FAQ, la page de contact et les blocs « Détails et caractéristiques » et « Entretien » des fiches produit. Ils se modifient dans l'éditeur de thème ; remplissez-les ou retirez-les avant l'ouverture de la boutique.
@@ -389,11 +402,13 @@ Les vraies photos de HIDE ont la priorité sur celles de départ. Emplacements :
 - **Produits :** les médias de chaque produit dans Shopify.
 - **Héros :** l'image ou le film, dans les réglages de la section `nc-hero`.
 - **Fenêtre d'avant-première :** l'image facultative, dans les réglages de sa section.
-- **Cartes de la collection :** `nc-stack` montre l'image choisie dans le bloc ; sinon sa photo de départ (réglée par défaut) ; si celle-ci est sur « None », la photo du produit.
+- **Cartes « La maison » :** `nc-stack` montre l'image choisie dans le bloc ; sinon sa photo de départ (réglée par défaut) ; si celle-ci est sur « None », la photo du produit choisi dans le bloc.
 - **Emplacements vides :** une zone sans photo affiche un emplacement marqué « Photograph to come ».
 
 ## 12. Contenu de ce dossier
 
+- **`DESIGN.md`** : la fiche de design de HIDE (couleurs, caractère, tailles, rayons, composants, ce qu'on fait et ce qu'on ne fait pas). Toute modification du thème la suit.
+- **`CLAUDE.md`** : les consignes pour travailler sur ce dossier avec Claude, dont l'emploi des skills.
 - **`theme/`** : le thème Shopify, c'est-à-dire le contenu du ZIP.
 - **`dist/hide-theme.zip`** : l'archive prête à importer.
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
