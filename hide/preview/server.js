@@ -66,7 +66,17 @@ function sectionFile(type) {
   return sectionCache.get(type);
 }
 
-const locale = readJSON('locales/en.default.json');
+const { AsyncLocalStorage } = require('node:async_hooks');
+const langStore = new AsyncLocalStorage();
+const currentLang = () => (langStore.getStore() || {}).lang || 'fr';
+const LOCALE_FILES = { fr: 'locales/fr.json', en: 'locales/en.default.json' };
+const localeCache = {};
+function localeData(lang) {
+  const rel = LOCALE_FILES[lang] || LOCALE_FILES.en;
+  const mtime = fs.statSync(path.join(THEME, rel)).mtimeMs;
+  if (!localeCache[rel] || localeCache[rel].mtime !== mtime) localeCache[rel] = { mtime, data: readJSON(rel) };
+  return localeCache[rel].data;
+}
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                              */
@@ -421,9 +431,8 @@ function shopDrop(origin) {
     contact_information: null, legal_notice: null, terms_of_sale: null,
     brand: { logo: null, square_logo: null, short_description: '', slogan: 'Built for the disciplined', colors: {}, metafields: metafields() },
     customer_accounts_enabled: true, customer_accounts_optional: true, accepts_gift_cards: true,
-    published_locales: [{ iso_code: 'en', name: 'English', endonym_name: 'English', primary: true, root_url: '/' },
-      { iso_code: 'fr', name: 'French', endonym_name: 'français', primary: false, root_url: '/fr' }],
-    locale: 'en', types: ['Kimono', 'Bag', 'Belt'], vendors: ['HIDE'], products_count: demo.products.length,
+    published_locales: langList(currentLang()),
+    locale: currentLang(), types: ['Kimono', 'Bag', 'Belt'], vendors: ['HIDE'], products_count: demo.products.length,
     collections_count: demo.collections.length, metafields: metafields(), address: { city: '', country: '' },
     password_message: 'The first collection is on its way.', checkout: { guest_login: false }
   };
@@ -433,8 +442,9 @@ const COUNTRIES = [['FR', 'France', 'EUR', '€'], ['BE', 'Belgium', 'EUR', '€
   ['GB', 'United Kingdom', 'GBP', '£'], ['US', 'United States', 'USD', '$']].map(([iso, name, cur, sym]) => ({
   iso_code: iso, name, unit_system: 'metric', currency: { iso_code: cur, symbol: sym, name: cur }, available_languages: [], market: { handle: 'eu' }
 }));
-const LANGUAGES = [{ iso_code: 'en', name: 'English', endonym_name: 'English', primary: true, root_url: '/' },
-  { iso_code: 'fr', name: 'French', endonym_name: 'français', primary: false, root_url: '/fr' }];
+const langList = (cur) => [{ iso_code: 'fr', name: 'French', endonym_name: 'Français', primary: true, root_url: '/' },
+  { iso_code: 'en', name: 'English', endonym_name: 'English', primary: false, root_url: '/' }].map((l) => ({ ...l, current: l.iso_code === cur }));
+const LANGUAGES = langList('fr');
 
 const ROUTES = {
   root_url: '/', account_url: '/account', account_login_url: '/account/login', account_logout_url: '/account/logout',
@@ -564,12 +574,15 @@ engine.registerTag('sections', class extends Tag {
 
 /* ---------------- Filters ---------------- */
 function translate(key, vars = {}) {
-  let value = String(key).split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), locale);
+  const lookup = (lang) => String(key).split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), localeData(lang));
+  const lang = currentLang();
+  let value = lookup(lang);
+  if (value === undefined && lang !== 'en') value = lookup('en');
   if (value && typeof value === 'object' && vars.count !== undefined) {
     const n = Number(vars.count);
     value = (n === 0 && value.zero !== undefined) ? value.zero : (n === 1 ? value.one : value.other);
   }
-  if (typeof value !== 'string') { diag.translations.add(key); return `translation missing: en.${key}`; }
+  if (typeof value !== 'string') { diag.translations.add(key); return `translation missing: ${lang}.${key}`; }
   return value.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => (vars[k] === undefined || vars[k] === null ? '' : String(vars[k])));
 }
 
@@ -848,9 +861,9 @@ function globalsFor(route, url, origin) {
     settings: track(globalSettings(), 'settings'),
     shop: track(shopDrop(origin), 'shop'),
     routes: track({ ...ROUTES }, 'routes'),
-    request: track({ locale: LANGUAGES[0], page_type: route.page_type, path: url.pathname, host: url.host, origin, design_mode: false,
+    request: track({ locale: langList(currentLang()).find((l) => l.iso_code === currentLang()), page_type: route.page_type, path: url.pathname, host: url.host, origin, design_mode: false,
       visual_preview_mode: false }, 'request'),
-    localization: track({ available_countries: COUNTRIES, country: COUNTRIES[0], available_languages: LANGUAGES, language: LANGUAGES[0], market: { handle: 'eu', id: 1 } }, 'localization'),
+    localization: track({ available_countries: COUNTRIES, country: COUNTRIES[0], available_languages: langList(currentLang()), language: langList(currentLang()).find((l) => l.iso_code === currentLang()), market: { handle: 'eu', id: 1 } }, 'localization'),
     cart: track(cartDrop(), 'cart'),
     customer: objects.customer ? track(objects.customer, 'customer') : null,
     linklists: linklists,
@@ -1035,6 +1048,16 @@ async function handle(req, res) {
       return redirect(res, '/cart');
     }
     if (p === '/cart/clear.js') { cartState.lines = []; return sendJSON(res, 200, cartJSON()); }
+    if (p === '/localization') {
+      const code = getField(entries, 'locale_code') || getField(entries, 'language_code');
+      const rt = getField(entries, 'return_to');
+      let back = '/';
+      if (rt && rt.startsWith('/') && !rt.startsWith('//')) back = rt;
+      else if (req.headers.referer) { try { const r = new URL(req.headers.referer); back = r.pathname + r.search; } catch {} }
+      const headers = { Location: back };
+      if (code === 'fr' || code === 'en') headers['Set-Cookie'] = `hide_locale=${code}; Path=/; SameSite=Lax`;
+      res.writeHead(303, headers); return res.end();
+    }
     if (p === '/contact') {
       const type = getField(entries, 'form_type');
       const back = new URL(req.headers.referer || '/', origin);
@@ -1101,8 +1124,16 @@ async function handle(req, res) {
   return send(res, route.status || 200, 'text/html; charset=utf-8', html);
 }
 
+function pickLang(req, res) {
+  const norm = (v) => (v === 'fr' || v === 'en' ? v : null);
+  const q = norm(new URL(req.url, 'http://x').searchParams.get('locale'));
+  if (q) { res.setHeader('Set-Cookie', `hide_locale=${q}; Path=/; SameSite=Lax`); return q; }
+  const m = /(?:^|;\s*)hide_locale=(\w+)/.exec(req.headers.cookie || '');
+  return norm(m && m[1]) || norm(process.env.HIDE_LOCALE) || 'fr';
+}
+
 const server = http.createServer((req, res) => {
-  handle(req, res).catch((error) => {
+  langStore.run({ lang: pickLang(req, res) }, () => handle(req, res)).catch((error) => {
     diag.errors.push({ url: req.url, message: error.message });
     console.error(`[preview] ${req.method} ${req.url}\n${error.stack}`);
     send(res, 500, 'text/html; charset=utf-8', `<pre style="white-space:pre-wrap;padding:2rem">${esc(error.stack)}</pre>`);
