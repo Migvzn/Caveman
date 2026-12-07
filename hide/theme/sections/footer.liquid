@@ -32,9 +32,20 @@
         {%- endif -%}
       </div>
 
-      <div class="footer__cols" style="--cols: {{ section.blocks.size | at_least: 1 }}">
+      {%- liquid
+        assign cols = section.blocks.size
+        for block in section.blocks
+          if block.type == 'newsletter' and block.settings.hide_on_home and template.name == 'index'
+            assign cols = cols | minus: 1
+          endif
+        endfor
+      -%}
+      <div class="footer__cols" style="--cols: {{ cols | at_least: 1 }}">
         {%- for block in section.blocks -%}
           {%- liquid
+            if block.type == 'newsletter' and block.settings.hide_on_home and template.name == 'index'
+              continue
+            endif
             assign menu_empty = false
             assign builtin = false
             if block.type == 'menu'
@@ -176,7 +187,7 @@
         },
         {
           "value": "stone",
-          "label": "Stone"
+          "label": "Beige"
         },
         {
           "value": "burgundy",
@@ -308,6 +319,13 @@
           "id": "text",
           "label": "Text",
           "default": "<p>New collections and releases, first.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_on_home",
+          "label": "Leave it out on the home page",
+          "default": false,
+          "info": "For a home page that already ends with the newsletter section."
         }
       ]
     }

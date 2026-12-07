@@ -5,27 +5,28 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "The Signature Collection",
+        "text": "",
         "link": "",
         "color_scheme": "carbon",
-        "badge": "HIDE",
-        "detail": "Kimono and barrel bag"
+        "badge": "",
+        "detail": ""
       }
     },
     "header": {
       "type": "header",
       "settings": {
-        "menu": "hide-menu",
+        "menu": "",
         "sticky": "scroll-up",
         "color_scheme": "ivory",
-        "drawer_scheme": "carbon",
+        "drawer_scheme": "burgundy",
         "menu_starter": "hide-gi-shoulder.jpg",
-        "menu_image_caption": "The Signature Gi",
-        "search_menu": "hide-menu",
+        "menu_image_caption": "Kimono Signature",
+        "search_menu": "",
         "desktop_nav": "inline",
         "show_language": false,
-        "help_label": "Need help?",
-        "nav_limit": 5
+        "help_label": "",
+        "nav_limit": 4,
+        "favorites_display": "auto"
       }
     }
   },

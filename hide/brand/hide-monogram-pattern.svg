@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="HIDE monogram, repeat">
+  <defs>
+    <pattern id="h" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="currentColor" transform="translate(12 12) scale(.3)"><path d="M30 18h11v84H30zM79 18h11v27.15L79 49.2zM79 56.8l11-4.05V102H79zM20 72.74l8.4-3.1v4L20 76.74zM42.6 64.41 100 43.26v4L42.6 68.41z"/></g>
+      <g fill="currentColor" transform="translate(72 72) scale(.3)"><path d="M30 18h11v84H30zM79 18h11v27.15L79 49.2zM79 56.8l11-4.05V102H79zM20 72.74l8.4-3.1v4L20 76.74zM42.6 64.41 100 43.26v4L42.6 68.41z"/></g>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="url(#h)"/>
+</svg>

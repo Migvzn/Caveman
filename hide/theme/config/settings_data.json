@@ -4,7 +4,7 @@
     "Default": {
       "logo_width": 72,
       "logo_width_mobile": 52,
-      "color_ivory": "#EAE3D8",
+      "color_ivory": "#F8F5EF",
       "heading_scale": 100,
       "body_scale": 100,
       "page_width": 1600,
@@ -17,10 +17,11 @@
       "cart_note": true,
       "predictive_search": true,
       "social_instagram": "https://www.instagram.com/",
-      "color_stone": "#A69B8C",
-      "color_burgundy": "#481C2C",
-      "color_carbon": "#211F20",
-      "button_shape": "square"
+      "color_stone": "#E9DFD0",
+      "color_burgundy": "#451522",
+      "color_carbon": "#171514",
+      "button_shape": "square",
+      "color_plum": "#681F35"
     }
   }
 }

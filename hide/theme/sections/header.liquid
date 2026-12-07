@@ -105,8 +105,8 @@
             {% render 'icon', name: 'account' %}<span class="visually-hidden">{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}</span>
           </a>
         {%- endif -%}
-        {%- if settings.enable_favorites -%}
-          <a href="#favorites" class="icon-btn" aria-controls="FavoritesDrawer" aria-expanded="false" data-drawer-open="FavoritesDrawer">
+        {%- if settings.enable_favorites and section.settings.favorites_display != 'never' -%}
+          <a href="#favorites" class="icon-btn"{% if section.settings.favorites_display == 'auto' %} data-favorites-auto hidden{% endif %} aria-controls="FavoritesDrawer" aria-expanded="false" data-drawer-open="FavoritesDrawer">
             {% render 'icon', name: 'heart' %}<span class="visually-hidden">{{ 'general.favorites.title' | t }}</span>
             <span class="cart-count" data-favorites-count hidden>0<span class="visually-hidden"></span></span>
           </a>
@@ -234,7 +234,7 @@
       "type": "link_list",
       "id": "menu",
       "label": "Menu",
-      "info": "Create a menu for HIDE under Online Store > Navigation, then choose it here. Until then, the header shows Shop and Collections."
+      "info": "Create a menu under Online Store > Navigation, then choose it here. Until then the header shows the navigation built into the theme: New arrivals, Kimonos, Equipment, The House."
     },
     {
       "type": "select",
@@ -280,21 +280,41 @@
       "min": 3,
       "max": 9,
       "step": 1,
-      "default": 5,
+      "default": 4,
       "info": "On a computer, with the links in the header. The other links of the menu stay one click away, behind More."
     },
     {
       "type": "text",
       "id": "help_label",
       "label": "Help link",
-      "default": "Need help?",
-      "info": "Shown beside the icons on a computer. Leave empty to hide it."
+      "info": "A small link beside the icons on a computer. Leave empty to hide it."
     },
     {
       "type": "url",
       "id": "help_link",
       "label": "Help link address",
       "info": "Leave empty to use the contact page."
+    },
+    {
+      "type": "select",
+      "id": "favorites_display",
+      "label": "Favourites heart in the header",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Once the visitor has saved a product"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "never",
+          "label": "Never"
+        }
+      ],
+      "default": "auto",
+      "info": "Favourites also stay on the product cards, in the menu panel and in the bar at the foot of the phone screen. Theme settings turn them off altogether."
     },
     {
       "type": "checkbox",
@@ -330,7 +350,7 @@
         },
         {
           "value": "stone",
-          "label": "Stone"
+          "label": "Beige"
         },
         {
           "value": "burgundy",
@@ -355,7 +375,7 @@
         },
         {
           "value": "stone",
-          "label": "Stone"
+          "label": "Beige"
         },
         {
           "value": "burgundy",
@@ -366,7 +386,7 @@
           "label": "Carbon"
         }
       ],
-      "default": "ivory"
+      "default": "burgundy"
     },
     {
       "type": "header",

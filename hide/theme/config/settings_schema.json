@@ -77,26 +77,34 @@
       {
         "type": "color",
         "id": "color_ivory",
-        "label": "Warm ivory",
-        "default": "#EAE3D8"
+        "label": "Ivory",
+        "default": "#F8F5EF"
       },
       {
         "type": "color",
         "id": "color_stone",
-        "label": "Stone grey",
-        "default": "#A69B8C"
+        "label": "Natural beige",
+        "default": "#E9DFD0"
       },
       {
         "type": "color",
         "id": "color_burgundy",
-        "label": "Burgundy",
-        "default": "#481C2C"
+        "label": "Deep burgundy",
+        "default": "#451522",
+        "info": "The colour of the house."
+      },
+      {
+        "type": "color",
+        "id": "color_plum",
+        "label": "Dark purple burgundy",
+        "default": "#681F35",
+        "info": "Hover states and small accents."
       },
       {
         "type": "color",
         "id": "color_carbon",
         "label": "Carbon black",
-        "default": "#211F20"
+        "default": "#171514"
       }
     ]
   },
@@ -111,7 +119,7 @@
         "options": [
           {
             "value": "bundled",
-            "label": "DM Sans, bundled with the theme"
+            "label": "Cormorant Garamond and Manrope, bundled with the theme"
           },
           {
             "value": "library",
@@ -124,19 +132,19 @@
         "type": "font_picker",
         "id": "type_heading_font",
         "label": "Headings (library)",
-        "default": "dm_sans_n7"
+        "default": "cormorant_garamond_n5"
       },
       {
         "type": "font_picker",
         "id": "type_body_font",
         "label": "Text (library)",
-        "default": "dm_sans_n4"
+        "default": "manrope_n4"
       },
       {
         "type": "select",
         "id": "type_heading_weight",
         "label": "Heading weight",
-        "default": "700",
+        "default": "500",
         "options": [
           {
             "value": "400",
@@ -155,8 +163,9 @@
       {
         "type": "checkbox",
         "id": "type_heading_uppercase",
-        "label": "Headings in capitals",
-        "default": false
+        "label": "Main headings in capitals",
+        "default": true,
+        "info": "The hero, page and section headings. Smaller headings stay in sentence case."
       },
       {
         "type": "range",

@@ -610,6 +610,8 @@
   function syncFavorites() {
     const list = favorites.read();
     const handles = new Set(list.map((item) => item.handle));
+    // The header heart that only shows once something has been saved.
+    $$('[data-favorites-auto]').forEach((link) => { link.hidden = !list.length; });
     $$('[data-favorites-count]').forEach((bubble) => {
       bubble.hidden = !list.length;
       if (bubble.firstChild && bubble.firstChild.nodeType === Node.TEXT_NODE) bubble.firstChild.nodeValue = list.length;

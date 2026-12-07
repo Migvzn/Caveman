@@ -52,7 +52,8 @@
 
 
     {%- unless settings.type_source == 'library' -%}
-      {{ 'dm-sans-var-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {{ 'cormorant-garamond-var-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {{ 'manrope-var-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- endunless -%}
     {% style %}
       {% render 'theme-tokens' %}

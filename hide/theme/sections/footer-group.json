@@ -9,37 +9,38 @@
           "type": "menu",
           "settings": {
             "title": "Collections",
-            "menu": "hide-collections",
+            "menu": "",
             "fallback": "collections"
           }
         },
         "maison": {
           "type": "menu",
           "settings": {
-            "title": "The brand",
-            "menu": "hide-maison",
+            "title": "The House",
+            "menu": "",
             "fallback": "maison"
           }
         },
         "service": {
           "type": "menu",
           "settings": {
-            "title": "Customer service",
-            "menu": "hide-service",
+            "title": "Client services",
+            "menu": "",
             "fallback": "service"
           }
         },
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "title": "Newsletter",
-            "text": "<p>New collections, exclusive releases and the philosophy behind HIDE.</p>"
+            "title": "Enter the HIDE world",
+            "text": "<p>Upcoming collections, news and launches.</p>",
+            "hide_on_home": true
           }
         },
         "legal": {
           "type": "policies",
           "settings": {
-            "title": "Legal"
+            "title": "Legal information"
           }
         }
       },
@@ -52,8 +53,8 @@
       ],
       "settings": {
         "color_scheme": "carbon",
-        "tagline": "Built for the disciplined.",
-        "legal_menu": "hide-legal",
+        "tagline": "Beyond performance.",
+        "legal_menu": "",
         "show_localization": true,
         "show_payment_icons": true
       }

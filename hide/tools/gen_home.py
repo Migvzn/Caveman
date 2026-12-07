@@ -21,12 +21,16 @@ write(S + 'hero.liquid', r'''
   endif
 -%}
 <section class="hero hero--{{ s.layout }} hero--h-{{ s.height }}{% if s.reverse %} hero--reverse{% endif %} hero--content-{{ s.alignment }} scheme-{{ s.color_scheme }}"
-  {%- if overlay_header %} data-overlay-header{% endif %} style="--overlay: {{ overlay }}">
+  {%- if overlay_header %} data-overlay-header{% endif %}{% if s.starter_film and s.video == blank and s.layout != 'text' %} data-film{% endif %} style="--overlay: {{ overlay }}">
   {%- unless s.layout == 'text' -%}
   <div class="hero__media">
     {%- if s.video != blank -%}
       <div class="media media--fill">
         {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1920x' }}
+      </div>
+    {%- elsif s.starter_film -%}
+      <div class="media media--fill hero__film">
+        <video muted loop playsinline preload="metadata" width="580" height="724" poster="{{ 'hide-kimono-turn.jpg' | asset_url }}" src="{{ 'hide-kimono-turn.mp4' | asset_url }}" aria-hidden="true" tabindex="-1"></video>
       </div>
     {%- elsif s.image_mobile != blank -%}
       {% render 'media', image: s.image_mobile, alt: s.image_mobile.alt, class: 'media--fill hero__img--mobile', sizes: '100vw', loading: 'eager', priority: true %}
@@ -66,6 +70,12 @@ write(S + 'hero.liquid', r'''
       </div>
     {%- endif -%}
   </div>
+  {%- if s.starter_film and s.video == blank and s.layout != 'text' -%}
+    <button type="button" class="film__toggle hero__film-toggle" data-film-toggle data-label-play="{{ 'general.accessibility.play_film' | t | escape }}" data-label-pause="{{ 'general.accessibility.pause_film' | t | escape }}" aria-label="{{ 'general.accessibility.play_film' | t | escape }}">
+      <svg class="film__icon film__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z"/></svg>
+      <svg class="film__icon film__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg>
+    </button>
+  {%- endif -%}
   {%- if s.note != blank or s.show_scroll -%}
     <div class="hero__foot t-label">
       <span>{{ s.note | escape }}</span>
@@ -81,6 +91,7 @@ write(S + 'hero.liquid', r'''
         {"type": "select", "id": "layout", "label": "Layout", "options": [
             {"value": "split", "label": "Editorial: photograph on one side, headline across"},
             {"value": "full", "label": "Full screen photograph"},
+            {"value": "figure", "label": "A figure on a plain ground: a product film or photograph at the side"},
             {"value": "text", "label": "Words only, on a plain ground"}], "default": "split",
          "info": "On a phone the photograph always fills the screen, with the words over its foot."},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (editorial layout)", "default": False},
@@ -92,6 +103,8 @@ write(S + 'hero.liquid', r'''
         {"type": "image_picker", "id": "image", "label": "Photograph"},
         {"type": "image_picker", "id": "image_mobile", "label": "Mobile photograph", "info": "Optional portrait crop for phones."},
         {"type": "video", "id": "video", "label": "Video", "info": "Replaces the photograph. Plays muted and looped."},
+        {"type": "checkbox", "id": "starter_film", "label": "Play the turning kimono film that ships with the theme", "default": False,
+         "info": "Used until a video is chosen above. It plays in silence, stops when it leaves the screen, and can be paused."},
         starter("hide-gi-back.jpg"),
         caption("caption", "The HIDE gi from behind, collar and emblem, low directional light, dark backdrop"),
         {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 0},

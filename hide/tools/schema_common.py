@@ -5,7 +5,7 @@ import json
 
 SCHEMES = [
     {"value": "ivory", "label": "Ivory"},
-    {"value": "stone", "label": "Stone"},
+    {"value": "stone", "label": "Beige"},
     {"value": "burgundy", "label": "Burgundy"},
     {"value": "carbon", "label": "Carbon"},
 ]

@@ -20,6 +20,8 @@ write(S + 'product-duo.liquid', r'''
   if link_label == blank
     assign link_label = 'products.duo.discover' | t
   endif
+  assign colour_names = 'color,colour,couleur,coloris,farbe,colore' | split: ','
+  assign size_names = 'size,taille,talla,größe,tamanho,taglia' | split: ','
   assign tile_ratio = '1 / 1'
   if s.ratio == 'portrait'
     assign tile_ratio = '4 / 5'
@@ -31,9 +33,14 @@ write(S + 'product-duo.liquid', r'''
       {%- if visible > 1 -%}
         {%- if s.heading != blank or s.eyebrow != blank -%}
           <div class="duo__head" data-reveal>
-            {%- if s.eyebrow != blank -%}<p class="t-label duo__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
-            {%- if s.heading != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2>{%- endif -%}
-            {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
+            <div class="duo__head-text">
+              {%- if s.eyebrow != blank -%}<p class="t-label duo__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+              {%- if s.heading != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2>{%- endif -%}
+              {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
+            </div>
+            {%- if s.all_label != blank -%}
+              <a class="link duo__all" href="{{ s.all_link | default: routes.all_products_collection_url }}">{{ s.all_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+            {%- endif -%}
           </div>
         {%- endif -%}
       {%- endif -%}
@@ -72,6 +79,42 @@ write(S + 'product-duo.liquid', r'''
               <h3 class="duo__title {% if visible == 1 %}t-h2{% else %}t-h3{% endif %}"><a href="{{ tile_url }}">{{ tile_title | escape }}</a></h3>
               {%- if piece != blank -%}
                 <div class="duo__price">{% render 'price', product: piece %}</div>
+                {%- liquid
+                  assign piece_colours = ''
+                  assign piece_sizes = nil
+                  assign size_position = 0
+                  for option in piece.options_with_values
+                    assign oname = option.name | downcase
+                    if colour_names contains oname
+                      assign piece_colours = option.values | join: ', '
+                    elsif size_names contains oname
+                      assign piece_sizes = option.values
+                      assign size_position = option.position
+                    endif
+                  endfor
+                  assign size_index = size_position | minus: 1
+                -%}
+                {%- if piece_colours != blank or piece_sizes -%}
+                  <div class="duo__meta">
+                    {%- if piece_colours != blank -%}<span class="duo__colour">{{ piece_colours | escape }}</span>{%- endif -%}
+                    {%- if piece_sizes -%}
+                      <ul class="duo__sizes list-reset" role="list" aria-label="{{ 'products.duo.sizes' | t }}">
+                        {%- for value in piece_sizes -%}
+                          {%- liquid
+                            assign in_stock = false
+                            for variant in piece.variants
+                              if variant.available and variant.options[size_index] == value
+                                assign in_stock = true
+                                break
+                              endif
+                            endfor
+                          -%}
+                          <li{% unless in_stock %} class="is-out"{% endunless %}>{{ value | escape }}{% unless in_stock %}<span class="visually-hidden"> {{ 'products.product.sold_out' | t }}</span>{% endunless %}</li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
                 {%- if visible == 1 and piece.description != blank -%}
                   <p class="duo__text">{{ piece.description | strip_html | truncatewords: 30 }}</p>
                 {%- endif -%}
@@ -96,7 +139,9 @@ write(S + 'product-duo.liquid', r'''
         {"type": "text", "id": "eyebrow", "label": "Small heading"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The Signature Collection"},
         {"type": "richtext", "id": "text", "label": "Text"},
-        {"type": "text", "id": "link_label", "label": "Link label", "info": "Leave empty to use the translated default."},
+        {"type": "text", "id": "link_label", "label": "Link label under each product", "info": "Leave empty to use the translated default."},
+        {"type": "text", "id": "all_label", "label": "Link beside the heading", "info": "For example: View the collection. Leave empty to hide it."},
+        {"type": "url", "id": "all_link", "label": "Its address", "info": "Leave empty to link to all products."},
         {"type": "select", "id": "ratio", "label": "Photograph shape", "options": [
             {"value": "square", "label": "Square"}, {"value": "portrait", "label": "Portrait"}], "default": "square"},
         scheme("ivory"),
@@ -105,7 +150,7 @@ write(S + 'product-duo.liquid', r'''
     "blocks": [{
         "type": "piece", "name": "Product",
         "settings": [
-            {"type": "product", "id": "product", "label": "Product", "info": "Its name, price and first photograph are used."},
+            {"type": "product", "id": "product", "label": "Product", "info": "Its name, price, colour, sizes in stock and first photograph are used."},
             {"type": "text", "id": "title", "label": "Name", "info": "Leave empty to use the product name."},
             {"type": "image_picker", "id": "image", "label": "Photograph", "info": "Leave empty to use the product photograph."},
             starter(),

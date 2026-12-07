@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="currentColor" role="img" aria-label="HIDE seal">
+  <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width=".6"/>
+  <g transform="translate(46 46) scale(.9)"><path d="M30 18h11v84H30zM79 18h11v27.15L79 49.2zM79 56.8l11-4.05V102H79zM20 72.74l8.4-3.1v4L20 76.74zM42.6 64.41 100 43.26v4L42.6 68.41z"/></g>
+</svg>

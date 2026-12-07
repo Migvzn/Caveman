@@ -1,21 +1,23 @@
 {%- comment -%}
   The navigation built into the theme, used wherever no menu has been chosen yet.
   set: main, nav, collections, maison, service or search. bare: true prints the links without list items.
+  New arrivals, Kimonos and Equipment point to the collections of the same handle (new-arrivals, kimonos, equipment)
+  as soon as they exist in the store. Until then: the newest products first, the kimono, the bag.
 {%- endcomment -%}
 {%- liquid
   case set
     when 'main'
-      assign keys = 'collection,lookbook,philosophy,craft,founder,size-guide,contact'
+      assign keys = 'new,kimonos,equipment,house,founder,craft,lookbook,size-guide,contact'
     when 'nav'
-      assign keys = 'collection,lookbook,founder,size-guide,contact'
+      assign keys = 'new,kimonos,equipment,house'
     when 'collections'
-      assign keys = 'collection,lookbook'
+      assign keys = 'new,kimonos,equipment,collection'
     when 'maison'
-      assign keys = 'philosophy,founder,craft,lookbook'
+      assign keys = 'house,founder,craft,lookbook'
     when 'service'
-      assign keys = 'contact,faq,size-guide'
+      assign keys = 'contact,faq,shipping,size-guide'
     when 'search'
-      assign keys = 'collection,lookbook,founder,size-guide'
+      assign keys = 'kimonos,equipment,house,size-guide'
     else
       assign keys = ''
   endcase
@@ -25,19 +27,62 @@
   {%- liquid
     assign label_key = key | replace: '-', '_' | prepend: 'general.house.'
     assign current = false
-    if key == 'collection'
-      assign url = routes.all_products_collection_url
-      if template.name == 'collection' and template.suffix == blank and collection.handle == 'all'
-        assign current = true
-      endif
-    else
-      capture url
-        render 'house-url', page_handle: key
-      endcapture
-      if template.suffix == key
-        assign current = true
-      endif
-    endif
+    assign url = routes.all_products_collection_url
+    case key
+      when 'collection'
+        if template.name == 'collection' and template.suffix == blank and collection.handle == 'all'
+          assign current = true
+        endif
+      when 'new'
+        assign target = collections['new-arrivals']
+        if target.id != blank
+          assign url = target.url
+          if template.name == 'collection' and collection.handle == target.handle
+            assign current = true
+          endif
+        else
+          assign url = routes.all_products_collection_url | append: '?sort_by=created-descending'
+        endif
+      when 'kimonos', 'equipment'
+        assign piece_handle = 'kimono-signature'
+        if key == 'equipment'
+          assign piece_handle = 'sac-baril'
+        endif
+        assign target = collections[key]
+        assign piece = all_products[piece_handle]
+        if target.id != blank
+          assign url = target.url
+          if template.name == 'collection' and collection.handle == target.handle
+            assign current = true
+          endif
+        elsif piece.id != blank
+          assign url = piece.url
+          if template.name == 'product' and product.handle == piece.handle
+            assign current = true
+          endif
+        endif
+      when 'shipping'
+        if shop.shipping_policy.body != blank
+          assign url = shop.shipping_policy.url
+        elsif shop.refund_policy.body != blank
+          assign url = shop.refund_policy.url
+        else
+          capture url
+            render 'house-url', page_handle: 'faq'
+          endcapture
+        endif
+      else
+        assign page_key = key
+        if key == 'house'
+          assign page_key = 'philosophy'
+        endif
+        capture url
+          render 'house-url', page_handle: page_key
+        endcapture
+        if template.suffix == page_key
+          assign current = true
+        endif
+    endcase
   -%}
   {%- unless bare -%}<li{% if li_class != blank %} class="{{ li_class }}"{% endif %}>{%- endunless -%}
   <a{% if a_class != blank %} class="{{ a_class }}"{% endif %} href="{{ url }}"{% if current %} aria-current="page"{% endif %}>{{ label_key | t }}</a>

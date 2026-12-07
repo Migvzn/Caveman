@@ -104,7 +104,12 @@
       "lookbook": "Le lookbook",
       "size_guide": "Guide des tailles",
       "contact": "Contact",
-      "faq": "Questions"
+      "faq": "FAQ",
+      "new": "Nouveautés",
+      "kimonos": "Kimonos",
+      "equipment": "Équipement",
+      "house": "La Maison",
+      "shipping": "Livraison et retours"
     },
     "catalog": {
       "hidden_note": {
@@ -163,7 +168,8 @@
     "recently_viewed": "Vus récemment",
     "duo": {
       "discover": "Découvrir",
-      "choose": "Choisissez un produit pour ce bloc dans l'éditeur de thème."
+      "choose": "Choisissez un produit pour ce bloc dans l'éditeur de thème.",
+      "sizes": "Tailles"
     }
   },
   "cart": {
