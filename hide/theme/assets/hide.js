@@ -132,7 +132,9 @@
       this.trigger = trigger || document.activeElement;
       this.inert = false;
       void this.offsetWidth;
-      this.classList.add('is-open');
+      this.classList.add('is-open', 'is-arriving');
+      window.clearTimeout(this.arriving);
+      this.arriving = window.setTimeout(() => this.classList.remove('is-arriving'), 1100);
       lockScroll();
       $$(`[aria-controls="${this.id}"]`).forEach((el) => el.setAttribute('aria-expanded', 'true'));
       HIDE.activeDrawer = this;
@@ -227,6 +229,7 @@
     }
 
     setHidden(hidden) {
+      if (this.wrapper.classList.contains('is-hidden') === hidden) return;
       this.wrapper.classList.toggle('is-hidden', hidden);
       document.documentElement.classList.toggle('header-hidden', hidden);
     }
@@ -330,8 +333,14 @@
 
   const updateCount = (count, label) => {
     $$('[data-cart-count]').forEach((bubble) => {
+      const text = bubble.firstChild && bubble.firstChild.nodeType === Node.TEXT_NODE ? bubble.firstChild : null;
+      const changed = !!count && !!text && text.nodeValue.trim() !== String(count);
       bubble.hidden = !count;
-      if (bubble.firstChild && bubble.firstChild.nodeType === Node.TEXT_NODE) bubble.firstChild.nodeValue = count;
+      if (text) text.nodeValue = count;
+      // The count gives a small jump when it changes.
+      if (changed && bubble.animate && !reducedMotion.matches) {
+        bubble.animate([{ transform: 'scale(1.55)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.3, 1.5, .5, 1)' });
+      }
       const hiddenLabel = $('.visually-hidden', bubble);
       if (label && hiddenLabel) hiddenLabel.textContent = ` ${label}`;
     });
@@ -761,93 +770,223 @@
     window.setTimeout(done, 6500);
   };
 
+  // While the opening film covers the page, nothing else plays beneath it: one film at a time, above all on a phone.
+  const introCovers = () => {
+    const state = document.documentElement.classList;
+    return 'MutationObserver' in window && state.contains('has-intro') && !state.contains('is-intro-leaving');
+  };
+  const afterIntro = (run) => {
+    if (!introCovers()) { run(); return; }
+    const watcher = new MutationObserver(() => {
+      if (introCovers()) return;
+      watcher.disconnect();
+      run();
+    });
+    watcher.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  };
+
+  // Small loops (the arrow under the hero, the glows, the strip of photographs, the emblem that breathes) rest
+  // while they are out of sight: a loop that runs asks the page for a little work at every frame, seen or not.
+  const LOOPS = '.hero__down, .hero__foot-scroll, .orb, .strip__track, .newsletter .emblem';
+  const loopObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-resting', !entry.isIntersecting));
+    }, { rootMargin: '80px 0px' })
+    : null;
+  const setupLoops = (root) => {
+    if (!loopObserver || reducedMotion.matches) return;
+    $$(LOOPS, root || document).forEach((el) => loopObserver.observe(el));
+  };
+
   // The turning emblem, in the header and large in the hero. The film shows the mark in black on a
-  // light ground; each frame is redrawn on a canvas with the ground made transparent and the mark in
-  // the element's own text colour, so it sits on any background, a film included. The still emblem
-  // stays in place for visitors who ask for less motion or less data, and whenever the film cannot
-  // be played or read.
+  // light ground. Each frame goes to the graphics chip as it is, and a few lines of shader make the
+  // ground transparent and draw the mark in the element's own text colour, so it sits on any
+  // background, a film included. Nothing is read back or looped over in script: an earlier version
+  // rewrote every pixel of every frame here, and that alone made the whole page stutter on phones.
+  // The still emblem stays in place for visitors who ask for less motion or less data, and whenever
+  // the film cannot be played or drawn.
+  const KEY_VERTEX = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  const KEY_FRAGMENT = 'precision mediump float;uniform sampler2D t;uniform vec3 ink;varying vec2 v;'
+    + 'void main(){float l=dot(texture2D(t,v).rgb,vec3(.299,.587,.114));float a=clamp((.894-l)/.745,0.,1.);gl_FragColor=vec4(ink*a,a);}';
+  const makeKeyer = (canvas) => {
+    const options = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' };
+    let gl = null;
+    try { gl = canvas.getContext('webgl', options) || canvas.getContext('experimental-webgl', options); } catch (error) { gl = null; }
+    if (!gl) return null;
+    const shader = (type, source) => {
+      const made = gl.createShader(type);
+      gl.shaderSource(made, source);
+      gl.compileShader(made);
+      return made;
+    };
+    const program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, KEY_VERTEX));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, KEY_FRAGMENT));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    // One triangle that covers the whole canvas.
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const at = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const inkAt = gl.getUniformLocation(program, 'ink');
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    return (video, ink) => {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+      gl.uniform3f(inkAt, ink[0] / 255, ink[1] / 255, ink[2] / 255);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  };
+
   const setupLogoFilm = () => {
+    const films = $$('[data-logo-film]');
+    if (!films.length) return;
     if (reducedMotion.matches || (navigator.connection && navigator.connection.saveData)) {
       // The still emblem stays; the films it would have been drawn from are not fetched.
-      $$('[data-logo-film] video').forEach((video) => { video.removeAttribute('src'); video.load(); });
+      films.forEach((wrap) => {
+        const video = wrap.querySelector('video');
+        if (video) { video.removeAttribute('src'); video.load(); }
+      });
       return;
     }
-    $$('[data-logo-film]').forEach((wrap) => {
+    // Is the page moving under the finger? Asked below, where handing a frame to the graphics chip is slow.
+    let moving = false;
+    let rest = 0;
+    window.addEventListener('scroll', () => {
+      moving = true;
+      window.clearTimeout(rest);
+      rest = window.setTimeout(() => { moving = false; }, 140);
+    }, { passive: true });
+    films.forEach((wrap) => {
       const video = wrap.querySelector('video');
       const canvas = wrap.querySelector('canvas');
-      const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { willReadFrequently: true }) : null;
-      if (!video || !ctx) return;
+      if (!video || !canvas || !canvas.getContext) return;
+      const header = wrap.closest('.section-header');
       // A large emblem is drawn at the size it is shown, no larger than the film itself.
       if (canvas.width > 256) {
-        const cap = window.innerWidth < 750 ? 480 : canvas.width;
         const shown = Math.round((wrap.clientWidth || canvas.width) * Math.min(window.devicePixelRatio || 1, 2));
-        const side = Math.max(240, Math.min(cap, shown));
+        const side = Math.max(240, Math.min(canvas.width, shown));
         canvas.width = side;
         canvas.height = side;
       }
-      const size = canvas.width;
+      let draw = makeKeyer(canvas);
+      if (!draw) return; // nothing to draw with: the still emblem stays
       let ink = [41, 35, 33];
       let inkSource = '';
+      let inkChecked = -5000;
+      let inkWatch = 0; // until when the colour is read at every frame: a colour transition is running
       let failed = false;
       let lastTime = -1;
       let inView = true;
-      const readInk = () => {
+      let queued = false;
+      let burst = 0;
+      let cost = 0; // what one frame costs here, in milliseconds: a running mean
+      let skip = false;
+      const readInk = (now) => {
+        inkChecked = now;
         const value = getComputedStyle(wrap).color;
-        if (value === inkSource) return;
+        if (value === inkSource) return false;
         inkSource = value;
         const parts = value.match(/[\d.]+/g);
         if (parts && parts.length >= 3) ink = [Number(parts[0]), Number(parts[1]), Number(parts[2])];
+        return true;
       };
       const paint = () => {
-        if (failed || video.readyState < 2) return;
-        readInk();
-        if (video.currentTime === lastTime && inkSource === wrap.dataset.inked) return;
+        if (failed || !draw || video.readyState < 2) return;
+        const now = performance.now();
+        const recoloured = (now < inkWatch || now - inkChecked > 1200) ? readInk(now) : false;
+        if (!recoloured) {
+          if (video.currentTime === lastTime) return;
+          // On most phones a frame costs a fraction of a millisecond and the emblem simply keeps turning. Where the
+          // browser has to copy each frame by hand it costs several: there the emblem rests while the page is being
+          // scrolled, so that scrolling keeps every frame to itself, and it turns at half the rate when very slow.
+          if (cost > 3 && moving) return;
+          if (cost > 10 && (skip = !skip)) return;
+        }
         lastTime = video.currentTime;
-        wrap.dataset.inked = inkSource;
         try {
-          ctx.drawImage(video, 0, 0, size, size);
-          const frame = ctx.getImageData(0, 0, size, size);
-          const px = frame.data;
-          for (let i = 0; i < px.length; i += 4) {
-            const light = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
-            const alpha = light >= 228 ? 0 : light <= 38 ? 255 : (228 - light) * 255 / 190;
-            px[i] = ink[0]; px[i + 1] = ink[1]; px[i + 2] = ink[2]; px[i + 3] = alpha;
-          }
-          ctx.putImageData(frame, 0, 0);
-          wrap.classList.add('is-playing');
+          draw(video, ink);
+          cost += (performance.now() - now - cost) * 0.2;
+          if (!wrap.classList.contains('is-playing')) wrap.classList.add('is-playing');
         } catch (error) {
           failed = true;
           wrap.classList.remove('is-playing');
           video.pause();
         }
       };
-      const next = () => {
+      // One drawing per frame of the film, and none while it is paused.
+      const step = () => {
+        queued = false;
         if (failed) return;
-        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tick);
-        else window.requestAnimationFrame(tick);
+        paint();
+        if (!video.paused) queue();
       };
-      const tick = () => { paint(); next(); };
-      const play = () => {
-        if (failed || document.hidden || !inView) return;
-        video.muted = true;
-        const attempt = video.play();
-        if (attempt && attempt.catch) attempt.catch(() => {});
+      const queue = () => {
+        if (queued || failed) return;
+        queued = true;
+        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(step);
+        else window.requestAnimationFrame(step);
       };
-      video.addEventListener('playing', next, { once: true });
-      document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
+      // A change of colour (the header turning solid) is followed
+      // for the length of its transition, whether the film is running or not.
+      const follow = () => {
+        inkWatch = performance.now() + 500;
+        if (burst) return;
+        const run = () => {
+          burst = 0;
+          if (failed) return;
+          paint();
+          if (performance.now() < inkWatch) burst = window.requestAnimationFrame(run);
+        };
+        burst = window.requestAnimationFrame(run);
+      };
+      const wanted = () => !failed && !document.hidden && inView && !introCovers() && !(header && header.classList.contains('is-hidden'));
+      const sync = () => {
+        if (wanted()) {
+          video.muted = true;
+          const attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      };
+      video.addEventListener('playing', queue);
+      document.addEventListener('visibilitychange', sync);
       // Over a film that can be paused, the emblem follows it.
       const host = wrap.closest('[data-film]');
       const main = host ? host.querySelector('video') : null;
       if (main && main !== video) {
         main.addEventListener('pause', () => video.pause());
-        main.addEventListener('play', play);
+        main.addEventListener('play', sync);
       }
-      if ('IntersectionObserver' in window && !wrap.closest('.section-header')) {
+      if (header) {
+        // The emblem of the header rests while the header is out of sight, and takes its colour again when the bar changes.
+        if ('MutationObserver' in window) {
+          new MutationObserver(() => { follow(); sync(); }).observe(header, { attributes: true, attributeFilter: ['class'] });
+        }
+      } else if ('IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
-          entries.forEach((entry) => { inView = entry.isIntersecting; if (inView) play(); else video.pause(); });
+          entries.forEach((entry) => { inView = entry.isIntersecting; sync(); });
         }).observe(wrap);
       }
-      play();
+      canvas.addEventListener('webglcontextlost', (event) => {
+        event.preventDefault();
+        draw = null;
+        wrap.classList.remove('is-playing');
+      });
+      canvas.addEventListener('webglcontextrestored', () => {
+        draw = makeKeyer(canvas);
+        lastTime = -1;
+        follow();
+      });
+      afterIntro(sync);
     });
   };
 
@@ -997,6 +1136,7 @@
         const attempt = video.play();
         if (attempt && attempt.catch) attempt.catch(sync);
       };
+      const start = () => { if (inView && wanted && !document.hidden) play(); };
       video.addEventListener('play', sync);
       video.addEventListener('pause', sync);
       if (toggle) {
@@ -1009,14 +1149,15 @@
         new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             inView = entry.isIntersecting;
-            if (inView && wanted) play(); else video.pause();
+            if (inView && wanted) afterIntro(start); else video.pause();
           });
         }, { threshold: 0.35 }).observe(wrap);
       } else if (wanted) {
-        play();
+        inView = true;
+        afterIntro(start);
       }
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) video.pause(); else if (inView && wanted) play();
+        if (document.hidden) video.pause(); else afterIntro(start);
       });
       sync();
     });
@@ -1130,6 +1271,50 @@
     }, true);
   };
 
+  /* ---------- Small courtesies ---------- */
+  // A photograph that arrives after the page is shown comes in softly instead of popping in. Only this code hides an
+  // image, and only one it then watches: if anything here fails, images are simply shown as usual.
+  const setupImages = (root) => {
+    if (reducedMotion.matches) return;
+    $$('img[loading="lazy"]', root || document).forEach((img) => {
+      if (img.dataset.arrive || img.complete) return;
+      img.dataset.arrive = '1';
+      // A photograph that already moves by itself (it drifts, or settles into place) is left alone.
+      if (window.getComputedStyle(img).animationName !== 'none') return;
+      img.classList.add('is-pending');
+      img.addEventListener('load', () => {
+        img.classList.remove('is-pending');
+        img.classList.add('is-arriving');
+        window.setTimeout(() => img.classList.remove('is-arriving'), 900);
+      }, { once: true });
+      img.addEventListener('error', () => img.classList.remove('is-pending'), { once: true });
+    });
+  };
+
+  // A link that leads to another page answers at once: a thin line runs along the top until the page changes.
+  const setupLeaving = () => {
+    const root = document.documentElement;
+    let timer = 0;
+    document.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest ? event.target.closest('a[href]') : null;
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      let url;
+      try { url = new URL(link.href, window.location.href); } catch (error) { return; }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      // Once every handler has had its say: a link that opens a panel instead of a page is left alone.
+      window.setTimeout(() => {
+        if (event.defaultPrevented) return;
+        root.classList.add('is-leaving');
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => root.classList.remove('is-leaving'), 8000);
+      }, 0);
+    });
+    // Back from the next page (the browser kept this one as it was): no line left running.
+    window.addEventListener('pageshow', () => root.classList.remove('is-leaving'));
+  };
+
   /* ---------- Boot ---------- */
   const boot = () => {
     setupHouseLinks();
@@ -1138,6 +1323,9 @@
     setupBottomNav();
     setupIntro();
     setupLogoFilm();
+    setupLoops();
+    setupImages();
+    setupLeaving();
     setupFilms();
     setupSlides();
     setupLookbooks();
@@ -1152,7 +1340,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); setupLookbooks(); });
+  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); setupLookbooks(); setupLoops(event.target); setupImages(event.target); });
 })();
 
 /* ---------- Shop home: panels, tabs, dragged rows ---------- */

@@ -378,14 +378,32 @@ Volontairement discrètes.
   - Elle ne s'affiche pas dans l'éditeur de thème.
 - **Au défilement :** les textes montent légèrement, les photos se dévoilent, les tuiles arrivent l'une après l'autre.
 - **Héros :** le film du sac joue en boucle, en silence ; l'emblème tourne par-dessus et la phrase monte à l'arrivée. Un bouton rond met le film et l'emblème en pause. Une flèche ronde, en bas à droite, mène à la suite.
-- **Lueurs d'ambiance :** deux halos flous qui flottent lentement dans les sections sombres (case « Soft glows in the background » des sections).
+- **Lueurs d'ambiance :** deux halos doux dans les sections sombres (case « Soft glows in the background » des sections). Ce sont des dégradés, sans flou à calculer ; ils flottent lentement sur ordinateur et restent immobiles sur écran tactile.
 - **Manifeste :** les phrases passent une à une, aux boutons ronds, au glissement du doigt ou aux flèches du clavier.
 - **Sections de la version « boutique »** (onglets, rangées de photos, tuiles de taille, cartes d'achat) : leurs animations sont inchangées, pour le jour où vous les ajoutez.
 - **Entre les pages :** un fondu court (**Theme settings → Motion**).
 - **Film du fondateur :** il joue en silence tant qu'il est à l'écran, et s'arrête dès qu'il en sort.
 - **Lookbook :** le mur de photographies suit le défilement. Avec « moins d'animations », ou sur écran tactile, il redevient une bande à faire glisser.
 - **Au survol :** photos, liens et boutons réagissent sans se déplacer.
+- **Sous le doigt :** sur écran tactile, une photo cède légèrement, un bouton s'enfonce, un lien s'estompe. Pas d'éclair gris, pas d'attente d'un second toucher.
+- **Tiroirs** (menu, panier, favoris, recherche) : ils arrivent en se posant doucement et repartent vite ; leur contenu les suit une fois, à l'ouverture.
+- **Vers une autre page :** dès qu'un lien est touché, un fin trait court en haut de l'écran jusqu'à l'arrivée de la page.
+- **Photos :** celles qui se chargent après l'affichage apparaissent en fondu. Si le script est absent, elles s'affichent normalement.
+- **FAQ :** la réponse se déplie. **Panier :** le compteur fait un petit saut quand il change.
 - Toutes les animations sont coupées pour les visiteurs qui ont demandé moins d'animations dans leur système. Ils voient l'emblème fixe à la place du film, dans l'intro comme dans l'en-tête.
+
+#### Fluidité
+
+Tout ce qui bouge le fait par déplacement et opacité : la page n'est ni recalculée ni redessinée pour une animation.
+
+- **Emblème qui tourne** (en-tête et héros) : chaque image du film est confiée à la puce graphique, qui retire le fond et pose la couleur. Aucun pixel n'est lu ni réécrit par le script. Une version précédente le faisait pour chaque image : c'était la cause des à-coups sur téléphone.
+  - Sur un appareil où ce transfert est lent, l'emblème se repose pendant le défilement et tourne moins vite.
+  - Si la puce graphique n'est pas disponible, l'emblème fixe reste affiché.
+- **Un film à la fois à l'ouverture :** tant que l'intro couvre la page, le film du héros et les emblèmes attendent ; ils démarrent quand elle s'efface.
+- **Hors de l'écran, rien ne tourne :** l'emblème du héros, la flèche, les halos et les bandes de photos se mettent au repos ; l'emblème de l'en-tête s'arrête quand l'en-tête est masqué.
+- **Aucun flou** derrière les boutons ou les voiles, aucune ombre recalculée à chaque image.
+- **Apparitions :** l'attente avant l'apparition d'un bloc est plafonnée (0,28 s, 0,12 s sur téléphone), même tout en bas d'une longue liste. Sur écran tactile, les photos montent comme les textes au lieu d'être dévoilées par un cache.
+- **Mesurer :** dans Chrome, outils de développement → Performance, processeur ralenti ×4, puis faire défiler la page. Ce qui reste hors de portée du thème : les scripts que Shopify ajoute lui-même à chaque page.
 
 ## 8. Caractéristiques techniques : à compléter, jamais à inventer
 
