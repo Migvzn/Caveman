@@ -34,6 +34,8 @@ function frameStats(ts) {
 async function one(browser, run) {
   const { ctx, page, cdp, log } = await open(browser, kind);
   await page.addInitScript(observers);
+  // the early-access window is kept closed (a visitor who already closed it): it opens after 10 s and would cover the timed gestures
+  await ctx.addInitScript(() => { try { localStorage.setItem('hide:ncp', JSON.stringify({ d: Date.now() })); } catch (e) {} });
   if (kind === 'p') {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
@@ -85,7 +87,7 @@ async function one(browser, run) {
   for (const [name, sel] of [['menu', process.env.MENU], ['search', process.env.SEARCH], ['bag', process.env.BAG]]) {
     if (!sel) continue;
     try {
-      const loc = page.locator(sel).first();
+      const loc = page.locator(sel).filter({ visible: true }).first(); // first visible match: the theme also has a hidden twin (desktop hamburger, bottom bar)
       await page.evaluate(() => { window.__m.events = []; });
       await page.evaluate(startFrames);
       if (kind === 'p') await loc.tap({ timeout: 8000 }); else await loc.click({ timeout: 8000 });

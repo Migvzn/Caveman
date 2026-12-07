@@ -66,9 +66,9 @@
       {%- if has_media -%}
         <div class="ncp__media">
           {%- if s.image != blank -%}
-            <img src="{{ s.image | image_url: width: 900 }}" srcset="{{ s.image | image_url: width: 450 }} 450w, {{ s.image | image_url: width: 900 }} 900w" sizes="(min-width: 750px) 440px, 100vw" loading="lazy" alt="{{ s.image.alt | escape }}" width="900" height="1125">
+            <img data-src="{{ s.image | image_url: width: 900 }}" data-srcset="{{ s.image | image_url: width: 450 }} 450w, {{ s.image | image_url: width: 900 }} 900w" sizes="(min-width: 750px) 440px, 100vw" alt="{{ s.image.alt | escape }}" width="900" height="1125">
           {%- else -%}
-            <img src="{{ starter | asset_url }}" loading="lazy" alt="" width="900" height="1125">
+            <img data-src="{{ starter | asset_url }}" alt="" width="900" height="1125">
           {%- endif -%}
         </div>
       {%- endif -%}

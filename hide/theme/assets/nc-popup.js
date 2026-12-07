@@ -50,6 +50,11 @@
     closing = false;
     lastFocus = document.activeElement;
     var sbw = window.innerWidth - html.clientWidth;
+    root.querySelectorAll('img[data-src]').forEach(function (img) {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
     root.classList.remove('is-closing');
     root.hidden = false;
     void root.offsetWidth;
@@ -129,6 +134,17 @@
     return false;
   }
 
+  // Open only after the first interaction: browsers stop recording LCP at the
+  // first interaction, so a window that waits for one can never become the
+  // largest paint, and it only shows to someone who is using the page.
+  var touched = false;
+  var evts = ['scroll', 'pointerdown', 'keydown', 'wheel', 'touchstart'];
+  function onTouch() {
+    touched = true;
+    evts.forEach(function (n) { window.removeEventListener(n, onTouch); });
+  }
+  evts.forEach(function (n) { window.addEventListener(n, onTouch, { passive: true }); });
+
   var elapsed = 0;
   var due = false;
   var last = Date.now();
@@ -142,7 +158,7 @@
         elapsed += step;
         if (elapsed >= delay) due = true; else return;
       }
-      if (blocked()) return;
+      if (!touched || blocked()) return;
       window.clearInterval(timer);
       open();
     }, 1000);

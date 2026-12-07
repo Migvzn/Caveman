@@ -23,6 +23,7 @@ d'un tiers.
 - Profil « téléphone » : iPhone 14 simulé, processeur ralenti 4 fois, réseau à 1,6 Mbit/s en réception,
   750 kbit/s en envoi, 150 ms de latence.
 - Cache vide à chaque exécution, médiane de 3 exécutions.
+- La fenêtre d'accès anticipé est gardée fermée pendant les mesures (visiteur qui l'a déjà fermée) : elle s'ouvre après 10 secondes et couvrirait les gestes chronométrés.
 - Défilement : geste synthétique de 1 100 px par seconde sur 6 000 px au plus, intervalle entre deux images relevé
   par `requestAnimationFrame`.
 - Réactivité : délai entre le clic et la première image du panneau (menu, recherche, panier). Il remplace l'INP, qui
