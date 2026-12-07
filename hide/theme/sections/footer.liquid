@@ -15,7 +15,7 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a href="{{ routes.root_url }}" class="footer__lockup" aria-label="{{ shop.name }}">
+        <a href="{{ routes.root_url }}" class="footer__lockup" aria-label="{{ shop.name | escape }}">
           {% render 'emblem' %}
           {% render 'logo', layout: 'wordmark' %}
         </a>

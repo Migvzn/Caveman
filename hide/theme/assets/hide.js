@@ -580,6 +580,9 @@
     return (templates[category] || '').replace(/\d+/, n);
   };
 
+  /* A link or an image read from the browser's storage is used only if it points inside the shop. */
+  const safePath = (value) => typeof value === 'string' && /^\/(?!\/)/.test(value);
+  const safeImage = (value) => typeof value === 'string' && /^(https:\/\/|\/)/.test(value);
   const renderFavorites = (list) => {
     const target = $('[data-favorites-list]');
     if (!target) return;
@@ -588,10 +591,10 @@
       li.className = 'fav-item';
       const media = document.createElement('a');
       media.className = 'fav-item__media media';
-      media.href = item.url;
+      media.href = safePath(item.url) ? item.url : '#';
       media.tabIndex = -1;
       media.setAttribute('aria-hidden', 'true');
-      if (item.image) {
+      if (safeImage(item.image)) {
         const img = document.createElement('img');
         Object.assign(img, { src: item.image, alt: '', loading: 'lazy', width: 300, height: 375 });
         media.append(img);
@@ -600,7 +603,7 @@
       info.className = 'fav-item__info';
       const title = document.createElement('a');
       title.className = 'fav-item__title';
-      title.href = item.url;
+      title.href = safePath(item.url) ? item.url : '#';
       title.textContent = item.title;
       const price = document.createElement('p');
       price.className = 'fav-item__price';
@@ -1079,8 +1082,6 @@
 
   /* ---------- Recently viewed (kept in this browser only) ---------- */
   const RECENT_KEY = 'hide:recent:2'; /* the list started over when foreign products stopped being recorded */
-  const safePath = (value) => typeof value === 'string' && /^\/(?!\/)/.test(value);
-  const safeImage = (value) => typeof value === 'string' && /^(https:\/\/|\/)/.test(value);
   const setupRecentlyViewed = () => {
     let list = [];
     try { list = JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]'); } catch (error) { list = []; }

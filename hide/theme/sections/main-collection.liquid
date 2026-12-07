@@ -127,7 +127,7 @@
                 </a>
               {%- endif -%}
             {%- endfor -%}
-            <a class="chip chip--clear" href="{{ collection.url }}?sort_by={{ sort_by }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>
+            <a class="chip chip--clear" href="{{ collection.url }}?sort_by={{ sort_by | url_encode }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>
           </div>
         {%- endif -%}
       </div>
@@ -202,7 +202,7 @@
             <noscript><button type="submit" class="btn btn--primary btn--block" style="margin-top: 24px">{{ 'collections.apply' | t }}</button></noscript>
           </form>
           <div class="drawer__foot facets__foot">
-            <a class="btn btn--outline" href="{{ collection.url }}?sort_by={{ sort_by }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>
+            <a class="btn btn--outline" href="{{ collection.url }}?sort_by={{ sort_by | url_encode }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>
             <button type="button" class="btn btn--primary" data-drawer-close data-facets-submit>{{ 'collections.show_results' | t: count: collection.products_count }}</button>
           </div>
         </div>

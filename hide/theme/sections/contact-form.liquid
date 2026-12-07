@@ -12,11 +12,11 @@
           <p class="newsletter__success" role="status" style="justify-content: flex-start">{% render 'icon', name: 'check' %}{{ 'contact.success' | t }}</p>
         {%- else -%}
           {%- if form.errors -%}<div class="form-message form-message--error" role="alert" style="margin-bottom: 20px">{{ form.errors | default_errors }}</div>{%- endif -%}
-          <div class="field"><label class="field__label t-small" for="ContactName">{{ 'contact.name' | t }}</label><input class="input" id="ContactName" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
-          <div class="field"><label class="field__label t-small" for="ContactEmail">{{ 'contact.email' | t }} *</label><input class="input" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
-          <div class="field"><label class="field__label t-small" for="ContactPhone">{{ 'contact.phone' | t }}</label><input class="input" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
-          <div class="field"><label class="field__label t-small" for="ContactOrder">{{ 'contact.order' | t }}</label><input class="input" id="ContactOrder" name="contact[order]" value="{{ form.order }}"></div>
-          <div class="field"><label class="field__label t-small" for="ContactBody">{{ 'contact.message' | t }} *</label><textarea class="textarea" id="ContactBody" name="contact[body]" required>{{ form.body }}</textarea></div>
+          <div class="field"><label class="field__label t-small" for="ContactName">{{ 'contact.name' | t }}</label><input class="input" id="ContactName" name="contact[name]" autocomplete="name" value="{{ form.name | escape_once }}"></div>
+          <div class="field"><label class="field__label t-small" for="ContactEmail">{{ 'contact.email' | t }} *</label><input class="input" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape_once }}"></div>
+          <div class="field"><label class="field__label t-small" for="ContactPhone">{{ 'contact.phone' | t }}</label><input class="input" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape_once }}"></div>
+          <div class="field"><label class="field__label t-small" for="ContactOrder">{{ 'contact.order' | t }}</label><input class="input" id="ContactOrder" name="contact[order]" value="{{ form.order | escape_once }}"></div>
+          <div class="field"><label class="field__label t-small" for="ContactBody">{{ 'contact.message' | t }} *</label><textarea class="textarea" id="ContactBody" name="contact[body]" required>{{ form.body | escape_once }}</textarea></div>
           <button type="submit" class="btn btn--primary btn--tall" style="margin-top: 28px">{{ 'contact.send' | t }}</button>
         {%- endif -%}
       {%- endform -%}

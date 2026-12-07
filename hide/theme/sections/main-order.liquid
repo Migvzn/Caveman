@@ -6,7 +6,7 @@
       <p>{{ 'customer.order.placed_on' | t: date: placed_date }}</p>
       {% if order.cancelled %}
         {%- assign cancelled_date = order.cancelled_at | time_tag: format: 'date' -%}
-        <p class="form-message form-message--error" role="alert">{{ 'customer.order.cancelled' | t: date: cancelled_date }}{% if order.cancel_reason_label != blank %} ({{ order.cancel_reason_label }}){% endif %}</p>
+        <p class="form-message form-message--error" role="alert">{{ 'customer.order.cancelled' | t: date: cancelled_date }}{% if order.cancel_reason_label != blank %} ({{ order.cancel_reason_label | escape }}){% endif %}</p>
       {% endif %}
     </header>
     <div class="account-grid">
@@ -25,9 +25,9 @@
             {% for line_item in order.line_items %}
               <tr>
                 <td data-label="{{ 'customer.order.product' | t }}">
-                  <a class="link" href="{{ line_item.product.url }}">{{ line_item.title }}</a>
+                  <a class="link" href="{{ line_item.product.url }}">{{ line_item.title | escape }}</a>
                   {% if line_item.fulfillment.tracking_url %}
-                    <br><a class="text-link" href="{{ line_item.fulfillment.tracking_url }}">{{ 'customer.order.tracking' | t }}{% if line_item.fulfillment.tracking_number != blank %} {{ line_item.fulfillment.tracking_number }}{% endif %}</a>
+                    <br><a class="text-link" href="{{ line_item.fulfillment.tracking_url | escape }}">{{ 'customer.order.tracking' | t }}{% if line_item.fulfillment.tracking_number != blank %} {{ line_item.fulfillment.tracking_number | escape }}{% endif %}</a>
                   {% endif %}
                 </td>
                 <td data-label="{{ 'customer.order.sku' | t }}">{{ line_item.sku }}</td>
@@ -40,10 +40,10 @@
           <tfoot>
             <tr><th scope="row" colspan="4">{{ 'customer.order.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr>
             {% for shipping_method in order.shipping_methods %}
-              <tr><th scope="row" colspan="4">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</th><td>{{ shipping_method.price | money }}</td></tr>
+              <tr><th scope="row" colspan="4">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})</th><td>{{ shipping_method.price | money }}</td></tr>
             {% endfor %}
             {% for tax_line in order.tax_lines %}
-              <tr><th scope="row" colspan="4">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</th><td>{{ tax_line.price | money }}</td></tr>
+              <tr><th scope="row" colspan="4">{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 }}%)</th><td>{{ tax_line.price | money }}</td></tr>
             {% endfor %}
             <tr><th scope="row" colspan="4">{{ 'customer.order.order_total' | t }}</th><td>{{ order.total_price | money_with_currency }}</td></tr>
           </tfoot>

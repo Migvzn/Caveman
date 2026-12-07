@@ -16,7 +16,7 @@
           {%- if settings.cart_note -%}
             <div class="field" style="margin-top: 32px; max-width: 560px">
               <label class="field__label t-small" for="CartNote">{{ 'cart.note' | t }}</label>
-              <textarea class="textarea" id="CartNote" name="note" data-cart-note>{{ cart.note }}</textarea>
+              <textarea class="textarea" id="CartNote" name="note" data-cart-note>{{ cart.note | escape_once }}</textarea>
             </div>
           {%- endif -%}
           <noscript><button type="submit" class="btn btn--outline" style="margin-top: 24px">{{ 'cart.update' | t }}</button></noscript>

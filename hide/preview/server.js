@@ -1144,6 +1144,6 @@ const server = http.createServer((req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, () => console.log(`HIDE theme preview on http://localhost:${PORT}`));
+  server.listen(PORT, '127.0.0.1', () => console.log(`HIDE theme preview on http://localhost:${PORT}`));
 }
 module.exports = { server };
