@@ -52,13 +52,13 @@ function product({ handle, title, type, price, created, options, images = [], de
 // The house sells two pieces. Prices are placeholders chosen for the demo.
 const products = [
   product({
-    handle: 'kimono-signature', title: 'Kimono Signature', type: 'Kimono', price: 39000, created: 2,
+    handle: 'kimono-signature', title: 'Kimono Signature', type: 'Kimono', price: 35000, created: 2,
     options: [{ name: 'Colour', values: ['Noir'] }, { name: 'Size', values: ['A0', 'A1', 'A2', 'A3', 'A4'] }],
     images: [IMAGES.kimonoFlat, IMAGES.front, IMAGES.shoulder, IMAGES.back, IMAGES.lapel],
     description: '<p>The Signature kimono, in black. The HIDE emblem on the chest, a tone-on-tone motif across the shoulder, and nothing more. Made for the long road, from white belt to black.</p>'
   }),
   product({
-    handle: 'sac-baril', title: 'Le Sac Baril', type: 'Bag', price: 26000, created: 1,
+    handle: 'sac-baril', title: 'Le Sac Baril', type: 'Bag', price: 25000, created: 1,
     options: [{ name: 'Colour', values: ['Burgundy'] }],
     images: [IMAGES.sacFlat, IMAGES.bag, IMAGES.bagPlinth],
     description: '<p>The barrel bag, in burgundy. The HIDE motif tone on tone, two handles, a zip along the top. A companion for the road to the mat.</p>'
