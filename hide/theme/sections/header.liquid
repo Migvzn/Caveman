@@ -6,8 +6,8 @@
     assign inline_nav = true
   endif
 -%}
-<sticky-header class="header-wrapper" data-behavior="{{ section.settings.sticky }}">
-  <header class="site-header scheme-{{ section.settings.color_scheme }}">
+<sticky-header class="header-wrapper" data-behavior="{{ section.settings.sticky }}" data-style="{{ section.settings.header_style | default: 'blend' }}">
+  <header class="site-header{% if section.settings.cart_button %} site-header--cartpill{% endif %} scheme-{{ section.settings.color_scheme }}">
     <div class="container site-header__inner">
       <div class="site-header__left">
         <button type="button" class="icon-btn site-header__menu{% if inline_nav %} header-hide-desktop{% endif %}" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer">
@@ -113,6 +113,7 @@
         {%- endif -%}
         <a href="{{ routes.cart_url }}" class="icon-btn" id="CartToggle"{% if settings.cart_type == 'drawer' %} aria-controls="CartDrawer" aria-expanded="false" data-drawer-open="CartDrawer"{% endif %}>
           {% render 'icon', name: 'bag' %}
+          <span class="cart-toggle__label" aria-hidden="true">{{ 'general.header.cart' | t }}</span>
           <span class="visually-hidden">{{ 'cart.title' | t }}</span>
           <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}<span class="visually-hidden"> {{ 'cart.items_count' | t: count: cart.item_count }}</span></span>
         </a>
@@ -322,6 +323,29 @@
       "label": "Show the language switch (FR / EN)",
       "info": "Appears when more than one language is published in Settings › Languages.",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "header_style",
+      "label": "Look",
+      "default": "blend",
+      "options": [
+        {
+          "value": "blend",
+          "label": "Clear bar: the marks take the opposite of what passes beneath"
+        },
+        {
+          "value": "solid",
+          "label": "Solid bar in the colour scheme below"
+        }
+      ],
+      "info": "The clear bar turns solid while a menu, the search or the bag is open."
+    },
+    {
+      "type": "checkbox",
+      "id": "cart_button",
+      "label": "On computers, show the bag as a bordered button",
+      "default": true
     },
     {
       "type": "select",

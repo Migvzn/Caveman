@@ -7,21 +7,26 @@ write(S + 'hero.liquid', r'''
 {%- comment -%}
   One full screen. On a phone the photograph fills it and the words sit over its foot.
   On a computer, in the split layout, the photograph takes the right-hand side and the headline runs across onto it.
+  In the emblem layout a film fills the screen and the emblem turns over it, large and white, with one line beneath.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign overlay = s.overlay | divided_by: 100.0
   assign dark = false
-  if s.color_scheme == 'carbon' or s.color_scheme == 'burgundy'
+  if s.color_scheme == 'carbon' or s.color_scheme == 'burgundy' or s.layout == 'emblem'
     assign dark = true
   endif
   assign overlay_header = s.overlay_header
   if s.layout != 'full' and dark == false
     assign overlay_header = false
   endif
+  assign has_film = false
+  if s.starter_film and s.video == blank and s.layout != 'text'
+    assign has_film = true
+  endif
 -%}
 <section class="hero hero--{{ s.layout }} hero--h-{{ s.height }}{% if s.reverse %} hero--reverse{% endif %} hero--content-{{ s.alignment }} scheme-{{ s.color_scheme }}"
-  {%- if overlay_header %} data-overlay-header{% endif %}{% if s.starter_film and s.video == blank and s.layout != 'text' %} data-film{% endif %} style="--overlay: {{ overlay }}">
+  {%- if overlay_header %} data-overlay-header{% endif %}{% if has_film %} data-film{% endif %} style="--overlay: {{ overlay }}">
   {%- unless s.layout == 'text' -%}
   <div class="hero__media">
     {%- if s.video != blank -%}
@@ -30,7 +35,11 @@ write(S + 'hero.liquid', r'''
       </div>
     {%- elsif s.starter_film -%}
       <div class="media media--fill hero__film">
-        <video muted loop playsinline preload="metadata" width="580" height="724" poster="{{ 'hide-kimono-turn.jpg' | asset_url }}" src="{{ 'hide-kimono-turn.mp4' | asset_url }}" aria-hidden="true" tabindex="-1"></video>
+        {%- if s.starter_film_name == 'kimono' -%}
+          <video muted loop playsinline preload="metadata" width="580" height="724" poster="{{ 'hide-kimono-turn.jpg' | asset_url }}" src="{{ 'hide-kimono-turn.mp4' | asset_url }}" aria-hidden="true" tabindex="-1"></video>
+        {%- else -%}
+          <video muted loop playsinline preload="metadata" width="854" height="480" poster="{{ 'hide-hero-bag.jpg' | asset_url }}" src="{{ 'hide-hero-bag.mp4' | asset_url }}" aria-hidden="true" tabindex="-1"></video>
+        {%- endif -%}
       </div>
     {%- elsif s.image_mobile != blank -%}
       {% render 'media', image: s.image_mobile, alt: s.image_mobile.alt, class: 'media--fill hero__img--mobile', sizes: '100vw', loading: 'eager', priority: true %}
@@ -44,16 +53,28 @@ write(S + 'hero.liquid', r'''
   {%- endunless -%}
 
   <div class="hero__content">
-    {%- if s.eyebrow != blank -%}
+    {%- if s.eyebrow != blank and s.layout != 'emblem' -%}
       <p class="hero__eyebrow t-label" data-reveal="fade" style="--reveal-delay: 60ms">{{ s.eyebrow | escape }}</p>
     {%- endif -%}
     <h1 class="hero__heading">
-      {%- if s.show_wordmark -%}
-        <span class="hero__wordmark" data-reveal="fade">{% render 'logo', layout: 'wordmark' %}</span>
-        <span class="visually-hidden">{{ shop.name }} &mdash; </span>
-      {%- endif -%}
-      {%- if s.heading != blank -%}
-        <span class="hero__title" data-reveal style="--reveal-delay: 120ms">{{ s.heading | escape | newline_to_br }}</span>
+      {%- if s.layout == 'emblem' -%}
+        <span class="hero__emblem logo-film" data-logo-film data-reveal="fade">
+          {% render 'emblem', class: 'logo-film__still' %}
+          <canvas class="logo-film__canvas" width="720" height="720" aria-hidden="true"></canvas>
+          <video class="logo-film__video" muted loop playsinline preload="auto" crossorigin="anonymous" tabindex="-1" aria-hidden="true" width="720" height="720" src="{{ 'hide-emblem-turn.mp4' | asset_url }}"></video>
+        </span>
+        <span class="visually-hidden">{{ shop.name }}{% if s.heading != blank %} &mdash; {% endif %}</span>
+        {%- if s.heading != blank -%}
+          <span class="hero__line" data-reveal style="--reveal-delay: 260ms">{{ s.heading | escape | newline_to_br }}</span>
+        {%- endif -%}
+      {%- else -%}
+        {%- if s.show_wordmark -%}
+          <span class="hero__wordmark" data-reveal="fade">{% render 'logo', layout: 'wordmark' %}</span>
+          <span class="visually-hidden">{{ shop.name }} &mdash; </span>
+        {%- endif -%}
+        {%- if s.heading != blank -%}
+          <span class="hero__title" data-reveal style="--reveal-delay: 120ms">{{ s.heading | escape | newline_to_br }}</span>
+        {%- endif -%}
       {%- endif -%}
     </h1>
     {%- if s.subheading != blank -%}
@@ -70,13 +91,18 @@ write(S + 'hero.liquid', r'''
       </div>
     {%- endif -%}
   </div>
-  {%- if s.starter_film and s.video == blank and s.layout != 'text' -%}
+  {%- if has_film -%}
     <button type="button" class="film__toggle hero__film-toggle" data-film-toggle data-label-play="{{ 'general.accessibility.play_film' | t | escape }}" data-label-pause="{{ 'general.accessibility.pause_film' | t | escape }}" aria-label="{{ 'general.accessibility.play_film' | t | escape }}">
       <svg class="film__icon film__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z"/></svg>
       <svg class="film__icon film__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg>
     </button>
   {%- endif -%}
-  {%- if s.note != blank or s.show_scroll -%}
+  {%- if s.layout == 'emblem' -%}
+    {%- if s.show_scroll -%}
+      <a class="hero__down" href="#after-{{ section.id }}">{% render 'icon', name: 'arrow' %}<span class="visually-hidden">{{ 'general.hero.scroll' | t }}</span></a>
+      <span class="hero__after" id="after-{{ section.id }}"></span>
+    {%- endif -%}
+  {%- elsif s.note != blank or s.show_scroll -%}
     <div class="hero__foot t-label">
       <span>{{ s.note | escape }}</span>
       {%- if s.show_scroll -%}<span class="hero__foot-scroll" aria-hidden="true">{{ 'general.hero.scroll' | t }}</span>{%- endif -%}
@@ -92,6 +118,7 @@ write(S + 'hero.liquid', r'''
             {"value": "split", "label": "Editorial: photograph on one side, headline across"},
             {"value": "full", "label": "Full screen photograph"},
             {"value": "figure", "label": "A figure on a plain ground: a product film or photograph at the side"},
+            {"value": "emblem", "label": "A film fills the screen; the emblem turns over it, large, with one line beneath"},
             {"value": "text", "label": "Words only, on a plain ground"}], "default": "split",
          "info": "On a phone the photograph always fills the screen, with the words over its foot."},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (editorial layout)", "default": False},
@@ -103,15 +130,18 @@ write(S + 'hero.liquid', r'''
         {"type": "image_picker", "id": "image", "label": "Photograph"},
         {"type": "image_picker", "id": "image_mobile", "label": "Mobile photograph", "info": "Optional portrait crop for phones."},
         {"type": "video", "id": "video", "label": "Video", "info": "Replaces the photograph. Plays muted and looped."},
-        {"type": "checkbox", "id": "starter_film", "label": "Play the turning kimono film that ships with the theme", "default": False,
+        {"type": "checkbox", "id": "starter_film", "label": "Play a film that ships with the theme", "default": False,
          "info": "Used until a video is chosen above. It plays in silence, stops when it leaves the screen, and can be paused."},
+        {"type": "select", "id": "starter_film_name", "label": "Which film", "options": [
+            {"value": "bag", "label": "The barrel bag on the mat, slow approach"},
+            {"value": "kimono", "label": "The kimono turning"}], "default": "bag"},
         starter("hide-gi-back.jpg"),
         caption("caption", "The HIDE gi from behind, collar and emblem, low directional light, dark backdrop"),
         {"type": "range", "id": "overlay", "label": "Photograph dimming", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 0},
         {"type": "header", "content": "Text"},
         {"type": "text", "id": "eyebrow", "label": "Small heading", "default": "HIDE"},
         {"type": "checkbox", "id": "show_wordmark", "label": "Show the HIDE wordmark", "default": False},
-        {"type": "textarea", "id": "heading", "label": "Heading", "default": "Built for the disciplined.", "info": "Line breaks are kept."},
+        {"type": "textarea", "id": "heading", "label": "Heading", "default": "Built for the disciplined.", "info": "Line breaks are kept. In the emblem layout this is the one line under the emblem."},
         {"type": "text", "id": "subheading", "label": "Subheading", "default": "Equipment designed for those who demand more from themselves."},
         {"type": "text", "id": "button_1_label", "label": "First button label", "default": "Discover the collection"},
         {"type": "url", "id": "button_1_link", "label": "First button link"},
@@ -454,7 +484,8 @@ write(S + 'campaign.liquid', r'''
 # ------------------------------------------------------------------ NEWSLETTER
 write(S + 'newsletter.liquid', r'''
 {%- assign s = section.settings -%}
-<section class="newsletter scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+<section class="newsletter{% if s.size == 'large' %} newsletter--large{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+  {%- if s.size == 'large' and s.show_orbs -%}{% render 'orbs' %}{%- endif -%}
   <div class="container">
     <div class="newsletter__inner" data-reveal>
       {%- if s.show_emblem -%}<span class="newsletter__emblem">{% render 'emblem' %}</span>{%- endif -%}
@@ -470,7 +501,10 @@ write(S + 'newsletter.liquid', r'''
     "name": "Newsletter",
     "tag": "div",
     "settings": [
-        {"type": "checkbox", "id": "show_emblem", "label": "Show the emblem", "default": True},
+        {"type": "select", "id": "size", "label": "Size", "options": [
+            {"value": "regular", "label": "Regular"}, {"value": "large", "label": "Large: a very big heading, to close a page"}], "default": "regular"},
+        {"type": "checkbox", "id": "show_orbs", "label": "Soft glows in the background (large size)", "default": True},
+        {"type": "checkbox", "id": "show_emblem", "label": "Show the emblem (regular size)", "default": True},
         {"type": "text", "id": "heading", "label": "Heading", "default": "Stay close to the work."},
         {"type": "richtext", "id": "text", "label": "Text", "default": "<p>New equipment and releases, sent to the list first.</p>"},
         {"type": "richtext", "id": "legal", "label": "Consent text", "default": "<p>You can unsubscribe at any time. See our privacy policy.</p>"},

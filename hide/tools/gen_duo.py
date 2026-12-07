@@ -28,14 +28,14 @@ write(S + 'product-duo.liquid', r'''
   endif
 -%}
 {%- if visible > 0 -%}
-  <section class="duo{% if visible == 1 %} duo--single{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+  <section class="duo{% if visible == 1 %} duo--single{% endif %}{% if s.stagger %} duo--works{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
     <div class="container">
       {%- if visible > 1 -%}
-        {%- if s.heading != blank or s.eyebrow != blank -%}
+        {%- if s.heading != blank or s.heading_outline != blank or s.eyebrow != blank -%}
           <div class="duo__head" data-reveal>
             <div class="duo__head-text">
               {%- if s.eyebrow != blank -%}<p class="t-label duo__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
-              {%- if s.heading != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2>{%- endif -%}
+              {%- if s.heading != blank or s.heading_outline != blank -%}<h2 class="t-h2 section-head__title">{{ s.heading | escape }}{% if s.heading_outline != blank %} <span class="t-outline">{{ s.heading_outline | escape }}</span>{% endif %}</h2>{%- endif -%}
               {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
             </div>
             {%- if s.all_label != blank -%}
@@ -69,6 +69,7 @@ write(S + 'product-duo.liquid', r'''
             <a class="duo__cover" href="{{ tile_url }}" tabindex="-1" aria-hidden="true"></a>
             <div class="duo__media">
               {% render 'media', image: tile_image, starter: block.settings.starter, caption: block.settings.caption, alt: '', sizes: '(min-width: 750px) 50vw, 100vw', ratio: tile_ratio %}
+              {%- if s.stagger -%}{% render 'view-tag' %}{%- endif -%}
             </div>
             <div class="duo__body">
               {%- if visible == 1 and s.heading != blank -%}
@@ -138,6 +139,8 @@ write(S + 'product-duo.liquid', r'''
         {"type": "paragraph", "content": "The products of the brand, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."},
         {"type": "text", "id": "eyebrow", "label": "Small heading"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The Signature Collection"},
+        {"type": "text", "id": "heading_outline", "label": "End of the heading, drawn in outline"},
+        {"type": "checkbox", "id": "stagger", "label": "Very large heading, photographs at two heights, a round tag under the pointer", "default": False},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "text", "id": "link_label", "label": "Link label under each product", "info": "Leave empty to use the translated default."},
         {"type": "text", "id": "all_label", "label": "Link beside the heading", "info": "For example: View the collection. Leave empty to hide it."},

@@ -24,7 +24,8 @@
       "fallback_shop": "Boutique",
       "fallback_collections": "Collections",
       "choose_menu": "Choisissez un menu pour cette colonne.",
-      "more": "Plus"
+      "more": "Plus",
+      "cart": "Panier"
     },
     "search": {
       "title": "Recherche",
@@ -87,7 +88,7 @@
       "dismiss": "Masquer la barre de raccourcis",
       "home": "Accueil",
       "search": "Recherche",
-      "grid": "Collections",
+      "grid": "Boutique",
       "heart": "Favoris",
       "bag": "Panier",
       "account": "Compte",
@@ -119,6 +120,11 @@
     },
     "hero": {
       "scroll": "Défiler"
+    },
+    "view": "Voir",
+    "slides": {
+      "previous": "Phrase précédente",
+      "next": "Phrase suivante"
     }
   },
   "newsletter": {

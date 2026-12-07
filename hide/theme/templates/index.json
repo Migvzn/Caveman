@@ -3,43 +3,27 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "layout": "figure",
+        "layout": "emblem",
         "reverse": false,
-        "height": "full",
-        "alignment": "start",
+        "height": "large",
+        "alignment": "center",
         "starter_film": true,
+        "starter_film_name": "bag",
         "starter": "none",
-        "caption": "The Kimono Signature turning on a stand, burgundy studio backdrop",
-        "overlay": 0,
-        "eyebrow": "The Signature Collection",
+        "caption": "A slow film of the product, wide",
+        "overlay": 35,
+        "eyebrow": "",
         "show_wordmark": false,
-        "heading": "Built for\nthose who\ngo beyond.",
-        "subheading": "Precision in every detail. Performance without compromise.",
-        "button_1_label": "Discover HIDE",
-        "button_1_link": "/pages/philosophy",
-        "button_2_label": "Explore the collection",
-        "button_2_link": "/collections/all",
+        "heading": "Built for those who go beyond.",
+        "subheading": "",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_2_label": "",
+        "button_2_link": "",
         "note": "",
         "show_scroll": true,
-        "color_scheme": "burgundy",
+        "color_scheme": "carbon",
         "overlay_header": true
-      }
-    },
-    "statement": {
-      "type": "statement",
-      "settings": {
-        "kicker": "The standard",
-        "heading": "Not made for everyone.",
-        "text": "<p>HIDE is built around a pursuit of excellence. Every detail matters. Every movement has a purpose. Every piece is designed to meet a higher standard.</p>",
-        "button_label": "",
-        "button_link": "",
-        "starter": "hide-gi-lapel.jpg",
-        "caption": "The HIDE emblem stitched on the lapel of the kimono, in close-up",
-        "image_caption": "The emblem, stitched on the lapel",
-        "reverse": false,
-        "color_scheme": "stone",
-        "padding_top": "l",
-        "padding_bottom": "l"
       }
     },
     "collection": {
@@ -72,7 +56,7 @@
       ],
       "settings": {
         "eyebrow": "The collection",
-        "heading": "The Signature Collection",
+        "heading": "Signature",
         "text": "<p>One kimono. One bag.</p>",
         "link_label": "",
         "ratio": "portrait",
@@ -80,175 +64,76 @@
         "padding_top": "l",
         "padding_bottom": "l",
         "all_label": "View the collection",
-        "all_link": "/collections/all"
-      }
-    },
-    "details": {
-      "type": "details-index",
-      "blocks": {
-        "collar": {
-          "type": "detail",
-          "settings": {
-            "title": "The collar",
-            "text": "<p>The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
-            "spec": "[Collar construction to be confirmed]",
-            "starter": "hide-detail-collar.jpg",
-            "caption": "The collar seen from behind, quilted lines in close-up"
-          }
-        },
-        "weave": {
-          "type": "detail",
-          "settings": {
-            "title": "The weave",
-            "text": "<p>The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand.</p>",
-            "spec": "[Weave and fabric weight to be confirmed]",
-            "starter": "hide-detail-weave.jpg",
-            "caption": "Macro of the weave, raking light"
-          }
-        },
-        "stitching": {
-          "type": "detail",
-          "settings": {
-            "title": "The seams",
-            "text": "<p>Seams carry the load of every pull. Where a gi works hardest, reinforcement is a question of geometry as much as strength.</p>",
-            "spec": "[Reinforcement details to be confirmed]",
-            "starter": "hide-detail-cut.jpg",
-            "caption": "Knee reinforcement, stitch lines in close-up"
-          }
-        },
-        "embroidery": {
-          "type": "detail",
-          "settings": {
-            "title": "The embroidery",
-            "text": "<p>Tonal embroidery on the shoulder. The emblem stitched on the lapel. Black on black, to be read up close.</p>",
-            "spec": "",
-            "starter": "hide-detail-embroidery.jpg",
-            "caption": "Tone-on-tone embroidery in close-up"
-          }
-        }
-      },
-      "block_order": [
-        "collar",
-        "weave",
-        "stitching",
-        "embroidery"
-      ],
-      "settings": {
-        "kicker": "Construction",
-        "heading": "The details.",
-        "text": "<p>Collar, weave, seams, embroidery: the places where a kimono is judged up close.</p>",
-        "link_label": "Craftsmanship",
-        "link": "/pages/craft",
-        "color_scheme": "carbon",
-        "padding_top": "l",
-        "padding_bottom": "l"
+        "all_link": "/collections/all",
+        "heading_outline": "collection.",
+        "stagger": true
       }
     },
     "equipment": {
-      "type": "image-with-text",
+      "type": "feature-offset",
       "settings": {
-        "kicker": "HIDE Equipment",
+        "label": "HIDE Equipment",
         "heading": "The barrel bag.",
+        "heading_outline": "",
         "text": "<p>The barrel bag, in burgundy. The HIDE motif tone on tone, two handles, a zip along the top.</p>",
-        "button_label": "Discover the bag",
-        "button_link": "/products/sac-baril",
-        "provisional": false,
+        "link_label": "Discover the bag",
+        "link": "/products/sac-baril",
         "starter": "hide-bag-plinth.jpg",
         "caption": "The burgundy barrel bag standing on a plinth",
-        "image_caption": "Le Sac Baril, burgundy",
-        "ratio": "portrait",
-        "size": "large",
-        "reverse": true,
-        "color_scheme": "stone",
+        "reverse": false,
+        "grayscale": true,
+        "color_scheme": "carbon",
+        "show_orbs": true,
         "padding_top": "l",
         "padding_bottom": "l"
       }
     },
-    "campaign": {
-      "type": "campaign",
-      "blocks": {
-        "back": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-back.jpg",
-            "caption": "The kimono from behind, collar and emblem",
-            "alt": ""
-          }
-        },
-        "shoulder": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-gi-shoulder.jpg",
-            "caption": "Shoulder embroidery",
-            "alt": ""
-          }
-        },
-        "bag": {
-          "type": "image",
-          "settings": {
-            "starter": "hide-bag.jpg",
-            "caption": "The barrel bag",
-            "alt": ""
-          }
-        }
-      },
-      "block_order": [
-        "back",
-        "shoulder",
-        "bag"
-      ],
-      "settings": {
-        "heading": "Beyond performance.",
-        "text": "",
-        "button_label": "View the lookbook",
-        "button_link": "/pages/lookbook",
-        "caption": "The Signature Collection",
-        "height": "large",
-        "overlay": 30,
-        "color_scheme": "carbon"
-      }
-    },
     "philosophy": {
-      "type": "values",
+      "type": "principles",
+      "settings": {
+        "label": "Philosophy",
+        "heading": "Excellence is a <em>discipline</em>.",
+        "text": "",
+        "link_label": "The house",
+        "link": "/pages/philosophy",
+        "color_scheme": "stone",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      },
       "blocks": {
         "performance": {
-          "type": "value",
+          "type": "principle",
           "settings": {
             "title": "Performance",
-            "text": "<p>Equipment is judged where it is used: on the mat, round after round.</p>",
-            "starter": "none"
+            "text": "Equipment is judged where it is used: on the mat, round after round."
           }
         },
         "precision": {
-          "type": "value",
+          "type": "principle",
           "settings": {
             "title": "Precision",
-            "text": "<p>Every proportion considered. Nothing left to approximation.</p>",
-            "starter": "none"
+            "text": "Every proportion considered. Nothing left to approximation."
           }
         },
         "discipline": {
-          "type": "value",
+          "type": "principle",
           "settings": {
             "title": "Discipline",
-            "text": "<p>The daily return to the mat. The repetition that turns technique into instinct.</p>",
-            "starter": "none"
+            "text": "The daily return to the mat. The repetition that turns technique into instinct."
           }
         },
         "construction": {
-          "type": "value",
+          "type": "principle",
           "settings": {
             "title": "Construction quality",
-            "text": "<p>Seams, edges and reinforcement are decided first. Decoration comes last, if at all.</p>",
-            "starter": "none"
+            "text": "Seams, edges and reinforcement are decided first. Decoration comes last, if at all."
           }
         },
         "design": {
-          "type": "value",
+          "type": "principle",
           "settings": {
             "title": "Technical design",
-            "text": "<p>Each element is there for a reason. What has no function is removed.</p>",
-            "starter": "none"
+            "text": "Each element is there for a reason. What has no function is removed."
           }
         }
       },
@@ -258,15 +143,98 @@
         "discipline",
         "construction",
         "design"
-      ],
+      ]
+    },
+    "statement": {
+      "type": "manifesto",
       "settings": {
-        "kicker": "Philosophy",
-        "heading": "Excellence is a discipline.",
-        "text": "",
+        "label": "The standard",
+        "name": "HIDE",
+        "role": "Beyond performance",
+        "show_emblem": true,
         "color_scheme": "burgundy",
         "padding_top": "l",
         "padding_bottom": "l"
-      }
+      },
+      "blocks": {
+        "one": {
+          "type": "statement",
+          "settings": {
+            "quote": "Not made for everyone.",
+            "text": "HIDE is built around a pursuit of excellence."
+          }
+        },
+        "two": {
+          "type": "statement",
+          "settings": {
+            "quote": "Every detail matters. Every movement has a purpose.",
+            "text": ""
+          }
+        },
+        "three": {
+          "type": "statement",
+          "settings": {
+            "quote": "Every piece is designed to meet a higher standard.",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ]
+    },
+    "campaign": {
+      "type": "editorial",
+      "settings": {
+        "heading": "Beyond",
+        "heading_outline": "performance.",
+        "text": "<p>The Signature Collection, seen up close.</p>",
+        "link_label": "View the lookbook",
+        "link": "/pages/lookbook",
+        "color_scheme": "carbon",
+        "show_orbs": false,
+        "padding_top": "l",
+        "padding_bottom": "l"
+      },
+      "blocks": {
+        "back": {
+          "type": "photograph",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "caption": "The kimono from behind, collar and emblem",
+            "alt": "The kimono from behind, collar and emblem",
+            "label": "",
+            "link": ""
+          }
+        },
+        "shoulder": {
+          "type": "photograph",
+          "settings": {
+            "starter": "hide-gi-shoulder.jpg",
+            "caption": "Shoulder embroidery",
+            "alt": "Shoulder embroidery",
+            "label": "",
+            "link": ""
+          }
+        },
+        "bag": {
+          "type": "photograph",
+          "settings": {
+            "starter": "hide-bag.jpg",
+            "caption": "The barrel bag",
+            "alt": "The barrel bag",
+            "label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "back",
+        "shoulder",
+        "bag"
+      ]
     },
     "newsletter": {
       "type": "newsletter",
@@ -275,20 +243,21 @@
         "heading": "Enter the HIDE world.",
         "text": "<p>Upcoming collections, news from the house and launches, sent to the list first.</p>",
         "legal": "<p>You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
-        "color_scheme": "ivory",
+        "color_scheme": "carbon",
         "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_bottom": "l",
+        "size": "large",
+        "show_orbs": true
       }
     }
   },
   "order": [
     "hero",
-    "statement",
     "collection",
-    "details",
     "equipment",
-    "campaign",
     "philosophy",
+    "statement",
+    "campaign",
     "newsletter"
   ]
 }

@@ -24,7 +24,8 @@
       "fallback_shop": "Shop",
       "fallback_collections": "Collections",
       "choose_menu": "Choose a menu for this column.",
-      "more": "More"
+      "more": "More",
+      "cart": "Bag"
     },
     "search": {
       "title": "Search",
@@ -85,7 +86,7 @@
       "dismiss": "Hide the shortcut bar",
       "home": "Home",
       "search": "Search",
-      "grid": "Collections",
+      "grid": "Shop",
       "heart": "Favorites",
       "bag": "Bag",
       "account": "Account",
@@ -117,6 +118,11 @@
     },
     "hero": {
       "scroll": "Scroll"
+    },
+    "view": "View",
+    "slides": {
+      "previous": "Previous statement",
+      "next": "Next statement"
     }
   },
   "newsletter": {

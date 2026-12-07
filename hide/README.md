@@ -215,20 +215,21 @@ L'habillage a été mis au point sur une reconstitution de la bannière (`previe
 
 ## 7. Le design
 
-Direction : une maison de luxe pour le Jiu-Jitsu, éditoriale, sobre et précise. Le bordeaux profond est la couleur de la maison ; un serif éditorial porte les titres, un sans discret tout le reste. Pas de doré, pas de dégradé décoratif, pas d'effet verre ni de lueur, pas de graphisme « sport de combat », aucun coin arrondi par défaut.
+Direction : une maison de performance pour le Jiu-Jitsu, sombre et graphique. De très grands titres en capitales condensées, un texte fin, des filets d'un pixel, de grands fonds carbone et bordeaux, et les photographies laissées en grand. Pas de doré, pas d'effet verre, pas de graphisme « sport de combat », aucun coin arrondi par défaut.
 
-Le positionnement, la palette, la structure et les textes de l'accueil sont ceux de votre brief « Complete luxury brand & Shopify experience ».
+Le système (Anton et Plus Jakarta Sans, mots en contour, grille décalée, étiquette ronde « View », lueurs d'ambiance, en-tête qui inverse ce qui passe derrière lui, curseur en croix) vient de votre brief du 7 décembre 2026. Les couleurs restent celles de HIDE ; la palette de ce brief est livrée comme second style (ligne « Styles » ci-dessous). Les textes de l'accueil sont ceux du brief « Complete luxury brand & Shopify experience ».
 
 ### Le système
 
 | Élément | Règle |
 |---|---|
-| **Couleurs** | Deep Burgundy `#451522` (la couleur de la maison), Dark Purple Burgundy `#681F35` (survol, sélection), Natural Beige `#E9DFD0`, Ivory `#F8F5EF`, Carbon Black `#171514`. Réglables dans **Theme settings → Colours**. |
+| **Couleurs** | Deep Burgundy `#451522` (la couleur de la maison), Dark Purple Burgundy `#681F35` (survol, sélection), Natural Beige `#E9DFD0`, Ivory `#F8F5EF`, Carbon Black `#171514`. Sur les fonds sombres, les petits titres et les mots en contour prennent la couleur d'accent, le beige par défaut. Réglables dans **Theme settings → Colours**. |
 | **Schémas** | Chaque section choisit son fond : Ivory, Beige, Burgundy ou Carbon. Le texte, les filets et les boutons s'accordent seuls. |
-| **Titres** | Cormorant Garamond, graisse 500. Les grands titres (titre de page, titres de section, héros, menu) sont en capitales légèrement espacées ; les titres courants restent en bas de casse. |
-| **Texte** | Manrope, 400, 15 px, interligne 1,62. |
-| **Navigation et libellés** | Manrope, 600, 11 px, capitales espacées : l'en-tête, les boutons, les petits titres au-dessus des sections. |
-| **Noms de produits** | En serif et en capitales dans les grandes présentations (accueil, fiche produit) ; en Manrope 11 px dans les cartes, le panier et la recherche. |
+| **Styles** | Deux jeux de couleurs, à choisir en bas de **Theme settings** (« Theme style ») : « Default », les couleurs HIDE ci-dessus, et « Navy and sage », la palette du brief (marine `#171E19`, sauge `#B7C6C2`, blanc, anthracite `#302B2F`, bleu doux `#BBE2F5`). Changer de style ne touche qu'aux couleurs. |
+| **Titres** | Anton, en capitales, interligne serré, très grands. Dans un grand titre, la fin peut être dessinée en contour (champ « End of the heading, drawn in outline » des sections). |
+| **Texte** | Plus Jakarta Sans, graisses 300, 400 et 600. |
+| **Navigation et libellés** | Plus Jakarta Sans, 600, capitales espacées : l'en-tête, les boutons, les petits titres au-dessus des sections. |
+| **Noms de produits** | En Anton dans les grandes présentations (accueil, fiche produit) ; en Plus Jakarta Sans dans les cartes, le panier et la recherche. |
 | **Grille** | 12 colonnes à partir de 990 px, largeur maximale 1600 px (**Theme settings → Layout**), marges de 20 à 48 px. |
 | **Espacements** | Trois rythmes de section (S, M, L), choisis par section dans l'éditeur. |
 | **Boutons** | Angles droits, 54 px de haut, libellé en petites capitales espacées. Plein bordeaux sur fond clair (prune au survol), plein ivoire sur fond foncé, ou simple lien souligné. Pour 2 px d'arrondi : **Theme settings → Layout → Corners → Soft**. |
@@ -239,30 +240,34 @@ Le positionnement, la palette, la structure et les textes de l'accueil sont ceux
 
 ### Accueil
 
-Neuf temps, dans l'ordre de votre brief. Chaque temps est une section de l'éditeur de thème, à déplacer, masquer ou dupliquer.
+Sept temps, puis le pied de page. Chaque temps est une section de l'éditeur de thème, à déplacer, masquer ou dupliquer.
 
-1. **Héros** (« Hero », disposition « A figure on a plain ground ») : un fond bordeaux profond, le film du kimono qui tourne à droite (en haut sur téléphone), fondu dans le fond. Le titre « Built for those who go beyond. », le sous-titre, le bouton « Discover HIDE » et le lien « Explore the collection ». L'en-tête est transparent sur le héros.
-2. **Manifeste** (« Statement », beige) : « Not made for everyone. », le texte du brief, et le détail de l'emblème brodé sur le revers.
-3. **The Signature Collection** (« Product duo », ivoire) : les deux pièces en grand. Sous chaque photo : le type, le nom, le prix, la couleur et les tailles (une taille épuisée est barrée). Tout vient de la fiche Shopify du produit ; aucun badge.
-4. **The details** (« Details », carbone) : le col, le tissage, les coutures, la broderie, chacun avec sa photo en gros plan et un texte court. Le champ « Specification » de chaque bloc attend une caractéristique vérifiée ; tant qu'il est entre crochets, il n'est pas montré aux visiteurs.
-5. **HIDE Equipment** (« Image with text », beige) : le sac baril, photographié sur son socle, avec le lien vers sa fiche.
-6. **Campagne** (« Campaign ») : trois photographies côte à côte, la signature « Beyond performance. » et le lien vers le lookbook.
-7. **Philosophie** (« Values », bordeaux) : « Excellence is a discipline. » et cinq principes. Aucune histoire de fondation, aucun lieu de fabrication, aucun engagement qui n'ait été confirmé.
-8. **Lettre d'information** (« Newsletter ») : « Enter the HIDE world. » Le formulaire crée un contact client dans Shopify, sans application.
-9. **Pied de page** carbone : la signature, Instagram, les colonnes Collections, The House, Client services et Legal information, puis le nom HIDE sur toute la largeur. Sa propre lettre d'information est laissée de côté sur l'accueil, qui se termine déjà par elle (bloc « Newsletter » du pied de page, « Leave it out on the home page »).
+1. **Héros** (« Hero », disposition « A film fills the screen; the emblem turns over it, large, with one line beneath ») : votre film du sac en plein écran, l'emblème qui tourne par-dessus, en grand et en blanc, sans fond ni cadre, et une seule phrase dessous : « Built for those who go beyond. ».
+2. **Signature collection** (« Product duo », ivoire) : les deux pièces en grand, la seconde placée plus bas que la première. Sous chaque photo : le type, le nom, le prix, la couleur et les tailles (une taille épuisée est barrée). Tout vient de la fiche Shopify du produit ; aucun badge. Au survol, la photo grossit légèrement et une étiquette ronde « View » apparaît.
+3. **HIDE Equipment** (« Feature, offset photo », carbone) : le sac baril sur son socle, un carré bordeaux décalé derrière la photo, et le lien vers sa fiche.
+4. **Philosophie** (« Principles », beige) : « Excellence is a discipline. » et cinq principes, chacun précédé d'un filet qui s'allonge au survol. Aucune histoire de fondation, aucun lieu de fabrication, aucun engagement qui n'ait été confirmé.
+5. **Manifeste** (« Manifesto », bordeaux) : « Not made for everyone. » puis les phrases suivantes de votre brief, une à la fois. Elles sont signées HIDE : ce sont les mots de la maison, pas des avis de clients. N'y mettez pas d'avis.
+6. **Campagne** (« Editorial wall », carbone) : « Beyond performance. », trois photographies à des hauteurs différentes et le lien vers le lookbook.
+7. **Lettre d'information** (« Newsletter », taille « Large ») : « Enter the HIDE world. » Le formulaire crée un contact client dans Shopify, sans application.
 
-**Le film du héros.** C'est votre vidéo du kimono sur fond bordeaux : recadrée, sans le son, cinq secondes en boucle (`assets/hide-kimono-turn.mp4`, 580 × 724 px, environ 300 Ko, et son image fixe `hide-kimono-turn.jpg`).
+Le **pied de page** carbone suit : la signature, Instagram, les colonnes Collections, The House, Client services et Legal information, puis le nom HIDE sur toute la largeur. Sa propre lettre d'information est laissée de côté sur l'accueil, qui se termine déjà par elle (bloc « Newsletter » du pied de page, « Leave it out on the home page »).
 
-- Il joue en silence quand il est à l'écran et s'arrête dès qu'il en sort.
-- Les visiteurs qui ont demandé moins d'animations, ou qui économisent leurs données, voient l'image fixe.
-- **Pour le remplacer :** section « Hero » → « Video » (votre fichier) ou « Image ». Décochez « Play the turning kimono film that ships with the theme » pour le retirer.
-- **Sa définition est celle du fichier reçu.** Pour un très grand écran, un export d'au moins 1080 px de large sera plus net.
+**Les détails du kimono** (col, tissage, coutures, broderie) ne sont plus sur l'accueil. La section « Details » reste sur la page « Craftsmanship » et sur la fiche produit. Les sections de l'accueil précédent (« Statement », « Details », « Image with text », « Campaign », « Values ») restent disponibles dans « Add section ».
+
+**Le film du héros.** C'est votre vidéo du sac posé sur le tatami : sans le son, jouée à l'endroit puis à l'envers pour boucler sans saut (`assets/hide-hero-bag.mp4`, 854 × 480 px, 10 secondes, environ 600 Ko, et son image fixe `hide-hero-bag.jpg`).
+
+- Il joue en silence quand il est à l'écran et s'arrête dès qu'il en sort. Le bouton rond, en bas à gauche, le met en pause ; l'emblème s'arrête avec lui.
+- Les visiteurs qui ont demandé moins d'animations, ou qui économisent leurs données, voient l'image fixe et l'emblème immobile.
+- **Pour le remplacer :** section « Hero » → « Video » (votre fichier) ou « Image ». « Which film » choisit entre le sac et le kimono qui tourne. Décochez « Play a film that ships with the theme » pour n'en jouer aucun.
+- **Sa définition est celle du fichier reçu (480 p).** Sur un grand écran il est doux ; un export d'au moins 1920 px de large sera net.
+
+**L'emblème du héros.** C'est votre film de l'emblème en 3D, recadré (`assets/hide-emblem-turn.mp4`, 720 × 720 px, 5 secondes en boucle, environ 250 Ko). Le thème le redessine image par image : le fond du film disparaît et l'emblème prend la couleur du texte, ici le blanc. Si un navigateur ne peut pas le faire, l'emblème fixe s'affiche à la place, à la même taille.
 
 **Réglages utiles :**
 
 - **Photos :** celles livrées font 1122 px de large. Pour un très grand écran, importez des photos d'au moins 1600 px.
-- **Liens de l'accueil :** « Discover HIDE » mène à `/pages/philosophy`, « Discover the bag » à `/products/sac-baril`, « Craftsmanship » à `/pages/craft`, « View the lookbook » à `/pages/lookbook`. Si vos identifiants diffèrent, corrigez-les dans la section concernée.
-- **Les produits de la section 3** se choisissent dans chaque bloc « Product ». Tant qu'un produit n'est pas trouvé, le bloc garde sa photo et son nom, sans prix.
+- **Liens de l'accueil :** « View the collection » mène à la collection, « Discover the bag » à `/products/sac-baril`, « The house » à `/pages/philosophy`, « View the lookbook » à `/pages/lookbook`. Si vos identifiants diffèrent, corrigez-les dans la section concernée.
+- **Les produits de la section 2** se choisissent dans chaque bloc « Product ». Tant qu'un produit n'est pas trouvé, le bloc garde sa photo et son nom, sans prix.
 - **Les sections de la version « boutique »** (« Hero, three panels », « Tabs », « Product grid », « Photo rail », « Size picker », « Photo columns », « Reviews », « Buy cards », « Questions ») restent disponibles dans « Add section ».
 
 **Les avis.** La section « Reviews » n'est plus sur l'accueil ; elle reste disponible. Le thème n'écrit aucun avis et n'affiche aucune note inventée. Deux façons de la remplir :
@@ -346,12 +351,12 @@ Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté.
 
 ### Partout
 
-- **En-tête :** sur ordinateur, quatre liens à gauche (New arrivals, Kimonos, Equipment, The House), l'emblème qui tourne au centre, sans le nom, puis recherche, compte et panier à droite. Sur téléphone, le bouton du menu à gauche. Sur le héros de l'accueil et sur les pages à héros foncé, la barre est transparente et ses éléments passent en ivoire ; elle prend son fond dès que la page défile.
-  - **Réglages :** section « Header ». « Menu » : un menu Shopify à la place de la navigation intégrée. « Navigation on desktop » : « Links in the header » ou « Menu button (side panel) ». « Links shown in the header » : de 3 à 9 liens, les suivants passent derrière « More ». « Help link » : un petit lien à côté des icônes, vide par défaut. « Show the language switch (FR / EN) » le met dans l'en-tête ; le choix de langue reste dans le pied de page.
+- **En-tête :** sur ordinateur, quatre liens à gauche (New arrivals, Kimonos, Equipment, The House), l'emblème qui tourne au centre, sans le nom, puis recherche, compte et un bouton « Bag » encadré à droite. Sur téléphone, le bouton du menu à gauche. La barre n'a pas de fond : ses éléments prennent l'inverse de ce qui passe derrière eux (blancs sur le sombre, noirs sur le clair, une teinte complémentaire sur une couleur). Elle s'efface quand on descend, revient dès qu'on remonte, et reprend un fond plein tant qu'un menu, la recherche ou le panier est ouvert.
+  - **Réglages :** section « Header ». « Look » : « Clear bar: the marks take the opposite of what passes beneath » ou « Solid bar in the colour scheme below » (l'ancien comportement : transparente sur le héros, fond plein ensuite). « On computers, show the bag as a bordered button ». « Menu » : un menu Shopify à la place de la navigation intégrée. « Navigation on desktop » : « Links in the header » ou « Menu button (side panel) ». « Links shown in the header » : de 3 à 9 liens, les suivants passent derrière « More ». « Help link » : un petit lien à côté des icônes, vide par défaut. « Show the language switch (FR / EN) » le met dans l'en-tête ; le choix de langue reste dans le pied de page.
   - **Réglage :** section « Header », « Logo » : « The emblem alone, turning », « The emblem alone, still » ou « Emblem and name ». Une image de logo choisie dans **Theme settings → Logo** remplace les trois.
 - **Menu du téléphone :** un tiroir bordeaux, liens numérotés en grandes capitales, puis recherche, compte, favoris et Instagram.
 - **Pied de page :** fond carbone, la signature « Beyond performance. », quatre colonnes de liens et la lettre d'information, puis le nom HIDE sur toute la largeur. La colonne « Legal information » liste le menu choisi dans « Legal menu », ou à défaut les politiques saisies dans **Paramètres → Politiques**.
-- **Barre du bas, sur mobile :** Accueil, Recherche, Collections, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
+- **Barre du bas, sur mobile :** Accueil, Recherche, Boutique, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
 - **Favoris :** le cœur sur les cartes et la fiche produit, gardés dans le navigateur du visiteur, sans compte. Dans l'en-tête, le cœur n'apparaît qu'une fois un produit enregistré (réglage « Favourites heart in the header » : dès qu'un produit est enregistré, toujours, ou jamais). Pour désactiver les favoris : **Theme settings → Favorites**.
 - **Retour en haut :** sur ordinateur, un bouton carré après un long défilement.
 
@@ -359,12 +364,14 @@ Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté.
 
 Volontairement discrètes.
 
-- **Intro :** à l'ouverture, le film de l'emblème qui tourne, sur fond ivoire, environ 3 secondes. Un clic la passe.
+- **Intro :** à l'ouverture, le film de l'emblème qui tourne, en blanc sur fond noir, environ 3 secondes. Un clic la passe.
   - **Réglages :** **Theme settings → Motion**. La fréquence est d'une fois par visite ou à chaque page.
   - Si un navigateur ne peut pas lire le film, l'emblème fixe s'affiche brièvement à la place.
   - Elle ne s'affiche pas dans l'éditeur de thème.
 - **Au défilement :** les textes montent légèrement, les photos se dévoilent, les tuiles arrivent l'une après l'autre.
-- **Héros :** le film du kimono tourne en boucle, en silence ; le titre, le texte et les boutons montent à l'arrivée. Un bouton rond met le film en pause.
+- **Héros :** le film du sac joue en boucle, en silence ; l'emblème tourne par-dessus et la phrase monte à l'arrivée. Un bouton rond met le film et l'emblème en pause. Une flèche ronde, en bas à droite, mène à la suite.
+- **Lueurs d'ambiance :** deux halos flous qui flottent lentement dans les sections sombres (case « Soft glows in the background » des sections).
+- **Manifeste :** les phrases passent une à une, aux boutons ronds, au glissement du doigt ou aux flèches du clavier.
 - **Sections de la version « boutique »** (onglets, rangées de photos, tuiles de taille, cartes d'achat) : leurs animations sont inchangées, pour le jour où vous les ajoutez.
 - **Entre les pages :** un fondu court (**Theme settings → Motion**).
 - **Film du fondateur :** il joue en silence tant qu'il est à l'écran, et s'arrête dès qu'il en sort.
@@ -387,15 +394,17 @@ Les descriptions livrées ne décrivent que ce que montrent les photos : la coul
 
 ## 9. Typographies
 
-- **Titres :** Cormorant Garamond (police variable, graisses 300 à 700, romain et italique).
-- **Textes, navigation, libellés, boutons :** Manrope (police variable, graisses 200 à 800).
+- **Titres :** Anton (une seule graisse), en capitales.
+- **Textes, navigation, libellés, boutons :** Plus Jakarta Sans (police variable, graisses 200 à 800, romain et italique).
 - **Réglages :** **Theme settings → Typography**.
-  - « Typeface » : « Cormorant Garamond and Manrope, bundled with the theme » ou « From the Shopify library, chosen below », pour choisir les vôtres dans la bibliothèque Shopify.
-  - « Heading weight » : Regular, Medium ou Bold. « Main headings in capitals » : décochez-le pour passer les grands titres en bas de casse.
+  - « Typeface » : « Anton and Plus Jakarta Sans, bundled with the theme » ou « From the Shopify library, chosen below », pour choisir les vôtres dans la bibliothèque Shopify. Les deux sélecteurs proposent Fjalla One et Inter au départ : ce ne sont que des valeurs d'attente.
+  - « Headings in capitals » : Anton est dessinée pour les capitales ; ne le décochez qu'avec une autre police. « Heading weight » ne sert qu'avec une police de la bibliothèque.
   - Taille des titres et du texte.
 - **Taille du logo :** **Theme settings → Logo**.
 
-Les deux polices sont hébergées dans le thème (`assets/`, six fichiers `.woff2`, environ 180 Ko au total). Un navigateur ne charge que ce qu'il affiche : pour une page en français ou en anglais, deux fichiers au départ (environ 61 Ko), l'italique seulement là où il sert. Elles sont sous licence libre SIL Open Font License 1.1 ; les textes de licence sont dans `brand/fonts/`.
+Les deux polices sont hébergées dans le thème (`assets/`, six fichiers `.woff2`, environ 150 Ko au total). Un navigateur ne charge que ce qu'il affiche : pour une page en français ou en anglais, deux fichiers au départ (environ 46 Ko), l'italique seulement là où il sert. Elles sont sous licence libre SIL Open Font License 1.1 ; les textes de licence sont dans `brand/fonts/`.
+
+Cormorant Garamond et Manrope, les polices de la direction précédente, ne sont plus dans le thème.
 
 ## 10. Langues
 
@@ -414,7 +423,7 @@ Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/e
 - **`theme/`** : le thème Shopify, c'est-à-dire le contenu du ZIP.
 - **`dist/hide-theme.zip`** : l'archive prête à importer.
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
-- **`brand/`** : l'emblème et le logo en SVG, les licences des polices, la **proposition de monogramme** (`hide-monogram.svg`, `hide-monogram-seal.svg`, `hide-monogram-pattern.svg`) et sa planche (`identity-sheet.png`, source `identity-sheet.html`), et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date). **Le teaser date d'une ancienne direction artistique** : il n'a pas été refait.
+- **`brand/`** : l'emblème et le logo en SVG, les licences des polices, la **proposition de monogramme** (`hide-monogram.svg`, `hide-monogram-seal.svg`, `hide-monogram-pattern.svg`) et sa planche (`identity-sheet.png`, source `identity-sheet.html`), les fichiers de Cormorant Garamond et Manrope dont cette planche a besoin (`fonts/`), et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date). **Le teaser date d'une ancienne direction artistique** : il n'a pas été refait.
 - **`film/`** : le projet Remotion du teaser, pour changer ses textes ou ses photos et le rendre à nouveau (voir `film/README.md`). Il ne fait pas partie du thème.
-- **`tools/`** : les scripts Python qui génèrent certaines sections (`gen_home.py` et `gen_duo.py` pour celles de l'accueil, `gen_shop.py` pour celles de la version « boutique »). Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
+- **`tools/`** : les scripts Python qui génèrent certaines sections (`gen_home.py` pour le héros et la lettre d'information, `gen_duo.py` pour « Product duo », `gen_system.py` pour « Feature, offset photo », « Principles », « Manifesto » et « Editorial wall », `gen_shop.py` pour celles de la version « boutique »). Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
 - **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page.

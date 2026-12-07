@@ -190,6 +190,9 @@
     connectedCallback() {
       this.wrapper = this.closest('.section-header') || this;
       this.behavior = this.dataset.behavior;
+      // Clear bar: it stays clear while scrolling and only turns solid when something opens from it.
+      this.blend = this.dataset.style === 'blend';
+      this.wrapper.classList.toggle('is-blend', this.blend);
       this.lastY = window.scrollY;
       this.hovered = false;
       this.dropdowns = $$('details[data-dropdown]', this);
@@ -211,7 +214,9 @@
     update() {
       const y = window.scrollY;
       const dropdownOpen = this.dropdowns.some((d) => d.open);
-      const solid = y > 8 || this.hovered || this.contains(document.activeElement) || dropdownOpen || !!HIDE.activeDrawer;
+      const solid = this.blend
+        ? dropdownOpen || !!HIDE.activeDrawer
+        : y > 8 || this.hovered || this.contains(document.activeElement) || dropdownOpen || !!HIDE.activeDrawer;
       this.wrapper.classList.toggle('is-solid', solid);
       if (this.behavior === 'scroll-up' && !dropdownOpen && !HIDE.activeDrawer) {
         const delta = y - this.lastY;
@@ -756,68 +761,131 @@
     window.setTimeout(done, 6500);
   };
 
-  // The turning emblem in the header. The film shows the mark in black on a
-  // light ground; each frame is redrawn on a small canvas with the ground made
-  // transparent and the mark in the header's own text colour, so it sits on any
-  // background. The still emblem stays in place for visitors who ask for less
-  // motion, and whenever the film cannot be played or read.
+  // The turning emblem, in the header and large in the hero. The film shows the mark in black on a
+  // light ground; each frame is redrawn on a canvas with the ground made transparent and the mark in
+  // the element's own text colour, so it sits on any background, a film included. The still emblem
+  // stays in place for visitors who ask for less motion or less data, and whenever the film cannot
+  // be played or read.
   const setupLogoFilm = () => {
-    const wrap = document.querySelector('[data-logo-film]');
-    if (!wrap || reducedMotion.matches) return;
-    const video = wrap.querySelector('video');
-    const canvas = wrap.querySelector('canvas');
-    const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { willReadFrequently: true }) : null;
-    if (!video || !ctx) return;
-    const size = canvas.width;
-    let ink = [41, 35, 33];
-    let inkSource = '';
-    let failed = false;
-    let lastTime = -1;
-    const readInk = () => {
-      const value = getComputedStyle(wrap).color;
-      if (value === inkSource) return;
-      inkSource = value;
-      const parts = value.match(/[\d.]+/g);
-      if (parts && parts.length >= 3) ink = [Number(parts[0]), Number(parts[1]), Number(parts[2])];
-    };
-    const paint = () => {
-      if (failed || video.readyState < 2) return;
-      readInk();
-      if (video.currentTime === lastTime && inkSource === wrap.dataset.inked) return;
-      lastTime = video.currentTime;
-      wrap.dataset.inked = inkSource;
-      try {
-        ctx.drawImage(video, 0, 0, size, size);
-        const frame = ctx.getImageData(0, 0, size, size);
-        const px = frame.data;
-        for (let i = 0; i < px.length; i += 4) {
-          const light = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
-          const alpha = light >= 228 ? 0 : light <= 38 ? 255 : (228 - light) * 255 / 190;
-          px[i] = ink[0]; px[i + 1] = ink[1]; px[i + 2] = ink[2]; px[i + 3] = alpha;
-        }
-        ctx.putImageData(frame, 0, 0);
-        wrap.classList.add('is-playing');
-      } catch (error) {
-        failed = true;
-        wrap.classList.remove('is-playing');
-        video.pause();
+    if (reducedMotion.matches || (navigator.connection && navigator.connection.saveData)) {
+      // The still emblem stays; the films it would have been drawn from are not fetched.
+      $$('[data-logo-film] video').forEach((video) => { video.removeAttribute('src'); video.load(); });
+      return;
+    }
+    $$('[data-logo-film]').forEach((wrap) => {
+      const video = wrap.querySelector('video');
+      const canvas = wrap.querySelector('canvas');
+      const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+      if (!video || !ctx) return;
+      // A large emblem is drawn at the size it is shown, no larger than the film itself.
+      if (canvas.width > 256) {
+        const cap = window.innerWidth < 750 ? 480 : canvas.width;
+        const shown = Math.round((wrap.clientWidth || canvas.width) * Math.min(window.devicePixelRatio || 1, 2));
+        const side = Math.max(240, Math.min(cap, shown));
+        canvas.width = side;
+        canvas.height = side;
       }
-    };
-    const next = () => {
-      if (failed) return;
-      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tick);
-      else window.requestAnimationFrame(tick);
-    };
-    const tick = () => { paint(); next(); };
-    const play = () => {
-      if (failed || document.hidden) return;
-      video.muted = true;
-      const attempt = video.play();
-      if (attempt && attempt.catch) attempt.catch(() => {});
-    };
-    video.addEventListener('playing', next, { once: true });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
-    play();
+      const size = canvas.width;
+      let ink = [41, 35, 33];
+      let inkSource = '';
+      let failed = false;
+      let lastTime = -1;
+      let inView = true;
+      const readInk = () => {
+        const value = getComputedStyle(wrap).color;
+        if (value === inkSource) return;
+        inkSource = value;
+        const parts = value.match(/[\d.]+/g);
+        if (parts && parts.length >= 3) ink = [Number(parts[0]), Number(parts[1]), Number(parts[2])];
+      };
+      const paint = () => {
+        if (failed || video.readyState < 2) return;
+        readInk();
+        if (video.currentTime === lastTime && inkSource === wrap.dataset.inked) return;
+        lastTime = video.currentTime;
+        wrap.dataset.inked = inkSource;
+        try {
+          ctx.drawImage(video, 0, 0, size, size);
+          const frame = ctx.getImageData(0, 0, size, size);
+          const px = frame.data;
+          for (let i = 0; i < px.length; i += 4) {
+            const light = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
+            const alpha = light >= 228 ? 0 : light <= 38 ? 255 : (228 - light) * 255 / 190;
+            px[i] = ink[0]; px[i + 1] = ink[1]; px[i + 2] = ink[2]; px[i + 3] = alpha;
+          }
+          ctx.putImageData(frame, 0, 0);
+          wrap.classList.add('is-playing');
+        } catch (error) {
+          failed = true;
+          wrap.classList.remove('is-playing');
+          video.pause();
+        }
+      };
+      const next = () => {
+        if (failed) return;
+        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tick);
+        else window.requestAnimationFrame(tick);
+      };
+      const tick = () => { paint(); next(); };
+      const play = () => {
+        if (failed || document.hidden || !inView) return;
+        video.muted = true;
+        const attempt = video.play();
+        if (attempt && attempt.catch) attempt.catch(() => {});
+      };
+      video.addEventListener('playing', next, { once: true });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
+      // Over a film that can be paused, the emblem follows it.
+      const host = wrap.closest('[data-film]');
+      const main = host ? host.querySelector('video') : null;
+      if (main && main !== video) {
+        main.addEventListener('pause', () => video.pause());
+        main.addEventListener('play', play);
+      }
+      if ('IntersectionObserver' in window && !wrap.closest('.section-header')) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { inView = entry.isIntersecting; if (inView) play(); else video.pause(); });
+        }).observe(wrap);
+      }
+      play();
+    });
+  };
+
+  // Statements shown one at a time: a strip that snaps, two round buttons, a counter.
+  const setupSlides = () => {
+    $$('[data-slides]').forEach((root) => {
+      const track = $('[data-slides-track]', root);
+      if (!track) return;
+      const total = track.children.length;
+      const prev = $('[data-slides-prev]', root);
+      const next = $('[data-slides-next]', root);
+      const count = $('[data-slides-count]', root);
+      const two = (n) => String(n).padStart(2, '0');
+      let index = 0;
+      const go = (to) => {
+        const target = Math.max(0, Math.min(total - 1, to));
+        track.scrollTo({ left: target * track.clientWidth, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      };
+      const sync = () => {
+        index = Math.round(track.scrollLeft / (track.clientWidth || 1));
+        if (count) count.textContent = `${two(index + 1)} / ${two(total)}`;
+        if (prev) prev.disabled = index <= 0;
+        if (next) next.disabled = index >= total - 1;
+      };
+      let queued = false;
+      track.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(() => { queued = false; sync(); });
+      }, { passive: true });
+      if (prev) prev.addEventListener('click', () => go(index - 1));
+      if (next) next.addEventListener('click', () => go(index + 1));
+      track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
+      });
+      sync();
+    });
   };
 
   /* ---------- Back to top (computer) ---------- */
@@ -1071,6 +1139,7 @@
     setupIntro();
     setupLogoFilm();
     setupFilms();
+    setupSlides();
     setupLookbooks();
     setupToTop();
     setupRecentlyViewed();

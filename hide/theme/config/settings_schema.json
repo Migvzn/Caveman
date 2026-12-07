@@ -72,7 +72,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The HIDE palette: four colours. Every section picks one of four colour schemes built from these values."
+        "content": "The palette. Every section picks one of four colour schemes built from these values. Two sets ship with the theme: the HIDE colours (black, ivory, burgundy) and \"Navy and sage\"; switch between them under Theme style."
       },
       {
         "type": "color",
@@ -98,13 +98,21 @@
         "id": "color_plum",
         "label": "Dark purple burgundy",
         "default": "#681F35",
-        "info": "Hover states and small accents."
+        "info": "Hover states, the square behind the offset photograph, the glows."
       },
       {
         "type": "color",
         "id": "color_carbon",
         "label": "Carbon black",
-        "default": "#171514"
+        "default": "#171514",
+        "info": "The dark ground of the site, and the ink on light grounds."
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent on dark grounds",
+        "default": "#E9DFD0",
+        "info": "Small headings, outlined words and the newsletter field on the dark schemes."
       }
     ]
   },
@@ -119,32 +127,32 @@
         "options": [
           {
             "value": "bundled",
-            "label": "Cormorant Garamond and Manrope, bundled with the theme"
+            "label": "Anton and Plus Jakarta Sans, bundled with the theme"
           },
           {
             "value": "library",
             "label": "From the Shopify library, chosen below"
           }
         ],
-        "info": "DM Sans ships with the theme under the SIL Open Font License."
+        "info": "Anton and Plus Jakarta Sans ship with the theme under the SIL Open Font License."
       },
       {
         "type": "font_picker",
         "id": "type_heading_font",
         "label": "Headings (library)",
-        "default": "cormorant_garamond_n5"
+        "default": "fjalla_one_n4"
       },
       {
         "type": "font_picker",
         "id": "type_body_font",
         "label": "Text (library)",
-        "default": "manrope_n4"
+        "default": "inter_n4"
       },
       {
         "type": "select",
         "id": "type_heading_weight",
         "label": "Heading weight",
-        "default": "500",
+        "default": "400",
         "options": [
           {
             "value": "400",
@@ -158,14 +166,15 @@
             "value": "700",
             "label": "Bold"
           }
-        ]
+        ],
+        "info": "Applies to a typeface chosen from the library. Anton has a single weight."
       },
       {
         "type": "checkbox",
         "id": "type_heading_uppercase",
-        "label": "Main headings in capitals",
+        "label": "Headings in capitals",
         "default": true,
-        "info": "The hero, page and section headings. Smaller headings stay in sentence case."
+        "info": "Anton is drawn for capitals; turn this off only with another typeface."
       },
       {
         "type": "range",
@@ -228,7 +237,7 @@
         "type": "checkbox",
         "id": "intro_enabled",
         "label": "Opening animation with the emblem",
-        "info": "The emblem draws itself on a plain screen, then the page appears. Never shown to visitors who ask for reduced motion, nor in the theme editor.",
+        "info": "The emblem turns once, white on black, then the page appears. Never shown to visitors who ask for reduced motion, nor in the theme editor.",
         "default": true
       },
       {

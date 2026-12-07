@@ -1,6 +1,7 @@
 
 {%- assign s = section.settings -%}
-<section class="newsletter scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+<section class="newsletter{% if s.size == 'large' %} newsletter--large{% endif %} scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+  {%- if s.size == 'large' and s.show_orbs -%}{% render 'orbs' %}{%- endif -%}
   <div class="container">
     <div class="newsletter__inner" data-reveal>
       {%- if s.show_emblem -%}<span class="newsletter__emblem">{% render 'emblem' %}</span>{%- endif -%}
@@ -19,9 +20,31 @@
   "tag": "div",
   "settings": [
     {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        {
+          "value": "regular",
+          "label": "Regular"
+        },
+        {
+          "value": "large",
+          "label": "Large: a very big heading, to close a page"
+        }
+      ],
+      "default": "regular"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_orbs",
+      "label": "Soft glows in the background (large size)",
+      "default": true
+    },
+    {
       "type": "checkbox",
       "id": "show_emblem",
-      "label": "Show the emblem",
+      "label": "Show the emblem (regular size)",
       "default": true
     },
     {

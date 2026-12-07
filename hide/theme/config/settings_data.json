@@ -21,7 +21,31 @@
       "color_burgundy": "#451522",
       "color_carbon": "#171514",
       "button_shape": "square",
-      "color_plum": "#681F35"
+      "color_plum": "#681F35",
+      "color_accent": "#E9DFD0"
+    },
+    "Navy and sage": {
+      "logo_width": 72,
+      "logo_width_mobile": 52,
+      "color_ivory": "#FFFFFF",
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1600,
+      "reveal_on_scroll": true,
+      "page_transitions": true,
+      "card_ratio": "125",
+      "card_hover_image": true,
+      "card_show_swatches": true,
+      "cart_type": "drawer",
+      "cart_note": true,
+      "predictive_search": true,
+      "social_instagram": "https://www.instagram.com/",
+      "color_stone": "#FAFAFA",
+      "color_burgundy": "#302B2F",
+      "color_carbon": "#171E19",
+      "button_shape": "square",
+      "color_plum": "#BBE2F5",
+      "color_accent": "#B7C6C2"
     }
   }
 }

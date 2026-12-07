@@ -1,0 +1,181 @@
+
+{%- comment -%}
+  A few statements of the house, one at a time, signed by the house.
+  These are the brand's own words: this section is not for customer reviews (see the Reviews section).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<section class="manifesto scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}" data-slides>
+  <span class="manifesto__mark" aria-hidden="true">&ldquo;</span>
+  <div class="container">
+    {%- if s.label != blank -%}<p class="manifesto__label t-label" data-reveal>{{ s.label | escape }}</p>{%- endif -%}
+    <div class="manifesto__track" data-slides-track{% if section.blocks.size > 1 %} tabindex="0" role="group" aria-roledescription="carousel" aria-label="{{ s.label | default: shop.name | escape }}"{% endif %}>
+      {%- for block in section.blocks -%}
+        <div class="manifesto__slide" {{ block.shopify_attributes }}>
+          {%- if block.settings.quote != blank -%}<p class="manifesto__quote">{{ block.settings.quote | escape | newline_to_br }}</p>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="manifesto__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="manifesto__foot">
+      <div class="manifesto__bio">
+        {%- if s.show_emblem -%}<span class="manifesto__avatar" aria-hidden="true">{% render 'emblem' %}</span>{%- endif -%}
+        <div>
+          {%- if s.name != blank -%}<p class="manifesto__name">{{ s.name | escape }}</p>{%- endif -%}
+          {%- if s.role != blank -%}<p class="manifesto__role t-label">{{ s.role | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+      {%- if section.blocks.size > 1 -%}
+        <div class="manifesto__nav">
+          <span class="manifesto__count t-label" data-slides-count aria-hidden="true">01 / {% if section.blocks.size < 10 %}0{% endif %}{{ section.blocks.size }}</span>
+          <button type="button" class="manifesto__btn manifesto__btn--prev" data-slides-prev aria-label="{{ 'general.slides.previous' | t }}">{% render 'icon', name: 'arrow' %}</button>
+          <button type="button" class="manifesto__btn" data-slides-next aria-label="{{ 'general.slides.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "tag": "div",
+  "class": "section-manifesto",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Statements of the brand, in its own words, shown one at a time. For what customers say, use the Reviews section: it only ever shows reviews you enter."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Small heading"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Signature",
+      "default": "HIDE"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "Line under the signature",
+      "default": "The standard"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_emblem",
+      "label": "Show the emblem in a disc",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Beige"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "burgundy"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "name": "Statement",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Statement",
+          "default": "Not made for everyone."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "A line or two beneath it"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Manifesto",
+      "blocks": [
+        {
+          "type": "statement"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

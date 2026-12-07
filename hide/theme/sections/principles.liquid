@@ -1,0 +1,181 @@
+
+{%- comment -%}
+  A short list on one side, each entry led by a hairline; a large light heading on the other.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="principles scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+  <div class="container principles__grid">
+    <div class="principles__side">
+      {%- if s.label != blank -%}<p class="principles__label t-label" data-reveal>{{ s.label | escape }}</p>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="principles__list list-reset" role="list">
+          {%- for block in section.blocks -%}
+            <li class="principles__item" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms" {{ block.shopify_attributes }}>
+              <div>
+                {%- if block.settings.title != blank -%}<h3 class="principles__name">{{ block.settings.title | escape }}</h3>{%- endif -%}
+                {%- if block.settings.text != blank -%}<p class="principles__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div class="principles__main">
+      {%- if s.heading != blank -%}<h2 class="principles__title" data-reveal>{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="principles__body rte" data-reveal style="--reveal-delay: 120ms">{{ s.text }}</div>{%- endif -%}
+      {%- if s.link_label != blank -%}
+        <a class="arrow-link" href="{{ s.link | default: routes.root_url }}" data-reveal style="--reveal-delay: 200ms">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Principles",
+  "tag": "div",
+  "class": "section-principles",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Small heading",
+      "default": "Philosophy"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Large heading",
+      "default": "Excellence is a <em>discipline</em>.",
+      "info": "Words set in italic take a softer colour."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "stone",
+          "label": "Beige"
+        },
+        {
+          "value": "burgundy",
+          "label": "Burgundy"
+        },
+        {
+          "value": "carbon",
+          "label": "Carbon"
+        }
+      ],
+      "default": "stone"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Top",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ],
+      "default": "l"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "principle",
+      "name": "Principle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Precision"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "One line about it"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Principles",
+      "blocks": [
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

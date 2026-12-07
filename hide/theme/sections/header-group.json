@@ -26,7 +26,9 @@
         "show_language": false,
         "help_label": "",
         "nav_limit": 4,
-        "favorites_display": "auto"
+        "favorites_display": "auto",
+        "header_style": "blend",
+        "cart_button": true
       }
     }
   },
