@@ -14,14 +14,17 @@
         {%- if s.video.preview_image -%}
           <img class="nch__poster" src="{{ s.video.preview_image | image_url: width: 1200 }}" alt="" width="{{ s.video.preview_image.width }}" height="{{ s.video.preview_image.height }}" loading="eager" fetchpriority="high" decoding="async">
         {%- endif -%}
-        {{ s.video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'nch__film' }}
+        {{ s.video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, preload: 'none', class: 'nch__film' }}
       {%- elsif film != blank -%}
+        {%- comment -%} The film waits for the page to finish loading (see nc-home.js): the still is what the visitor sees first. {%- endcomment -%}
         {%- if film == 'hide-hero-bag.mp4' -%}
-          <img class="nch__poster" src="{{ 'hide-hero-bag.jpg' | asset_url }}" alt="" width="854" height="480" loading="eager" fetchpriority="high" decoding="async">
+          {%- assign film_still = 'hide-hero-bag.jpg' | asset_url -%}
+          <img class="nch__poster" src="{{ film_still }}" alt="" width="854" height="480" loading="eager" fetchpriority="high" decoding="async">
         {%- else -%}
-          <img class="nch__poster" src="{{ 'hide-kimono-turn.jpg' | asset_url }}" alt="" width="580" height="724" loading="eager" fetchpriority="high" decoding="async">
+          {%- assign film_still = 'hide-kimono-turn.jpg' | asset_url -%}
+          <img class="nch__poster" src="{{ film_still }}" alt="" width="580" height="724" loading="eager" fetchpriority="high" decoding="async">
         {%- endif -%}
-        <video class="nch__film" muted loop playsinline preload="metadata" src="{{ film | asset_url }}" aria-hidden="true" tabindex="-1"></video>
+        <video class="nch__film" muted loop playsinline preload="none" poster="{{ film_still }}" src="{{ film | asset_url }}" aria-hidden="true" tabindex="-1"></video>
       {%- else -%}
         {% render 'media', image: s.image, starter: s.image_starter, alt: s.image.alt, class: 'media--fill', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', priority: true %}
       {%- endif -%}

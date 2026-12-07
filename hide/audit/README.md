@@ -50,3 +50,26 @@ puis `bash tools/lh.sh hide`.
 Une seule mesure à la fois : deux mesures en parallèle faussent les temps.
 
 Pour lire l'avant et l'après côte à côte : `python3 -I tools/compare.py`, depuis ce dossier. Le script lit `before/perf/` et `data/perf/` et affiche un tableau par page et par profil.
+
+## Résultats au 7 décembre 2026
+
+Avant la refonte, puis après (aperçu local, conditions ci-dessus). Tableau complet : `python3 -I tools/compare.py`.
+
+| Page, profil | LCP avant | LCP après | CLS | Défilement | Poids avant | Poids après |
+| --- | --- | --- | --- | --- | --- | --- |
+| Accueil, ordinateur | 140 ms | 112 ms | 0 | 60 images/s | 2936 Kio | 2253 Kio |
+| Collection, ordinateur | 116 ms | 116 ms | 0 | 60 images/s | 2176 Kio | 1762 Kio |
+| Fiche produit, ordinateur | 124 ms | 140 ms | 0 | 60 images/s | 1985 Kio | 2361 Kio |
+| Accueil, téléphone simulé | 3420 ms | 3332 ms | 0 | 59,7 images/s | 2936 Kio | 1595 Kio |
+| Collection, téléphone simulé | 3588 ms | 3196 ms | 0 | 59,5 images/s | 2176 Kio | 1762 Kio |
+| Fiche produit, téléphone simulé | 2700 ms | 2664 ms | 0 | 59,7 images/s | 1449 Kio | 1124 Kio |
+
+Ouverture du menu et du panier : 24 à 96 ms entre le clic et la première image du panneau.
+
+Sur le téléphone simulé, le plus grand élément s'affiche encore après 2,5 s. La cause mesurée ici est le réseau
+bridé et l'aperçu local, qui envoie 209 Kio de feuilles de style sans compression (42 Kio une fois compressées) et
+des images non redimensionnées. Ce chiffre est donc à reprendre sur la boutique en ligne après l'import.
+
+Deux causes de retard ont été retirées pendant cette passe : le film du héros partait avant la fin du chargement et
+devenait le plus grand élément (5,1 s sur téléphone simulé), et les vignettes de la fiche produit chargeaient sur
+téléphone alors qu'elles n'y sont pas affichées.

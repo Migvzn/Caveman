@@ -55,7 +55,6 @@
         <media-gallery class="gallery" data-count="{{ media_count }}" style="--gallery-ratio: {{ gallery_ratio }}; --wide-ratio: {{ wide_ratio }}">
           {%- if product.media.size > 1 -%}
             {%- assign thumb_loading = 'lazy' -%}
-            {%- if product.media.size <= 6 -%}{%- assign thumb_loading = 'eager' -%}{%- endif -%}
             <div class="gallery__thumbs" data-thumbs>
               {%- for media in product.media -%}
                 <button type="button" class="gallery__thumb" data-thumb="{{ forloop.index0 }}" aria-label="{{ 'products.product.show_image' | t: index: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>

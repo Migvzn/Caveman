@@ -267,6 +267,9 @@ posée dedans, et l'année n'est écrite qu'une fois.
 - On n'anime que `transform` et `opacity`. Les couleurs d'un bouton changent en
   160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
 - L'intro dure une seconde, sur l'accueil seulement, une fois par visite.
+- Le film de tête ne démarre qu'une fois la page chargée : l'image fixe est ce
+  que le visiteur voit d'abord. Les vignettes et les images hors écran chargent
+  à la demande.
 - Une section apparaît une fois, en montant de quelques pixels. Ce qui tourne
   en boucle a un bouton pause : le film et le titre de tête, les messages du
   bandeau. L'emblème, lui, s'arrête avec « réduire les animations ».

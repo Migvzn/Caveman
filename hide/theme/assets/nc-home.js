@@ -41,7 +41,10 @@
       toggle.setAttribute('aria-label', on ? toggle.dataset.labelPause : toggle.dataset.labelPlay);
     };
     const play = () => { const p = video.play(); if (p && p.catch) p.catch(label); };
-    const start = () => { if (inView && wanted && !document.hidden) play(); };
+    // The film starts once the page has finished loading, so it never competes with the first paint.
+    let loaded = document.readyState === 'complete';
+    const start = () => { if (loaded && inView && wanted && !document.hidden) play(); };
+    if (!loaded) window.addEventListener('load', () => { loaded = true; start(); }, { once: true });
     video.addEventListener('play', label);
     video.addEventListener('pause', label);
     toggle.addEventListener('click', () => { wanted = video.paused; hold.user = !wanted; sync(); if (wanted) play(); else video.pause(); });
