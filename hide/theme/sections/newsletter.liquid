@@ -9,7 +9,7 @@
       {%- if s.text != blank -%}<div class="newsletter__text rte">{{ s.text }}</div>{%- endif -%}
       {%- assign form_id = 'Newsletter-' | append: section.id -%}
       {% render 'newsletter-form', form_id: form_id %}
-      {%- if s.legal != blank -%}<div class="newsletter__legal rte">{{ s.legal }}</div>{%- endif -%}
+      {%- if s.legal != blank -%}<div class="newsletter__legal rte">{% render 'safe-rte', html: s.legal %}</div>{%- endif -%}
     </div>
   </div>
 </section>

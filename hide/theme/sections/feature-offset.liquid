@@ -4,7 +4,9 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign url = s.link
+  capture url
+    render 'safe-url', url: s.link
+  endcapture
   if url == blank
     assign url = routes.all_products_collection_url
   endif
@@ -161,7 +163,7 @@
     {
       "type": "checkbox",
       "id": "grayscale",
-      "label": "The photograph arrives in black and white, then takes its colours",
+      "label": "Photograph starts in black and white, then takes colour",
       "default": true,
       "info": "It is always in colour once on screen, and for visitors who ask for less motion."
     },

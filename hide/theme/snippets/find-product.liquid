@@ -1,0 +1,40 @@
+{%- comment -%}
+  The handle of a product that exists in this shop, from a hint: a handle such as kimono-signature,
+  or an address such as /products/kimono-signature. Read it through capture.
+  The product of that exact handle when there is one. Otherwise the first product of the house whose handle
+  shares a word with the hint, so that a shop whose kimono is simply called "kimono" is found as well.
+  Prints nothing when no product fits.
+{%- endcomment -%}
+{%- liquid
+  assign wanted = hint | default: '' | split: '/products/' | last | split: '?' | first | split: '#' | first | strip
+  assign found = ''
+  if wanted != blank
+    assign direct = all_products[wanted]
+    if direct.id != blank
+      assign found = direct.handle
+    else
+      assign words = wanted | split: '-'
+      for word in words
+        if word.size < 3
+          continue
+        endif
+        for candidate in collections.all.products limit: 50
+          assign pieces = candidate.handle | split: '-'
+          if pieces contains word
+            capture kept
+              render 'house-piece', product: candidate
+            endcapture
+            if kept != blank
+              assign found = candidate.handle
+              break
+            endif
+          endif
+        endfor
+        if found != blank
+          break
+        endif
+      endfor
+    endif
+  endif
+  echo found
+-%}

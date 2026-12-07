@@ -1,0 +1,23 @@
+{%- comment -%}
+  Rich text (html) whose links work in this shop.
+  The texts that ship with the theme link to the contact page and to the shop policies. Until the page is created
+  or the policy is written, the link goes to the nearest thing that exists (see safe-url) instead of a missing page.
+  Links chosen with the link picker are left as they are.
+{%- endcomment -%}
+{%- liquid
+  assign out = html
+  if out contains 'href="/pages/' or out contains 'href="/policies/'
+    assign targets = '/pages/philosophy,/pages/craft,/pages/founder,/pages/lookbook,/pages/size-guide,/pages/contact,/pages/faq,/policies/refund-policy,/policies/shipping-policy,/policies/privacy-policy,/policies/terms-of-service' | split: ','
+    for target in targets
+      assign needle = 'href="' | append: target | append: '"'
+      if out contains needle
+        capture address
+          render 'safe-url', url: target
+        endcapture
+        assign fixed = 'href="' | append: address | append: '"'
+        assign out = out | replace: needle, fixed
+      endif
+    endfor
+  endif
+  echo out
+-%}

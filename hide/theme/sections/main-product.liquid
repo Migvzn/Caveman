@@ -254,7 +254,7 @@
                   {%- assign text_key = 'text_' | append: i -%}
                   {%- assign icon_key = 'icon_' | append: i -%}
                   {%- if block.settings[text_key] != blank -%}
-                    <li class="assurance__item">{% render 'icon', name: block.settings[icon_key] %}<span>{{ block.settings[text_key] }}</span></li>
+                    <li class="assurance__item">{% render 'icon', name: block.settings[icon_key] %}<span>{% render 'safe-rte', html: block.settings[text_key] %}</span></li>
                   {%- endif -%}
                 {%- endfor -%}
               </ul>
@@ -315,7 +315,9 @@
                   when 'page'
                     assign tab_content = block.settings.page.content
                   else
-                    assign tab_content = block.settings.content
+                    capture tab_content
+                      render 'safe-rte', html: block.settings.content
+                    endcapture
                 endcase
                 assign tab_plain = tab_content | strip_html | strip
                 assign tab_first = tab_plain | slice: 0

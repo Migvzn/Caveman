@@ -2,7 +2,7 @@
   The navigation built into the theme, used wherever no menu has been chosen yet.
   set: main, nav, collections, maison, service or search. bare: true prints the links without list items.
   New arrivals, Kimonos and Equipment point to the collections of the same handle (new-arrivals, kimonos, equipment)
-  as soon as they exist in the store. Until then: the newest products first, the kimono, the bag.
+  as soon as they exist in the store. Until then: the newest products first, the kimono, the bag (see find-product).
 {%- endcomment -%}
 {%- liquid
   case set
@@ -49,16 +49,21 @@
           assign piece_handle = 'sac-baril'
         endif
         assign target = collections[key]
-        assign piece = all_products[piece_handle]
         if target.id != blank
           assign url = target.url
           if template.name == 'collection' and collection.handle == target.handle
             assign current = true
           endif
-        elsif piece.id != blank
-          assign url = piece.url
-          if template.name == 'product' and product.handle == piece.handle
-            assign current = true
+        else
+          capture found
+            render 'find-product', hint: piece_handle
+          endcapture
+          if found != blank
+            assign piece = all_products[found]
+            assign url = piece.url
+            if template.name == 'product' and product.handle == piece.handle
+              assign current = true
+            endif
           endif
         endif
       when 'shipping'

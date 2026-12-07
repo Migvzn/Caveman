@@ -1,8 +1,21 @@
 
 {%- assign s = section.settings -%}
 {%- comment -%}
-  A house page asked for by its own address before it exists in the store: send the visitor to the view that ships with the theme.
+  An address the theme knows how to replace (a house page not created yet, a product or a collection under another handle,
+  a policy not written yet): send the visitor to what exists instead of leaving them here.
 {%- endcomment -%}
+{%- liquid
+  assign asked = request.path
+  if routes.root_url != '/'
+    assign asked = asked | remove_first: routes.root_url
+  endif
+  capture better
+    render 'safe-url', url: asked
+  endcapture
+-%}
+{%- if better != blank and better != asked and better != request.path -%}
+  <script>window.location.replace({{ better | json }});</script>
+{%- endif -%}
 <script>
   (function () {
     var match = window.location.pathname.match(/\/pages\/([a-z0-9-]+)\/?$/);

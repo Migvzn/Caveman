@@ -143,4 +143,31 @@ if (process.env.HIDE_STORE === 'legacy') {
   Object.keys(pages).forEach((key) => { delete pages[key]; });
 }
 
+// HIDE_STORE=real imitates the client's store as it stood on 2026-12-07, when the theme was first imported there:
+// two products created by hand under short handles (kimono, sac), no price and no stock yet, collections left over
+// from an earlier shop, only the FAQ and contact pages, no menu, and only the privacy policy written (see server.js).
+// It is how the links of the theme are tested against a store that holds none of the content the theme was written for.
+if (process.env.HIDE_STORE === 'real') {
+  const one = [{ name: 'Title', values: ['Default Title'] }];
+  const bare = (handle, title, image, created) => {
+    const p = product({ handle, title, type: '', price: 0, created, options: one, images: [image], description: '' });
+    p.available = false;
+    p.variants.forEach((v) => { v.available = false; v.inventory_quantity = 0; });
+    p.has_only_default_variant = true;
+    return p;
+  };
+  products.length = 0;
+  Object.keys(byHandle).forEach((key) => { delete byHandle[key]; });
+  [bare('kimono', 'Kimono', IMAGES.kimonoFlat, 2), bare('sac', 'Sac', IMAGES.sacFlat, 1)].forEach((p) => { products.push(p); byHandle[p.handle] = p; });
+  collections.length = 0;
+  collections.push(
+    { handle: 'frontpage', title: 'Home page', description: '', products: [] },
+    { handle: 'accessoires', title: 'Accessoires', description: '', products: [] },
+    { handle: 'montres-pretes', title: 'Montres prêtes', description: '', products: [] },
+    { handle: 'all', title: 'Produits', description: '', products: products.map((p) => p.handle) }
+  );
+  Object.keys(menus).forEach((key) => { delete menus[key]; });
+  Object.keys(pages).forEach((key) => { if (key !== 'faq' && key !== 'contact') delete pages[key]; });
+}
+
 module.exports = { IMAGES, products, byHandle, collections, menus, pages, blog };

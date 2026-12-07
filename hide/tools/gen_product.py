@@ -260,7 +260,7 @@ write(S + 'main-product.liquid', r'''
                   {%- assign text_key = 'text_' | append: i -%}
                   {%- assign icon_key = 'icon_' | append: i -%}
                   {%- if block.settings[text_key] != blank -%}
-                    <li class="assurance__item">{% render 'icon', name: block.settings[icon_key] %}<span>{{ block.settings[text_key] }}</span></li>
+                    <li class="assurance__item">{% render 'icon', name: block.settings[icon_key] %}<span>{% render 'safe-rte', html: block.settings[text_key] %}</span></li>
                   {%- endif -%}
                 {%- endfor -%}
               </ul>
@@ -321,7 +321,9 @@ write(S + 'main-product.liquid', r'''
                   when 'page'
                     assign tab_content = block.settings.page.content
                   else
-                    assign tab_content = block.settings.content
+                    capture tab_content
+                      render 'safe-rte', html: block.settings.content
+                    endcapture
                 endcase
                 assign tab_plain = tab_content | strip_html | strip
                 assign tab_first = tab_plain | slice: 0
@@ -521,7 +523,7 @@ write(S + 'reassurance.liquid', r'''
         <li class="reassurance__item" data-reveal style="--reveal-delay: {{ delay }}ms" {{ block.shopify_attributes }}>
           {% render 'icon', name: block.settings.icon %}
           <h3 class="reassurance__title">{{ block.settings.title | escape }}</h3>
-          {%- if block.settings.text != blank -%}<div class="reassurance__text rte">{{ block.settings.text }}</div>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="reassurance__text rte">{% render 'safe-rte', html: block.settings.text %}</div>{%- endif -%}
         </li>
       {%- endfor -%}
     </ul>

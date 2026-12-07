@@ -189,7 +189,7 @@
             "product": "kimono-signature",
             "title": "Kimono Signature",
             "starter": "hide-kimono-flat.jpg",
-            "link": ""
+            "link": "/products/kimono-signature"
           }
         },
         "sac": {
@@ -198,7 +198,7 @@
             "product": "sac-baril",
             "title": "Le Sac Baril",
             "starter": "hide-sac-flat.jpg",
-            "link": ""
+            "link": "/products/sac-baril"
           }
         }
       },

@@ -19,7 +19,7 @@
         {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
         {%- if s.text != blank -%}<div class="section-head__sub rte">{{ s.text }}</div>{%- endif -%}
       </div>
-      {%- if s.link_label != blank -%}<a class="link" href="{{ s.link | default: routes.root_url }}">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
+      {%- if s.link_label != blank -%}<a class="link" href="{% render 'safe-url', url: s.link, fallback: routes.root_url %}">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
     </div>
 
     <details-index class="details__layout">

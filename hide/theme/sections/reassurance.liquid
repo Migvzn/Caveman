@@ -9,7 +9,7 @@
         <li class="reassurance__item" data-reveal style="--reveal-delay: {{ delay }}ms" {{ block.shopify_attributes }}>
           {% render 'icon', name: block.settings.icon %}
           <h3 class="reassurance__title">{{ block.settings.title | escape }}</h3>
-          {%- if block.settings.text != blank -%}<div class="reassurance__text rte">{{ block.settings.text }}</div>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="reassurance__text rte">{% render 'safe-rte', html: block.settings.text %}</div>{%- endif -%}
         </li>
       {%- endfor -%}
     </ul>

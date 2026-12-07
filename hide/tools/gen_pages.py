@@ -170,7 +170,7 @@ write(S + 'faq.liquid', r'''
     <div class="faq__head" data-reveal>
       {%- if s.kicker != blank -%}<p class="sec-head__kicker" style="margin-bottom: 12px">{{ s.kicker | escape }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
-      {%- if s.text != blank -%}<div class="rte" style="margin-top: 20px">{{ s.text }}</div>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte" style="margin-top: 20px">{% render 'safe-rte', html: s.text %}</div>{%- endif -%}
     </div>
     <div class="faq__list accordion accordion--faq" data-reveal style="--reveal-delay: 120ms">
       {%- for block in section.blocks -%}
@@ -185,7 +185,7 @@ write(S + 'faq.liquid', r'''
         -%}
         <details class="accordion__item" {{ block.shopify_attributes }}>
           <summary class="accordion__summary">{{ block.settings.question | escape }}<span class="accordion__icon"></span></summary>
-          <div class="accordion__content rte">{{ block.settings.answer }}</div>
+          <div class="accordion__content rte">{% render 'safe-rte', html: block.settings.answer %}</div>
         </details>
       {%- endfor -%}
     </div>
@@ -215,7 +215,7 @@ write(S + 'contact-form.liquid', r'''
   <div class="container faq__grid">
     <div class="faq__head">
       {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
-      {%- if s.text != blank -%}<div class="rte" style="margin-top: 20px">{{ s.text }}</div>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte" style="margin-top: 20px">{% render 'safe-rte', html: s.text %}</div>{%- endif -%}
     </div>
     <div class="faq__list">
       {%- form 'contact', id: 'ContactForm' -%}

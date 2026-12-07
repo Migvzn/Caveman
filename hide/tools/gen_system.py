@@ -30,7 +30,9 @@ write(S + 'feature-offset.liquid', r'''
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign url = s.link
+  capture url
+    render 'safe-url', url: s.link
+  endcapture
   if url == blank
     assign url = routes.all_products_collection_url
   endif
@@ -75,7 +77,7 @@ write(S + 'feature-offset.liquid', r'''
         starter("hide-bag-plinth.jpg"),
         caption("caption", "The barrel bag on a plinth, three-quarter view"),
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the right", "default": False},
-        {"type": "checkbox", "id": "grayscale", "label": "The photograph arrives in black and white, then takes its colours", "default": True,
+        {"type": "checkbox", "id": "grayscale", "label": "Photograph starts in black and white, then takes colour", "default": True,
          "info": "It is always in colour once on screen, and for visitors who ask for less motion."},
         {"type": "header", "content": "Colour"},
         scheme("carbon"),
@@ -112,7 +114,7 @@ write(S + 'principles.liquid', r'''
       {%- if s.heading != blank -%}<h2 class="principles__title" data-reveal>{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="principles__body rte" data-reveal style="--reveal-delay: 120ms">{{ s.text }}</div>{%- endif -%}
       {%- if s.link_label != blank -%}
-        <a class="arrow-link" href="{{ s.link | default: routes.root_url }}" data-reveal style="--reveal-delay: 200ms">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+        <a class="arrow-link" href="{% render 'safe-url', url: s.link, fallback: routes.root_url %}" data-reveal style="--reveal-delay: 200ms">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>
       {%- endif -%}
     </div>
   </div>
@@ -212,7 +214,9 @@ write(S + 'editorial.liquid', r'''
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign url = s.link
+  capture url
+    render 'safe-url', url: s.link
+  endcapture
   if url == blank
     assign url = routes.all_products_collection_url
   endif

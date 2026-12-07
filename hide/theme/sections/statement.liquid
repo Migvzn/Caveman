@@ -14,7 +14,7 @@
       <div class="statement__body" data-reveal style="--reveal-delay: 150ms">
         {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
         {%- if s.button_label != blank -%}
-          <a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+          <a class="link" href="{% render 'safe-url', url: s.button_link, fallback: routes.root_url %}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>
         {%- endif -%}
       </div>
     </div>

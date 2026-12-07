@@ -164,8 +164,21 @@ write(S + 'main-search.liquid', r'''
 write(S + 'main-404.liquid', r'''
 {%- assign s = section.settings -%}
 {%- comment -%}
-  A house page asked for by its own address before it exists in the store: send the visitor to the view that ships with the theme.
+  An address the theme knows how to replace (a house page not created yet, a product or a collection under another handle,
+  a policy not written yet): send the visitor to what exists instead of leaving them here.
 {%- endcomment -%}
+{%- liquid
+  assign asked = request.path
+  if routes.root_url != '/'
+    assign asked = asked | remove_first: routes.root_url
+  endif
+  capture better
+    render 'safe-url', url: asked
+  endcapture
+-%}
+{%- if better != blank and better != asked and better != request.path -%}
+  <script>window.location.replace({{ better | json }});</script>
+{%- endif -%}
 <script>
   (function () {
     var match = window.location.pathname.match(/\/pages\/([a-z0-9-]+)\/?$/);
@@ -220,13 +233,13 @@ def w(name, sections, order):
     json.dump({"sections": sections, "order": order}, open(T + name, 'w'), indent=2, ensure_ascii=False)
 w('blog.json', {"main": {"type": "main-blog", "settings": {"show_excerpt": True, "color_scheme": "ivory"}}}, ["main"])
 w('article.json', {"main": {"type": "main-article", "settings": {"show_author": False, "color_scheme": "ivory"}},
-                   "newsletter": {"type": "newsletter", "settings": {"show_emblem": True, "heading": "Stay close to the work.", "text": "<p>New equipment, releases and notes from the Journal, sent to the list first.</p>", "legal": "<p>You can unsubscribe at any time.</p>", "color_scheme": "ivory", "padding_top": "l", "padding_bottom": "l"}}}, ["main", "newsletter"])
+                   "newsletter": {"type": "newsletter", "settings": {"show_emblem": True, "heading": "Enter the HIDE world.", "text": "<p>New equipment, releases and notes from the Journal, sent to the list first.</p>", "legal": "<p>You can unsubscribe at any time.</p>", "color_scheme": "ivory", "padding_top": "l", "padding_bottom": "l"}}}, ["main", "newsletter"])
 w('cart.json', {"main": {"type": "main-cart", "settings": {"color_scheme": "ivory"}},
                 "reassurance": {"type": "reassurance", "blocks": {
                     "pay": {"type": "item", "settings": {"icon": "lock", "title": "Secure payment", "text": "<p>Encrypted checkout operated by Shopify.</p>"}},
                     "ship": {"type": "item", "settings": {"icon": "truck", "title": "Shipping", "text": "<p>Costs and delivery times are calculated at checkout for your address.</p>"}},
                     "ret": {"type": "item", "settings": {"icon": "return", "title": "Returns", "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a>.</p>"}},
-                    "help": {"type": "item", "settings": {"icon": "chat", "title": "Customer service", "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"}}},
+                    "help": {"type": "item", "settings": {"icon": "chat", "title": "Client services", "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"}}},
                     "block_order": ["pay", "ship", "ret", "help"], "settings": {"heading": "", "color_scheme": "ivory", "padding_top": "m", "padding_bottom": "m"}}}, ["main", "reassurance"])
 w('search.json', {"main": {"type": "main-search", "settings": {"color_scheme": "ivory"}}}, ["main"])
 w('404.json', {"main": {"type": "main-404", "settings": {"color_scheme": "ivory"}}}, ["main"])

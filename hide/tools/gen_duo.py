@@ -9,13 +9,22 @@ write(S + 'product-duo.liquid', r'''
 {%- liquid
   assign s = section.settings
   assign visible = 0
+  assign adopted_handles = ''
   for block in section.blocks
     assign piece = block.settings.product
-    if product and piece != blank and piece.handle == product.handle
+    assign piece_handle = piece.handle
+    if piece == blank and block.settings.link contains '/products/'
+      capture piece_handle
+        render 'find-product', hint: block.settings.link
+      endcapture
+    endif
+    assign adopted_handles = adopted_handles | append: piece_handle | append: ','
+    if product and piece_handle != blank and piece_handle == product.handle
       continue
     endif
     assign visible = visible | plus: 1
   endfor
+  assign adopted_handles = adopted_handles | split: ','
   assign link_label = s.link_label
   if link_label == blank
     assign link_label = 'products.duo.discover' | t
@@ -39,7 +48,7 @@ write(S + 'product-duo.liquid', r'''
               {%- if s.text != blank -%}<div class="duo__intro rte">{{ s.text }}</div>{%- endif -%}
             </div>
             {%- if s.all_label != blank -%}
-              <a class="link duo__all" href="{{ s.all_link | default: routes.all_products_collection_url }}">{{ s.all_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+              <a class="link duo__all" href="{% render 'safe-url', url: s.all_link, fallback: routes.all_products_collection_url %}">{{ s.all_label | escape }}{% render 'icon', name: 'arrow' %}</a>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -48,12 +57,20 @@ write(S + 'product-duo.liquid', r'''
         {%- for block in section.blocks -%}
           {%- liquid
             assign piece = block.settings.product
+            if piece == blank
+              assign adopted = adopted_handles[forloop.index0]
+              if adopted != blank
+                assign piece = all_products[adopted]
+              endif
+            endif
             if product and piece != blank and piece.handle == product.handle
               continue
             endif
             assign tile_title = block.settings.title
-            assign tile_url = block.settings.link
             assign tile_image = block.settings.image
+            capture tile_url
+              render 'safe-url', url: block.settings.link
+            endcapture
             if piece != blank
               assign tile_title = block.settings.title | default: piece.title
               assign tile_url = piece.url
@@ -79,7 +96,7 @@ write(S + 'product-duo.liquid', r'''
               {%- endif -%}
               <h3 class="duo__title {% if visible == 1 %}t-h2{% else %}t-h3{% endif %}"><a href="{{ tile_url }}">{{ tile_title | escape }}</a></h3>
               {%- if piece != blank -%}
-                <div class="duo__price">{% render 'price', product: piece %}</div>
+                {%- if piece.price > 0 -%}<div class="duo__price">{% render 'price', product: piece %}</div>{%- endif -%}
                 {%- liquid
                   assign piece_colours = ''
                   assign piece_sizes = nil
@@ -136,11 +153,11 @@ write(S + 'product-duo.liquid', r'''
     "class": "section-product-duo",
     "max_blocks": 4,
     "settings": [
-        {"type": "paragraph", "content": "The products of the brand, shown large. On a product page the piece being viewed is left out: the section then invites to the other one, and the heading becomes its small title."},
+        {"type": "paragraph", "content": "The products of the brand, shown large. On a product page the piece being viewed is left out, and the section invites to the other one."},
         {"type": "text", "id": "eyebrow", "label": "Small heading"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "The Signature Collection"},
         {"type": "text", "id": "heading_outline", "label": "End of the heading, drawn in outline"},
-        {"type": "checkbox", "id": "stagger", "label": "Very large heading, photographs at two heights, a round tag under the pointer", "default": False},
+        {"type": "checkbox", "id": "stagger", "label": "Staggered photographs, very large heading", "info": "The photographs sit at two heights and a round tag follows the pointer.", "default": False},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "text", "id": "link_label", "label": "Link label under each product", "info": "Leave empty to use the translated default."},
         {"type": "text", "id": "all_label", "label": "Link beside the heading", "info": "For example: View the collection. Leave empty to hide it."},
@@ -158,7 +175,7 @@ write(S + 'product-duo.liquid', r'''
             {"type": "image_picker", "id": "image", "label": "Photograph", "info": "Leave empty to use the product photograph."},
             starter(),
             caption(),
-            {"type": "url", "id": "link", "label": "Link", "info": "Used until a product is chosen."}
+            {"type": "url", "id": "link", "label": "Link", "info": "Used until a product is chosen. If it names a product of the shop, that product is shown."}
         ]
     }],
     "presets": [{"name": "Product duo", "blocks": [{"type": "piece"}, {"type": "piece"}]}]

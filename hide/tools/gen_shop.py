@@ -179,7 +179,7 @@ write(S + 'hero-panels.liquid', r'''
         txt("p3_heading", "Words", "Every angle", type="textarea"),
         txt("p3_sub", "Small line", "Kimono · Barrel bag"),
         {"type": "product_list", "id": "p3_products", "label": "Products", "limit": 4,
-         "info": "Their photographs fill the grid, twelve at most, each under the product name. Until products are chosen, the photographs bundled with the theme are shown."},
+         "info": "Their photographs fill the grid, twelve at most. Until products are chosen, the theme's own photographs are shown."},
         {"type": "range", "id": "p3_per_product", "label": "Photographs per product", "min": 1, "max": 12, "step": 1, "default": 6},
         scheme2("soft") | {"id": "p3_scheme", "label": "Colours"},
     ],

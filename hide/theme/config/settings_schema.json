@@ -72,7 +72,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The palette. Every section picks one of four colour schemes built from these values. Two sets ship with the theme: the HIDE colours (black, ivory, burgundy) and \"Navy and sage\"; switch between them under Theme style."
+        "content": "Every section picks one of four colour schemes built from these values. Two sets ship with the theme: switch between them under Theme style."
       },
       {
         "type": "color",
@@ -127,7 +127,7 @@
         "options": [
           {
             "value": "bundled",
-            "label": "Anton and Plus Jakarta Sans, bundled with the theme"
+            "label": "Anton and Plus Jakarta Sans (bundled)"
           },
           {
             "value": "library",
@@ -293,7 +293,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Keeps products that do not belong to the brand, such as products left over from an earlier shop, out of the collection pages, the list of collections, search and recommendations. Nothing is deleted: to remove them for good, archive or delete them under Products in the admin."
+        "content": "Keeps products left over from an earlier shop out of collections, search and recommendations. Nothing is deleted: archive or delete them under Products."
       },
       {
         "type": "checkbox",
@@ -414,7 +414,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "One size table for the whole shop. It opens from the size option on the product page and shows on the size guide page. The values supplied with the theme are indicative: replace them with the measurements of your own pieces."
+        "content": "One size table for the whole shop, on the product page and the size guide page. The supplied values are indicative: replace them with your own."
       },
       {
         "type": "textarea",
@@ -464,7 +464,7 @@
         "type": "text",
         "id": "social_instagram",
         "label": "Instagram",
-        "info": "https://instagram.com/…"
+        "info": "https://instagram.com/..."
       },
       {
         "type": "text",

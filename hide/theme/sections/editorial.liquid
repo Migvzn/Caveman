@@ -4,7 +4,9 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign url = s.link
+  capture url
+    render 'safe-url', url: s.link
+  endcapture
   if url == blank
     assign url = routes.all_products_collection_url
   endif

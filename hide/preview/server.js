@@ -404,7 +404,7 @@ function blogDrop() {
     next_article: null, previous_article: null, metafields: metafields(), template_suffix: null };
 }
 
-const POLICIES = {
+const POLICIES = process.env.HIDE_STORE === 'real' ? { 'privacy-policy': 'Privacy policy' } : {
   'refund-policy': 'Refund policy', 'shipping-policy': 'Shipping policy', 'privacy-policy': 'Privacy policy', 'terms-of-service': 'Terms of service'
 };
 const policyDrop = (handle) => POLICIES[handle] ? { handle, title: POLICIES[handle], url: `/policies/${handle}`,

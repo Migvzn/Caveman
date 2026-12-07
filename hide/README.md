@@ -37,6 +37,10 @@ Avec Shopify CLI, depuis le dossier `theme/` : `shopify theme push --unpublished
 
 **Chaque ZIP importé crée un nouveau thème.** Les réglages faits dans l'éditeur sur un import précédent ne sont pas repris : publiez le dernier import, puis supprimez les anciens.
 
+**Si Shopify affiche un message après l'import** (« certains fichiers n'ont pas pu être importés », ou une liste de fichiers), ne publiez pas : notez ou photographiez le message. Un fichier de section refusé entraîne le refus de tous les modèles qui l'utilisent. Le 7 décembre 2026, trois sections refusées (`header`, `hero`, `product-duo`) ont ainsi fait disparaître l'en-tête, l'accueil et les fiches produit, qui répondaient « page introuvable ». Theme Check ne signalait rien : ces trois fichiers ne se distinguaient des cinquante-cinq acceptés que par un libellé de réglage, un libellé d'option ou un texte d'aide plus long. Les textes de l'éditeur sont depuis tenus sous des limites que la boutique a acceptées, et `python3 tools/lint_schema.py` le vérifie.
+
+Pour savoir quelles sections un thème publié contient vraiment, demandez-les une à une : `https://votre-boutique.myshopify.com/collections/all?section_id=hero` répond par le code de la section si elle existe, et par une erreur 404 sinon.
+
 ## 2. Les deux produits
 
 | Produit | Identifiant | Type | Options | Prix (fictif) |
@@ -68,7 +72,11 @@ Si l'import échoue, créez les deux produits avec les valeurs du tableau. Les p
 
 ### Si vos identifiants sont différents
 
-L'accueil et la fiche produit retrouvent les deux pièces par leur identifiant. Avec d'autres identifiants, choisissez les produits dans l'éditeur :
+L'accueil, le menu et la fiche produit retrouvent les deux pièces par leur identifiant (`kimono-signature`, `sac-baril`). Si aucun produit ne porte cet identifiant, le thème prend le premier produit de la marque dont l'identifiant partage un mot avec lui : un produit `kimono` tient lieu de `kimono-signature`, un produit `sac` de `sac-baril`. Un produit à 0 € s'affiche sans prix sur l'accueil ; sa fiche montre le prix réel.
+
+De la même façon, aucun lien fourni avec le thème ne mène à une page absente : une page de la maison pas encore créée ouvre sa version intégrée, une collection absente ouvre tous les produits, une politique pas encore rédigée ouvre la page de contact. Dès que la page, la collection ou la politique existe, le lien y mène.
+
+Avec d'autres identifiants, choisissez les produits dans l'éditeur :
 
 - **Accueil :** section « Product duo », un bloc « Product » par produit.
 - **Fiche produit :** section « Product duo », intitulée « Complete the ritual ». Elle montre l'autre pièce, jamais celle que l'on regarde.
@@ -425,5 +433,5 @@ Le thème est fourni en français et en anglais (`locales/fr.json` et `locales/e
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
 - **`brand/`** : l'emblème et le logo en SVG, les licences des polices, la **proposition de monogramme** (`hide-monogram.svg`, `hide-monogram-seal.svg`, `hide-monogram-pattern.svg`) et sa planche (`identity-sheet.png`, source `identity-sheet.html`), les fichiers de Cormorant Garamond et Manrope dont cette planche a besoin (`fonts/`), et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date). **Le teaser date d'une ancienne direction artistique** : il n'a pas été refait.
 - **`film/`** : le projet Remotion du teaser, pour changer ses textes ou ses photos et le rendre à nouveau (voir `film/README.md`). Il ne fait pas partie du thème.
-- **`tools/`** : les scripts Python qui génèrent certaines sections (`gen_home.py` pour le héros et la lettre d'information, `gen_duo.py` pour « Product duo », `gen_system.py` pour « Feature, offset photo », « Principles », « Manifesto » et « Editorial wall », `gen_shop.py` pour celles de la version « boutique »). Ils ne servent qu'au développement. `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
-- **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page.
+- **`tools/`** : les scripts Python qui génèrent certaines sections (`gen_home.py` pour le héros et la lettre d'information, `gen_duo.py` pour « Product duo », `gen_system.py` pour « Feature, offset photo », « Principles », « Manifesto » et « Editorial wall », `gen_shop.py` pour celles de la version « boutique »). Ils ne servent qu'au développement. `lint_schema.py` contrôle la longueur des textes de l'éditeur (voir « Importer le thème »). `gen_views.py` recopie les modèles `page.…` vers leurs versions intégrées `collection.…`.
+- **`preview/`** : un serveur d'aperçu local (`cd preview && npm install && npm start`, puis http://localhost:4300) avec des données de démonstration. Il ne sert qu'au développement et ne fait pas partie du thème. `HIDE_STORE=legacy PORT=4301 npm start` imite une boutique le jour de l'import : anciens produits, aucun menu, aucune page. `HIDE_STORE=real PORT=4302 npm start` imite la boutique telle qu'elle était le 7 décembre 2026 : deux produits `kimono` et `sac` sans prix ni stock, seules les pages FAQ et contact, seule la politique de confidentialité.

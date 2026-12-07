@@ -26,7 +26,7 @@ write(S + 'size-guide.liquid', r'''
       </ol>
     {%- endif -%}
     {%- if s.button_label != blank -%}
-      <p class="size-guide__cta" data-reveal><a class="btn btn--outline" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}</a></p>
+      <p class="size-guide__cta" data-reveal><a class="btn btn--outline" href="{% render 'safe-url', url: s.button_link, fallback: routes.root_url %}">{{ s.button_label | escape }}</a></p>
     {%- endif -%}
   </div>
 </section>

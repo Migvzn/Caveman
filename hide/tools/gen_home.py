@@ -115,10 +115,10 @@ write(S + 'hero.liquid', r'''
     "class": "section-hero",
     "settings": [
         {"type": "select", "id": "layout", "label": "Layout", "options": [
-            {"value": "split", "label": "Editorial: photograph on one side, headline across"},
+            {"value": "split", "label": "Editorial: photograph beside the headline"},
             {"value": "full", "label": "Full screen photograph"},
-            {"value": "figure", "label": "A figure on a plain ground: a product film or photograph at the side"},
-            {"value": "emblem", "label": "A film fills the screen; the emblem turns over it, large, with one line beneath"},
+            {"value": "figure", "label": "Plain ground, product film at the side"},
+            {"value": "emblem", "label": "Full-screen film, large emblem, one line"},
             {"value": "text", "label": "Words only, on a plain ground"}], "default": "split",
          "info": "On a phone the photograph always fills the screen, with the words over its foot."},
         {"type": "checkbox", "id": "reverse", "label": "Photograph on the left (editorial layout)", "default": False},
@@ -248,7 +248,7 @@ write(S + 'statement.liquid', r'''
       <div class="statement__body" data-reveal style="--reveal-delay: 150ms">
         {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
         {%- if s.button_label != blank -%}
-          <a class="link" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+          <a class="link" href="{% render 'safe-url', url: s.button_link, fallback: routes.root_url %}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow' %}</a>
         {%- endif -%}
       </div>
     </div>
@@ -303,7 +303,7 @@ write(S + 'details-index.liquid', r'''
         {%- if s.heading != blank -%}<h2 class="t-h2">{{ s.heading | escape }}</h2>{%- endif -%}
         {%- if s.text != blank -%}<div class="section-head__sub rte">{{ s.text }}</div>{%- endif -%}
       </div>
-      {%- if s.link_label != blank -%}<a class="link" href="{{ s.link | default: routes.root_url }}">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
+      {%- if s.link_label != blank -%}<a class="link" href="{% render 'safe-url', url: s.link, fallback: routes.root_url %}">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>{%- endif -%}
     </div>
 
     <details-index class="details__layout">
@@ -449,7 +449,7 @@ write(S + 'campaign.liquid', r'''
     <div data-reveal>
       {%- if s.heading != blank -%}<h2 class="campaign__title">{{ s.heading | escape | newline_to_br }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="campaign__text rte">{{ s.text }}</div>{%- endif -%}
-      {%- if s.button_label != blank -%}<a class="btn btn--outline" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+      {%- if s.button_label != blank -%}<a class="btn btn--outline" href="{% render 'safe-url', url: s.button_link, fallback: routes.all_products_collection_url %}">{{ s.button_label | escape }}</a>{%- endif -%}
     </div>
   </div>
   {%- if s.caption != blank -%}<p class="campaign__caption t-label">{{ s.caption | escape }}</p>{%- endif -%}
@@ -493,7 +493,7 @@ write(S + 'newsletter.liquid', r'''
       {%- if s.text != blank -%}<div class="newsletter__text rte">{{ s.text }}</div>{%- endif -%}
       {%- assign form_id = 'Newsletter-' | append: section.id -%}
       {% render 'newsletter-form', form_id: form_id %}
-      {%- if s.legal != blank -%}<div class="newsletter__legal rte">{{ s.legal }}</div>{%- endif -%}
+      {%- if s.legal != blank -%}<div class="newsletter__legal rte">{% render 'safe-rte', html: s.legal %}</div>{%- endif -%}
     </div>
   </div>
 </section>
