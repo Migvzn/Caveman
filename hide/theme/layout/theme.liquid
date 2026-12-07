@@ -61,8 +61,12 @@
 
     {{ 'hide.css' | asset_url | stylesheet_tag }}
     {{ 'hide-nc.css' | asset_url | stylesheet_tag }}
-    {%- if settings.cart_type == 'drawer' or request.page_type == 'cart' -%}
+    {%- comment %} The bag styles block rendering on the bag page only. Elsewhere the drawer is closed when the page arrives. {% endcomment %}
+    {%- if request.page_type == 'cart' -%}
       {{ 'nc-cart.css' | asset_url | stylesheet_tag }}
+    {%- elsif settings.cart_type == 'drawer' -%}
+      <link rel="stylesheet" href="{{ 'nc-cart.css' | asset_url }}" media="print" onload="this.media='all'">
+      <noscript>{{ 'nc-cart.css' | asset_url | stylesheet_tag }}</noscript>
     {%- endif -%}
 
     {%- if settings.page_transitions -%}

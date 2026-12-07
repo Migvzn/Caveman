@@ -36,7 +36,7 @@
         "equipment": {
           "type": "tab",
           "settings": {
-            "label": "Equipment",
+            "label": "Équipement",
             "words": "bag, sac"
           }
         }
@@ -47,8 +47,8 @@
       ],
       "settings": {
         "limit": 8,
-        "all_label": "All",
-        "link_label": "View all",
+        "all_label": "Tout",
+        "link_label": "Tout voir",
         "heading": "",
         "anchor": "shop",
         "color_scheme": "ivory",
@@ -84,10 +84,10 @@
     "philosophy": {
       "type": "principles",
       "settings": {
-        "label": "Philosophy",
-        "heading": "Excellence is a <em>discipline</em>",
+        "label": "Philosophie",
+        "heading": "L’excellence est une <em>discipline</em>",
         "text": "",
-        "link_label": "The house",
+        "link_label": "La maison",
         "link": "/pages/philosophy",
         "color_scheme": "stone",
         "padding_top": "l",
@@ -98,35 +98,35 @@
           "type": "principle",
           "settings": {
             "title": "Performance",
-            "text": "Equipment is judged where it is used: on the mat, round after round."
+            "text": "Le matériel se juge là où il est utilisé : sur le tatami, round après round."
           }
         },
         "precision": {
           "type": "principle",
           "settings": {
-            "title": "Precision",
-            "text": "Every proportion considered. Nothing left to approximation."
+            "title": "Précision",
+            "text": "Chaque proportion est réfléchie. Rien n’est laissé à l’approximation."
           }
         },
         "discipline": {
           "type": "principle",
           "settings": {
             "title": "Discipline",
-            "text": "The daily return to the mat. The repetition that turns technique into instinct."
+            "text": "Le retour quotidien sur le tatami. La répétition qui transforme la technique en instinct."
           }
         },
         "construction": {
           "type": "principle",
           "settings": {
-            "title": "Construction quality",
-            "text": "Seams, edges and reinforcement are decided first. Decoration comes last, if at all."
+            "title": "Qualité de construction",
+            "text": "Les coutures, les bords et les renforts sont décidés en premier. La décoration vient en dernier, si elle vient."
           }
         },
         "design": {
           "type": "principle",
           "settings": {
-            "title": "Technical design",
-            "text": "Each element is there for a reason. What has no function is removed."
+            "title": "Conception technique",
+            "text": "Chaque élément a sa raison d’être. Ce qui n’a pas de fonction est retiré."
           }
         }
       },
@@ -142,9 +142,9 @@
       "type": "newsletter",
       "settings": {
         "show_emblem": true,
-        "heading": "Enter the HIDE world",
-        "text": "<p>Upcoming collections, news from the house and launches, sent to the list first</p>",
-        "legal": "<p>You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
+        "heading": "Entrez dans l’univers HIDE",
+        "text": "<p>Prochaines collections, nouvelles de la maison et lancements, envoyés en premier à la liste</p>",
+        "legal": "<p>Vous pouvez vous désinscrire à tout moment. Consultez notre <a href=\"/policies/privacy-policy\">politique de confidentialité</a>.</p>",
         "color_scheme": "carbon",
         "padding_top": "l",
         "padding_bottom": "l",

@@ -33,7 +33,7 @@
 @media (max-width: 749px) { .nch { padding: 8px 8px 0; } }
 @media (min-width: 990px) {
   .nch__card { grid-template-columns: 1fr 1fr; height: clamp(520px, calc(100svh - var(--header-h) - 74px), 760px); }
-  .nch__media { order: 0; aspect-ratio: auto; max-height: none; height: 100%; }
+  .nch__media { order: 1; aspect-ratio: auto; max-height: none; height: 100%; }
 }
 
 .ncs { padding: 64px var(--gutter) 0; }
@@ -45,7 +45,7 @@
 .ncs__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ncs__text { display: flex; flex-direction: column; justify-content: space-between; padding: 20px; min-height: 0; }
 .ncs__num { font-size: 13px; opacity: .7; }
-.ncs__title { margin: 0; font-size: 26px; line-height: 1.1; font-weight: 400; letter-spacing: -0.025em; }
+.ncs__title { margin: 0; font-size: 32px; line-height: 1.04; font-weight: 400; letter-spacing: -0.03em; }
 .ncs__copy { margin: 8px 0 0; max-width: 40ch; font-size: 15px; opacity: .8; }
 .ncs__price { margin: 8px 0 0; font-size: 16px; }
 .ncs__link { margin-top: 16px; }
@@ -58,5 +58,5 @@
   .ncs__card { height: 560px; grid-template-rows: none; grid-template-columns: 5fr 7fr; }
   .ncs__media { order: 0; }
   .ncs__text { padding: 32px; }
-  .ncs__title { font-size: 32px; }
+  .ncs__title { font-size: clamp(36px, 3.4vw, 48px); }
 }

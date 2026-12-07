@@ -1,0 +1,67 @@
+{
+ "home": {
+  "homeSize": "5× 31×40",
+  "homeAdd": "2× 169×52",
+  "pdpSize": null,
+  "atc": null,
+  "qty": null,
+  "cardHeart": "2× 36×36",
+  "quickAdd": null,
+  "fixedBottom": [
+   "nav.bottom-nav 370×55 bottom 10"
+  ],
+  "vh": 664,
+  "smallTargets": [
+   "button.shop-buy__size 31×40 ×5 \"A0\"",
+   "a. 76×30 ×3 \"KIMONO SIGNATURE\"",
+   "a.arrow-link 170×19 ×3 \"DISCOVER THE BAG\"",
+   "button.card__fav 36×36 ×2 \"Add to favorites\"",
+   "button.hshop__tab 26×56 ×1 \"ALL\"",
+   "a.footer__lockup 32×51 ×1 \"HIDE\"",
+   "button.bottom-nav__dismiss 24×24 ×1 \"Hide the shortcu\""
+  ]
+ },
+ "product": {
+  "homeSize": null,
+  "homeAdd": null,
+  "pdpSize": "5× 48×48",
+  "atc": "1× 212×60",
+  "qty": "2× 48×50",
+  "cardHeart": null,
+  "quickAdd": null,
+  "fixedBottom": [
+   "nav.bottom-nav 370×55 bottom 10"
+  ],
+  "vh": 664,
+  "smallTargets": [
+   "a. 55×16 ×5 \"Shipping\"",
+   "button.details__trigger 273×28 ×4 \"THE WEAVE\"",
+   "button.size-guide-link 75×15 ×1 \"SIZE GUIDE\"",
+   "a.link 133×22 ×1 \"CRAFTSMANSHIP\"",
+   "a.footer__lockup 32×51 ×1 \"HIDE\"",
+   "button.newsletter__submit 32×44 ×1 \"SUBSCRIBE\"",
+   "button.bottom-nav__dismiss 24×24 ×1 \"Hide the shortcu\""
+  ]
+ },
+ "collection": {
+  "homeSize": null,
+  "homeAdd": null,
+  "pdpSize": null,
+  "atc": null,
+  "qty": null,
+  "cardHeart": "2× 36×36",
+  "quickAdd": "2× 390×49",
+  "fixedBottom": [
+   "nav.bottom-nav 370×55 bottom 10"
+  ],
+  "vh": 664,
+  "smallTargets": [
+   "button.card__fav 36×36 ×2 \"Add to favorites\"",
+   "button.card__plus 36×36 ×2 \"Quick add: Kimon\"",
+   "a. 76×30 ×2 \"KIMONO SIGNATURE\"",
+   "a.footer__lockup 32×51 ×1 \"HIDE\"",
+   "button.newsletter__submit 32×44 ×1 \"SUBSCRIBE\"",
+   "button.bottom-nav__dismiss 24×24 ×1 \"Hide the shortcu\""
+  ]
+ }
+}

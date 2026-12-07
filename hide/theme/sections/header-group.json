@@ -39,7 +39,7 @@
         "menu_image_caption": "Kimono Signature",
         "search_menu": "",
         "desktop_nav": "inline",
-        "show_language": false,
+        "show_language": true,
         "help_label": "",
         "nav_limit": 4,
         "favorites_display": "auto",

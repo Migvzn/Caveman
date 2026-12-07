@@ -59,9 +59,11 @@
 .option--single .option__legend { margin-bottom: 0; }
 .option__values { position: relative; gap: 8px; }
 .option__value label {
-  min-width: 74px; min-height: 48px; border-radius: 12px; border: 1px solid var(--line-strong);
+  min-width: 56px; min-height: 48px; border-radius: 12px; border: 1px solid var(--line-strong);
   font-size: 15px; background: transparent; transition: color 200ms var(--ease), border-color 160ms var(--ease);
 }
+[data-size-option] .option__value { flex: 1 1 0; min-width: 56px; }
+[data-size-option] .option__value label { display: flex; width: 100%; padding: 0 4px; }
 .option__value input:hover + label { border-color: var(--fg); }
 .option__value input:checked + label { background: transparent; color: var(--bg); border-color: var(--fg); }
 .option__value.is-unavailable label { color: var(--fg-faint); }
@@ -70,7 +72,7 @@
   position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none;
   background: var(--fg); border-radius: 12px; transform: translate(0, 0);
 }
-.size-mark.is-placed { transition: transform 400ms var(--ease), width 400ms var(--ease); }
+.size-mark.is-placed { transition: transform 400ms var(--ease); }
 .advisor-open {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px;
   font-size: 13px; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
@@ -187,7 +189,7 @@ details[open] > .accordion__content { animation: pdp-acc 300ms var(--ease); }
 .advisor__choices .btn { flex: 1; }
 .size-sheet .size-chart { margin-top: 24px; }
 .size-sheet .size-chart__table { font-size: 15px; }
-.size-sheet .size-chart__table th, .size-sheet .size-chart__table td { height: 48px; padding: 0 12px; font-size: 15px; color: var(--fg); }
+.size-sheet .size-chart__table th, .size-sheet .size-chart__table td { height: 48px; vertical-align: middle; padding: 0 12px; font-size: 15px; color: var(--fg); }
 .size-sheet .size-chart__table th:first-child, .size-sheet .size-chart__table td:first-child { padding-left: 12px; font-weight: 700; }
 .size-sheet .size-chart__table thead th { color: var(--fg-soft); font-weight: 400; font-size: 13px; }
 .size-sheet .size-chart__table tbody th { width: auto; font-weight: 700; font-size: 15px; }

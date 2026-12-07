@@ -1,0 +1,35 @@
+{
+ "label": "hide-home",
+ "url": "http://localhost:4300/",
+ "kind": "d",
+ "js": {
+  "files": 1,
+  "totalKb": 79,
+  "usedKb": 39,
+  "unusedKb": 40,
+  "unusedPct": 51
+ },
+ "css": {
+  "files": 1,
+  "totalKb": 185,
+  "usedKb": 49,
+  "unusedKb": 136,
+  "unusedPct": 73
+ },
+ "jsTop": [
+  {
+   "file": "inline (in the page)",
+   "totalKb": 79,
+   "unusedKb": 40,
+   "unusedPct": 51
+  }
+ ],
+ "cssTop": [
+  {
+   "file": "inline (in the page)",
+   "totalKb": 185,
+   "unusedKb": 136,
+   "unusedPct": 73
+  }
+ ]
+}

@@ -1,0 +1,618 @@
+{
+ "summary": {
+  "label": "hide-home",
+  "url": "http://localhost:4300/",
+  "kind": "d",
+  "runs": 3,
+  "ttfb": 12,
+  "fcp": 140,
+  "lcp": 140,
+  "lcpEl": {
+   "t": 140,
+   "size": 409920,
+   "tag": "video",
+   "cls": "",
+   "url": "hide-hero-bag.jpg"
+  },
+  "cls": 0,
+  "tbt": 11,
+  "longestTask": 61,
+  "loaf": 1,
+  "loafWorst": 64,
+  "dcl": 79,
+  "load": 152,
+  "dom": 617,
+  "htmlKb": 103,
+  "htmlDecodedKb": 103,
+  "requests": 20,
+  "failed": 0,
+  "kb": 2936,
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 104
+   },
+   "Font": {
+    "n": 3,
+    "kb": 74
+   },
+   "Stylesheet": {
+    "n": 1,
+    "kb": 182
+   },
+   "Script": {
+    "n": 1,
+    "kb": 64
+   },
+   "Image": {
+    "n": 10,
+    "kb": 1479
+   },
+   "Media": {
+    "n": 4,
+    "kb": 1032
+   }
+  },
+  "scrollFps": 60,
+  "scrollMedian": 16.7,
+  "scrollP95": 16.8,
+  "scrollWorst": 17,
+  "scrollOver25pct": 0,
+  "scrollOver50": 0,
+  "scrollOver100": 0,
+  "scrollTbt": 0,
+  "scrollLoaf": 0,
+  "scrollLoafWorst": 0,
+  "scrollReached": 6183,
+  "scrollCls": 0,
+  "menuMs": null,
+  "menuFps": null,
+  "menuWorst": null,
+  "searchMs": 40,
+  "searchFps": 60,
+  "searchWorst": 17,
+  "bagMs": 48,
+  "bagFps": 60,
+  "bagWorst": 17
+ },
+ "runs": [
+  {
+   "run": 1,
+   "loadWall": 166,
+   "load": {
+    "ttfb": 12,
+    "dcl": 92,
+    "load": 164,
+    "htmlKb": 103,
+    "htmlDecodedKb": 103,
+    "dom": 617,
+    "now": 5175,
+    "fcp": 140,
+    "lcp": {
+     "t": 140,
+     "size": 409920,
+     "tag": "video",
+     "cls": "",
+     "url": "hide-hero-bag.jpg"
+    },
+    "cls": 0,
+    "shifts": [],
+    "longtasks": 2,
+    "longestTask": 66,
+    "tbt": 16,
+    "loaf": 1,
+    "loafWorst": 76,
+    "loafBlocking": 1,
+    "loafTop": [
+     {
+      "t": 20,
+      "d": 76,
+      "block": 1,
+      "scripts": [
+       "hide.js:51"
+      ]
+     }
+    ]
+   },
+   "net": {
+    "requests": 20,
+    "loaded": 20,
+    "failed": 0,
+    "kb": 2936,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 104
+     },
+     "Font": {
+      "n": 3,
+      "kb": 74
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 10,
+      "kb": 1479
+     },
+     "Media": {
+      "n": 4,
+      "kb": 1032
+     }
+    },
+    "hostsOk": 1,
+    "failedHosts": 0
+   },
+   "scroll": {
+    "asked": 6000,
+    "reached": 6183,
+    "frames": 679,
+    "seconds": 11.3,
+    "fps": 60,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 17,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0,
+    "pctOver25": 0,
+    "longtasks": 0,
+    "tbt": 0,
+    "loaf": 0,
+    "loafWorst": 0,
+    "loafTop": [],
+    "clsDuring": 0
+   },
+   "ix": {
+    "search": {
+     "frames": {
+      "frames": 72,
+      "seconds": 1.2,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.8,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 40,
+     "events": [
+      {
+       "id": 1612,
+       "name": "pointerdown",
+       "d": 40,
+       "t": 17513,
+       "input": 2,
+       "proc": 1
+      },
+      {
+       "id": 1612,
+       "name": "pointerup",
+       "d": 40,
+       "t": 17514,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 1612,
+       "name": "click",
+       "d": 40,
+       "t": 17514,
+       "input": 2,
+       "proc": 5
+      }
+     ]
+    },
+    "bag": {
+     "frames": {
+      "frames": 67,
+      "seconds": 1.1,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.8,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 48,
+     "events": [
+      {
+       "id": 1626,
+       "name": "pointerdown",
+       "d": 48,
+       "t": 19384,
+       "input": 1,
+       "proc": 0
+      },
+      {
+       "id": 1626,
+       "name": "pointerup",
+       "d": 48,
+       "t": 19384,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 1626,
+       "name": "click",
+       "d": 48,
+       "t": 19384,
+       "input": 2,
+       "proc": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "loadWall": 153,
+   "load": {
+    "ttfb": 13,
+    "dcl": 79,
+    "load": 152,
+    "htmlKb": 103,
+    "htmlDecodedKb": 103,
+    "dom": 617,
+    "now": 5157,
+    "fcp": 120,
+    "lcp": {
+     "t": 120,
+     "size": 409920,
+     "tag": "video",
+     "cls": "",
+     "url": "hide-hero-bag.jpg"
+    },
+    "cls": 0,
+    "shifts": [],
+    "longtasks": 1,
+    "longestTask": 61,
+    "tbt": 11,
+    "loaf": 1,
+    "loafWorst": 63,
+    "loafBlocking": 0,
+    "loafTop": [
+     {
+      "t": 20,
+      "d": 63,
+      "block": 0,
+      "scripts": [
+       "hide.js:42"
+      ]
+     }
+    ]
+   },
+   "net": {
+    "requests": 20,
+    "loaded": 20,
+    "failed": 0,
+    "kb": 2936,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 104
+     },
+     "Font": {
+      "n": 3,
+      "kb": 74
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 10,
+      "kb": 1479
+     },
+     "Media": {
+      "n": 4,
+      "kb": 1032
+     }
+    },
+    "hostsOk": 1,
+    "failedHosts": 0
+   },
+   "scroll": {
+    "asked": 6000,
+    "reached": 6183,
+    "frames": 678,
+    "seconds": 11.3,
+    "fps": 60,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 17,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0,
+    "pctOver25": 0,
+    "longtasks": 0,
+    "tbt": 0,
+    "loaf": 0,
+    "loafWorst": 0,
+    "loafTop": [],
+    "clsDuring": 0
+   },
+   "ix": {
+    "search": {
+     "frames": {
+      "frames": 68,
+      "seconds": 1.1,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.7,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 32,
+     "events": [
+      {
+       "id": 8946,
+       "name": "pointerdown",
+       "d": 32,
+       "t": 17449,
+       "input": 1,
+       "proc": 0
+      },
+      {
+       "id": 8946,
+       "name": "pointerup",
+       "d": 32,
+       "t": 17449,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 8946,
+       "name": "click",
+       "d": 32,
+       "t": 17449,
+       "input": 2,
+       "proc": 2
+      }
+     ]
+    },
+    "bag": {
+     "frames": {
+      "frames": 68,
+      "seconds": 1.1,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.8,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 48,
+     "events": [
+      {
+       "id": 8960,
+       "name": "pointerdown",
+       "d": 48,
+       "t": 19321,
+       "input": 1,
+       "proc": 1
+      },
+      {
+       "id": 8960,
+       "name": "pointerup",
+       "d": 48,
+       "t": 19321,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 8960,
+       "name": "click",
+       "d": 48,
+       "t": 19321,
+       "input": 2,
+       "proc": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "loadWall": 146,
+   "load": {
+    "ttfb": 12,
+    "dcl": 78,
+    "load": 143,
+    "htmlKb": 103,
+    "htmlDecodedKb": 103,
+    "dom": 617,
+    "now": 5149,
+    "fcp": 152,
+    "lcp": {
+     "t": 152,
+     "size": 409920,
+     "tag": "video",
+     "cls": "",
+     "url": "hide-hero-bag.jpg"
+    },
+    "cls": 0,
+    "shifts": [],
+    "longtasks": 1,
+    "longestTask": 61,
+    "tbt": 11,
+    "loaf": 1,
+    "loafWorst": 64,
+    "loafBlocking": 0,
+    "loafTop": [
+     {
+      "t": 20,
+      "d": 64,
+      "block": 0,
+      "scripts": [
+       "hide.js:41"
+      ]
+     }
+    ]
+   },
+   "net": {
+    "requests": 20,
+    "loaded": 20,
+    "failed": 0,
+    "kb": 2936,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 104
+     },
+     "Font": {
+      "n": 3,
+      "kb": 74
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 10,
+      "kb": 1479
+     },
+     "Media": {
+      "n": 4,
+      "kb": 1032
+     }
+    },
+    "hostsOk": 1,
+    "failedHosts": 0
+   },
+   "scroll": {
+    "asked": 6000,
+    "reached": 6183,
+    "frames": 675,
+    "seconds": 11.3,
+    "fps": 59.6,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 67,
+    "over25": 2,
+    "over50": 1,
+    "over100": 0,
+    "pctOver25": 0.3,
+    "longtasks": 0,
+    "tbt": 0,
+    "loaf": 1,
+    "loafWorst": 71,
+    "loafTop": [
+     {
+      "t": 5813,
+      "d": 71,
+      "block": 0,
+      "scripts": []
+     }
+    ],
+    "clsDuring": 0
+   },
+   "ix": {
+    "search": {
+     "frames": {
+      "frames": 70,
+      "seconds": 1.2,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.8,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 40,
+     "events": [
+      {
+       "id": 7605,
+       "name": "pointerdown",
+       "d": 40,
+       "t": 17450,
+       "input": 2,
+       "proc": 1
+      },
+      {
+       "id": 7605,
+       "name": "pointerup",
+       "d": 40,
+       "t": 17450,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 7605,
+       "name": "click",
+       "d": 40,
+       "t": 17450,
+       "input": 2,
+       "proc": 3
+      }
+     ]
+    },
+    "bag": {
+     "frames": {
+      "frames": 69,
+      "seconds": 1.1,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.8,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 48,
+     "events": [
+      {
+       "id": 7619,
+       "name": "pointerdown",
+       "d": 48,
+       "t": 19321,
+       "input": 1,
+       "proc": 1
+      },
+      {
+       "id": 7619,
+       "name": "pointerup",
+       "d": 48,
+       "t": 19321,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 7619,
+       "name": "click",
+       "d": 48,
+       "t": 19321,
+       "input": 2,
+       "proc": 2
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -54,37 +54,37 @@
         "specs": {
           "type": "specs",
           "settings": {
-            "title": "Details and specifications",
+            "title": "Détails et caractéristiques",
             "open": false,
-            "label_1": "Fabric",
-            "value_1": "[Composition to be confirmed]",
-            "label_2": "Weight",
-            "value_2": "[Fabric weight to be confirmed]",
-            "label_3": "Collar",
-            "value_3": "[Construction to be confirmed]",
-            "label_4": "Trousers",
-            "value_4": "[Waistband and reinforcements to be confirmed]",
-            "label_5": "Embroidery",
-            "value_5": "[Technique to be confirmed]",
-            "label_6": "Made in",
-            "value_6": "[Country of manufacture to be confirmed]"
+            "label_1": "Tissu",
+            "value_1": "[Composition à confirmer]",
+            "label_2": "Poids",
+            "value_2": "[Poids du tissu à confirmer]",
+            "label_3": "Col",
+            "value_3": "[Construction à confirmer]",
+            "label_4": "Pantalon",
+            "value_4": "[Ceinture et renforts à confirmer]",
+            "label_5": "Broderie",
+            "value_5": "[Technique à confirmer]",
+            "label_6": "Fabriqué en",
+            "value_6": "[Pays de fabrication à confirmer]"
           }
         },
         "care": {
           "type": "collapsible",
           "settings": {
-            "title": "Care",
+            "title": "Entretien",
             "source": "custom",
-            "content": "<p>[Care instructions to be confirmed with the manufacturer: washing temperature, drying, ironing.]</p>",
+            "content": "<p>[Instructions d’entretien à confirmer avec le fabricant : température de lavage, séchage, repassage.]</p>",
             "open": false
           }
         },
         "shipping": {
           "type": "collapsible",
           "settings": {
-            "title": "Shipping and returns",
+            "title": "Livraison et retours",
             "source": "custom",
-            "content": "<p>Shipping costs and delivery times are calculated at checkout for your address.</p><p>Read our <a href=\"/policies/shipping-policy\">shipping policy</a> and our <a href=\"/policies/refund-policy\">return policy</a>.</p>",
+            "content": "<p>Livraison offerte en France et en Europe. Les délais s’affichent au paiement pour votre adresse.</p><p>Consultez notre <a href=\"/policies/shipping-policy\">politique d’expédition</a> et notre <a href=\"/policies/refund-policy\">politique de retour</a>.</p>",
             "open": false
           }
         },
@@ -120,36 +120,36 @@
         "weave": {
           "type": "detail",
           "settings": {
-            "title": "The weave",
-            "text": "<p>The weave decides how a gi behaves on the body: how it breathes, how it answers a grip, how it hangs when you stand.</p>",
-            "spec": "[Weave and fabric weight to be confirmed]",
+            "title": "Le tissage",
+            "text": "<p>Le tissage décide du comportement d’un kimono sur le corps : comment il respire, comment il répond à une prise, comment il tombe quand vous vous tenez debout.</p>",
+            "spec": "[Tissage et poids du tissu à confirmer]",
             "starter": "hide-detail-weave.jpg"
           }
         },
         "collar": {
           "type": "detail",
           "settings": {
-            "title": "The collar",
-            "text": "<p>The exchange begins at the collar. Its thickness, its stiffness and its finish shape every grip, given or refused.</p>",
-            "spec": "[Collar construction to be confirmed]",
+            "title": "Le col",
+            "text": "<p>L’échange commence au col. Son épaisseur, sa rigidité et sa finition façonnent chaque prise, donnée ou refusée.</p>",
+            "spec": "[Construction du col à confirmer]",
             "starter": "hide-detail-collar.jpg"
           }
         },
         "embroidery": {
           "type": "detail",
           "settings": {
-            "title": "The embroidery",
-            "text": "<p>Tone on tone, close to the cloth. The pattern on the shoulder shows only in the light.</p>",
-            "spec": "[Embroidery technique to be confirmed]",
+            "title": "La broderie",
+            "text": "<p>Ton sur ton, au plus près du tissu. Le motif sur l’épaule ne se révèle qu’à la lumière.</p>",
+            "spec": "[Technique de broderie à confirmer]",
             "starter": "hide-detail-embroidery.jpg"
           }
         },
         "finishing": {
           "type": "detail",
           "settings": {
-            "title": "The finishing",
-            "text": "<p>The emblem on the lapel, the edges, the labels. The last details are the ones you live with longest.</p>",
-            "spec": "[Finishing details to be confirmed]",
+            "title": "Les finitions",
+            "text": "<p>L’emblème sur le revers, les bords, les étiquettes. Les derniers détails sont ceux avec lesquels on vit le plus longtemps.</p>",
+            "spec": "[Détails de finition à confirmer]",
             "starter": "hide-gi-lapel.jpg"
           }
         }
@@ -161,9 +161,9 @@
         "finishing"
       ],
       "settings": {
-        "heading": "Built detail by detail",
+        "heading": "Construit détail par détail",
         "text": "",
-        "link_label": "Craftsmanship",
+        "link_label": "Savoir-faire",
         "link": "/pages/craft",
         "color_scheme": "carbon",
         "padding_top": "l",
@@ -203,8 +203,8 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "The Signature Collection",
-        "heading": "Also in the collection",
+        "eyebrow": "La collection Signature",
+        "heading": "Aussi dans la collection",
         "text": "",
         "link_label": "",
         "ratio": "square",

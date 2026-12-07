@@ -88,8 +88,8 @@ strong, b { font-weight: 700; }
 /* 6. En-tête ------------------------------------------------------------------ */
 .site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
 .nav-desktop { gap: 28px; }
-.nav-desktop__link { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--fg); opacity: 1; }
-.site-header__menu-label { font-size: 15px; color: var(--fg); }
+.nav-desktop__link { font-size: 15px; font-weight: 400; letter-spacing: 0; color: inherit; opacity: 1; }
+.site-header__menu-label { font-size: 15px; color: inherit; }
 .site-header--cartpill #CartToggle { border-radius: var(--radius-btn); }
 .cart-toggle__label { font-size: 13px; letter-spacing: 0; }
 
@@ -113,6 +113,7 @@ strong, b { font-weight: 700; }
 .card__size { border-radius: var(--radius-s); }
 
 /* La boutique de l'accueil : photos bord à bord, 2 px entre elles. */
+.hshop.hshop { padding-top: 24px; }
 .hshop > .container { max-width: none; padding-inline: 0; }
 .hshop__title, .hshop__tabs, .hshop__more { padding-inline: var(--gutter); }
 .hshop__title { margin-bottom: 20px; }
@@ -152,6 +153,8 @@ strong, b { font-weight: 700; }
 .footer__tagline { font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.025em; }
 .footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
 .footer__col { padding: 20px; border-radius: var(--radius-card); background: var(--bg); color: var(--fg); }
+.footer__col--wide { grid-column: 1 / -1; }
+.footer__col--wide .footer__newsletter { max-width: 520px; }
 .footer__col-title { margin-bottom: 12px; font-size: 13px; color: var(--fg-soft); }
 .footer__links a { font-size: 15px; }
 .footer__bottom { padding: 20px 16px; border: 0; font-size: 13px; }
@@ -176,3 +179,7 @@ strong, b { font-weight: 700; }
   .btn:active { transform: none; }
   .drawer .drawer__panel { transition-duration: 1ms; }
 }
+
+/* 14. Section rhythm: tighter than the first version, so two sections read as one page and not as two screens. */
+:root { --pad-s: clamp(32px, 3.4vw, 48px); --pad-m: clamp(48px, 5.6vw, 80px); --pad-l: clamp(64px, 8vw, 120px); }
+.hshop.hshop { padding-bottom: clamp(48px, 5vw, 72px); }
