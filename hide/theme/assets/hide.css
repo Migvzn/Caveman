@@ -1966,7 +1966,7 @@ a.stile__tile { padding-bottom: 0; }
   --line: color-mix(in srgb, var(--fg) 16%, transparent); --line-strong: color-mix(in srgb, var(--fg) 40%, transparent);
   position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(8px, 1vw, 12px); overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--c-carbon) 22%, transparent); color: var(--fg);
-  background: linear-gradient(140deg, color-mix(in srgb, var(--c-stone) 46%, var(--c-ivory)), var(--c-ivory) 38%, color-mix(in srgb, var(--c-stone) 24%, var(--c-ivory)) 68%, color-mix(in srgb, var(--c-stone) 52%, var(--c-ivory)));
+  background: color-mix(in srgb, var(--c-stone) 36%, var(--c-ivory));
 }
 .bcard__media { display: block; }
 .bcard__media img { transition: transform 1.2s var(--ease); }

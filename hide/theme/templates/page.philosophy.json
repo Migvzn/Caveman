@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "La Maison",
+        "kicker": "",
         "title": "L’excellence est une discipline",
         "intro": "<p>HIDE est une marque indépendante de jiu-jitsu brésilien, centrée sur la performance, qui développe un équipement haut de gamme pour les pratiquants qui exigent davantage de leur matériel.</p>",
         "starter": "none",
@@ -38,7 +38,7 @@
         "color_scheme": "ivory",
         "padding_top": "m",
         "padding_bottom": "l",
-        "kicker": "Conception technique"
+        "kicker": ""
       }
     },
     "quote": {
@@ -64,7 +64,7 @@
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "m",
-        "kicker": "Précision",
+        "kicker": "",
         "image_caption": "L’emblème, sur le revers"
       }
     },
@@ -81,7 +81,7 @@
         "color_scheme": "ivory",
         "padding_top": "m",
         "padding_bottom": "l",
-        "kicker": "Discipline",
+        "kicker": "",
         "image_caption": "Le sac baril"
       }
     },
@@ -99,7 +99,7 @@
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l",
-        "kicker": "Indépendante"
+        "kicker": ""
       }
     },
     "pillars": {
@@ -154,7 +154,7 @@
         "design"
       ],
       "settings": {
-        "kicker": "Cinq principes",
+        "kicker": "",
         "heading": "Ce sur quoi repose le travail",
         "text": "",
         "color_scheme": "burgundy",

@@ -13,7 +13,7 @@
     <div class="rte">{{ article.content }}</div>
     <footer class="article__foot t-small">
       <a class="link" href="{{ blog.url }}">{% render 'icon', name: 'chevron-left' %}{{ 'blogs.back' | t: title: blog.title }}</a>
-      {%- if article.tags.size > 0 -%}<span class="t-soft">{{ article.tags | join: ' · ' }}</span>{%- endif -%}
+      {%- if article.tags.size > 0 -%}<span class="t-soft">{{ article.tags | join: ', ' }}</span>{%- endif -%}
     </footer>
   </div>
 </article>

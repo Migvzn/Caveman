@@ -183,3 +183,84 @@ strong, b { font-weight: 700; }
 /* 14. Section rhythm: tighter than the first version, so two sections read as one page and not as two screens. */
 :root { --pad-s: clamp(32px, 3.4vw, 48px); --pad-m: clamp(48px, 5.6vw, 80px); --pad-l: clamp(64px, 8vw, 120px); }
 .hshop.hshop { padding-bottom: clamp(48px, 5vw, 72px); }
+
+/* 15. Relecture : règles de page, texte, champs ---------------------------------- */
+/* Rien ne dépasse sur le côté. clip ne crée pas de zone de défilement, donc ce qui colle en haut continue de coller. */
+html, body { overflow-x: clip; }
+body { font-size: calc(16px * var(--body-scale, 1)); }
+h1, h2, h3, .t-display, .t-h1, .t-h2, .t-h3 { overflow-wrap: break-word; min-width: 0; }
+input, textarea { caret-color: var(--accent); }
+/* Un titre a une seule graisse. La fin en gras reste la signature du titre de tête de l'accueil (nc-home.css). */
+:is(h1, h2, h3, .t-display, .t-h1, .t-h2, .t-h3) :is(em, strong, b),
+.t-outline,
+.sec-head__muted,
+.principles__title em { font-weight: inherit; }
+
+/* 16. Bandeau d'annonce : un bouton pour arrêter le défilement des messages -------- */
+.announcement { position: relative; }
+.announcement__list { padding-inline: 36px; }
+.announcement__pause {
+  position: absolute; top: 0; right: max(0px, calc(var(--gutter) - 14px)); display: grid; place-items: center; width: 44px; height: 100%; min-height: 34px;
+  padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: .8; transition: opacity var(--t-fast) ease;
+}
+.announcement__pause[hidden] { display: none; }
+.announcement__pause:hover { opacity: 1; }
+.announcement__pause:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; opacity: 1; }
+.announcement__icon { fill: currentColor; }
+.announcement__icon--play, .announcement__pause[data-stopped] .announcement__icon--pause { display: none; }
+.announcement__pause[data-stopped] .announcement__icon--play { display: block; }
+
+/* 17. Principes : titre à gauche (collant), liste sur deux colonnes à droite ------- */
+.principles__grid { row-gap: 32px; }
+.principles__main { display: contents; }
+.principles__title { order: 1; }
+.principles__body { order: 2; }
+.principles__list { order: 3; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; }
+.principles__link { order: 4; justify-self: start; }
+.principles__item { display: block; border-top: 1px solid var(--line); padding-top: 14px; }
+.principles__item::before { content: none; }
+.principles__name { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--fg); }
+.principles__text { margin-top: 6px; max-width: 34ch; font-size: 15px; line-height: 1.5; color: var(--fg-soft); }
+@media (min-width: 750px) { .principles__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 990px) {
+  .principles__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 0; align-items: start; }
+  .principles__main { display: block; grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
+  .principles__list { grid-column: 7 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles__link { display: inline-flex; margin-top: 28px; }
+}
+
+/* 18. Accessibilité : contours de focus, zones tactiles, contrastes, tailles de texte */
+/* Barre du bas : page courante lisible sur ivoire, libellés inactifs plus foncés, libellé à 12px. */
+.bottom-nav__item { color: color-mix(in srgb, var(--c-carbon) 70%, var(--c-ivory)); }
+.bottom-nav__item[aria-current='page'] { color: var(--c-carbon); }
+.bottom-nav__label { font-size: 12px; }
+
+/* Champs : contour visible au clavier, la bordure change toujours. */
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible, .search-form__input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* Texte d'aide des champs : contraste suffisant. */
+input::placeholder, textarea::placeholder, .search-form__input::placeholder { color: var(--fg-soft); opacity: 1; }
+
+/* Sélecteur de langue : 12px, élément inactif lisible. */
+.lang-switch { font-size: 12px; }
+.lang-switch__item { opacity: 1; color: var(--fg-soft); }
+.lang-switch__item:hover, .lang-switch__item[aria-current='true'] { color: var(--fg); }
+
+/* Petits textes portés à 12px. */
+.card__size, .card__quick-label, .availability, .duo__link, .link, .newsletter__submit, .footer__signature-year { font-size: 12px; }
+
+/* Écran tactile : zones de 44px, sans changer la densité du bureau. */
+@media (pointer: coarse) {
+  /* Zone de toucher invisible autour des petits boutons. */
+  button.lang-switch__item { position: relative; }
+  button.lang-switch__item::after, .announcement__pause::after, .nch__toggle::after, .ncp__close::after, .ncp__submit::after, .size-sheet__close::after {
+    content: ''; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+  .newsletter__submit { min-width: 44px; }
+  .footer__links a { display: flex; align-items: center; min-height: 44px; }
+  .footer__localization .select, .toolbar__sort .select { min-height: 44px; }
+  .cart-page .qty { height: 46px; }
+  .cart-page .qty button, .cart-page .qty input { width: 44px; }
+  .cart-page .cart-item__remove { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  button.details__trigger { min-height: 44px; align-content: center; }
+}

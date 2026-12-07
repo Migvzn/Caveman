@@ -6,7 +6,7 @@
         "title": {
           "type": "title",
           "settings": {
-            "show_type": true,
+            "show_type": false,
             "kicker": ""
           }
         },
@@ -169,7 +169,7 @@
         "padding_top": "l",
         "padding_bottom": "l",
         "only_type": "Kimono",
-        "kicker": "Construction"
+        "kicker": ""
       }
     },
     "recent": {
@@ -203,7 +203,7 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "La collection Signature",
+        "eyebrow": "",
         "heading": "Aussi dans la collection",
         "text": "",
         "link_label": "",

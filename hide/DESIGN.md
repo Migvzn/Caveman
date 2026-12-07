@@ -1,0 +1,280 @@
+---
+version: 1
+name: HIDE
+description: >
+  Boutique Shopify d'une marque indépendante de jiu-jitsu brésilien. Deux produits :
+  le kimono Signature et le sac baril. La structure des pages reprend celle de NOClout
+  (carte et image en tête, boutique sur l'accueil, cartes empilées, fenêtre d'accès en
+  avant-première). L'identité est celle de HIDE : cinq couleurs, un seul caractère,
+  l'emblème qui tourne.
+colors:
+  ivoire: "#F8F5EF"     # fond de page
+  pierre: "#E9DFD0"     # surfaces, fond des photos produit
+  bordeaux: "#451522"   # couleur de marque, bouton principal
+  prune: "#681F35"      # survol et appui du bordeaux
+  carbone: "#171514"    # texte, barre du bas sur téléphone
+typography:
+  family: "HIDE Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif"
+  weights: [400, 700]
+  display: { size: "44–88px", line: 1.0, tracking: "-0.035em", weight: 400 }
+  h1: { size: "34–48px", line: 1.04, tracking: "-0.03em", weight: 400 }
+  h2: { size: "26–32px", line: 1.1, tracking: "-0.025em", weight: 400 }
+  h3: { size: "22px", line: 1.2, tracking: "-0.01em", weight: 400 }
+  h4: { size: "16px", line: 1.3, tracking: "0", weight: 700 }
+  body: { size: "16px", line: 1.5, tracking: "0", weight: 400 }
+  lead: { size: "16–18px", line: 1.45 }
+  small: { size: "13px", line: 1.45 }
+rounded: { s: 8px, media: 10px, button: 12px, field: 12px, card: 18px, round: 50% }
+spacing:
+  gutter: 16px
+  scale: [8px, 16px, 24px, 40px, 64px, 96px]
+  section: { s: "32–48px", m: "48–80px", l: "64–120px" }
+  page_width: 1520px
+motion:
+  fast: 160ms
+  medium: 300ms
+  slow: 500ms
+  ease: "cubic-bezier(.23, 1, .32, 1)"
+  ease_sheet: "cubic-bezier(.32, .72, 0, 1)"
+components:
+  button: { height: 50px, tall: 56px, padding: "0 22px", radius: 12px, text: "15px" }
+  field: { height: 50px, padding: "12px 16px", radius: 12px, text: "16px" }
+  size_pill: { min: "48 × 48px", radius: 8px }
+  header: { height: "60px, 68px à partir de 990px" }
+  bottom_bar: { width: "440px au plus", radius: 18px, icon: 20px }
+---
+
+# HIDE, fiche de design
+
+Cette fiche fixe le système visuel du thème HIDE. Elle passe avant toute
+recommandation d'un outil ou d'un skill de design : quand une règle générale
+contredit une ligne d'ici, c'est la ligne d'ici qui s'applique. Les valeurs
+vivent dans `theme/snippets/theme-tokens.liquid`, `theme/assets/hide.css` et
+`theme/assets/hide-nc.css`. Si une valeur change dans le code, elle change ici
+dans le même envoi.
+
+## Overview
+
+Une boutique courte, où l'on achète dès l'accueil. La page reste calme pour que
+le produit porte la couleur et le détail : fond ivoire, texte carbone, un seul
+bordeaux pour l'action principale et pour deux grands aplats (la carte de tête
+et le pied de page). Un seul caractère, deux graisses. Des coins arrondis
+nets, des surfaces plates, des traits fins.
+
+Ce qui rend le site reconnaissable, et qu'on ne retire pas :
+
+- l'emblème HIDE qui tourne dans l'en-tête, seul, sans le nom écrit à côté ;
+- la carte bordeaux posée contre l'image en tête de l'accueil ;
+- la boutique dans l'accueil : onglets, tailles, ajout au panier sans quitter la page ;
+- la petite barre de navigation en bas de l'écran sur téléphone ;
+- la fin du titre de tête en gras, une seule fois par page.
+
+## Colors
+
+Cinq couleurs, pas une de plus. Aucune n'est écrite en dur dans une feuille de
+style : on passe par les variables.
+
+| Variable | Valeur | Rôle |
+|---|---|---|
+| `--c-ivory` | `#F8F5EF` | Fond de page. Texte sur bordeaux et sur carbone. |
+| `--c-stone` | `#E9DFD0` | Surfaces : fond des photos produit, cartes, champs au repos. |
+| `--c-burgundy` | `#451522` | Bouton principal, carte de tête, pied de page. |
+| `--c-plum` | `#681F35` | Survol et appui du bordeaux. Jamais en aplat. |
+| `--c-carbon` | `#171514` | Texte. Barre du bas sur téléphone. |
+
+Quatre fonds possibles pour une section, par les classes `scheme-ivory`,
+`scheme-stone`, `scheme-burgundy` et `scheme-carbon`. Chacune règle `--bg`,
+`--fg`, `--accent` et `--on-accent`, donc un composant ne choisit jamais sa
+couleur lui-même.
+
+Les tons dérivés sont calculés, pas ajoutés : texte secondaire `--fg-soft`
+(70 à 80 % du texte sur le fond), texte discret `--fg-faint` (46 %), trait
+`--line` (16 %), trait appuyé `--line-strong` (40 %).
+
+Contraste : tout texte courant atteint 4,5 pour 1 sur son fond. `--fg-faint` ne
+sert qu'à du texte de 18 px et plus ou à un état désactivé. Le rouge et le vert
+ne sont pas dans la palette : une erreur s'écrit en toutes lettres à côté du
+champ, sur fond pierre avec un trait carbone.
+
+## Typography
+
+Un seul caractère, **HIDE Grotesk**, en 400 et 700, servi depuis le thème
+(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`). Pas de police tierce, pas
+d'italique, pas de capitales forcées, pas d'espacement élargi.
+
+| Rôle | Taille | Interligne | Approche | Graisse |
+|---|---|---|---|---|
+| Titre de tête (`.t-display`) | 44 à 88 px | 1 | −0,035 em | 400 |
+| Titre de page (`h1`) | 34 à 48 px | 1,04 | −0,03 em | 400 |
+| Titre de section (`h2`) | 26 à 32 px | 1,1 | −0,025 em | 400 |
+| Sous-titre (`h3`) | 22 px | 1,2 | −0,01 em | 400 |
+| Intitulé (`h4`) | 16 px | 1,3 | 0 | 700 |
+| Texte | 16 px | 1,5 | 0 | 400 |
+| Chapeau (`.t-lead`) | 16 à 18 px | 1,45 | 0 | 400 |
+| Petit texte, libellé | 13 px | 1,45 | 0 | 400 |
+| Bouton | 15 px | — | 0 | 400, 700 pour le principal |
+
+Règles :
+
+- La hiérarchie vient de la taille et de la place, pas de la graisse. Un titre a
+  une seule graisse. Exception unique : la fin du titre de tête de l'accueil
+  passe en 700.
+- Une majuscule en début de phrase seulement. Les titres, boutons et libellés
+  ne finissent pas par un point.
+- Pas de petite ligne au-dessus d'un titre pour l'annoncer. Si l'information
+  compte, elle va dans le titre ou dans la phrase qui suit.
+- Pas de numéros « 01, 02, 03 » sur ce qui n'est pas une suite d'étapes.
+- Pas de flèche collée au texte d'un lien, pas de points médians pour séparer
+  des informations : une virgule ou une ligne par information.
+- Rien sous 13 px. Un paragraphe ne dépasse pas 62 caractères par ligne.
+- Les prix s'écrivent avec des chiffres alignés (`tabular-nums`).
+
+## Layout
+
+- Contenu centré, 1520 px au plus, marge de 16 px de chaque côté. Les sections
+  en pleine largeur (image de tête, bandeau) vont d'un bord à l'autre.
+- Grille de 12 colonnes à partir de 990 px. Trois points de rupture : 750, 990
+  et 1200 px. Tout se lit à 320 px de large sans défilement horizontal.
+- Espacements sur une échelle : 8, 16, 24, 40, 64, 96 px. Entre sections :
+  `--pad-s` (32 à 48 px), `--pad-m` (48 à 80 px), `--pad-l` (64 à 120 px).
+  Deux sections qui se suivent sur le même fond se lisent comme une seule page.
+- L'accueil, dans l'ordre : bandeau d'annonce, en-tête, carte et image de tête,
+  boutique, cartes empilées, philosophie, pied de page. On peut acheter sans
+  dépasser le deuxième écran.
+- Sur téléphone, tout s'empile dans l'ordre de lecture ; la barre du bas reste
+  visible, sauf sur la fiche produit où la barre d'achat prend sa place.
+- Zones tactiles de 44 px au moins, 8 px entre deux zones voisines.
+
+## Elevation & Depth
+
+Le site est plat. La profondeur vient du changement de fond et d'un trait fin.
+
+- Séparation : un trait de 1 px en `--line`. Pas de bordure autour d'une carte
+  produit : son fond pierre suffit.
+- Deux ombres seulement, pour ce qui flotte vraiment au-dessus de la page : la
+  barre du bas sur téléphone, et les fenêtres (accès en avant-première, guide
+  des tailles, panier). Elles sont neutres, tirées du carbone.
+- Pas de flou d'arrière-plan, pas de verre dépoli, pas de lueur, pas de reflet.
+- Un dégradé ne sert qu'à garder un texte lisible sur une photo (voile carbone
+  du bas vers le haut). Jamais d'une teinte à une autre, jamais en décor.
+- Pas de carte dans une carte : un bloc arrondi ne contient pas d'autre bloc
+  arrondi posé sur un autre fond.
+
+## Shapes
+
+| Variable | Valeur | Pour |
+|---|---|---|
+| `--radius-s` | 8 px | Pastilles de taille, boutons d'icône |
+| `--radius-media` | 10 px | Photos dans une carte |
+| `--radius-btn` | 12 px | Boutons |
+| `--radius-field` | 12 px | Champs |
+| `--radius-card` | 18 px | Cartes, fenêtres, barre du bas, pied de page |
+| — | 50 % | Pastilles de couleur, emblème |
+
+Un rayon intérieur est plus petit que le rayon du bloc qui le contient. Aucune
+forme en gélule pour un bouton de texte.
+
+## Components
+
+**En-tête.** 60 px de haut, 68 px à partir de 990 px, fond ivoire, un trait en
+bas. L'emblème seul au centre ; il tourne lentement et s'arrête si le visiteur
+a demandé moins d'animations. Liens à gauche, recherche, compte et panier à
+droite. Sur téléphone : menu, emblème, panier.
+
+**Barre du bas (téléphone).** Fond carbone, coins de 18 px, 440 px au plus,
+flottant à 10 px du bord. Cinq entrées au plus, chacune une icône de 20 px et
+un mot. Cachée sur la fiche produit.
+
+**Bandeau d'annonce.** Une ligne de 13 px. S'il fait défiler plusieurs
+messages, un bouton visible permet de l'arrêter.
+
+**Tête de l'accueil.** Une carte bordeaux (titre de tête, une phrase, un bouton
+principal, un lien) posée contre une grande photo. Le titre, la phrase et le
+bouton sont visibles sans défiler à 1280 × 800 et sur un téléphone de 390 px.
+
+**Boutons.** 50 px de haut (56 px pour l'achat), coins de 12 px, texte de 15 px.
+Principal : fond bordeaux, texte ivoire en 700, survol prune. Secondaire :
+contour d'un trait, fond transparent. Un seul bouton principal par écran. À
+l'appui, le bouton se resserre de 1,5 %. Pendant un ajout au panier, il
+indique l'attente puis la réussite, sans changer de largeur.
+
+**Champs.** 50 px de haut, coins de 12 px, texte de 16 px (pas de zoom sur
+iPhone). Le libellé est au-dessus du champ, jamais dedans. L'erreur s'affiche
+sous le champ concerné.
+
+**Carte produit.** Photo en 4 pour 5 sur fond pierre, coins de 10 px. Dessous :
+nom, prix, puis les tailles en pastilles et le bouton d'ajout. Pas de badge
+inventé, pas de compteur, pas de note tant qu'une application d'avis n'est pas
+installée.
+
+**Pastilles de taille.** 48 × 48 px au moins, coins de 8 px, un trait. Choisie :
+fond carbone, texte ivoire. Épuisée : barrée d'un trait, toujours lisible.
+
+**Fiche produit.** Galerie à gauche, achat à droite, collant en haut de
+l'écran sur ordinateur. Nom, prix, couleur, tailles, lien « Trouver ma
+taille », bouton d'achat, puis des volets repliés (livraison et retours,
+détails, entretien). Sur téléphone, une barre d'achat reste en bas de l'écran.
+
+**Guide des tailles.** Fenêtre qui monte du bas sur téléphone, panneau à droite
+sur ordinateur. Tableau A0 à A4 ; la taille conseillée est marquée d'un trait.
+
+**Cartes empilées.** Chaque carte prend la place de la précédente au
+défilement. Une photo, un titre, une phrase, un lien.
+
+**Panier.** Panneau à droite. Une ligne par article : photo, nom, couleur et
+taille sur deux lignes, quantité, prix. En bas : total, mention de livraison,
+bouton vers le paiement Shopify. Le paiement reste celui de Shopify.
+
+**Fenêtre d'accès en avant-première.** S'ouvre une fois, après un premier geste
+du visiteur, jamais pendant le chargement. Un titre, une phrase, un champ
+e-mail, un bouton. Aucune remise promise. Se ferme par la croix, par la touche
+Échap ou par un clic à côté, et ne revient pas.
+
+**Pied de page.** Un bloc bordeaux aux coins de 18 px : liens, inscription à la
+lettre, langue, mentions. Pas de carte claire posée dedans.
+
+## Motion
+
+- Trois durées : 160 ms (survol, appui), 300 ms (volets, onglets), 500 ms
+  (panneaux, apparition des sections). Deux courbes : `--ease` pour ce qui
+  arrive, `--ease-sheet` pour les panneaux.
+- On n'anime que `transform` et `opacity`. Les couleurs d'un bouton changent en
+  160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
+- L'intro dure une seconde, sur l'accueil seulement, une fois par visite.
+- Une section apparaît une fois, en montant de quelques pixels. Rien ne boucle,
+  à part l'emblème.
+- Avec « réduire les animations », tout apparaît d'un coup et l'emblème
+  s'arrête. Sans JavaScript, tout le contenu reste visible.
+
+## Do's and Don'ts
+
+À faire :
+
+- Garder le fond calme et laisser la photo du produit porter la couleur.
+- Donner la priorité aux vraies photos de HIDE dès qu'elles existent.
+- Écrire ce qui est confirmé, et laisser entre crochets ce qui ne l'est pas.
+- Passer par les variables pour toute couleur, tout rayon, toute durée.
+- Vérifier chaque écran à 390, 768, 1280 et 1920 px avant de livrer.
+
+À ne pas faire :
+
+- Du doré, des dégradés de décor, du verre dépoli, des lueurs, des effets
+  futuristes.
+- Une police de plus, de l'italique, des capitales espacées.
+- De faux avis, de faux compteurs de ventes, de fausses ruptures de stock, un
+  compte à rebours.
+- Annoncer une fabrication, une composition, un grammage ou une certification
+  qui n'a pas été fournie.
+- Un paiement sur mesure : le paiement est celui de Shopify.
+- Écrire « HIDE » à côté de l'emblème dans l'en-tête.
+- Retirer la barre du bas sur téléphone.
+
+## Known gaps
+
+- Les photos réelles du kimono (à plat ou sur cintre) ne sont pas encore dans
+  le thème : les images actuelles tiennent la place.
+- La fiche technique du kimono est vide tant que les informations ne sont pas
+  fournies. Les textes entre crochets sont à confirmer.
+- Le délai de retour n'est pas décidé : le site renvoie à la page de politique.
+- Les avis attendent une application : un emplacement est prévu sur la fiche
+  produit, vide pour l'instant.

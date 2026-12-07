@@ -224,6 +224,7 @@
     "login_html": "Have an account? <a href=\"{{ link }}\">Sign in</a> to check out faster."
   },
   "collections": {
+    "products_heading": "Products",
     "filter": "Filter",
     "sort_by": "Sort",
     "apply": "Apply",
@@ -397,7 +398,9 @@
     "announcement": {
       "m1": "Free shipping in France and Europe",
       "m2": "Kimono sizes A0 to A4",
-      "m3": "Secure payment"
+      "m3": "Secure payment",
+      "pause": "Stop the rotating messages",
+      "play": "Restart the rotating messages"
     },
     "newsletter_popup": {
       "title": "Early access to",

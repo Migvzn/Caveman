@@ -49,7 +49,7 @@
         <span class="bottom-nav__icon">
           {% render 'icon', name: block.settings.icon %}
           {%- if block.settings.action == 'cart' -%}
-            <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}<span class="visually-hidden"> {{ 'cart.items_count' | t: count: cart.item_count }}</span></span>
+            <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}><span aria-hidden="true">{{ cart.item_count }}</span><span class="visually-hidden"> {{ 'cart.items_count' | t: count: cart.item_count }}</span></span>
           {%- elsif block.settings.action == 'favorites' -%}
             <span class="cart-count" data-favorites-count hidden>0<span class="visually-hidden"></span></span>
           {%- endif -%}

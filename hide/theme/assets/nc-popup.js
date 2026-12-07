@@ -74,7 +74,11 @@
     html.classList.remove('ncp-lock');
     html.style.paddingRight = '';
     document.removeEventListener('keydown', onKey);
-    if (lastFocus && document.contains(lastFocus) && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    if (lastFocus && lastFocus !== document.body && document.contains(lastFocus) && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    else {
+      var main = document.getElementById('MainContent');
+      if (main) { if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    }
     if (!subscribed) write({ d: Date.now() });
   }
 

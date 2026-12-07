@@ -85,7 +85,7 @@
       "type": "principles",
       "settings": {
         "label": "Philosophie",
-        "heading": "L’excellence est une <em>discipline</em>",
+        "heading": "L’excellence est une discipline",
         "text": "",
         "link_label": "La maison",
         "link": "/pages/philosophy",
@@ -140,6 +140,7 @@
     },
     "newsletter": {
       "type": "newsletter",
+      "disabled": true,
       "settings": {
         "show_emblem": true,
         "heading": "Entrez dans l’univers HIDE",

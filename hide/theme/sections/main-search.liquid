@@ -13,13 +13,16 @@
           {%- capture house -%}{% render 'house-piece', product: product %}{%- endcapture -%}
           {%- if house contains '1' -%}
             {%- assign shown = shown | plus: 1 -%}
-            <li>{% render 'product-card', product: product %}</li>
+            {%- assign eager_img = false -%}
+            {%- if shown <= 4 -%}{%- assign eager_img = true -%}{%- endif -%}
+            <li>{% render 'product-card', product: product, eager_img: eager_img %}</li>
           {%- else -%}
             {%- assign hidden = hidden | plus: 1 -%}
           {%- endif -%}
         {%- endfor -%}
       {%- endcapture -%}
       {%- if shown > 0 -%}
+        <h2 class="visually-hidden">{{ 'collections.products_heading' | t }}</h2>
         <ul class="product-grid list-reset" role="list" style="--cols-desktop: 4; --cols-mobile: 2">{{ cards }}</ul>
       {%- endif -%}
       {%- if others.size > 0 or articles.size > 0 -%}

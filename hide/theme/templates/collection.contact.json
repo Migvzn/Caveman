@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Contact",
+        "kicker": "",
         "title": "Écrivez-nous",
         "intro": "<p>Conseil de taille, commande, retour : nous répondons à chaque message</p>",
         "starter": "none",

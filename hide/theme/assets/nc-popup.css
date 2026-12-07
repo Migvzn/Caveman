@@ -1,14 +1,14 @@
 .ncp-lock { overflow: hidden; }
 .ncp { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; font-family: var(--font-sans); }
 .ncp[hidden] { display: none; }
-.ncp__veil { position: absolute; inset: 0; background: rgba(0, 0, 0, .32); opacity: 0; transition: opacity 300ms linear; }
+.ncp__veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--c-carbon) 34%, transparent); opacity: 0; transition: opacity 300ms linear; }
 .ncp.is-open .ncp__veil { opacity: 1; }
 .ncp.is-closing .ncp__veil { opacity: 0; }
 
 .ncp__card {
   position: relative; width: min(880px, 100%); min-height: 500px; display: grid; grid-template-columns: 1fr 1fr;
-  border-radius: var(--radius-card, 18px); overflow: hidden; background: var(--c-ivory, #F8F5EF);
-  box-shadow: 0 24px 48px -22px rgba(0, 0, 0, .2); opacity: 0; transform: translateY(8px) scale(.97);
+  border-radius: var(--radius-card); overflow: hidden; background: var(--c-ivory);
+  box-shadow: 0 24px 48px -22px color-mix(in srgb, var(--c-carbon) 22%, transparent); opacity: 0; transform: translateY(8px) scale(.97);
   transition: opacity 200ms cubic-bezier(.23, 1, .32, 1), transform 200ms cubic-bezier(.23, 1, .32, 1);
 }
 .ncp__card:focus { outline: none; }
@@ -16,47 +16,47 @@
 .ncp.is-open .ncp__card { opacity: 1; transform: none; transition-duration: 300ms; }
 .ncp__card--text { grid-template-columns: 1fr; width: min(480px, 100%); }
 
-.ncp__panel { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 40px; background: var(--c-burgundy, #451522); color: var(--c-ivory, #F8F5EF); }
+.ncp__panel { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 40px; background: var(--c-burgundy); color: var(--c-ivory); }
 .ncp__state { display: flex; flex-direction: column; gap: 16px; }
-.ncp__state--done .btn { --btn-bg: var(--c-ivory, #F8F5EF); --btn-fg: var(--c-burgundy, #451522); --btn-border: var(--c-ivory, #F8F5EF); align-self: flex-start; }
+.ncp__state--done .btn { --btn-bg: var(--c-ivory); --btn-fg: var(--c-burgundy); --btn-border: var(--c-ivory); align-self: flex-start; }
 .ncp__title { margin: 0; font-family: var(--font-sans); text-transform: none; font-size: 32px; line-height: 1.1; font-weight: 400; letter-spacing: -0.025em; }
-.ncp__title strong { display: block; font-weight: 700; }
+.ncp__title strong { display: block; font-weight: inherit; }
 .ncp__text { margin: 0; font-size: 15px; line-height: 1.5; opacity: .86; }
 .ncp__field { position: relative; }
 .ncp__input {
-  display: block; width: 100%; height: 52px; padding: 0 56px 0 16px; box-sizing: border-box; border-radius: var(--radius-field, 12px);
-  background: rgba(248, 245, 239, .08); border: 1px solid rgba(248, 245, 239, .34); color: var(--c-ivory, #F8F5EF);
+  display: block; width: 100%; height: 52px; padding: 0 56px 0 16px; box-sizing: border-box; border-radius: var(--radius-field);
+  background: color-mix(in srgb, var(--c-ivory) 8%, transparent); border: 1px solid color-mix(in srgb, var(--c-ivory) 34%, transparent); color: var(--c-ivory);
   font: inherit; font-size: 16px; font-weight: 400;
 }
-.ncp__input::placeholder { color: var(--c-ivory, #F8F5EF); opacity: .6; }
-.ncp__input:focus-visible { border-color: var(--c-ivory, #F8F5EF); outline: 2px solid var(--c-ivory, #F8F5EF); outline-offset: 2px; }
+.ncp__input::placeholder { color: var(--c-ivory); opacity: .6; }
+.ncp__input:focus-visible { border-color: var(--c-ivory); outline: 2px solid var(--c-ivory); outline-offset: 2px; }
 .ncp__submit {
-  position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 9px;
-  background: var(--c-ivory, #F8F5EF); color: var(--c-burgundy, #451522); cursor: pointer; transition: background-color 160ms, transform 160ms;
+  position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: var(--radius-s);
+  background: var(--c-ivory); color: var(--c-burgundy); cursor: pointer; transition: background-color 160ms, transform 160ms;
 }
 .ncp__submit svg { width: 18px; height: 18px; }
-.ncp__submit:hover { background: var(--c-stone, #E9DFD0); }
+.ncp__submit:hover { background: var(--c-stone); }
 .ncp__submit:active { transform: scale(.96); }
 .ncp__legal { margin: 0; font-size: 13px; opacity: .7; }
-.ncp__decline { align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; color: var(--c-ivory, #F8F5EF); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
-.ncp__error { margin: 0; font-size: 13px; font-weight: 700; color: var(--c-ivory, #F8F5EF); }
+.ncp__decline { align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; color: var(--c-ivory); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.ncp__error { margin: 0; font-size: 13px; font-weight: 700; color: var(--c-ivory); }
 
-.ncp__media { position: relative; min-height: 100%; background: var(--c-stone, #E9DFD0); }
+.ncp__media { position: relative; min-height: 100%; background: var(--c-stone); }
 .ncp__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .ncp__close {
   position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; padding: 0; display: grid; place-items: center;
-  border: 0; border-radius: 50%; background: var(--c-ivory, #F8F5EF); color: var(--c-carbon, #171514); cursor: pointer; transition: background-color 160ms;
+  border: 0; border-radius: 50%; background: var(--c-ivory); color: var(--c-carbon); cursor: pointer; transition: background-color 160ms;
 }
 .ncp__close svg { width: 18px; height: 18px; }
-.ncp__close:hover { background: var(--c-stone, #E9DFD0); }
-.ncp__close:focus-visible { outline: 2px solid var(--c-carbon, #171514); outline-offset: 2px; }
+.ncp__close:hover { background: var(--c-stone); }
+.ncp__close:focus-visible { outline: 2px solid var(--c-carbon); outline-offset: 2px; }
 
 @media (max-width: 749px) {
   .ncp { padding: 0; place-items: end stretch; }
   .ncp__card, .ncp__card--text {
     width: 100%; min-height: 0; max-height: 92dvh; grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; overscroll-behavior: contain;
-    border-radius: var(--radius-card, 18px) var(--radius-card, 18px) 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     opacity: 1; transform: translateY(100%); transition: transform 280ms cubic-bezier(.32, .72, 0, 1);
   }
   .ncp.is-open .ncp__card { transform: none; transition-duration: 400ms; }

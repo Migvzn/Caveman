@@ -333,7 +333,8 @@
 
   const updateCount = (count, label) => {
     $$('[data-cart-count]').forEach((bubble) => {
-      const text = bubble.firstChild && bubble.firstChild.nodeType === Node.TEXT_NODE ? bubble.firstChild : null;
+      const digit = bubble.querySelector(':scope > [aria-hidden="true"]') || bubble;
+      const text = digit.firstChild && digit.firstChild.nodeType === Node.TEXT_NODE ? digit.firstChild : null;
       const changed = !!count && !!text && text.nodeValue.trim() !== String(count);
       bubble.hidden = !count;
       if (text) text.nodeValue = count;
@@ -747,6 +748,7 @@
     } finally {
       button.removeAttribute('aria-busy');
       button.disabled = false;
+      if (!document.activeElement || document.activeElement === document.body) button.focus({ preventScroll: true });
     }
   });
 

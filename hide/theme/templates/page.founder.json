@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Le fondateur",
+        "kicker": "",
         "title": "Lorenzo Nyambit",
         "intro": "<p>Combattant, et fondateur de HIDE</p>",
         "starter": "none",
@@ -45,7 +45,7 @@
           "type": "detail",
           "settings": {
             "label": "Disciplines",
-            "value": "Arts martiaux mixtes · Boxe · Grappling"
+            "value": "Arts martiaux mixtes, boxe, grappling"
           }
         },
         "club": {
@@ -103,7 +103,7 @@
     "closing": {
       "type": "statement",
       "settings": {
-        "kicker": "HIDE",
+        "kicker": "",
         "heading": "Conçu pour ceux qui vont plus loin",
         "text": "<p>La précision dans chaque détail. La performance sans compromis.</p>",
         "button_label": "Découvrir la collection",

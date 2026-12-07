@@ -2,6 +2,7 @@
   Announcement bar: up to four short messages that take turns.
   A blank message at position 1, 2 or 3 shows the house line of that position, in the language of the page.
   Without script the first message stays. With reduced motion the messages do not rotate.
+  When they rotate, a button at the end of the bar stops and restarts them.
 {%- endcomment -%}
 {%- capture items -%}
   {%- for block in section.blocks -%}
@@ -27,6 +28,10 @@
 {%- if items != blank -%}
   <div class="announcement scheme-{{ section.settings.color_scheme }}" data-announce data-interval="{{ section.settings.interval }}">
     <ul class="announcement__list list-reset" role="list">{{ items }}</ul>
+    <button type="button" class="announcement__pause" data-announce-toggle hidden aria-label="{{ 'sections.announcement.pause' | t | escape }}" data-label-pause="{{ 'sections.announcement.pause' | t | escape }}" data-label-play="{{ 'sections.announcement.play' | t | escape }}">
+      <svg class="announcement__icon announcement__icon--pause" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 1.5H5v9H2.5zM7 1.5h2.5v9H7z"/></svg>
+      <svg class="announcement__icon announcement__icon--play" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 1.5v9l7.5-4.5z"/></svg>
+    </button>
   </div>
   <script>
     (function () {
@@ -36,6 +41,8 @@
       if (!items.length) return;
       var current = 0;
       var paused = false;
+      var stopped = false;
+      var toggle = bar.querySelector('[data-announce-toggle]');
       var show = function (index) {
         items[current].classList.remove('is-active');
         current = index;
@@ -53,8 +60,16 @@
       bar.addEventListener('pointerleave', function () { paused = false; });
       bar.addEventListener('focusin', function () { paused = true; });
       bar.addEventListener('focusout', function () { paused = false; });
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', function () {
+          stopped = !stopped;
+          toggle.toggleAttribute('data-stopped', stopped);
+          toggle.setAttribute('aria-label', toggle.getAttribute(stopped ? 'data-label-play' : 'data-label-pause'));
+        });
+      }
       window.setInterval(function () {
-        if (paused || document.hidden) return;
+        if (paused || stopped || document.hidden) return;
         show((current + 1) % items.length);
       }, (parseFloat(bar.getAttribute('data-interval')) || 4) * 1000);
     })();

@@ -5,28 +5,25 @@
 {%- assign s = section.settings -%}
 <section class="principles scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
   <div class="container principles__grid">
-    <div class="principles__side">
-      {%- if s.label != blank -%}<p class="principles__label t-label" data-reveal>{{ s.label | escape }}</p>{%- endif -%}
-      {%- if section.blocks.size > 0 -%}
-        <ul class="principles__list list-reset" role="list">
-          {%- for block in section.blocks -%}
-            <li class="principles__item" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms" {{ block.shopify_attributes }}>
-              <div>
-                {%- if block.settings.title != blank -%}<h3 class="principles__name">{{ block.settings.title | escape }}</h3>{%- endif -%}
-                {%- if block.settings.text != blank -%}<p class="principles__text">{{ block.settings.text | escape }}</p>{%- endif -%}
-              </div>
-            </li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-    </div>
     <div class="principles__main">
       {%- if s.heading != blank -%}<h2 class="principles__title" data-reveal>{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="principles__body rte" data-reveal style="--reveal-delay: 120ms">{{ s.text }}</div>{%- endif -%}
       {%- if s.link_label != blank -%}
-        <a class="arrow-link" href="{% render 'safe-url', url: s.link, fallback: routes.root_url %}" data-reveal style="--reveal-delay: 200ms">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>
+        <a class="arrow-link principles__link" href="{% render 'safe-url', url: s.link, fallback: routes.root_url %}" data-reveal style="--reveal-delay: 200ms">{{ s.link_label | escape }}{% render 'icon', name: 'arrow' %}</a>
       {%- endif -%}
     </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="principles__list list-reset" role="list">
+        {%- for block in section.blocks -%}
+          <li class="principles__item" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms" {{ block.shopify_attributes }}>
+            <div>
+              {%- if block.settings.title != blank -%}<h3 class="principles__name">{{ block.settings.title | escape }}</h3>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p class="principles__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 </section>
 
@@ -41,6 +38,7 @@
       "type": "text",
       "id": "label",
       "label": "Small heading",
+      "info": "Not shown in this layout.",
       "default": "Philosophy"
     },
     {

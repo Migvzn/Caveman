@@ -228,6 +228,7 @@
     "login_html": "Vous avez un compte ? <a href=\"{{ link }}\">Connectez-vous</a> pour payer plus rapidement."
   },
   "collections": {
+    "products_heading": "Produits",
     "filter": "Filtrer",
     "sort_by": "Trier",
     "apply": "Appliquer",
@@ -403,7 +404,9 @@
     "announcement": {
       "m1": "Livraison offerte en France et en Europe",
       "m2": "Kimono du A0 au A4",
-      "m3": "Paiement sécurisé"
+      "m3": "Paiement sécurisé",
+      "pause": "Arrêter le défilement des messages",
+      "play": "Reprendre le défilement des messages"
     },
     "newsletter_popup": {
       "title": "Accès en",

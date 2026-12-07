@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Savoir-faire",
+        "kicker": "",
         "title": "Jugé dans les détails",
         "intro": "<p>Un kimono se juge dans les détails. Voici ce que nous regardons, et pourquoi cela compte.</p>",
         "starter": "none",
@@ -92,13 +92,13 @@
         "color_scheme": "carbon",
         "padding_top": "l",
         "padding_bottom": "l",
-        "kicker": "Construction"
+        "kicker": ""
       }
     },
     "process": {
       "type": "image-with-text",
       "settings": {
-        "kicker": "Développement",
+        "kicker": "",
         "heading": "Du croquis au tapis",
         "text": "<p>Un produit n’est pas terminé quand il est dessiné. Il est terminé quand il n’y a plus rien à corriger.</p><p>[Décrire ici le véritable processus de développement : ateliers, nombre d’échantillons, comment et par qui chaque pièce est testée.]</p>",
         "starter": "hide-gi-front.jpg",
@@ -156,7 +156,7 @@
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l",
-        "kicker": "Données vérifiées uniquement"
+        "kicker": ""
       }
     }
   },

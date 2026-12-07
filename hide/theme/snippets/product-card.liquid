@@ -4,13 +4,14 @@
   favorites, honest badges (sold out, real markdown only) and quick add:
   sizes on hover on a computer, behind a plus button on a touch screen.
   Parameters: product, sizes, priority (true for above-the-fold), reveal_delay,
+  eager_img (true makes the first image eager without other priority effects),
   quick (false leaves the quick add out: the caller puts its own buttons under the card)
   Usage: render 'product-card', product: product, sizes: '(min-width: 1200px) 25vw, 50vw'
 {%- endcomment -%}
 {%- liquid
   assign _sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
   assign _loading = 'lazy'
-  if priority
+  if priority or eager_img
     assign _loading = 'eager'
   endif
   assign images_max = 1

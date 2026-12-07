@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Journal — Lookbook",
+        "kicker": "",
         "title": "Vu de près",
         "intro": "<p>Le kimono Signature et le sac baril, photographiés en détail</p>",
         "starter": "none",
@@ -166,7 +166,7 @@
         "sac"
       ],
       "settings": {
-        "eyebrow": "Dans ces photographies",
+        "eyebrow": "",
         "heading": "La collection Signature",
         "text": "<p>Le kimono Signature et le sac baril</p>",
         "link_label": "",

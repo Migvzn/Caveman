@@ -134,6 +134,7 @@
 
       <div data-results>
         {%- if shown > 0 -%}
+          <h2 class="visually-hidden">{{ 'collections.products_heading' | t }}</h2>
           <ul class="product-grid list-reset" role="list" style="--cols-desktop: {{ s.columns_desktop }}; --cols-mobile: {{ s.columns_mobile }}">
             {{ cards }}
           </ul>

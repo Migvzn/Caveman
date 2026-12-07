@@ -20,7 +20,7 @@
       </button>
     </div>
     {%- if form.errors -%}
-      <p class="form-message form-message--error" id="{{ form_id }}-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      <p class="form-message form-message--error" role="alert" id="{{ form_id }}-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
     {%- endif -%}
   {%- endif -%}
 {%- endform -%}

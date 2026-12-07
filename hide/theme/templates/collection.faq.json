@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Service client",
+        "kicker": "",
         "title": "Questions",
         "intro": "",
         "starter": "none",

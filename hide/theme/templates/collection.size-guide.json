@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "Service client",
+        "kicker": "",
         "title": "Guide des tailles",
         "intro": "<p>Trouvez votre taille à partir de votre taille et de votre poids</p>",
         "starter": "none",
