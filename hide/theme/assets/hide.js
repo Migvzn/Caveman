@@ -339,7 +339,7 @@
       if (text) text.nodeValue = count;
       // The count gives a small jump when it changes.
       if (changed && bubble.animate && !reducedMotion.matches) {
-        bubble.animate([{ transform: 'scale(1.55)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.3, 1.5, .5, 1)' });
+        bubble.animate([{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'cubic-bezier(.16, 1, .3, 1)' });
       }
       const hiddenLabel = $('.visually-hidden', bubble);
       if (label && hiddenLabel) hiddenLabel.textContent = ` ${label}`;
@@ -785,9 +785,9 @@
     watcher.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   };
 
-  // Small loops (the arrow under the hero, the glows, the strip of photographs, the emblem that breathes) rest
+  // Small loops (the arrow under the hero, the glows, the strip of photographs) rest
   // while they are out of sight: a loop that runs asks the page for a little work at every frame, seen or not.
-  const LOOPS = '.hero__down, .hero__foot-scroll, .orb, .strip__track, .newsletter .emblem';
+  const LOOPS = '.hero__down, .hero__foot-scroll, .orb, .strip__track';
   const loopObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
       entries.forEach((entry) => entry.target.classList.toggle('is-resting', !entry.isIntersecting));

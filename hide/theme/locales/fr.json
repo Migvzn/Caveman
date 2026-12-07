@@ -35,7 +35,7 @@
       "pages": "Pages",
       "products": "Produits",
       "view_all": "Voir tous les résultats",
-      "no_results": "Aucun résultat pour « {{ terms }} ».",
+      "no_results": "Aucun résultat pour « {{ terms }} »",
       "results_count": {
         "one": "{{ count }} résultat pour « {{ terms }} »",
         "many": "{{ count }} résultats pour « {{ terms }} »",
@@ -180,7 +180,7 @@
   },
   "cart": {
     "title": "Votre panier",
-    "empty": "Votre panier est vide.",
+    "empty": "Votre panier est vide",
     "continue": "Découvrir la collection",
     "view": "Voir votre panier",
     "checkout": "Paiement",
@@ -188,7 +188,7 @@
     "remove": "Retirer",
     "note": "Une note pour votre commande",
     "update": "Mettre à jour",
-    "updated": "Votre panier a été mis à jour.",
+    "updated": "Votre panier a été mis à jour",
     "error": "Ce produit n'a pas pu être ajouté. Veuillez réessayer.",
     "items_count": {
       "one": "{{ count }} article",
@@ -208,7 +208,7 @@
     "remove_filter": "Retirer le filtre",
     "from": "De",
     "to": "À",
-    "empty": "Aucun produit ne correspond à ces filtres.",
+    "empty": "Aucun produit ne correspond à ces filtres",
     "products_count": {
       "one": "{{ count }} produit",
       "many": "{{ count }} produits",
@@ -230,13 +230,13 @@
     "success": "Merci. Nous vous répondons rapidement."
   },
   "blogs": {
-    "empty": "Le Journal ouvre bientôt.",
+    "empty": "Le Journal ouvre bientôt",
     "by": "Par {{ author }}",
     "back": "Retour à {{ title }}"
   },
   "templates": {
     "404": {
-      "title": "Cette page n'existe pas.",
+      "title": "Cette page n'existe pas",
       "subtext": "Elle a peut-être été déplacée, ou n'a jamais existé. La collection, elle, est bien là."
     }
   },
@@ -244,7 +244,7 @@
     "title": "Carte cadeau de {{ value }}",
     "label": "Carte cadeau",
     "initial": "Valeur initiale : {{ value }}",
-    "disabled": "Cette carte cadeau n'est plus valable.",
+    "disabled": "Cette carte cadeau n'est plus valable",
     "expires": "Valable jusqu'au {{ date }}",
     "code": "Votre code",
     "shop": "Voir la boutique",
@@ -263,7 +263,7 @@
     },
     "recover": {
       "title": "Réinitialiser votre mot de passe",
-      "text": "Nous vous enverrons un e-mail pour réinitialiser votre mot de passe.",
+      "text": "Nous vous enverrons un e-mail pour réinitialiser votre mot de passe",
       "email": "E-mail",
       "submit": "Envoyer",
       "cancel": "Retour à la connexion",
@@ -280,7 +280,7 @@
     },
     "account": {
       "title": "Compte",
-      "greeting": "Bonjour {{ name }}",
+      "greeting": "Connecté en tant que {{ name }}",
       "logout": "Se déconnecter",
       "order_history": "Historique des commandes",
       "order": "Commande",
@@ -288,15 +288,15 @@
       "payment_status": "Statut du paiement",
       "fulfillment_status": "Statut de l'expédition",
       "total": "Total",
-      "empty": "Vous n'avez pas encore passé de commande.",
+      "empty": "Vous n'avez pas encore passé de commande",
       "default_address": "Adresse par défaut",
-      "no_address": "Aucune adresse enregistrée.",
+      "no_address": "Aucune adresse enregistrée",
       "addresses": "Gérer vos adresses ({{ count }})"
     },
     "order": {
       "title": "Commande {{ name }}",
       "placed_on": "Passée le {{ date }}",
-      "cancelled": "Cette commande a été annulée le {{ date }}.",
+      "cancelled": "Cette commande a été annulée le {{ date }}",
       "product": "Produit",
       "sku": "UGS",
       "price": "Prix",
@@ -319,7 +319,7 @@
       "delete": "Supprimer",
       "save": "Enregistrer l'adresse",
       "default": "Adresse par défaut",
-      "empty": "Aucune adresse enregistrée.",
+      "empty": "Aucune adresse enregistrée",
       "set_default": "Définir comme adresse par défaut",
       "first_name": "Prénom",
       "last_name": "Nom",
@@ -334,7 +334,7 @@
     },
     "activate": {
       "title": "Activer votre compte",
-      "text": "Choisissez un mot de passe pour activer votre compte.",
+      "text": "Choisissez un mot de passe pour activer votre compte",
       "password": "Mot de passe",
       "password_confirmation": "Confirmer le mot de passe",
       "submit": "Activer le compte",
@@ -342,7 +342,7 @@
     },
     "reset": {
       "title": "Réinitialiser votre mot de passe",
-      "text": "Saisissez un nouveau mot de passe pour votre compte.",
+      "text": "Saisissez un nouveau mot de passe pour votre compte",
       "password": "Mot de passe",
       "password_confirmation": "Confirmer le mot de passe",
       "submit": "Réinitialiser le mot de passe"

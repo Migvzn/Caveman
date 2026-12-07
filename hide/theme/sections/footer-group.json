@@ -33,7 +33,7 @@
           "type": "newsletter",
           "settings": {
             "title": "Enter the HIDE world",
-            "text": "<p>Upcoming collections, news and launches.</p>",
+            "text": "<p>Upcoming collections, news and launches</p>",
             "hide_on_home": true
           }
         },
@@ -53,7 +53,7 @@
       ],
       "settings": {
         "color_scheme": "carbon",
-        "tagline": "Beyond performance.",
+        "tagline": "Beyond performance",
         "legal_menu": "",
         "show_localization": true,
         "show_payment_icons": true

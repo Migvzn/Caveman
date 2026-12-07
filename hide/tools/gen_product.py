@@ -541,7 +541,7 @@ write(S + 'reassurance.liquid', r'''
     "blocks": [{"type": "item", "name": "Item", "settings": [
         {"type": "select", "id": "icon", "label": "Icon", "options": ICONS, "default": "lock"},
         {"type": "text", "id": "title", "label": "Title", "default": "Secure payment"},
-        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Encrypted checkout operated by Shopify.</p>"}]}],
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Encrypted checkout operated by Shopify</p>"}]}],
     "presets": [{"name": "Reassurance", "blocks": [{"type": "item"}]}]
 })
 print('product sections written')

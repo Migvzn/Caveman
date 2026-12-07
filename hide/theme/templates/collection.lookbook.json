@@ -4,8 +4,8 @@
       "type": "page-hero",
       "settings": {
         "kicker": "Journal — Lookbook",
-        "title": "Seen closely.",
-        "intro": "<p>The Signature kimono and the barrel bag, photographed in detail.</p>",
+        "title": "Seen closely",
+        "intro": "<p>The Signature kimono and the barrel bag, photographed in detail</p>",
         "starter": "none",
         "overlay": 0,
         "overlay_header": true,
@@ -21,7 +21,7 @@
             "starter": "hide-gi-front.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The Signature kimono, from the front.",
+            "caption": "The Signature kimono, from the front",
             "alt": "The Signature kimono, front view"
           }
         },
@@ -31,7 +31,7 @@
             "starter": "hide-gi-back.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The back collar, with the emblem and the name.",
+            "caption": "The back collar, with the emblem and the name",
             "alt": "Back of the kimono, emblem and wordmark under the collar"
           }
         },
@@ -41,7 +41,7 @@
             "starter": "hide-gi-lapel.jpg",
             "brief": "",
             "shape": "square",
-            "caption": "The emblem on the lapel.",
+            "caption": "The emblem on the lapel",
             "alt": "The HIDE emblem on the lapel"
           }
         },
@@ -51,7 +51,7 @@
             "starter": "hide-gi-shoulder.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "Tone on tone across the shoulder.",
+            "caption": "Tone on tone across the shoulder",
             "alt": "Tone-on-tone motif on the shoulder"
           }
         },
@@ -61,7 +61,7 @@
             "starter": "hide-detail-weave.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The weave, up close.",
+            "caption": "The weave, up close",
             "alt": "Close view of the weave"
           }
         },
@@ -71,7 +71,7 @@
             "starter": "hide-detail-collar.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The collar.",
+            "caption": "The collar",
             "alt": "Close view of the collar"
           }
         },
@@ -81,7 +81,7 @@
             "starter": "hide-detail-embroidery.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The embroidery.",
+            "caption": "The embroidery",
             "alt": "Close view of the embroidery"
           }
         },
@@ -91,7 +91,7 @@
             "starter": "hide-bag.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The barrel bag.",
+            "caption": "The barrel bag",
             "alt": "The barrel bag, three-quarter view"
           }
         },
@@ -101,7 +101,7 @@
             "starter": "hide-bag-plinth.jpg",
             "brief": "",
             "shape": "tall",
-            "caption": "The barrel bag, on its plinth.",
+            "caption": "The barrel bag, on its plinth",
             "alt": "The barrel bag on a plinth"
           }
         },
@@ -111,7 +111,7 @@
             "starter": "hide-sac-flat.jpg",
             "brief": "",
             "shape": "square",
-            "caption": "The barrel bag, from the front.",
+            "caption": "The barrel bag, from the front",
             "alt": "The barrel bag in burgundy, seen from the front"
           }
         }
@@ -131,7 +131,7 @@
       "settings": {
         "heading": "Lookbook",
         "color_scheme": "carbon",
-        "closing_heading": "The collection.",
+        "closing_heading": "The collection",
         "closing_text": "",
         "closing_button_label": "Discover the collection",
         "closing_button_link": ""
@@ -168,7 +168,7 @@
       "settings": {
         "eyebrow": "In these photographs",
         "heading": "The Signature Collection",
-        "text": "<p>The Signature kimono and the barrel bag.</p>",
+        "text": "<p>The Signature kimono and the barrel bag</p>",
         "link_label": "",
         "ratio": "portrait",
         "color_scheme": "ivory",

@@ -4,7 +4,7 @@
       "type": "page-hero",
       "settings": {
         "kicker": "Craftsmanship",
-        "title": "Judged in the details.",
+        "title": "Judged in the details",
         "intro": "<p>A gi is judged in the details. Here is what we look at, and why it matters.</p>",
         "starter": "none",
         "overlay": 0,
@@ -146,7 +146,7 @@
       "type": "rich-text",
       "settings": {
         "heading": "Specifications",
-        "text": "<p>Composition, weight, construction and origin are published on each product page once confirmed.</p>",
+        "text": "<p>Composition, weight, construction and origin are published on each product page once confirmed</p>",
         "button_label": "Discover the collection",
         "button_link": "/collections/all",
         "button_style": "outline",

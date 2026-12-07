@@ -14,7 +14,7 @@
           "settings": {
             "icon": "lock",
             "title": "Secure payment",
-            "text": "<p>Encrypted checkout operated by Shopify.</p>"
+            "text": "<p>Encrypted checkout operated by Shopify</p>"
           }
         },
         "ship": {
@@ -22,7 +22,7 @@
           "settings": {
             "icon": "truck",
             "title": "Shipping",
-            "text": "<p>Costs and delivery times are calculated at checkout for your address.</p>"
+            "text": "<p>Costs and delivery times are calculated at checkout for your address</p>"
           }
         },
         "ret": {
@@ -30,7 +30,7 @@
           "settings": {
             "icon": "return",
             "title": "Returns",
-            "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a>.</p>"
+            "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a></p>"
           }
         },
         "help": {
@@ -38,7 +38,7 @@
           "settings": {
             "icon": "chat",
             "title": "Client services",
-            "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"
+            "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order</p>"
           }
         }
       },

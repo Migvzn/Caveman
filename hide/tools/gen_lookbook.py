@@ -81,7 +81,7 @@ write(S + 'lookbook.liquid', r'''
         {"type": "text", "id": "heading", "label": "Small heading", "default": "The lookbook"},
         scheme("carbon"),
         {"type": "header", "content": "Closing card", "info": "The last stop on the wall: a few words and a button."},
-        {"type": "text", "id": "closing_heading", "label": "Heading", "default": "The collection."},
+        {"type": "text", "id": "closing_heading", "label": "Heading", "default": "The collection"},
         {"type": "richtext", "id": "closing_text", "label": "Text"},
         {"type": "text", "id": "closing_button_label", "label": "Button label", "default": "Discover the collection"},
         {"type": "url", "id": "closing_button_link", "label": "Button link"}

@@ -15,7 +15,7 @@ HEADINGS = {
     'size-guide': {
         'kicker': 'Client services',
         'title': 'Size guide',
-        'intro': '<p>Find your size from your height and your weight.</p>',
+        'intro': '<p>Find your size from your height and your weight</p>',
         'starter': 'none', 'overlay': 0, 'overlay_header': False, 'color_scheme': 'ivory',
     },
 }

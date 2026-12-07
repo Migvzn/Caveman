@@ -475,7 +475,7 @@ write(S + 'size-picker.liquid', r'''
     "class": "section-size-picker",
     "max_blocks": 4,
     "settings": [
-        *head("Sizing", "Find your size."),
+        *head("Sizing", "Find your size"),
         {"type": "header", "content": "Sizes"},
         {"type": "checkbox", "id": "show_sizes", "label": "Show the sizes", "default": True},
         {"type": "product", "id": "product", "label": "Product", "info": "Each size of this product becomes a tile that adds it to the bag. Until a product is chosen, the tiles show the size chart and link to the size guide."},
@@ -532,7 +532,7 @@ write(S + 'photo-columns.liquid', r'''
     "class": "section-photo-columns",
     "max_blocks": 4,
     "settings": [
-        *head("", "Seen up close."),
+        *head("", "Seen up close"),
         {"type": "select", "id": "ratio", "label": "Photograph shape", "default": "portrait", "options": [
             {"value": "portrait", "label": "Portrait"}, {"value": "square", "label": "Square"}]},
         {"type": "select", "id": "caption_align", "label": "Words under the photographs", "default": "center", "options": [
@@ -634,7 +634,7 @@ write(S + 'reviews.liquid', r'''
     "max_blocks": 12,
     "settings": [
         {"type": "paragraph", "content": "Type in the reviews your customers sent you, or add the block of your review app. An empty card is never shown to visitors, and the section stays hidden until it holds a review."},
-        *head("Reviews", "They wear it."),
+        *head("Reviews", "They wear it"),
         {"type": "product", "id": "product", "label": "Product whose rating is shown", "info": "Shown under the heading when a review app stores a rating on the product. Otherwise the stars are the average of the cards below."},
         scheme2("soft"),
         *padding("m", "m")
@@ -797,7 +797,7 @@ write(S + 'buy-cards.liquid', r'''
     "max_blocks": 2,
     "settings": [
         {"type": "paragraph", "content": "One or two products that can be added to the bag from the home page. Name, price, variants and stock come from the product."},
-        *head("", "Take yours."),
+        *head("", "Take yours"),
         scheme2("ivory"),
         *padding("m", "m")
     ],

@@ -17,7 +17,7 @@
       {%- else -%}
         <div class="cart-empty">
           <span class="cart-empty__emblem">{% render 'emblem' %}</span>
-          <p class="t-h3">{{ 'cart.empty' | t }}</p>
+          <p class="t-lead t-soft">{{ 'cart.empty' | t }}</p>
           <a href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue' | t }}</a>
         </div>
       {%- endif -%}

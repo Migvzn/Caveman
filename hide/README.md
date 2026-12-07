@@ -1,6 +1,6 @@
 # HIDE — thème Shopify (Online Store 2.0)
 
-Le thème officiel de HIDE, marque indépendante d'équipement de Jiu-Jitsu brésilien. Signature : « Beyond performance. »
+Le thème officiel de HIDE, marque indépendante d'équipement de Jiu-Jitsu brésilien. Signature : « Beyond performance »
 
 - **Archive à importer :** `dist/hide-theme.zip`. Le contenu du dossier `theme/` est à la racine de l'archive.
 - **Kit boutique :** `store/` contient le fichier d'import des deux produits, leurs photos et le logo pour la page de paiement.
@@ -250,13 +250,13 @@ Le système (Anton et Plus Jakarta Sans, mots en contour, grille décalée, éti
 
 Sept temps, puis le pied de page. Chaque temps est une section de l'éditeur de thème, à déplacer, masquer ou dupliquer.
 
-1. **Héros** (« Hero », disposition « A film fills the screen; the emblem turns over it, large, with one line beneath ») : votre film du sac en plein écran, l'emblème qui tourne par-dessus, en grand et en blanc, sans fond ni cadre, et une seule phrase dessous : « Built for those who go beyond. ».
+1. **Héros** (« Hero », disposition « A film fills the screen; the emblem turns over it, large, with one line beneath ») : votre film du sac en plein écran, l'emblème qui tourne par-dessus, en grand et en blanc, sans fond ni cadre, et une seule phrase dessous : « Built for those who go beyond ».
 2. **Signature collection** (« Product duo », ivoire) : les deux pièces en grand, la seconde placée plus bas que la première. Sous chaque photo : le type, le nom, le prix, la couleur et les tailles (une taille épuisée est barrée). Tout vient de la fiche Shopify du produit ; aucun badge. Au survol, la photo grossit légèrement et une étiquette ronde « View » apparaît.
 3. **HIDE Equipment** (« Feature, offset photo », carbone) : le sac baril sur son socle, un carré bordeaux décalé derrière la photo, et le lien vers sa fiche.
-4. **Philosophie** (« Principles », beige) : « Excellence is a discipline. » et cinq principes, chacun précédé d'un filet qui s'allonge au survol. Aucune histoire de fondation, aucun lieu de fabrication, aucun engagement qui n'ait été confirmé.
+4. **Philosophie** (« Principles », beige) : « Excellence is a discipline » et cinq principes, chacun précédé d'un filet qui s'allonge au survol. Aucune histoire de fondation, aucun lieu de fabrication, aucun engagement qui n'ait été confirmé.
 5. **Manifeste** (« Manifesto », bordeaux) : « Not made for everyone. » puis les phrases suivantes de votre brief, une à la fois. Elles sont signées HIDE : ce sont les mots de la maison, pas des avis de clients. N'y mettez pas d'avis.
-6. **Campagne** (« Editorial wall », carbone) : « Beyond performance. », trois photographies à des hauteurs différentes et le lien vers le lookbook.
-7. **Lettre d'information** (« Newsletter », taille « Large ») : « Enter the HIDE world. » Le formulaire crée un contact client dans Shopify, sans application.
+6. **Campagne** (« Editorial wall », carbone) : « Beyond performance », trois photographies à des hauteurs différentes et le lien vers le lookbook.
+7. **Lettre d'information** (« Newsletter », taille « Large ») : « Enter the HIDE world » Le formulaire crée un contact client dans Shopify, sans application.
 
 Le **pied de page** carbone suit : la signature, Instagram, les colonnes Collections, The House, Client services et Legal information, puis le nom HIDE sur toute la largeur. Sa propre lettre d'information est laissée de côté sur l'accueil, qui se termine déjà par elle (bloc « Newsletter » du pied de page, « Leave it out on the home page »).
 
@@ -306,7 +306,7 @@ Le dossier `brand/` contient une proposition de monogramme, « le H croisé » :
 - **Une seule couleur :** elle est simplement indiquée, sans bouton à choisir.
 - **Barre d'achat flottante :** elle apparaît quand le bouton d'ajout sort de l'écran.
 - **Caractéristiques et entretien :** affichés seulement quand ils sont renseignés (voir « Caractéristiques techniques »).
-- **« Built detail by detail. »** : sur le kimono seulement. Le réglage « Only on products of this type » de la section « Details » vaut `Kimono`.
+- **« Built detail by detail »** : sur le kimono seulement. Le réglage « Only on products of this type » de la section « Details » vaut `Kimono`.
 - **« Also in the collection »** : l'autre produit.
 - **Vus récemment :** les produits déjà consultés, gardés dans le navigateur du visiteur.
 
@@ -336,7 +336,7 @@ Le modèle `page.founder` présente Lorenzo Nyambit, dit Panthère, en quatre se
    - Il ne démarre que lorsqu'il est à l'écran. Un bouton carré permet de le mettre en pause.
    - Sur mobile il occupe toute la largeur. Pour le remplacer, choisissez une vidéo dans le champ « Film ».
 3. **Présentation et fiche** (section « Profile ») : le texte, le bilan en trois chiffres et une liste de faits. Chaque fait est un bloc « Fact » : vous pouvez en ajouter, en retirer ou les corriger dans l'éditeur.
-4. **Signature** (fond bordeaux) : « Built for those who go beyond. » et le lien vers la collection.
+4. **Signature** (fond bordeaux) : « Built for those who go beyond » et le lien vers la collection.
 
 Ce que la fiche affiche, d'après vos informations : nom, surnom, disciplines, club (Team Silva), vice-champion de France de grappling, bilan MMA amateur 1-1-0, classement Europe n° 12 401 (aussi classé en Europe de l'Ouest et en France), et le lien Instagram `@pantherebjj`. Une note précise « Record and ranking as listed in December 2026 » : mettez la date à jour quand le bilan change.
 
@@ -363,7 +363,7 @@ Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté.
   - **Réglages :** section « Header ». « Look » : « Clear bar: the marks take the opposite of what passes beneath » ou « Solid bar in the colour scheme below » (l'ancien comportement : transparente sur le héros, fond plein ensuite). « On computers, show the bag as a bordered button ». « Menu » : un menu Shopify à la place de la navigation intégrée. « Navigation on desktop » : « Links in the header » ou « Menu button (side panel) ». « Links shown in the header » : de 3 à 9 liens, les suivants passent derrière « More ». « Help link » : un petit lien à côté des icônes, vide par défaut. « Show the language switch (FR / EN) » le met dans l'en-tête ; le choix de langue reste dans le pied de page.
   - **Réglage :** section « Header », « Logo » : « The emblem alone, turning », « The emblem alone, still » ou « Emblem and name ». Une image de logo choisie dans **Theme settings → Logo** remplace les trois.
 - **Menu du téléphone :** un tiroir bordeaux, liens numérotés en grandes capitales, puis recherche, compte, favoris et Instagram.
-- **Pied de page :** fond carbone, la signature « Beyond performance. », quatre colonnes de liens et la lettre d'information, puis le nom HIDE sur toute la largeur. La colonne « Legal information » liste le menu choisi dans « Legal menu », ou à défaut les politiques saisies dans **Paramètres → Politiques**.
+- **Pied de page :** fond carbone, la signature « Beyond performance », quatre colonnes de liens et la lettre d'information, puis le nom HIDE sur toute la largeur. La colonne « Legal information » liste le menu choisi dans « Legal menu », ou à défaut les politiques saisies dans **Paramètres → Politiques**.
 - **Barre du bas, sur mobile :** Accueil, Recherche, Boutique, Favoris et Panier. Elle apparaît au défilement, le visiteur peut la masquer, et elle s'efface devant la barre d'achat. Réglages : section « Bottom shortcut bar » du pied de page.
 - **Favoris :** le cœur sur les cartes et la fiche produit, gardés dans le navigateur du visiteur, sans compte. Dans l'en-tête, le cœur n'apparaît qu'une fois un produit enregistré (réglage « Favourites heart in the header » : dès qu'un produit est enregistré, toujours, ou jamais). Pour désactiver les favoris : **Theme settings → Favorites**.
 - **Retour en haut :** sur ordinateur, un bouton carré après un long défilement.
@@ -404,6 +404,25 @@ Tout ce qui bouge le fait par déplacement et opacité : la page n'est ni recalc
 - **Aucun flou** derrière les boutons ou les voiles, aucune ombre recalculée à chaque image.
 - **Apparitions :** l'attente avant l'apparition d'un bloc est plafonnée (0,28 s, 0,12 s sur téléphone), même tout en bas d'une longue liste. Sur écran tactile, les photos montent comme les textes au lieu d'être dévoilées par un cache.
 - **Mesurer :** dans Chrome, outils de développement → Performance, processeur ralenti ×4, puis faire défiler la page. Ce qui reste hors de portée du thème : les scripts que Shopify ajoute lui-même à chaque page.
+
+### Finition (méthode « unslop »)
+
+Décembre 2026 : une relecture de toutes les pages avec la méthode unslop de Damir Sokolovsky (licence CC BY 4.0, copie dans `.claude/skills/unslop/` à la racine du dépôt). Les sections, leur ordre, les cinq couleurs, les deux polices et les photographies n'ont pas changé.
+
+- **Espacements :** marges, écarts et hauteurs fixes tombent sur une grille de 4 px (283 valeurs corrigées dans `hide.css`).
+- **Boutons et champs :** une seule hauteur, 52 px ; 60 px pour le bouton d'achat.
+- **Icônes :** quatre tailles (12, 16, 20 et 24 px) et un seul trait.
+- **Textes :**
+  - Plus aucun texte sous 11 px.
+  - Titres, légendes et phrases seules n'ont plus de point final. Les paragraphes de plusieurs phrases, les citations et les titres en deux phrases (« Nothing to prove. Everything to master. ») gardent leur ponctuation.
+  - Barre du bas, sur mobile : libellés en minuscules plutôt qu'en capitales espacées.
+  - Panier vide : une ligne discrète sous le titre, au lieu d'un second titre en capitales.
+  - Compte : « Signed in as … » à la place de « Hello … ».
+- **Détails :** deux ombres au lieu de six, un seul contour de focus au clavier (2 px, à 2 px), des filets de 1 px partout. Le reflet qui balayait les cartes d'achat est retiré.
+- **Animations :** une seule courbe d'accélération. Plus de rebond (barre du bas, compteur du panier), plus d'emblème qui « respire » ; le trait qui invite à défiler joue trois fois puis s'arrête. Un seul zoom au survol (1,04).
+- **Sous le doigt :** liens du pied de page hauts de 40 px sur téléphone ; zone tactile élargie autour du cœur des cartes, du lien « Size guide » et des liens fléchés.
+
+Gardé tel quel, parce que demandé dans le cahier des charges, même si la méthode les range parmi les tics : titres en Anton capitales, petits libellés en capitales espacées, graisses 300 et 600, mots en italique dans le grand titre, halos d'ambiance, curseur en croix, seconde ligne en contour, en-tête en inversion, flèche du héros qui rebondit, zoom 1,1 sur la grille de l'accueil et le lookbook, bandeau défilant, intro, pastille « View », carré décalé, guillemet décoratif.
 
 ## 8. Caractéristiques techniques : à compléter, jamais à inventer
 

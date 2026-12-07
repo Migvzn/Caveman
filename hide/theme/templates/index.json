@@ -14,7 +14,7 @@
         "overlay": 35,
         "eyebrow": "",
         "show_wordmark": false,
-        "heading": "Built for those who go beyond.",
+        "heading": "Built for those who go beyond",
         "subheading": "",
         "button_1_label": "",
         "button_1_link": "",
@@ -65,7 +65,7 @@
         "padding_bottom": "l",
         "all_label": "View the collection",
         "all_link": "/collections/all",
-        "heading_outline": "collection.",
+        "heading_outline": "collection",
         "stagger": true
       }
     },
@@ -73,7 +73,7 @@
       "type": "feature-offset",
       "settings": {
         "label": "HIDE Equipment",
-        "heading": "The barrel bag.",
+        "heading": "The barrel bag",
         "heading_outline": "",
         "text": "<p>The barrel bag, in burgundy. The HIDE motif tone on tone, two handles, a zip along the top.</p>",
         "link_label": "Discover the bag",
@@ -92,7 +92,7 @@
       "type": "principles",
       "settings": {
         "label": "Philosophy",
-        "heading": "Excellence is a <em>discipline</em>.",
+        "heading": "Excellence is a <em>discipline</em>",
         "text": "",
         "link_label": "The house",
         "link": "/pages/philosophy",
@@ -189,8 +189,8 @@
       "type": "editorial",
       "settings": {
         "heading": "Beyond",
-        "heading_outline": "performance.",
-        "text": "<p>The Signature Collection, seen up close.</p>",
+        "heading_outline": "performance",
+        "text": "<p>The Signature Collection, seen up close</p>",
         "link_label": "View the lookbook",
         "link": "/pages/lookbook",
         "color_scheme": "carbon",
@@ -240,8 +240,8 @@
       "type": "newsletter",
       "settings": {
         "show_emblem": true,
-        "heading": "Enter the HIDE world.",
-        "text": "<p>Upcoming collections, news from the house and launches, sent to the list first.</p>",
+        "heading": "Enter the HIDE world",
+        "text": "<p>Upcoming collections, news from the house and launches, sent to the list first</p>",
         "legal": "<p>You can unsubscribe at any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
         "color_scheme": "carbon",
         "padding_top": "l",

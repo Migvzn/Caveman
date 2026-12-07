@@ -67,7 +67,7 @@ write(S + 'feature-offset.liquid', r'''
     "class": "section-feature",
     "settings": [
         {"type": "text", "id": "label", "label": "Small heading", "default": "HIDE Equipment"},
-        {"type": "textarea", "id": "heading", "label": "Heading", "default": "The barrel bag.", "info": "Line breaks are kept."},
+        {"type": "textarea", "id": "heading", "label": "Heading", "default": "The barrel bag", "info": "Line breaks are kept."},
         {"type": "text", "id": "heading_outline", "label": "End of the heading, drawn in outline"},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "text", "id": "link_label", "label": "Link label", "default": "Discover"},
@@ -126,7 +126,7 @@ write(S + 'principles.liquid', r'''
     "max_blocks": 8,
     "settings": [
         {"type": "text", "id": "label", "label": "Small heading", "default": "Philosophy"},
-        {"type": "inline_richtext", "id": "heading", "label": "Large heading", "default": "Excellence is a <em>discipline</em>.",
+        {"type": "inline_richtext", "id": "heading", "label": "Large heading", "default": "Excellence is a <em>discipline</em>",
          "info": "Words set in italic take a softer colour."},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "text", "id": "link_label", "label": "Link label"},
@@ -268,7 +268,7 @@ write(S + 'editorial.liquid', r'''
     "max_blocks": 4,
     "settings": [
         {"type": "textarea", "id": "heading", "label": "Heading", "default": "Beyond", "info": "Line breaks are kept."},
-        {"type": "text", "id": "heading_outline", "label": "End of the heading, drawn in outline", "default": "performance."},
+        {"type": "text", "id": "heading_outline", "label": "End of the heading, drawn in outline", "default": "performance"},
         {"type": "richtext", "id": "text", "label": "Text"},
         {"type": "text", "id": "link_label", "label": "Link label", "default": "View the lookbook"},
         {"type": "url", "id": "link", "label": "Link", "info": "Used by the photographs too, unless one has its own link."},

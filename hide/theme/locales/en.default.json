@@ -35,7 +35,7 @@
       "pages": "Pages",
       "products": "Products",
       "view_all": "View all results",
-      "no_results": "No results for \"{{ terms }}\".",
+      "no_results": "No results for \"{{ terms }}\"",
       "results_count": {
         "one": "{{ count }} result for \"{{ terms }}\"",
         "other": "{{ count }} results for \"{{ terms }}\""
@@ -177,7 +177,7 @@
   },
   "cart": {
     "title": "Your bag",
-    "empty": "Your bag is empty.",
+    "empty": "Your bag is empty",
     "continue": "Discover the collection",
     "view": "View your bag",
     "checkout": "Checkout",
@@ -185,7 +185,7 @@
     "remove": "Remove",
     "note": "A note for your order",
     "update": "Update",
-    "updated": "Your bag has been updated.",
+    "updated": "Your bag has been updated",
     "error": "This product could not be added. Please try again.",
     "items_count": {
       "one": "{{ count }} item",
@@ -204,7 +204,7 @@
     "remove_filter": "Remove filter",
     "from": "From",
     "to": "To",
-    "empty": "No product matches these filters.",
+    "empty": "No product matches these filters",
     "products_count": {
       "one": "{{ count }} product",
       "other": "{{ count }} products"
@@ -224,13 +224,13 @@
     "success": "Thank you. We will answer you shortly."
   },
   "blogs": {
-    "empty": "The Journal opens soon.",
+    "empty": "The Journal opens soon",
     "by": "By {{ author }}",
     "back": "Back to {{ title }}"
   },
   "templates": {
     "404": {
-      "title": "This page does not exist.",
+      "title": "This page does not exist",
       "subtext": "It may have moved, or never been. The collection, however, is right here."
     }
   },
@@ -238,7 +238,7 @@
     "title": "Gift card of {{ value }}",
     "label": "Gift card",
     "initial": "Initial value: {{ value }}",
-    "disabled": "This gift card is no longer valid.",
+    "disabled": "This gift card is no longer valid",
     "expires": "Valid until {{ date }}",
     "code": "Your code",
     "shop": "Visit the shop",
@@ -257,7 +257,7 @@
     },
     "recover": {
       "title": "Reset your password",
-      "text": "We will send you an email to reset your password.",
+      "text": "We will send you an email to reset your password",
       "email": "Email",
       "submit": "Send",
       "cancel": "Back to sign in",
@@ -274,7 +274,7 @@
     },
     "account": {
       "title": "Account",
-      "greeting": "Hello {{ name }}",
+      "greeting": "Signed in as {{ name }}",
       "logout": "Sign out",
       "order_history": "Order history",
       "order": "Order",
@@ -282,15 +282,15 @@
       "payment_status": "Payment status",
       "fulfillment_status": "Fulfilment status",
       "total": "Total",
-      "empty": "You have not placed any orders yet.",
+      "empty": "You have not placed any orders yet",
       "default_address": "Default address",
-      "no_address": "No address saved.",
+      "no_address": "No address saved",
       "addresses": "Manage addresses ({{ count }})"
     },
     "order": {
       "title": "Order {{ name }}",
       "placed_on": "Placed on {{ date }}",
-      "cancelled": "This order was cancelled on {{ date }}.",
+      "cancelled": "This order was cancelled on {{ date }}",
       "product": "Product",
       "sku": "SKU",
       "price": "Price",
@@ -313,7 +313,7 @@
       "delete": "Delete",
       "save": "Save address",
       "default": "Default address",
-      "empty": "No addresses saved.",
+      "empty": "No addresses saved",
       "set_default": "Set as default address",
       "first_name": "First name",
       "last_name": "Last name",
@@ -328,7 +328,7 @@
     },
     "activate": {
       "title": "Activate your account",
-      "text": "Choose a password to activate your account.",
+      "text": "Choose a password to activate your account",
       "password": "Password",
       "password_confirmation": "Confirm password",
       "submit": "Activate account",
@@ -336,7 +336,7 @@
     },
     "reset": {
       "title": "Reset your password",
-      "text": "Enter a new password for your account.",
+      "text": "Enter a new password for your account",
       "password": "Password",
       "password_confirmation": "Confirm password",
       "submit": "Reset password"

@@ -4,7 +4,7 @@
       "type": "page-hero",
       "settings": {
         "kicker": "The House",
-        "title": "Excellence is a discipline.",
+        "title": "Excellence is a discipline",
         "intro": "<p>HIDE is an independent, performance-focused Jiu-Jitsu brand developing premium equipment for practitioners who demand more from their gear.</p>",
         "starter": "none",
         "overlay": 45,
@@ -155,7 +155,7 @@
       ],
       "settings": {
         "kicker": "Five principles",
-        "heading": "What the work stands on.",
+        "heading": "What the work stands on",
         "text": "",
         "color_scheme": "burgundy",
         "padding_top": "l",

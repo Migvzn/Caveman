@@ -32,7 +32,7 @@ write(S + 'main-blog.liquid', r'''
   </div>
 </section>
 ''', {"name": "Journal", "tag": "div", "settings": [
-    {"type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Notes from the mats and from the work behind HIDE.</p>"},
+    {"type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Notes from the mats and from the work behind HIDE</p>"},
     {"type": "checkbox", "id": "show_excerpt", "label": "Show excerpts", "default": True},
     scheme("ivory")]})
 
@@ -92,7 +92,7 @@ write(S + 'main-cart.liquid', r'''
       </div>
     {%- else -%}
       <div class="cart-empty" style="justify-items: start; padding-inline: 0; text-align: left">
-        <p class="t-h3">{{ 'cart.empty' | t }}</p>
+        <p class="t-lead t-soft">{{ 'cart.empty' | t }}</p>
         <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.continue' | t }}</a>
         {%- if shop.customer_accounts_enabled and customer == nil -%}
           <p class="t-small t-soft">{{ 'cart.login_html' | t: link: routes.account_login_url }}</p>
@@ -226,22 +226,22 @@ write(S + 'main-password.liquid', r'''
   </footer>
 </div>
 ''', {"name": "Password page", "settings": [
-    {"type": "text", "id": "heading", "label": "Heading", "default": "Opening soon."},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Opening soon"},
     scheme("carbon")]})
 
 def w(name, sections, order):
     json.dump({"sections": sections, "order": order}, open(T + name, 'w'), indent=2, ensure_ascii=False)
 w('blog.json', {"main": {"type": "main-blog", "settings": {"show_excerpt": True, "color_scheme": "ivory"}}}, ["main"])
 w('article.json', {"main": {"type": "main-article", "settings": {"show_author": False, "color_scheme": "ivory"}},
-                   "newsletter": {"type": "newsletter", "settings": {"show_emblem": True, "heading": "Enter the HIDE world.", "text": "<p>New equipment, releases and notes from the Journal, sent to the list first.</p>", "legal": "<p>You can unsubscribe at any time.</p>", "color_scheme": "ivory", "padding_top": "l", "padding_bottom": "l"}}}, ["main", "newsletter"])
+                   "newsletter": {"type": "newsletter", "settings": {"show_emblem": True, "heading": "Enter the HIDE world", "text": "<p>New equipment, releases and notes from the Journal, sent to the list first</p>", "legal": "<p>You can unsubscribe at any time</p>", "color_scheme": "ivory", "padding_top": "l", "padding_bottom": "l"}}}, ["main", "newsletter"])
 w('cart.json', {"main": {"type": "main-cart", "settings": {"color_scheme": "ivory"}},
                 "reassurance": {"type": "reassurance", "blocks": {
-                    "pay": {"type": "item", "settings": {"icon": "lock", "title": "Secure payment", "text": "<p>Encrypted checkout operated by Shopify.</p>"}},
-                    "ship": {"type": "item", "settings": {"icon": "truck", "title": "Shipping", "text": "<p>Costs and delivery times are calculated at checkout for your address.</p>"}},
-                    "ret": {"type": "item", "settings": {"icon": "return", "title": "Returns", "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a>.</p>"}},
-                    "help": {"type": "item", "settings": {"icon": "chat", "title": "Client services", "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order.</p>"}}},
+                    "pay": {"type": "item", "settings": {"icon": "lock", "title": "Secure payment", "text": "<p>Encrypted checkout operated by Shopify</p>"}},
+                    "ship": {"type": "item", "settings": {"icon": "truck", "title": "Shipping", "text": "<p>Costs and delivery times are calculated at checkout for your address</p>"}},
+                    "ret": {"type": "item", "settings": {"icon": "return", "title": "Returns", "text": "<p>Read our <a href=\"/policies/refund-policy\">return policy</a></p>"}},
+                    "help": {"type": "item", "settings": {"icon": "chat", "title": "Client services", "text": "<p><a href=\"/pages/contact\">Write to us</a> for any question about sizing or an order</p>"}}},
                     "block_order": ["pay", "ship", "ret", "help"], "settings": {"heading": "", "color_scheme": "ivory", "padding_top": "m", "padding_bottom": "m"}}}, ["main", "reassurance"])
 w('search.json', {"main": {"type": "main-search", "settings": {"color_scheme": "ivory"}}}, ["main"])
 w('404.json', {"main": {"type": "main-404", "settings": {"color_scheme": "ivory"}}}, ["main"])
-w('password.json', {"main": {"type": "main-password", "settings": {"heading": "Opening soon.", "color_scheme": "carbon"}}}, ["main"])
+w('password.json', {"main": {"type": "main-password", "settings": {"heading": "Opening soon", "color_scheme": "carbon"}}}, ["main"])
 print('misc written')

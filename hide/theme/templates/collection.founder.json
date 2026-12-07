@@ -5,7 +5,7 @@
       "settings": {
         "kicker": "The founder",
         "title": "Lorenzo Nyambit",
-        "intro": "<p>Fighter, and founder of HIDE.</p>",
+        "intro": "<p>Fighter, and founder of HIDE</p>",
         "starter": "none",
         "overlay": 35,
         "overlay_header": true,
@@ -80,7 +80,7 @@
       ],
       "settings": {
         "kicker": "Panthère",
-        "heading": "Fighter first.",
+        "heading": "Fighter first",
         "text": "<p>Lorenzo Nyambit is the founder of HIDE. On the mat and in the cage, he answers to another name: Panthère.</p><p>He fights in mixed martial arts, boxes, and competes in grappling, training with Team Silva. HIDE is his brand, and the mat is where it begins.</p>",
         "button_label": "Discover the collection",
         "button_link": "/collections/all",
@@ -94,7 +94,7 @@
         "wins_label": "Win",
         "losses_label": "Loss",
         "draws_label": "Draw",
-        "note": "Record and ranking as listed in December 2026.",
+        "note": "Record and ranking as listed in December 2026",
         "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
@@ -104,7 +104,7 @@
       "type": "statement",
       "settings": {
         "kicker": "HIDE",
-        "heading": "Built for those who go beyond.",
+        "heading": "Built for those who go beyond",
         "text": "<p>Precision in every detail. Performance without compromise.</p>",
         "button_label": "Discover the collection",
         "button_link": "/collections/all",

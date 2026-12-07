@@ -85,7 +85,7 @@ write(S + 'image-with-text.liquid', r'''
     "settings": [
         {"type": "text", "id": "kicker", "label": "Small heading"},
         {"type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Image with text"},
-        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Pair a photograph with a few words.</p>"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Pair a photograph with a few words</p>"},
         {"type": "text", "id": "button_label", "label": "Link label"},
         {"type": "url", "id": "button_link", "label": "Link"},
         PROVISIONAL,
@@ -239,7 +239,7 @@ write(S + 'contact-form.liquid', r'''
     "tag": "div",
     "settings": [
         {"type": "text", "id": "heading", "label": "Heading", "default": "Write to us"},
-        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Sizing, an order, a question about the brand: we answer every message.</p>"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Sizing, an order, a question about the brand: we answer every message</p>"},
         scheme("ivory"),
         *padding("m", "l")
     ],

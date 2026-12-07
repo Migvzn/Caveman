@@ -4,8 +4,8 @@
       "type": "page-hero",
       "settings": {
         "kicker": "Contact",
-        "title": "Write to us.",
-        "intro": "<p>Sizing advice, an order, a return: we answer every message.</p>",
+        "title": "Write to us",
+        "intro": "<p>Sizing advice, an order, a return: we answer every message</p>",
         "starter": "none",
         "overlay": 0,
         "overlay_header": false,
@@ -16,7 +16,7 @@
       "type": "contact-form",
       "settings": {
         "heading": "Send a message",
-        "text": "<p>Give your height and weight for sizing advice, or your order number for anything about a delivery.</p>",
+        "text": "<p>Give your height and weight for sizing advice, or your order number for anything about a delivery</p>",
         "color_scheme": "ivory",
         "padding_top": "s",
         "padding_bottom": "l"
