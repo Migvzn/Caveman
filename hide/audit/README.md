@@ -13,6 +13,7 @@ d'un tiers.
 | `tools/` | Scripts Playwright et Lighthouse, générateur du rapport. |
 | `data/perf/` | Mesures du thème sur l'aperçu local : une par page et par profil (`hide-<page>-d.json` ordinateur, `-p.json` téléphone simulé), couverture du code (`cov-*`), Lighthouse allégé (`lh-*`). |
 | `data/` | Relevés d'interface du thème : durées d'animation, comportement de l'en-tête, zones de toucher, autres tailles d'écran. |
+| `before/` | Les mêmes mesures prises avant la refonte du 7 décembre 2026. `data/` contient les mesures prises après. |
 
 ## Conditions de mesure
 
@@ -46,3 +47,5 @@ Lighthouse s'installe à part, dans `lh/` (ignoré par git) : `mkdir lh && cd lh
 puis `bash tools/lh.sh hide`.
 
 Une seule mesure à la fois : deux mesures en parallèle faussent les temps.
+
+Pour lire l'avant et l'après côte à côte : `python3 -I tools/compare.py`, depuis ce dossier. Le script lit `before/perf/` et `data/perf/` et affiche un tableau par page et par profil.
