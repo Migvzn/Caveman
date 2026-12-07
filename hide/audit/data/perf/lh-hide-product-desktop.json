@@ -1,0 +1,138 @@
+{
+ "lighthouseVersion": "13.7.0",
+ "fetchTime": "2026-12-07T20:20:56.846Z",
+ "requestedUrl": "http://localhost:4300/products/kimono-signature",
+ "finalDisplayedUrl": "http://localhost:4300/products/kimono-signature",
+ "runWarnings": [],
+ "environment": {
+  "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "benchmarkIndex": 2005
+ },
+ "configSettings": {
+  "formFactor": "desktop",
+  "throttlingMethod": "simulate",
+  "throttling": {
+   "rttMs": 40,
+   "throughputKbps": 10240,
+   "requestLatencyMs": 0,
+   "downloadThroughputKbps": 0,
+   "uploadThroughputKbps": 0,
+   "cpuSlowdownMultiplier": 1
+  },
+  "screenEmulation": {
+   "mobile": false,
+   "width": 1350,
+   "height": 940,
+   "deviceScaleFactor": 1,
+   "disabled": false
+  },
+  "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+  "onlyCategories": [
+   "performance",
+   "accessibility",
+   "best-practices",
+   "seo"
+  ],
+  "locale": "en-US"
+ },
+ "categories": {
+  "performance": {
+   "score": 0.99
+  },
+  "accessibility": {
+   "score": 0.97
+  },
+  "best-practices": {
+   "score": 1
+  },
+  "seo": {
+   "score": 1
+  }
+ },
+ "audits": {
+  "first-contentful-paint": {
+   "score": 1,
+   "numericValue": 441.8001471743412,
+   "numericUnit": "millisecond",
+   "displayValue": "0.4 s"
+  },
+  "largest-contentful-paint": {
+   "score": 0.97,
+   "numericValue": 841.8001471743412,
+   "numericUnit": "millisecond",
+   "displayValue": "0.8 s"
+  },
+  "total-blocking-time": {
+   "score": 1,
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "0 ms"
+  },
+  "cumulative-layout-shift": {
+   "score": 1,
+   "numericValue": 0,
+   "numericUnit": "unitless",
+   "displayValue": "0"
+  },
+  "speed-index": {
+   "score": 1,
+   "numericValue": 441.8001471743412,
+   "numericUnit": "millisecond",
+   "displayValue": "0.4 s"
+  },
+  "interactive": {
+   "score": 1,
+   "numericValue": 865.8001471743412,
+   "numericUnit": "millisecond",
+   "displayValue": "0.9 s"
+  },
+  "server-response-time": {
+   "score": 1,
+   "numericValue": 21,
+   "numericUnit": "millisecond",
+   "displayValue": "Root document took 20 ms"
+  },
+  "total-byte-weight": {
+   "score": 1,
+   "numericValue": 2040724,
+   "numericUnit": "byte",
+   "displayValue": "Total size was 1,993 KiB"
+  },
+  "bootup-time": {
+   "score": 1,
+   "numericValue": 7.853999999999996,
+   "numericUnit": "millisecond",
+   "displayValue": "0.0 s"
+  },
+  "mainthread-work-breakdown": {
+   "score": 1,
+   "numericValue": 308.14599999999905,
+   "numericUnit": "millisecond",
+   "displayValue": "0.3 s"
+  },
+  "unused-javascript": {
+   "score": 0.5,
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "Est savings of 39 KiB"
+  },
+  "unused-css-rules": {
+   "score": 0,
+   "numericValue": 120,
+   "numericUnit": "millisecond",
+   "displayValue": "Est savings of 143 KiB"
+  },
+  "color-contrast": {
+   "score": 0,
+   "numericValue": null,
+   "numericUnit": null,
+   "displayValue": null
+  },
+  "target-size": {
+   "score": 1,
+   "numericValue": null,
+   "numericUnit": null,
+   "displayValue": null
+  }
+ }
+}

@@ -1,0 +1,7477 @@
+{
+ "d": {
+  "home": {
+   "status": 200,
+   "docH": 7086,
+   "tiles": 10,
+   "tokens": {
+    "seen": 373,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      5515
+     ],
+     [
+      "color(srgb 0.151961 0.143843 0.138549)",
+      1717
+     ],
+     [
+      "rgb(233, 223, 208)",
+      1627
+     ],
+     [
+      "rgb(248, 245, 239)",
+      1527
+     ],
+     [
+      "rgb(69, 21, 34)",
+      1238
+     ],
+     [
+      "rgb(11, 10, 10)",
+      752
+     ],
+     [
+      "rgb(104, 31, 53)",
+      311
+     ],
+     [
+      "rgb(255, 255, 255)",
+      9
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "rgb(72, 28, 44)",
+      0
+     ]
+    ],
+    "fg": [
+     [
+      "rgb(248, 245, 239)",
+      468
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      396
+     ],
+     [
+      "color(srgb 0.287843 0.272471 0.255373)",
+      367
+     ],
+     [
+      "rgb(23, 21, 20)",
+      234
+     ],
+     [
+      "rgb(255, 255, 255)",
+      106
+     ],
+     [
+      "color(srgb 0.832157 0.785098 0.776471)",
+      70
+     ],
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      28
+     ],
+     [
+      "rgb(233, 223, 208)",
+      26
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ],
+     [
+      "rgba(0, 0, 0, 0)",
+      11
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 21.7px | normal | none",
+      357
+     ],
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "17px | 300 | 28.05px | normal | none",
+      136
+     ],
+     [
+      "76px | 400 | 71.44px | normal | uppercase",
+      123
+     ],
+     [
+      "17px | 300 | 27.54px | normal | none",
+      117
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      105
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      99
+     ],
+     [
+      "17px | 600 | 24.65px | 0.17px | none",
+      66
+     ],
+     [
+      "12px | 600 | 19.44px | 1.68px | uppercase",
+      61
+     ],
+     [
+      "12px | 400 | 19.44px | normal | none",
+      56
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      46
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "12px | 500 | 19.44px | 1.68px | uppercase",
+      37
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      35
+     ],
+     [
+      "36px | 400 | 36px | 1.8px | uppercase",
+      29
+     ],
+     [
+      "11px | 600 | 16.5px | 1.54px | uppercase",
+      28
+     ],
+     [
+      "84px | 300 | 87.36px | -2.352px | none",
+      25
+     ],
+     [
+      "128px | 400 | 110.08px | -1.536px | uppercase",
+      20
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "43.2px | 400 | 40.608px | 0.1728px | uppercase",
+      18
+     ],
+     [
+      "144px | 400 | 122.4px | -1.728px | uppercase",
+      17
+     ],
+     [
+      "12px | 400 | 19.44px | 0.24px | none",
+      14
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      1454
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      262
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [
+     [
+      "50%",
+      11
+     ]
+    ],
+    "shadow": [
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.25) 0px 0px 0px 1px inset",
+      2
+     ]
+    ],
+    "border": [
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+      6
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      5
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      3
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.4)",
+      2
+     ],
+     [
+      "1px rgb(255, 255, 255)",
+      1
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.38)",
+      1
+     ],
+     [
+      "1px rgba(255, 255, 255, 0.55)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "opacity, transform | 1s, 1.1s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      24
+     ],
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity | 0.16s | ease",
+      12
+     ],
+     [
+      "transform | 1.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      11
+     ],
+     [
+      "transform | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      11
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      5
+     ],
+     [
+      "background-color, color, border-color | 0.16s, 0.16s, 0.16s | ease, ease, ease",
+      5
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "color | 0.16s | ease",
+      3
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "background-color, color | 0.16s, 0.16s | ease, ease",
+      2
+     ],
+     [
+      "background-color, color, border-color, opacity | 0.5s, 0.5s, 0.5s, 0.3s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "background-color, color, border-color | 0.5s, 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, background | 0.16s, 0.16s | ease, ease",
+      1
+     ],
+     [
+      "background-color, color | 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "filter | 2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [
+     {
+      "name": "settle",
+      "dur": 2600,
+      "ease": "linear",
+      "iter": 1,
+      "state": "finished",
+      "on": "video."
+     },
+     {
+      "name": "hero-bounce",
+      "dur": 2200,
+      "ease": "linear",
+      "iter": null,
+      "state": "running",
+      "on": "a.hero__down"
+     },
+     {
+      "name": "orb-float",
+      "dur": 6000,
+      "ease": "linear",
+      "iter": null,
+      "state": "paused",
+      "on": "span.orb"
+     },
+     {
+      "name": "orb-float",
+      "dur": 6000,
+      "ease": "linear",
+      "iter": null,
+      "state": "paused",
+      "on": "span.orb"
+     },
+     {
+      "name": "orb-float",
+      "dur": 6000,
+      "ease": "linear",
+      "iter": null,
+      "state": "paused",
+      "on": "span.orb"
+     },
+     {
+      "name": "orb-float",
+      "dur": 6000,
+      "ease": "linear",
+      "iter": null,
+      "state": "paused",
+      "on": "span.orb"
+     }
+    ],
+    "animCount": 6,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "NEW ARRIVALS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "500",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 107,
+     "h": 68,
+     "left": 48,
+     "top": 0,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "Search",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 1227,
+     "top": 12,
+     "trans": "opacity 0.16s ease"
+    },
+    "h1": {
+     "text": "HIDE — BUILT FOR THOSE WHO GO BEYOND",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "15px",
+     "weight": "400",
+     "lh": "15px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 1344,
+     "h": 354,
+     "left": 48,
+     "top": 102,
+     "trans": "all 0s ease"
+    },
+    "h2": {
+     "text": "THE BARREL BAG",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "80.64px",
+     "weight": "400",
+     "lh": "72.576px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 547,
+     "h": 73,
+     "left": 845,
+     "top": 2007,
+     "trans": "opacity, transform 1s, 1.1s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h3": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 334,
+     "h": 17,
+     "left": 304,
+     "top": 1125,
+     "trans": "all 0s ease"
+    },
+    "lead": {
+     "text": "VIEW ALL",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 1344,
+     "h": 52,
+     "left": 48,
+     "top": 1356,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 8px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 400,
+     "h": 52,
+     "left": 304,
+     "top": 1240,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 334,
+     "h": 17,
+     "left": 304,
+     "top": 1125,
+     "trans": "all 0s ease"
+    },
+    "cardPrice": {
+     "text": "€390.00",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "400",
+     "lh": "19.44px",
+     "ls": "0.24px",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 50,
+     "h": 19,
+     "left": 654,
+     "top": 1123,
+     "trans": "all 0s ease"
+    },
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 2px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 78,
+     "h": 20,
+     "left": 511,
+     "top": 6330,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 202,
+     "h": 15,
+     "left": 511,
+     "top": 6295,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "36px",
+     "weight": "300",
+     "lh": "58.32px",
+     "ls": "-0.36px",
+     "tt": "none",
+     "color": "rgb(233, 223, 208)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "12px 0px",
+     "radius": "0px",
+     "border": "0px rgb(233, 223, 208)",
+     "w": 658,
+     "h": 82,
+     "left": 618,
+     "top": 5882,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 117,
+     "h": 82,
+     "left": 1276,
+     "top": 5882,
+     "trans": "all 0s ease"
+    },
+    "tab": {
+     "text": "ALL",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 26,
+     "h": 56,
+     "left": 589,
+     "top": 522,
+     "trans": "color 0.16s ease"
+    },
+    "sizeChip": {
+     "text": "A0",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "400",
+     "lh": "19.44px",
+     "ls": "0.48px",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+     "w": 74,
+     "h": 48,
+     "left": 304,
+     "top": 1180,
+     "trans": "background-color, color, border-color 0.16s, 0.16s, 0.16s ease, ease, ease"
+    },
+    "atc": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 8px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 400,
+     "h": 52,
+     "left": 304,
+     "top": 1240,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [
+    {
+     "parent": "li.hshop__item",
+     "display": "flex",
+     "cols": "none",
+     "gap": "normal",
+     "overflowX": "visible",
+     "snap": "none",
+     "n": 1,
+     "perRow": 1,
+     "cardW": 400,
+     "cardH": 553,
+     "gapX": null,
+     "left": 304,
+     "sectionTop": 611,
+     "img": {
+      "w": 400,
+      "h": 500,
+      "ratio": 0.8
+     }
+    },
+    {
+     "parent": "li.hshop__item",
+     "display": "flex",
+     "cols": "none",
+     "gap": "normal",
+     "overflowX": "visible",
+     "snap": "none",
+     "n": 1,
+     "perRow": 1,
+     "cardW": 400,
+     "cardH": 553,
+     "gapX": null,
+     "left": 736,
+     "sectionTop": 611,
+     "img": {
+      "w": 400,
+      "h": 500,
+      "ratio": 0.8
+     }
+    }
+   ],
+   "media": {
+    "imgs": [
+     {
+      "src": "http://localhost:4300/assets/hide-kimono-flat.jpg?width=450",
+      "nat": "1170x1170",
+      "drawn": "400x500",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-front.jpg?width=450",
+      "nat": "1047x1308",
+      "drawn": "400x500",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg?width=450",
+      "nat": "1047x1308",
+      "drawn": "400x500",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg?width=450",
+      "nat": "1047x1308",
+      "drawn": "400x500",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-sac-flat.jpg?width=450",
+      "nat": "1170x1170",
+      "drawn": "400x500",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag.jpg?width=450",
+      "nat": "1047x1308",
+      "drawn": "400x500",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag-plinth.jpg?width=450",
+      "nat": "1047x1308",
+      "drawn": "400x500",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 611,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag-plinth.jpg",
+      "nat": "1122x1402",
+      "drawn": "499x623",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1802,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg",
+      "nat": "1122x1402",
+      "drawn": "417x522",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 4784,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg",
+      "nat": "1122x1402",
+      "drawn": "417x522",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 4848,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag.jpg",
+      "nat": "1122x1402",
+      "drawn": "417x522",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 4784,
+      "alt": 1,
+      "wh": true
+     }
+    ],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "56x56",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-hero-bag.mp4",
+      "drawn": "1440x522",
+      "size": "854x480",
+      "dur": 10.1,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": true,
+      "top": 0
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-turn.mp4",
+      "drawn": "270x270",
+      "size": "720x720",
+      "dur": 5,
+      "preload": "auto",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 102
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "hero.hero--emblem",
+      "top": 0,
+      "h": 522,
+      "container": null,
+      "heading": "HIDE — BUILT FOR THOSE WHO GO BEYOND"
+     },
+     {
+      "cls": "hshop.scheme-ivory",
+      "top": 522,
+      "h": 1059,
+      "container": "1440@0",
+      "heading": ""
+     },
+     {
+      "cls": "feature.feature--mono",
+      "top": 1581,
+      "h": 1017,
+      "container": "1440@0",
+      "heading": "THE BARREL BAG"
+     },
+     {
+      "cls": "principles.scheme-stone",
+      "top": 2598,
+      "h": 849,
+      "container": "1440@0",
+      "heading": "Excellence is a discipline"
+     },
+     {
+      "cls": "manifesto.scheme-burgundy",
+      "top": 3447,
+      "h": 824,
+      "container": "1440@0",
+      "heading": ""
+     },
+     {
+      "cls": "editorial.scheme-carbon",
+      "top": 4271,
+      "h": 1272,
+      "container": "1440@0",
+      "heading": "BEYOND PERFORMANCE"
+     },
+     {
+      "cls": "newsletter.newsletter--large",
+      "top": 5543,
+      "h": 652,
+      "container": "1440@0",
+      "heading": "ENTER THE HIDE WORLD"
+     }
+    ],
+    "domNodes": 617,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869",
+     "inline:226",
+     "inline:389"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 196x52 top -71",
+     "div.principles__main sticky 774x223 top 2771",
+     "div. fixed 148x26 top 862"
+    ]
+   },
+   "net": {
+    "requests": 21,
+    "kb": 3314,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 104
+     },
+     "Font": {
+      "n": 3,
+      "kb": 74
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 12,
+      "kb": 2020
+     },
+     "Media": {
+      "n": 3,
+      "kb": 870
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "collection": {
+   "status": 200,
+   "docH": 2958,
+   "tiles": 4,
+   "tokens": {
+    "seen": 257,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      2343
+     ],
+     [
+      "rgb(248, 245, 239)",
+      1974
+     ],
+     [
+      "rgb(233, 223, 208)",
+      1108
+     ],
+     [
+      "color(srgb 0.151961 0.143843 0.138549)",
+      1062
+     ],
+     [
+      "rgb(69, 21, 34)",
+      10
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "rgb(72, 28, 44)",
+      0
+     ]
+    ],
+    "fg": [
+     [
+      "rgb(248, 245, 239)",
+      279
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      191
+     ],
+     [
+      "rgb(23, 21, 20)",
+      136
+     ],
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      75
+     ],
+     [
+      "rgb(255, 255, 255)",
+      65
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ],
+     [
+      "color(srgb 0.42549 0.416157 0.404784)",
+      9
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      108
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      99
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      76
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      39
+     ],
+     [
+      "12px | 500 | 19.44px | 1.68px | uppercase",
+      37
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      28
+     ],
+     [
+      "11px | 600 | 16.5px | 1.54px | uppercase",
+      28
+     ],
+     [
+      "95.04px | 400 | 99.792px | normal | uppercase",
+      21
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "43.2px | 400 | 40.608px | 0.1728px | uppercase",
+      18
+     ],
+     [
+      "106.56px | 400 | 111.888px | normal | uppercase",
+      14
+     ],
+     [
+      "12px | 400 | 19.44px | 0.24px | none",
+      14
+     ],
+     [
+      "11px | 400 | 17.82px | 0.44px | uppercase",
+      12
+     ],
+     [
+      "12px | 500 | 12px | 1.68px | uppercase",
+      11
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | uppercase",
+      10
+     ],
+     [
+      "11px | 400 | 17.82px | 0.44px | none",
+      10
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      5
+     ],
+     [
+      "15px | 400 | 0px | normal | none",
+      4
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      702
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      53
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [
+     [
+      "rgba(0, 0, 0, 0) 0px -1px 0px 0px inset",
+      4
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.25) 0px 0px 0px 1px inset",
+      2
+     ]
+    ],
+    "border": [
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.22)",
+      5
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      3
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      1
+     ],
+     [
+      "1px rgb(255, 255, 255)",
+      1
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      1
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.55)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity | 0.16s | ease",
+      12
+     ],
+     [
+      "transform | 1.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      7
+     ],
+     [
+      "border-color | 0.16s | ease",
+      5
+     ],
+     [
+      "background-color, color, border-color | 0.16s, 0.16s, 0.16s | ease, ease, ease",
+      5
+     ],
+     [
+      "color, box-shadow | 0.16s, 0.16s | ease, ease",
+      4
+     ],
+     [
+      "opacity, transform | 1s, 1.1s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      3
+     ],
+     [
+      "background-color, color | 0.16s, 0.16s | ease, ease",
+      2
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "background-color, color, border-color | 0.5s, 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "top | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [
+     {
+      "name": "drift",
+      "dur": "auto",
+      "ease": "linear",
+      "iter": 1,
+      "state": "running",
+      "on": "img."
+     },
+     {
+      "name": "drift",
+      "dur": "auto",
+      "ease": "linear",
+      "iter": 1,
+      "state": "running",
+      "on": "img."
+     }
+    ],
+    "animCount": 2,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "NEW ARRIVALS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "500",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 107,
+     "h": 68,
+     "left": 48,
+     "top": 0,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "Search",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 1227,
+     "top": 12,
+     "trans": "opacity 0.16s ease"
+    },
+    "h1": {
+     "text": "THE COLLECTION",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "106.56px",
+     "weight": "400",
+     "lh": "111.888px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 617,
+     "h": 112,
+     "left": 48,
+     "top": 181,
+     "trans": "opacity, transform 1s, 1.1s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h2": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 44,
+     "h": 15,
+     "left": 1472,
+     "top": 26,
+     "trans": "all 0s ease"
+    },
+    "h3": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 600,
+     "h": 17,
+     "left": 48,
+     "top": 1292,
+     "trans": "all 0s ease"
+    },
+    "lead": {
+     "text": "2 PRODUCTS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "400",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.354902 0.345882 0.336078)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.354902 0.345882 0.336078)",
+     "w": 1344,
+     "h": 18,
+     "left": 48,
+     "top": 403,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 32px",
+     "radius": "0px",
+     "border": "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+     "w": 179,
+     "h": 52,
+     "left": 1472,
+     "top": 820,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 600,
+     "h": 17,
+     "left": 48,
+     "top": 1292,
+     "trans": "all 0s ease"
+    },
+    "cardPrice": {
+     "text": "€390.00",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "400",
+     "lh": "19.44px",
+     "ls": "0.24px",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 50,
+     "h": 19,
+     "left": 664,
+     "top": 1290,
+     "trans": "all 0s ease"
+    },
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 2px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 78,
+     "h": 20,
+     "left": 511,
+     "top": 2204,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 157,
+     "h": 15,
+     "left": 511,
+     "top": 2170,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 125,
+     "h": 44,
+     "left": 1235,
+     "top": 2272,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 1360,
+     "top": 2272,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": null,
+    "atc": null,
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": {
+     "text": "FILTER",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 720,
+     "h": 56,
+     "left": 0,
+     "top": 330,
+     "trans": "all 0s ease"
+    },
+    "sort": {
+     "text": "SORT Featured Best selling Alphabetically, A-Z Alp",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 720,
+     "h": 56,
+     "left": 720,
+     "top": 330,
+     "trans": "all 0s ease"
+    }
+   },
+   "grids": [
+    {
+     "parent": "ul.product-grid list-reset",
+     "display": "grid",
+     "cols": "666px 666px",
+     "gap": "44px 12px",
+     "overflowX": "visible",
+     "snap": "none",
+     "n": 2,
+     "perRow": 2,
+     "cardW": 666,
+     "cardH": 886,
+     "gapX": 12,
+     "left": 48,
+     "sectionTop": 445,
+     "img": {
+      "w": 666,
+      "h": 833,
+      "ratio": 0.8
+     }
+    }
+   ],
+   "media": {
+    "imgs": [
+     {
+      "src": "http://localhost:4300/assets/hide-kimono-flat.jpg?width=450",
+      "nat": "1203x1203",
+      "drawn": "666x833",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-front.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "666x833",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "666x833",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "666x833",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-sac-flat.jpg?width=450",
+      "nat": "1203x1203",
+      "drawn": "666x833",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "666x833",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag-plinth.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "666x833",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 445,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg",
+      "nat": "1122x1402",
+      "drawn": "805x827",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1287,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg",
+      "nat": "1122x1402",
+      "drawn": "805x827",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1287,
+      "alt": 1,
+      "wh": true
+     }
+    ],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "56x56",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "shopify-section.section-main-collection",
+      "top": 69,
+      "h": 1262,
+      "container": "1440@0",
+      "heading": "THE COLLECTION"
+     },
+     {
+      "cls": "campaign.scheme-carbon",
+      "top": 1331,
+      "h": 738,
+      "container": null,
+      "heading": "JUDGED IN THE DETAILS"
+     }
+    ],
+    "domNodes": 567,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869",
+     "collection.js"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 196x52 top -71",
+     "div.shopify-section.shopify-section-group-header-group sticky 1440x69 top 0",
+     "div.toolbar sticky 1440x58 top 329",
+     "div. fixed 148x26 top 862"
+    ]
+   },
+   "net": {
+    "requests": 16,
+    "kb": 2001,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 78
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 2,
+      "kb": 69
+     },
+     "Image": {
+      "n": 9,
+      "kb": 1583
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "product": {
+   "status": 200,
+   "docH": 5361,
+   "tiles": 8,
+   "tokens": {
+    "seen": 333,
+    "bg": [
+     [
+      "rgb(248, 245, 239)",
+      4553
+     ],
+     [
+      "rgb(23, 21, 20)",
+      3105
+     ],
+     [
+      "rgb(233, 223, 208)",
+      2152
+     ],
+     [
+      "color(srgb 0.151961 0.143843 0.138549)",
+      507
+     ],
+     [
+      "rgb(69, 21, 34)",
+      32
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ]
+    ],
+    "fg": [
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      662
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      619
+     ],
+     [
+      "rgb(248, 245, 239)",
+      315
+     ],
+     [
+      "rgb(23, 21, 20)",
+      192
+     ],
+     [
+      "rgb(255, 255, 255)",
+      65
+     ],
+     [
+      "color(srgb 0.496078 0.486431 0.47349)",
+      37
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ]
+    ],
+    "type": [
+     [
+      "15px | 400 | 24.3px | normal | none",
+      934
+     ],
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "13px | 400 | 21.06px | normal | none",
+      139
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      132
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      86
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      64
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      57
+     ],
+     [
+      "28px | 400 | 28px | 0.112px | uppercase",
+      46
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "12px | 500 | 19.44px | 1.68px | uppercase",
+      37
+     ],
+     [
+      "72px | 400 | 66.24px | normal | uppercase",
+      34
+     ],
+     [
+      "11px | 600 | 17.82px | 1.54px | uppercase",
+      21
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "43.2px | 400 | 40.608px | 0.1728px | uppercase",
+      18
+     ],
+     [
+      "38.88px | 400 | 40.824px | normal | uppercase",
+      16
+     ],
+     [
+      "11px | 600 | 16.5px | 1.54px | uppercase",
+      16
+     ],
+     [
+      "12px | 500 | 12px | 1.68px | uppercase",
+      11
+     ],
+     [
+      "12px | 400 | 16.8px | 0.48px | none",
+      10
+     ],
+     [
+      "12px | 400 | 19.44px | 0.48px | none",
+      10
+     ],
+     [
+      "11px | 400 | 17.82px | 0.44px | uppercase",
+      8
+     ],
+     [
+      "15px | 400 | 24.3px | 0.3px | none",
+      7
+     ],
+     [
+      "11px | 400 | 17.82px | 0.22px | none",
+      7
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      1776
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      114
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.5) 0px 8px 24px -12px",
+      1
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.4) 0px -1px 0px 0px inset",
+      1
+     ]
+    ],
+    "border": [
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+      7
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      3
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      3
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      3
+     ],
+     [
+      "1px rgb(255, 255, 255)",
+      1
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.4)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      5
+     ],
+     [
+      "opacity | 0.16s | ease",
+      5
+     ],
+     [
+      "background-color, color, border-color | 0.16s, 0.16s, 0.16s | ease, ease, ease",
+      5
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "transform | 2.4s | cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "transform | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "opacity, transform | 1s, 1.1s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "background-color, color, border-color | 0.5s, 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 0.16s, 0.38s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "transform, visibility | 0.38s, 0s | cubic-bezier(0.16, 1, 0.3, 1), linear",
+      1
+     ],
+     [
+      "opacity | 0.8s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "transform | 1.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "box-shadow | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [
+     {
+      "name": "transform",
+      "dur": 380,
+      "ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "iter": 1,
+      "state": "running",
+      "on": "div.sticky-buy"
+     },
+     {
+      "name": "visibility",
+      "dur": 0,
+      "ease": "linear",
+      "iter": 1,
+      "state": "running",
+      "on": "div.sticky-buy"
+     },
+     {
+      "name": "unfold",
+      "dur": 500,
+      "ease": "linear",
+      "iter": 1,
+      "state": "finished",
+      "on": "div."
+     }
+    ],
+    "animCount": 3,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "NEW ARRIVALS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "500",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 107,
+     "h": 68,
+     "left": 48,
+     "top": 0,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "Search",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 1227,
+     "top": 12,
+     "trans": "opacity 0.16s ease"
+    },
+    "h1": {
+     "text": "KIMONO SIGNATURE",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "38.88px",
+     "weight": "400",
+     "lh": "40.824px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 274,
+     "h": 41,
+     "left": 982,
+     "top": 128,
+     "trans": "all 0s ease"
+    },
+    "h2": {
+     "text": "BUILT DETAIL BY DETAIL",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "72px",
+     "weight": "400",
+     "lh": "66.24px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 602,
+     "h": 66,
+     "left": 48,
+     "top": 2432,
+     "trans": "all 0s ease"
+    },
+    "h3": {
+     "text": "THE WEAVE",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "28px",
+     "weight": "400",
+     "lh": "28px",
+     "ls": "0.112px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 547,
+     "h": 68,
+     "left": 845,
+     "top": 2556,
+     "trans": "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "lead": {
+     "text": "KIMONO",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.354902 0.345882 0.336078)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.354902 0.345882 0.336078)",
+     "w": 57,
+     "h": 15,
+     "left": 982,
+     "top": 101,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 32px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 249,
+     "h": 60,
+     "left": 1120,
+     "top": 575,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": null,
+    "cardPrice": null,
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 2px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 78,
+     "h": 20,
+     "left": 511,
+     "top": 4605,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 157,
+     "h": 15,
+     "left": 511,
+     "top": 4570,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 125,
+     "h": 44,
+     "left": 1235,
+     "top": 4673,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 1360,
+     "top": 4673,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": {
+     "text": "A0",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 48,
+     "h": 48,
+     "left": 982,
+     "top": 459,
+     "trans": "all 0s ease"
+    },
+    "atc": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 32px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 249,
+     "h": 60,
+     "left": 1120,
+     "top": 575,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "price": {
+     "text": "€390.00",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 387,
+     "h": 24,
+     "left": 982,
+     "top": 197,
+     "trans": "all 0s ease"
+    },
+    "title": {
+     "text": "KIMONO SIGNATURE",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "38.88px",
+     "weight": "400",
+     "lh": "40.824px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 274,
+     "h": 41,
+     "left": 982,
+     "top": 128,
+     "trans": "all 0s ease"
+    },
+    "accordion": {
+     "text": "SHIPPING AND RETURNS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "20px 0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 387,
+     "h": 58,
+     "left": 982,
+     "top": 879,
+     "trans": "all 0s ease"
+    },
+    "guide": {
+     "text": "SIZE GUIDE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 75,
+     "h": 15,
+     "left": 1294,
+     "top": 430,
+     "trans": "all 0s ease"
+    },
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [],
+   "media": {
+    "imgs": [
+     {
+      "src": "http://localhost:4300/assets/hide-kimono-flat.jpg?width=1000",
+      "nat": "1083x1083",
+      "drawn": "888x888",
+      "loading": "eager",
+      "prio": "high",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 60vw, 100vw",
+      "top": 101,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-front.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "440x550",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 997,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "440x550",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 997,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg?width=450",
+      "nat": "1077x1345",
+      "drawn": "440x550",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 1556,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-lapel.jpg?width=450",
+      "nat": "851x851",
+      "drawn": "440x550",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 1556,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "",
+      "nat": "0x0",
+      "drawn": "0x0",
+      "loading": null,
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-weave.jpg",
+      "nat": "800x842",
+      "drawn": "660x768",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 2555,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-collar.jpg",
+      "nat": "620x775",
+      "drawn": "687x799",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 2539,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-embroidery.jpg",
+      "nat": "582x728",
+      "drawn": "687x799",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 2539,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-lapel.jpg",
+      "nat": "887x887",
+      "drawn": "687x799",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 2539,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-weave.jpg",
+      "nat": "800x842",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-collar.jpg",
+      "nat": "620x775",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-embroidery.jpg",
+      "nat": "582x728",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-lapel.jpg",
+      "nat": "887x887",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-sac-flat.jpg?width=720",
+      "nat": "1254x1254",
+      "drawn": "629x629",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 750px) 50vw, 100vw",
+      "top": 3668,
+      "alt": 1,
+      "wh": true
+     }
+    ],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "56x56",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "shopify-section.section-main-product",
+      "top": 69,
+      "h": 2159,
+      "container": "1440@0",
+      "heading": "KIMONO SIGNATURE"
+     },
+     {
+      "cls": "details.scheme-carbon",
+      "top": 2228,
+      "h": 1267,
+      "container": "1440@0",
+      "heading": "BUILT DETAIL BY DETAIL"
+     },
+     {
+      "cls": "duo.duo--single",
+      "top": 3495,
+      "h": 974,
+      "container": "1440@0",
+      "heading": ""
+     },
+     {
+      "cls": "recent.scheme-ivory",
+      "top": 4470,
+      "h": 0,
+      "container": "0@0",
+      "heading": "Recently viewed"
+     }
+    ],
+    "domNodes": 671,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869",
+     "product.js",
+     "inline:12291",
+     "inline:903"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 196x52 top -71",
+     "div.shopify-section.shopify-section-group-header-group sticky 1440x69 top 0",
+     "div.product__info sticky 433x836 top 101",
+     "div.details__stage sticky 660x768 top 2555",
+     "div. fixed 148x26 top 862"
+    ]
+   },
+   "net": {
+    "requests": 17,
+    "kb": 1810,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 107
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 2,
+      "kb": 78
+     },
+     "Image": {
+      "n": 10,
+      "kb": 1353
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "cart": {
+   "status": 200,
+   "docH": 2010,
+   "tiles": 1,
+   "tokens": {
+    "seen": 196,
+    "bg": [
+     [
+      "rgb(248, 245, 239)",
+      1514
+     ],
+     [
+      "rgb(23, 21, 20)",
+      1280
+     ],
+     [
+      "rgb(69, 21, 34)",
+      24
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ]
+    ],
+    "fg": [
+     [
+      "rgb(248, 245, 239)",
+      268
+     ],
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      240
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      191
+     ],
+     [
+      "rgb(255, 255, 255)",
+      65
+     ],
+     [
+      "rgb(23, 21, 20)",
+      52
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 22.68px | normal | none",
+      360
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      83
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      72
+     ],
+     [
+      "11px | 500 | 11px | 1.54px | uppercase",
+      44
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      44
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      38
+     ],
+     [
+      "12px | 500 | 19.44px | 1.68px | uppercase",
+      37
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      35
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "43.2px | 400 | 40.608px | 0.1728px | uppercase",
+      18
+     ],
+     [
+      "18.72px | 300 | 29.016px | normal | none",
+      17
+     ],
+     [
+      "12px | 500 | 12px | 1.68px | uppercase",
+      11
+     ],
+     [
+      "86.4px | 400 | 77.76px | -0.6912px | uppercase",
+      8
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      5
+     ],
+     [
+      "15px | 400 | 0px | normal | none",
+      4
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      790
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      26
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [],
+    "border": [
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      3
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      2
+     ],
+     [
+      "1px rgb(255, 255, 255)",
+      1
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity, transform | 1s, 1.1s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      3
+     ],
+     [
+      "opacity | 0.16s | ease",
+      3
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "background-color, color, border-color | 0.5s, 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [],
+    "animCount": 0,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "NEW ARRIVALS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "500",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 107,
+     "h": 68,
+     "left": 48,
+     "top": 0,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "Search",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 1227,
+     "top": 12,
+     "trans": "opacity 0.16s ease"
+    },
+    "h1": {
+     "text": "YOUR BAG",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "86.4px",
+     "weight": "400",
+     "lh": "77.76px",
+     "ls": "-0.6912px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 1344,
+     "h": 78,
+     "left": 48,
+     "top": 170,
+     "trans": "all 0s ease"
+    },
+    "h2": null,
+    "h3": {
+     "text": "SECURE PAYMENT",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "11px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 315,
+     "h": 11,
+     "left": 48,
+     "top": 934,
+     "trans": "all 0s ease"
+    },
+    "lead": {
+     "text": "Your bag is empty",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "18.72px",
+     "weight": "300",
+     "lh": "29.016px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "color(srgb 0.354902 0.345882 0.336078)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.354902 0.345882 0.336078)",
+     "w": 156,
+     "h": 29,
+     "left": 48,
+     "top": 376,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "DISCOVER THE COLLECTION",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 32px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 272,
+     "h": 52,
+     "left": 48,
+     "top": 429,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": null,
+    "cardPrice": null,
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 2px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 78,
+     "h": 20,
+     "left": 511,
+     "top": 1255,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 157,
+     "h": 15,
+     "left": 511,
+     "top": 1221,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 125,
+     "h": 44,
+     "left": 1235,
+     "top": 1323,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 1360,
+     "top": 1323,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": null,
+    "atc": null,
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [],
+   "media": {
+    "imgs": [],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "56x56",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "cart-page.scheme-ivory",
+      "top": 69,
+      "h": 701,
+      "container": "1440@0",
+      "heading": "YOUR BAG"
+     },
+     {
+      "cls": "reassurance.scheme-ivory",
+      "top": 770,
+      "h": 350,
+      "container": "1440@0",
+      "heading": ""
+     }
+    ],
+    "domNodes": 426,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 196x52 top -71",
+     "div.shopify-section.shopify-section-group-header-group sticky 1440x69 top 0",
+     "div. fixed 148x26 top 862"
+    ]
+   },
+   "net": {
+    "requests": 6,
+    "kb": 401,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 65
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "founder": {
+   "status": 200,
+   "docH": 3756,
+   "tiles": 1,
+   "tokens": {
+    "seen": 225,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      3766
+     ],
+     [
+      "rgb(248, 245, 239)",
+      1340
+     ],
+     [
+      "rgb(69, 21, 34)",
+      1040
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.68)",
+      2
+     ]
+    ],
+    "fg": [
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      377
+     ],
+     [
+      "rgb(248, 245, 239)",
+      335
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      241
+     ],
+     [
+      "rgb(23, 21, 20)",
+      218
+     ],
+     [
+      "rgb(255, 255, 255)",
+      65
+     ],
+     [
+      "color(srgb 0.846196 0.802667 0.792549)",
+      58
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ],
+     [
+      "color(srgb 0.832157 0.785098 0.776471)",
+      4
+     ]
+    ],
+    "type": [
+     [
+      "15px | 400 | 24.3px | normal | none",
+      283
+     ],
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "13px | 400 | 19.5px | 0.13px | none",
+      177
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      135
+     ],
+     [
+      "12px | 500 | 19.44px | 1.68px | uppercase",
+      62
+     ],
+     [
+      "16.56px | 300 | 27.8208px | normal | none",
+      58
+     ],
+     [
+      "11px | 500 | 15.4px | 1.54px | uppercase",
+      47
+     ],
+     [
+      "12px | 400 | 18px | normal | none",
+      45
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      44
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      39
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      38
+     ],
+     [
+      "120px | 400 | 105.6px | normal | uppercase",
+      29
+     ],
+     [
+      "18.72px | 300 | 29.016px | normal | none",
+      28
+     ],
+     [
+      "11px | 600 | 17.82px | 1.54px | uppercase",
+      23
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "43.2px | 400 | 40.608px | 0.1728px | uppercase",
+      18
+     ],
+     [
+      "123.84px | 400 | 130.032px | normal | uppercase",
+      15
+     ],
+     [
+      "72px | 400 | 66.24px | normal | uppercase",
+      13
+     ],
+     [
+      "12px | 500 | 12px | 1.68px | uppercase",
+      11
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      5
+     ],
+     [
+      "15px | 400 | 0px | normal | none",
+      4
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      1220
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      78
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [],
+    "border": [
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      4
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      2
+     ],
+     [
+      "1px rgb(255, 255, 255)",
+      1
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.38)",
+      1
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity, transform | 1s, 1.1s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      9
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      3
+     ],
+     [
+      "opacity | 0.16s | ease",
+      3
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "background-color, color, border-color | 0.5s, 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "background | 0.16s | ease",
+      1
+     ],
+     [
+      "text-decoration-color | 0.16s | ease",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [],
+    "animCount": 0,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "NEW ARRIVALS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "500",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 107,
+     "h": 68,
+     "left": 48,
+     "top": 0,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "Search",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 1227,
+     "top": 12,
+     "trans": "opacity 0.16s ease"
+    },
+    "h1": {
+     "text": "LORENZO NYAMBIT",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "123.84px",
+     "weight": "400",
+     "lh": "130.032px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 857,
+     "h": 130,
+     "left": 48,
+     "top": 194,
+     "trans": "opacity, transform 1s, 1.1s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h2": {
+     "text": "FIGHTER FIRST",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "72px",
+     "weight": "400",
+     "lh": "66.24px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 366,
+     "h": 66,
+     "left": 48,
+     "top": 1440,
+     "trans": "all 0s ease"
+    },
+    "h3": null,
+    "lead": {
+     "text": "THE FOUNDER",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 1344,
+     "h": 15,
+     "left": 48,
+     "top": 154,
+     "trans": "opacity, transform 1s, 1.1s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "button": {
+     "text": "DISCOVER THE COLLECTION",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 32px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 272,
+     "h": 52,
+     "left": 48,
+     "top": 1674,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": null,
+    "cardPrice": null,
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 2px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 78,
+     "h": 20,
+     "left": 511,
+     "top": 2999,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 157,
+     "h": 15,
+     "left": 511,
+     "top": 2965,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 125,
+     "h": 44,
+     "left": 1235,
+     "top": 3067,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 1360,
+     "top": 3067,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": null,
+    "atc": null,
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [],
+   "media": {
+    "imgs": [],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "56x56",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-founder-film.mp4",
+      "drawn": "1130x636",
+      "size": "1024x576",
+      "dur": 16.9,
+      "preload": "none",
+      "autoplay": false,
+      "paused": false,
+      "poster": true,
+      "top": 392
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "page-hero.scheme-carbon",
+      "top": 0,
+      "h": 391,
+      "container": "1440@0",
+      "heading": "LORENZO NYAMBIT"
+     },
+     {
+      "cls": "film.film--contained",
+      "top": 391,
+      "h": 837,
+      "container": "1226@107",
+      "heading": ""
+     },
+     {
+      "cls": "profile.scheme-ivory",
+      "top": 1228,
+      "h": 931,
+      "container": "1440@0",
+      "heading": "FIGHTER FIRST"
+     },
+     {
+      "cls": "statement.scheme-burgundy",
+      "top": 2159,
+      "h": 705,
+      "container": "1440@0",
+      "heading": "BUILT FOR THOSE WHO GO BEYOND"
+     }
+    ],
+    "domNodes": 459,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 196x52 top -71",
+     "div.profile__intro.is-revealed sticky 547x326 top 1401",
+     "div. fixed 148x26 top 862"
+    ]
+   },
+   "net": {
+    "requests": 8,
+    "kb": 2820,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 67
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 1,
+      "kb": 25
+     },
+     "Media": {
+      "n": 2,
+      "kb": 2437
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  }
+ },
+ "p": {
+  "home": {
+   "status": 200,
+   "docH": 6082,
+   "tiles": 11,
+   "tokens": {
+    "seen": 369,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      1426
+     ],
+     [
+      "color(srgb 0.151961 0.143843 0.138549)",
+      485
+     ],
+     [
+      "rgb(233, 223, 208)",
+      411
+     ],
+     [
+      "rgb(248, 245, 239)",
+      261
+     ],
+     [
+      "rgb(69, 21, 34)",
+      250
+     ],
+     [
+      "rgb(104, 31, 53)",
+      133
+     ],
+     [
+      "rgb(11, 10, 10)",
+      129
+     ],
+     [
+      "rgb(255, 255, 255)",
+      9
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "rgb(72, 28, 44)",
+      0
+     ]
+    ],
+    "fg": [
+     [
+      "rgb(248, 245, 239)",
+      468
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      396
+     ],
+     [
+      "color(srgb 0.287843 0.272471 0.255373)",
+      367
+     ],
+     [
+      "rgb(23, 21, 20)",
+      234
+     ],
+     [
+      "color(srgb 0.832157 0.785098 0.776471)",
+      70
+     ],
+     [
+      "rgb(255, 255, 255)",
+      63
+     ],
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      28
+     ],
+     [
+      "rgb(233, 223, 208)",
+      26
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ],
+     [
+      "rgba(0, 0, 0, 0)",
+      11
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 21.7px | normal | none",
+      357
+     ],
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "17px | 300 | 28.05px | normal | none",
+      136
+     ],
+     [
+      "40px | 400 | 37.6px | normal | uppercase",
+      123
+     ],
+     [
+      "17px | 300 | 27.54px | normal | none",
+      117
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      106
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      103
+     ],
+     [
+      "17px | 600 | 24.65px | 0.17px | none",
+      66
+     ],
+     [
+      "12px | 600 | 19.44px | 1.68px | uppercase",
+      61
+     ],
+     [
+      "12px | 400 | 19.44px | normal | none",
+      56
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      46
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      35
+     ],
+     [
+      "20px | 400 | 20px | 1px | uppercase",
+      29
+     ],
+     [
+      "11px | 600 | 16.5px | 1.54px | uppercase",
+      28
+     ],
+     [
+      "38px | 300 | 39.52px | -1.064px | none",
+      25
+     ],
+     [
+      "56px | 400 | 48.16px | -0.672px | uppercase",
+      20
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "32px | 400 | 30.08px | 0.128px | uppercase",
+      18
+     ],
+     [
+      "56px | 400 | 47.6px | -0.672px | uppercase",
+      17
+     ],
+     [
+      "12px | 400 | 19.44px | 0.24px | none",
+      14
+     ],
+     [
+      "16px | 400 | 19.2px | 2.24px | uppercase",
+      14
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      1411
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      262
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [
+     [
+      "50%",
+      11
+     ]
+    ],
+    "shadow": [
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.25) 0px 0px 0px 1px inset",
+      2
+     ]
+    ],
+    "border": [
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+      6
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      5
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      3
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.4)",
+      2
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.38)",
+      1
+     ],
+     [
+      "1px rgba(255, 255, 255, 0.55)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "opacity, transform | 0.7s, 0.8s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      24
+     ],
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "transform | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      11
+     ],
+     [
+      "opacity | 0.16s | ease",
+      10
+     ],
+     [
+      "background-color, color, border-color | 0.16s, 0.16s, 0.16s | ease, ease, ease",
+      5
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "opacity, transform | 0.16s, 0.35s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "transform | 1.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "color | 0.16s | ease",
+      3
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "background-color, color | 0.16s, 0.16s | ease, ease",
+      2
+     ],
+     [
+      "background-color, color, border-color, opacity | 0.5s, 0.5s, 0.5s, 0.3s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity, background | 0.16s, 0.16s | ease, ease",
+      1
+     ],
+     [
+      "background-color, color | 0.5s, 0.5s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [
+     {
+      "name": "settle",
+      "dur": 2600,
+      "ease": "linear",
+      "iter": 1,
+      "state": "finished",
+      "on": "video."
+     },
+     {
+      "name": "hero-bounce",
+      "dur": 2200,
+      "ease": "linear",
+      "iter": null,
+      "state": "running",
+      "on": "a.hero__down"
+     },
+     {
+      "name": "nav-pop",
+      "dur": 500,
+      "ease": "linear",
+      "iter": 1,
+      "state": "finished",
+      "on": "span.bottom-nav__icon"
+     }
+    ],
+    "animCount": 3,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 1,
+     "h": 1,
+     "left": 30,
+     "top": 30,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 8,
+     "top": 8,
+     "trans": "opacity, transform 0.16s, 0.35s ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h1": {
+     "text": "HIDE — BUILT FOR THOSE WHO GO BEYOND",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "15px",
+     "weight": "400",
+     "lh": "15px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 350,
+     "h": 204,
+     "left": 20,
+     "top": 83,
+     "trans": "all 0s ease"
+    },
+    "h2": {
+     "text": "THE BARREL BAG",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "48px",
+     "weight": "400",
+     "lh": "43.2px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 350,
+     "h": 43,
+     "left": 20,
+     "top": 1596,
+     "trans": "opacity, transform 0.7s, 0.8s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h3": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 103,
+     "h": 33,
+     "left": 20,
+     "top": 638,
+     "trans": "all 0s ease"
+    },
+    "lead": {
+     "text": "VIEW ALL",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 350,
+     "h": 52,
+     "left": 20,
+     "top": 857,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 8px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 169,
+     "h": 52,
+     "left": 20,
+     "top": 757,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 103,
+     "h": 33,
+     "left": 20,
+     "top": 638,
+     "trans": "all 0s ease"
+    },
+    "cardPrice": {
+     "text": "€390.00",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "400",
+     "lh": "19.44px",
+     "ls": "0.24px",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 50,
+     "h": 19,
+     "left": 139,
+     "top": 636,
+     "trans": "all 0s ease"
+    },
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 163,
+     "h": 40,
+     "left": 20,
+     "top": 5238,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 163,
+     "h": 15,
+     "left": 20,
+     "top": 5215,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "20px",
+     "weight": "300",
+     "lh": "32.4px",
+     "ls": "-0.2px",
+     "tt": "none",
+     "color": "rgb(233, 223, 208)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "12px 0px",
+     "radius": "0px",
+     "border": "0px rgb(233, 223, 208)",
+     "w": 234,
+     "h": 64,
+     "left": 20,
+     "top": 4711,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 117,
+     "h": 64,
+     "left": 254,
+     "top": 4711,
+     "trans": "all 0s ease"
+    },
+    "tab": {
+     "text": "ALL",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "19.44px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 26,
+     "h": 56,
+     "left": 20,
+     "top": 332,
+     "trans": "color 0.16s ease"
+    },
+    "sizeChip": {
+     "text": "A0",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "400",
+     "lh": "19.44px",
+     "ls": "0.48px",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+     "w": 31,
+     "h": 40,
+     "left": 20,
+     "top": 709,
+     "trans": "background-color, color, border-color 0.16s, 0.16s, 0.16s ease, ease, ease"
+    },
+    "atc": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 8px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 169,
+     "h": 52,
+     "left": 20,
+     "top": 757,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [
+    {
+     "parent": "li.hshop__item",
+     "display": "flex",
+     "cols": "none",
+     "gap": "normal",
+     "overflowX": "visible",
+     "snap": "none",
+     "n": 1,
+     "perRow": 1,
+     "cardW": 169,
+     "cardH": 280,
+     "gapX": null,
+     "left": 20,
+     "sectionTop": 413,
+     "img": {
+      "w": 169,
+      "h": 211,
+      "ratio": 0.8
+     }
+    },
+    {
+     "parent": "li.hshop__item",
+     "display": "flex",
+     "cols": "none",
+     "gap": "normal",
+     "overflowX": "visible",
+     "snap": "none",
+     "n": 1,
+     "perRow": 1,
+     "cardW": 169,
+     "cardH": 265,
+     "gapX": null,
+     "left": 201,
+     "sectionTop": 413,
+     "img": {
+      "w": 169,
+      "h": 211,
+      "ratio": 0.8
+     }
+    }
+   ],
+   "media": {
+    "imgs": [
+     {
+      "src": "http://localhost:4300/assets/hide-kimono-flat.jpg?width=450",
+      "nat": "543x543",
+      "drawn": "169x211",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-front.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "169x211",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "169x211",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "169x211",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-sac-flat.jpg?width=450",
+      "nat": "543x543",
+      "drawn": "169x211",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "169x211",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag-plinth.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "169x211",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 420px, (min-width: 75",
+      "top": 413,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag-plinth.jpg",
+      "nat": "1122x1402",
+      "drawn": "326x408",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1109,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg",
+      "nat": "1122x1402",
+      "drawn": "350x438",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 3629,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg",
+      "nat": "1122x1402",
+      "drawn": "167x209",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 4082,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag.jpg",
+      "nat": "1122x1402",
+      "drawn": "167x209",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 4122,
+      "alt": 1,
+      "wh": true
+     }
+    ],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "49x49",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-hero-bag.mp4",
+      "drawn": "390x332",
+      "size": "854x480",
+      "dur": 10.1,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": true,
+      "top": 0
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-turn.mp4",
+      "drawn": "159x159",
+      "size": "720x720",
+      "dur": 5,
+      "preload": "auto",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 83
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "hero.hero--emblem",
+      "top": 0,
+      "h": 332,
+      "container": null,
+      "heading": "HIDE — BUILT FOR THOSE WHO GO BEYOND"
+     },
+     {
+      "cls": "hshop.scheme-ivory",
+      "top": 332,
+      "h": 665,
+      "container": "390@0",
+      "heading": ""
+     },
+     {
+      "cls": "feature.feature--mono",
+      "top": 997,
+      "h": 886,
+      "container": "390@0",
+      "heading": "THE BARREL BAG"
+     },
+     {
+      "cls": "principles.scheme-stone",
+      "top": 1883,
+      "h": 859,
+      "container": "390@0",
+      "heading": "Excellence is a discipline"
+     },
+     {
+      "cls": "manifesto.scheme-burgundy",
+      "top": 2742,
+      "h": 572,
+      "container": "390@0",
+      "heading": ""
+     },
+     {
+      "cls": "editorial.scheme-carbon",
+      "top": 3314,
+      "h": 1105,
+      "container": "390@0",
+      "heading": "BEYOND PERFORMANCE"
+     },
+     {
+      "cls": "newsletter.newsletter--large",
+      "top": 4419,
+      "h": 489,
+      "container": "390@0",
+      "heading": "ENTER THE HIDE WORLD"
+     }
+    ],
+    "domNodes": 617,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869",
+     "inline:226",
+     "inline:389"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 180x52 top -71",
+     "div. fixed 148x26 top 626"
+    ]
+   },
+   "net": {
+    "requests": 21,
+    "kb": 3314,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 104
+     },
+     "Font": {
+      "n": 3,
+      "kb": 74
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 12,
+      "kb": 2020
+     },
+     "Media": {
+      "n": 3,
+      "kb": 870
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "collection": {
+   "status": 200,
+   "docH": 2650,
+   "tiles": 5,
+   "tokens": {
+    "seen": 249,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      799
+     ],
+     [
+      "color(srgb 0.151961 0.143843 0.138549)",
+      284
+     ],
+     [
+      "rgb(248, 245, 239)",
+      257
+     ],
+     [
+      "rgb(233, 223, 208)",
+      74
+     ],
+     [
+      "rgb(69, 21, 34)",
+      9
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "rgb(72, 28, 44)",
+      0
+     ]
+    ],
+    "fg": [
+     [
+      "rgb(248, 245, 239)",
+      279
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      191
+     ],
+     [
+      "rgb(23, 21, 20)",
+      126
+     ],
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      71
+     ],
+     [
+      "rgb(255, 255, 255)",
+      22
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      100
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      99
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      76
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      39
+     ],
+     [
+      "40px | 400 | 42px | normal | uppercase",
+      35
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      28
+     ],
+     [
+      "11px | 600 | 16.5px | 1.54px | uppercase",
+      28
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "32px | 400 | 30.08px | 0.128px | uppercase",
+      18
+     ],
+     [
+      "12px | 400 | 19.44px | 0.24px | none",
+      14
+     ],
+     [
+      "11px | 400 | 17.82px | 0.44px | uppercase",
+      12
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | uppercase",
+      10
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      5
+     ],
+     [
+      "15px | 400 | 0px | normal | none",
+      4
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      636
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      53
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [
+     [
+      "rgba(0, 0, 0, 0) 0px -1px 0px 0px inset",
+      4
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.25) 0px 0px 0px 1px inset",
+      2
+     ]
+    ],
+    "border": [
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      3
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      1
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      1
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.55)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity | 0.16s | ease",
+      9
+     ],
+     [
+      "border-color | 0.16s | ease",
+      5
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "opacity, transform | 0.16s, 0.35s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "color, box-shadow | 0.16s, 0.16s | ease, ease",
+      4
+     ],
+     [
+      "opacity, transform | 0.7s, 0.8s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "background-color, color | 0.16s, 0.16s | ease, ease",
+      2
+     ],
+     [
+      "transform, opacity, background-color, color | 0.38s, 0.16s, 0.16s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease, ease, ease",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "top | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [
+     {
+      "name": "drift",
+      "dur": "auto",
+      "ease": "linear",
+      "iter": 1,
+      "state": "running",
+      "on": "img."
+     },
+     {
+      "name": "drift",
+      "dur": "auto",
+      "ease": "linear",
+      "iter": 1,
+      "state": "running",
+      "on": "img."
+     },
+     {
+      "name": "nav-pop",
+      "dur": 500,
+      "ease": "linear",
+      "iter": 1,
+      "state": "finished",
+      "on": "span.bottom-nav__icon"
+     }
+    ],
+    "animCount": 3,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 1,
+     "h": 1,
+     "left": 30,
+     "top": 30,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 8,
+     "top": 8,
+     "trans": "opacity, transform 0.16s, 0.35s ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h1": {
+     "text": "THE COLLECTION",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "40px",
+     "weight": "400",
+     "lh": "42px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 232,
+     "h": 42,
+     "left": 20,
+     "top": 142,
+     "trans": "opacity, transform 0.7s, 0.8s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h2": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 44,
+     "h": 15,
+     "left": 410,
+     "top": 22,
+     "trans": "all 0s ease"
+    },
+    "h3": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 105,
+     "h": 33,
+     "left": 20,
+     "top": 548,
+     "trans": "all 0s ease"
+    },
+    "lead": {
+     "text": "2 PRODUCTS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "400",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.354902 0.345882 0.336078)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.354902 0.345882 0.336078)",
+     "w": 350,
+     "h": 18,
+     "left": 20,
+     "top": 278,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 24px",
+     "radius": "0px",
+     "border": "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+     "w": 149,
+     "h": 52,
+     "left": 410,
+     "top": 592,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": {
+     "text": "KIMONO SIGNATURE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "16.5px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 105,
+     "h": 33,
+     "left": 20,
+     "top": 548,
+     "trans": "all 0s ease"
+    },
+    "cardPrice": {
+     "text": "€390.00",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "400",
+     "lh": "19.44px",
+     "ls": "0.24px",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 50,
+     "h": 19,
+     "left": 141,
+     "top": 546,
+     "trans": "all 0s ease"
+    },
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 163,
+     "h": 40,
+     "left": 20,
+     "top": 1663,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 163,
+     "h": 15,
+     "left": 20,
+     "top": 1640,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 318,
+     "h": 44,
+     "left": 20,
+     "top": 2145,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 338,
+     "top": 2145,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": null,
+    "atc": null,
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": {
+     "text": "FILTER",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 195,
+     "h": 56,
+     "left": 0,
+     "top": 205,
+     "trans": "all 0s ease"
+    },
+    "sort": {
+     "text": "Featured Best selling Alphabetically, A-Z Alphabet",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 195,
+     "h": 56,
+     "left": 195,
+     "top": 205,
+     "trans": "all 0s ease"
+    }
+   },
+   "grids": [
+    {
+     "parent": "ul.product-grid list-reset",
+     "display": "grid",
+     "cols": "171px 171px",
+     "gap": "32px 8px",
+     "overflowX": "visible",
+     "snap": "none",
+     "n": 2,
+     "perRow": 2,
+     "cardW": 171,
+     "cardH": 283,
+     "gapX": 8,
+     "left": 20,
+     "sectionTop": 320,
+     "img": {
+      "w": 171,
+      "h": 214,
+      "ratio": 0.8
+     }
+    }
+   ],
+   "media": {
+    "imgs": [
+     {
+      "src": "http://localhost:4300/assets/hide-kimono-flat.jpg?width=450",
+      "nat": "543x543",
+      "drawn": "171x214",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-front.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "171x214",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "171x214",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "171x214",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-sac-flat.jpg?width=450",
+      "nat": "543x543",
+      "drawn": "171x214",
+      "loading": "eager",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "171x214",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-bag-plinth.jpg?width=450",
+      "nat": "486x607",
+      "drawn": "171x214",
+      "loading": "lazy",
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 75",
+      "top": 320,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg",
+      "nat": "1122x1402",
+      "drawn": "437x408",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 581,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg",
+      "nat": "1122x1402",
+      "drawn": "437x408",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 947,
+      "alt": 1,
+      "wh": true
+     }
+    ],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "49x49",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "shopify-section.section-main-collection",
+      "top": 61,
+      "h": 541,
+      "container": "390@0",
+      "heading": "THE COLLECTION"
+     },
+     {
+      "cls": "campaign.scheme-carbon",
+      "top": 602,
+      "h": 730,
+      "container": null,
+      "heading": "JUDGED IN THE DETAILS"
+     }
+    ],
+    "domNodes": 567,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869",
+     "collection.js"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 180x52 top -71",
+     "div.shopify-section.shopify-section-group-header-group sticky 390x61 top 0",
+     "div.toolbar sticky 390x58 top 204",
+     "div. fixed 148x26 top 626"
+    ]
+   },
+   "net": {
+    "requests": 16,
+    "kb": 2001,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 78
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 2,
+      "kb": 69
+     },
+     "Image": {
+      "n": 9,
+      "kb": 1583
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "product": {
+   "status": 200,
+   "docH": 4289,
+   "tiles": 8,
+   "tokens": {
+    "seen": 344,
+    "bg": [
+     [
+      "rgb(233, 223, 208)",
+      883
+     ],
+     [
+      "rgb(248, 245, 239)",
+      848
+     ],
+     [
+      "rgb(23, 21, 20)",
+      824
+     ],
+     [
+      "color(srgb 0.151961 0.143843 0.138549)",
+      372
+     ],
+     [
+      "rgb(69, 21, 34)",
+      29
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      0
+     ]
+    ],
+    "fg": [
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      667
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      619
+     ],
+     [
+      "rgb(248, 245, 239)",
+      352
+     ],
+     [
+      "rgb(23, 21, 20)",
+      192
+     ],
+     [
+      "rgb(255, 255, 255)",
+      22
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 22.68px | normal | none",
+      597
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      519
+     ],
+     [
+      "13px | 400 | 21.06px | normal | none",
+      139
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      136
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      86
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      64
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      57
+     ],
+     [
+      "28px | 400 | 28px | 0.112px | uppercase",
+      46
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "38px | 400 | 34.96px | normal | uppercase",
+      34
+     ],
+     [
+      "11px | 600 | 17.82px | 1.54px | uppercase",
+      21
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "32px | 400 | 30.08px | 0.128px | uppercase",
+      18
+     ],
+     [
+      "28px | 400 | 29.4px | normal | uppercase",
+      16
+     ],
+     [
+      "11px | 600 | 16.5px | 1.54px | uppercase",
+      16
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      10
+     ],
+     [
+      "12px | 400 | 16.8px | 0.48px | none",
+      10
+     ],
+     [
+      "12px | 400 | 19.44px | 0.48px | none",
+      10
+     ],
+     [
+      "11px | 400 | 17.82px | 0.44px | uppercase",
+      8
+     ],
+     [
+      "15px | 400 | 24.3px | 0.3px | none",
+      7
+     ],
+     [
+      "11px | 400 | 17.82px | 0.22px | none",
+      7
+     ],
+     [
+      "15px | 500 | 24.3px | 0.3px | none",
+      7
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      1738
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      114
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.5) 0px 8px 24px -12px",
+      1
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.4) 0px -1px 0px 0px inset",
+      1
+     ]
+    ],
+    "border": [
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+      7
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      3
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      3
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      3
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      6
+     ],
+     [
+      "background-color, color, border-color | 0.16s, 0.16s, 0.16s | ease, ease, ease",
+      5
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "opacity, transform | 0.16s, 0.35s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "transform | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "opacity | 0.16s | ease",
+      3
+     ],
+     [
+      "opacity, transform | 0.7s, 0.8s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 0.16s, 0.38s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "transform, visibility | 0.38s, 0s | cubic-bezier(0.16, 1, 0.3, 1), linear",
+      1
+     ],
+     [
+      "transform | 1.2s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "box-shadow | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [],
+    "animCount": 0,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 1,
+     "h": 1,
+     "left": 30,
+     "top": 30,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 8,
+     "top": 8,
+     "trans": "opacity, transform 0.16s, 0.35s ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h1": {
+     "text": "KIMONO SIGNATURE",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "28px",
+     "weight": "400",
+     "lh": "29.4px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 197,
+     "h": 29,
+     "left": 20,
+     "top": 540,
+     "trans": "all 0s ease"
+    },
+    "h2": {
+     "text": "BUILT DETAIL BY DETAIL",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "38px",
+     "weight": "400",
+     "lh": "34.96px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 318,
+     "h": 35,
+     "left": 20,
+     "top": 1542,
+     "trans": "all 0s ease"
+    },
+    "h3": {
+     "text": "THE WEAVE",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "28px",
+     "weight": "400",
+     "lh": "28px",
+     "ls": "0.112px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 273,
+     "h": 28,
+     "left": 20,
+     "top": 2004,
+     "trans": "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "lead": {
+     "text": "KIMONO",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.354902 0.345882 0.336078)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.354902 0.345882 0.336078)",
+     "w": 57,
+     "h": 15,
+     "left": 20,
+     "top": 513,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 24px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 212,
+     "h": 60,
+     "left": 158,
+     "top": 976,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": null,
+    "cardPrice": null,
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 163,
+     "h": 40,
+     "left": 20,
+     "top": 3302,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 163,
+     "h": 15,
+     "left": 20,
+     "top": 3278,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 318,
+     "h": 44,
+     "left": 20,
+     "top": 3783,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 338,
+     "top": 3783,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": {
+     "text": "A0",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 48,
+     "h": 48,
+     "left": 20,
+     "top": 859,
+     "trans": "all 0s ease"
+    },
+    "atc": {
+     "text": "SELECT A SIZE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 24px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 212,
+     "h": 60,
+     "left": 158,
+     "top": 976,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "price": {
+     "text": "€390.00",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 350,
+     "h": 24,
+     "left": 20,
+     "top": 598,
+     "trans": "all 0s ease"
+    },
+    "title": {
+     "text": "KIMONO SIGNATURE",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "28px",
+     "weight": "400",
+     "lh": "29.4px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 197,
+     "h": 29,
+     "left": 20,
+     "top": 540,
+     "trans": "all 0s ease"
+    },
+    "accordion": {
+     "text": "SHIPPING AND RETURNS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "20px 0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 350,
+     "h": 58,
+     "left": 20,
+     "top": 1300,
+     "trans": "opacity 0.16s ease"
+    },
+    "guide": {
+     "text": "SIZE GUIDE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 75,
+     "h": 15,
+     "left": 295,
+     "top": 831,
+     "trans": "all 0s ease"
+    },
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [],
+   "media": {
+    "imgs": [
+     {
+      "src": "http://localhost:4300/assets/hide-kimono-flat.jpg?width=800",
+      "nat": "611x611",
+      "drawn": "390x390",
+      "loading": "eager",
+      "prio": "high",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 60vw, 100vw",
+      "top": 61,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-front.jpg?width=800",
+      "nat": "546x683",
+      "drawn": "390x390",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 61,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-shoulder.jpg?width=800",
+      "nat": "546x683",
+      "drawn": "390x390",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 61,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-back.jpg?width=800",
+      "nat": "546x683",
+      "drawn": "390x390",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 61,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-lapel.jpg?width=800",
+      "nat": "432x432",
+      "drawn": "390x390",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 990px) 30vw, 100vw",
+      "top": 61,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "",
+      "nat": "0x0",
+      "drawn": "0x0",
+      "loading": null,
+      "prio": null,
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-weave.jpg",
+      "nat": "800x842",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-collar.jpg",
+      "nat": "620x775",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-embroidery.jpg",
+      "nat": "582x728",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-lapel.jpg",
+      "nat": "887x887",
+      "drawn": "0x0",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 0,
+      "alt": 0,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-weave.jpg",
+      "nat": "800x842",
+      "drawn": "273x341",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1647,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-collar.jpg",
+      "nat": "620x775",
+      "drawn": "273x341",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1647,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-detail-embroidery.jpg",
+      "nat": "582x728",
+      "drawn": "273x341",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1647,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-gi-lapel.jpg",
+      "nat": "887x887",
+      "drawn": "273x341",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": "async",
+      "lazyClass": false,
+      "sizes": "",
+      "top": 1647,
+      "alt": 1,
+      "wh": true
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-sac-flat.jpg?width=960",
+      "nat": "509x509",
+      "drawn": "350x350",
+      "loading": "lazy",
+      "prio": "auto",
+      "decoding": null,
+      "lazyClass": false,
+      "sizes": "(min-width: 750px) 50vw, 100vw",
+      "top": 2307,
+      "alt": 1,
+      "wh": true
+     }
+    ],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "49x49",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "shopify-section.section-main-product",
+      "top": 61,
+      "h": 1362,
+      "container": "390@0",
+      "heading": "KIMONO SIGNATURE"
+     },
+     {
+      "cls": "details.scheme-carbon",
+      "top": 1423,
+      "h": 796,
+      "container": "390@0",
+      "heading": "BUILT DETAIL BY DETAIL"
+     },
+     {
+      "cls": "duo.duo--single",
+      "top": 2219,
+      "h": 752,
+      "container": "390@0",
+      "heading": ""
+     },
+     {
+      "cls": "recent.scheme-ivory",
+      "top": 2971,
+      "h": 0,
+      "container": "0@0",
+      "heading": "Recently viewed"
+     }
+    ],
+    "domNodes": 671,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869",
+     "product.js",
+     "inline:12291",
+     "inline:903"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 180x52 top -71",
+     "div.shopify-section.shopify-section-group-header-group sticky 390x61 top 0",
+     "div.sticky-buy.is-visible fixed 370x66 top 586",
+     "div. fixed 148x26 top 626"
+    ]
+   },
+   "net": {
+    "requests": 17,
+    "kb": 1810,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 107
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 2,
+      "kb": 78
+     },
+     "Image": {
+      "n": 10,
+      "kb": 1353
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "cart": {
+   "status": 200,
+   "docH": 2430,
+   "tiles": 1,
+   "tokens": {
+    "seen": 192,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      514
+     ],
+     [
+      "rgb(248, 245, 239)",
+      410
+     ],
+     [
+      "rgb(69, 21, 34)",
+      22
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ]
+    ],
+    "fg": [
+     [
+      "rgb(248, 245, 239)",
+      268
+     ],
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      240
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      191
+     ],
+     [
+      "rgb(23, 21, 20)",
+      52
+     ],
+     [
+      "rgb(255, 255, 255)",
+      22
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ]
+    ],
+    "type": [
+     [
+      "14px | 400 | 22.68px | normal | none",
+      360
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      83
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      76
+     ],
+     [
+      "11px | 500 | 11px | 1.54px | uppercase",
+      44
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      44
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      38
+     ],
+     [
+      "15px | 400 | 24.3px | normal | none",
+      36
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "32px | 400 | 30.08px | 0.128px | uppercase",
+      18
+     ],
+     [
+      "17px | 300 | 26.35px | normal | none",
+      17
+     ],
+     [
+      "44px | 400 | 39.6px | -0.352px | uppercase",
+      8
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      5
+     ],
+     [
+      "15px | 400 | 0px | normal | none",
+      4
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      747
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      26
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [],
+    "border": [
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      3
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      2
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.16)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity, transform | 0.16s, 0.35s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "opacity, transform | 0.7s, 0.8s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [
+     {
+      "name": "nav-pop",
+      "dur": 500,
+      "ease": "linear",
+      "iter": 1,
+      "state": "finished",
+      "on": "span.bottom-nav__icon"
+     }
+    ],
+    "animCount": 1,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 1,
+     "h": 1,
+     "left": 30,
+     "top": 30,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 8,
+     "top": 8,
+     "trans": "opacity, transform 0.16s, 0.35s ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h1": {
+     "text": "YOUR BAG",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "44px",
+     "weight": "400",
+     "lh": "39.6px",
+     "ls": "-0.352px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 350,
+     "h": 40,
+     "left": 20,
+     "top": 109,
+     "trans": "all 0s ease"
+    },
+    "h2": null,
+    "h3": {
+     "text": "SECURE PAYMENT",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "11px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 350,
+     "h": 11,
+     "left": 20,
+     "top": 633,
+     "trans": "all 0s ease"
+    },
+    "lead": {
+     "text": "Your bag is empty",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "17px",
+     "weight": "300",
+     "lh": "26.35px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "color(srgb 0.354902 0.345882 0.336078)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.354902 0.345882 0.336078)",
+     "w": 142,
+     "h": 26,
+     "left": 20,
+     "top": 237,
+     "trans": "all 0s ease"
+    },
+    "button": {
+     "text": "DISCOVER THE COLLECTION",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 24px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 256,
+     "h": 52,
+     "left": 20,
+     "top": 287,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": null,
+    "cardPrice": null,
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 163,
+     "h": 40,
+     "left": 20,
+     "top": 1443,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 163,
+     "h": 15,
+     "left": 20,
+     "top": 1420,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 318,
+     "h": 44,
+     "left": 20,
+     "top": 1925,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 338,
+     "top": 1925,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": null,
+    "atc": null,
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [],
+   "media": {
+    "imgs": [],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "49x49",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "cart-page.scheme-ivory",
+      "top": 61,
+      "h": 467,
+      "container": "390@0",
+      "heading": "YOUR BAG"
+     },
+     {
+      "cls": "reassurance.scheme-ivory",
+      "top": 528,
+      "h": 585,
+      "container": "390@0",
+      "heading": ""
+     }
+    ],
+    "domNodes": 426,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 180x52 top -71",
+     "div.shopify-section.shopify-section-group-header-group sticky 390x61 top 0",
+     "div. fixed 148x26 top 626"
+    ]
+   },
+   "net": {
+    "requests": 6,
+    "kb": 401,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 65
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  },
+  "founder": {
+   "status": 200,
+   "docH": 3542,
+   "tiles": 1,
+   "tokens": {
+    "seen": 221,
+    "bg": [
+     [
+      "rgb(23, 21, 20)",
+      883
+     ],
+     [
+      "rgb(248, 245, 239)",
+      457
+     ],
+     [
+      "rgb(69, 21, 34)",
+      191
+     ],
+     [
+      "rgb(33, 31, 32)",
+      4
+     ],
+     [
+      "color(srgb 0.0901961 0.0823529 0.0784314 / 0.68)",
+      2
+     ]
+    ],
+    "fg": [
+     [
+      "color(srgb 0.354902 0.345882 0.336078)",
+      377
+     ],
+     [
+      "rgb(248, 245, 239)",
+      335
+     ],
+     [
+      "color(srgb 0.72549 0.714824 0.696784)",
+      241
+     ],
+     [
+      "rgb(23, 21, 20)",
+      218
+     ],
+     [
+      "color(srgb 0.846196 0.802667 0.792549)",
+      58
+     ],
+     [
+      "rgb(255, 255, 255)",
+      22
+     ],
+     [
+      "rgb(234, 227, 216)",
+      19
+     ],
+     [
+      "color(srgb 0.832157 0.785098 0.776471)",
+      4
+     ]
+    ],
+    "type": [
+     [
+      "15px | 400 | 24.3px | normal | none",
+      284
+     ],
+     [
+      "14px | 400 | 22.68px | normal | none",
+      181
+     ],
+     [
+      "13px | 400 | 19.5px | 0.13px | none",
+      177
+     ],
+     [
+      "11px | 600 | 15.4px | 1.54px | uppercase",
+      139
+     ],
+     [
+      "16px | 300 | 26.88px | normal | none",
+      58
+     ],
+     [
+      "11px | 500 | 15.4px | 1.54px | uppercase",
+      47
+     ],
+     [
+      "12px | 400 | 18px | normal | none",
+      45
+     ],
+     [
+      "11px | 500 | 17.82px | 1.54px | uppercase",
+      44
+     ],
+     [
+      "6px | 500 | 9.72px | 1.54px | uppercase",
+      40
+     ],
+     [
+      "13px | 400 | 20.8px | normal | none",
+      39
+     ],
+     [
+      "12px | 600 | 12px | 1.68px | uppercase",
+      38
+     ],
+     [
+      "48px | 400 | 42.24px | normal | uppercase",
+      29
+     ],
+     [
+      "17px | 300 | 26.35px | normal | none",
+      28
+     ],
+     [
+      "12px | 500 | 19.44px | 1.68px | uppercase",
+      25
+     ],
+     [
+      "11px | 600 | 17.82px | 1.54px | uppercase",
+      23
+     ],
+     [
+      "10px | 500 | 10px | 0.8px | uppercase",
+      19
+     ],
+     [
+      "32px | 400 | 30.08px | 0.128px | uppercase",
+      18
+     ],
+     [
+      "40px | 400 | 42px | normal | uppercase",
+      15
+     ],
+     [
+      "38px | 400 | 34.96px | normal | uppercase",
+      13
+     ],
+     [
+      "11px | 400 | 17.82px | 1.54px | none",
+      5
+     ],
+     [
+      "15px | 400 | 0px | normal | none",
+      4
+     ],
+     [
+      "50.7px | 400 | 53.235px | 0.2028px | uppercase",
+      3
+     ]
+    ],
+    "families": [
+     [
+      "\"Plus Jakarta Sans\", \"Helvetica Neue\", Helvetica, Arial, san",
+      1177
+     ],
+     [
+      "Anton, Impact, Haettenschweiler, \"Arial Narrow Bold\", \"Arial",
+      78
+     ],
+     [
+      "Helvetica, Arial, sans-serif",
+      19
+     ]
+    ],
+    "radius": [],
+    "shadow": [],
+    "border": [
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.16)",
+      4
+     ],
+     [
+      "1px rgb(69, 21, 34)",
+      2
+     ],
+     [
+      "1px color(srgb 0.972549 0.960784 0.937255 / 0.38)",
+      1
+     ],
+     [
+      "1px color(srgb 0.0901961 0.0823529 0.0784314 / 0.4)",
+      1
+     ]
+    ],
+    "trans": [
+     [
+      "background-size, color | 0.45s, 0.16s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+      16
+     ],
+     [
+      "opacity, transform | 0.7s, 0.8s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      9
+     ],
+     [
+      "opacity, transform | 0.16s, 0.35s | ease, cubic-bezier(0.16, 1, 0.3, 1)",
+      4
+     ],
+     [
+      "border-color | 0.16s | ease",
+      4
+     ],
+     [
+      "transform | 0.38s | cubic-bezier(0.16, 1, 0.3, 1)",
+      3
+     ],
+     [
+      "background-color, color, border-color, transform | 0.38s, 0.38s, 0.38s, 0.38s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      2
+     ],
+     [
+      "opacity | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ],
+     [
+      "background | 0.16s | ease",
+      1
+     ],
+     [
+      "text-decoration-color | 0.16s | ease",
+      1
+     ],
+     [
+      "opacity, transform | 1.2s, 1.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+      1
+     ]
+    ],
+    "anims": [],
+    "animCount": 0,
+    "round": 1
+   },
+   "roles": {
+    "announcement": null,
+    "navLink": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 1,
+     "h": 1,
+     "left": 30,
+     "top": 30,
+     "trans": "all 0s ease"
+    },
+    "headerIcon": {
+     "text": "MENU",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "15px",
+     "weight": "400",
+     "lh": "24.3px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(255, 255, 255)",
+     "w": 44,
+     "h": 44,
+     "left": 8,
+     "top": 8,
+     "trans": "opacity, transform 0.16s, 0.35s ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h1": {
+     "text": "LORENZO NYAMBIT",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "40px",
+     "weight": "400",
+     "lh": "42px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 277,
+     "h": 42,
+     "left": 20,
+     "top": 79,
+     "trans": "opacity, transform 0.7s, 0.8s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "h2": {
+     "text": "FIGHTER FIRST",
+     "font": "Anton, Impact, Haettenschweiler, \"Arial ",
+     "size": "38px",
+     "weight": "400",
+     "lh": "34.96px",
+     "ls": "normal",
+     "tt": "uppercase",
+     "color": "rgb(23, 21, 20)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(23, 21, 20)",
+     "w": 193,
+     "h": 35,
+     "left": 20,
+     "top": 761,
+     "trans": "all 0s ease"
+    },
+    "h3": null,
+    "lead": {
+     "text": "THE FOUNDER",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 350,
+     "h": 15,
+     "left": 20,
+     "top": 44,
+     "trans": "opacity, transform 0.7s, 0.8s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "button": {
+     "text": "DISCOVER THE COLLECTION",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "12px",
+     "weight": "600",
+     "lh": "12px",
+     "ls": "1.68px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgb(69, 21, 34)",
+     "pad": "0px 24px",
+     "radius": "0px",
+     "border": "1px rgb(69, 21, 34)",
+     "w": 350,
+     "h": 52,
+     "left": 20,
+     "top": 1012,
+     "trans": "background-color, color, border-color, transform 0.38s, 0.38s, 0.38s, 0.38s cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cu"
+    },
+    "cardTitle": null,
+    "cardPrice": null,
+    "footerLink": {
+     "text": "New arrivals",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "14px",
+     "weight": "400",
+     "lh": "22.68px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 163,
+     "h": 40,
+     "left": 20,
+     "top": 2555,
+     "trans": "background-size, color 0.45s, 0.16s cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    "footerHeading": {
+     "text": "COLLECTIONS",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "600",
+     "lh": "15.4px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "color(srgb 0.72549 0.714824 0.696784)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px",
+     "radius": "0px",
+     "border": "0px color(srgb 0.72549 0.714824 0.696784)",
+     "w": 163,
+     "h": 15,
+     "left": 20,
+     "top": 2531,
+     "trans": "all 0s ease"
+    },
+    "newsletterInput": {
+     "text": "",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "16px",
+     "weight": "400",
+     "lh": "25.92px",
+     "ls": "normal",
+     "tt": "none",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "8px 0px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 318,
+     "h": 44,
+     "left": 20,
+     "top": 3036,
+     "trans": "border-color 0.16s ease"
+    },
+    "newsletterButton": {
+     "text": "SUBSCRIBE",
+     "font": "\"Plus Jakarta Sans\", \"Helvetica Neue\", H",
+     "size": "11px",
+     "weight": "500",
+     "lh": "17.82px",
+     "ls": "1.54px",
+     "tt": "uppercase",
+     "color": "rgb(248, 245, 239)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "pad": "0px 0px 0px 16px",
+     "radius": "0px",
+     "border": "0px rgb(248, 245, 239)",
+     "w": 32,
+     "h": 44,
+     "left": 338,
+     "top": 3036,
+     "trans": "all 0s ease"
+    },
+    "tab": null,
+    "sizeChip": null,
+    "atc": null,
+    "price": null,
+    "title": null,
+    "accordion": null,
+    "guide": null,
+    "toolbar": null,
+    "sort": null
+   },
+   "grids": [],
+   "media": {
+    "imgs": [],
+    "vids": [
+     {
+      "src": "http://localhost:4300/assets/hide-emblem-mark.mp4",
+      "drawn": "49x49",
+      "size": "192x192",
+      "dur": 5,
+      "preload": "metadata",
+      "autoplay": false,
+      "paused": false,
+      "poster": false,
+      "top": 6
+     },
+     {
+      "src": "http://localhost:4300/assets/hide-founder-film.mp4",
+      "drawn": "390x312",
+      "size": "1024x576",
+      "dur": 16.9,
+      "preload": "none",
+      "autoplay": false,
+      "paused": false,
+      "poster": true,
+      "top": 206
+     }
+    ]
+   },
+   "layout": {
+    "secs": [
+     {
+      "cls": "page-hero.scheme-carbon",
+      "top": 0,
+      "h": 205,
+      "container": "390@0",
+      "heading": "LORENZO NYAMBIT"
+     },
+     {
+      "cls": "film.film--contained",
+      "top": 205,
+      "h": 428,
+      "container": "390@0",
+      "heading": ""
+     },
+     {
+      "cls": "profile.scheme-ivory",
+      "top": 633,
+      "h": 1172,
+      "container": "390@0",
+      "heading": "FIGHTER FIRST"
+     },
+     {
+      "cls": "statement.scheme-burgundy",
+      "top": 1805,
+      "h": 419,
+      "container": "390@0",
+      "heading": "BUILT FOR THOSE WHO GO BEYOND"
+     }
+    ],
+    "domNodes": 459,
+    "scripts": [
+     "inline:1651",
+     "hide.js",
+     "inline:869"
+    ],
+    "styles": [
+     "hide.css"
+    ],
+    "fontsLoaded": [
+     "Anton 400",
+     "Plus Jakarta Sans 200 800"
+    ],
+    "htmlClass": "js cookie-hide motion",
+    "scrollBehavior": "auto",
+    "fixed": [
+     "a.skip-link.btn fixed 180x52 top -71",
+     "div. fixed 148x26 top 626"
+    ]
+   },
+   "net": {
+    "requests": 8,
+    "kb": 2820,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 67
+     },
+     "Font": {
+      "n": 2,
+      "kb": 45
+     },
+     "Stylesheet": {
+      "n": 1,
+      "kb": 182
+     },
+     "Script": {
+      "n": 1,
+      "kb": 64
+     },
+     "Image": {
+      "n": 1,
+      "kb": 25
+     },
+     "Media": {
+      "n": 2,
+      "kb": 2437
+     }
+    },
+    "hosts": [
+     "localhost:4300"
+    ],
+    "failedHosts": {}
+   },
+   "errors": []
+  }
+ }
+}

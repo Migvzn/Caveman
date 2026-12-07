@@ -1,0 +1,274 @@
+{
+ "android": {
+  "home": {
+   "vw": 412,
+   "vh": 839,
+   "pageWidth": 412,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 180,
+   "cardH": 294,
+   "gap": 12,
+   "edge": 20,
+   "headerH": 61,
+   "heroH": 420,
+   "heroW": 412,
+   "h1": "15px Anton \"HIDE — BUILT FOR THOSE WHO\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →824",
+    "div.drawer__head →824",
+    "h2.t-label →506",
+    "button.icon-btn →816"
+   ]
+  },
+  "collection": {
+   "vw": 412,
+   "vh": 839,
+   "pageWidth": 412,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 182,
+   "cardH": 296,
+   "gap": 8,
+   "edge": 20,
+   "headerH": 61,
+   "heroH": null,
+   "heroW": null,
+   "h1": "40px Anton \"THE COLLECTION\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →824",
+    "div.drawer__head →824",
+    "h2.t-label →506",
+    "button.icon-btn →816"
+   ]
+  },
+  "product": {
+   "vw": 412,
+   "vh": 839,
+   "pageWidth": 412,
+   "sideways": false,
+   "columns": 0,
+   "cardW": null,
+   "cardH": null,
+   "gap": null,
+   "edge": null,
+   "headerH": 61,
+   "heroH": null,
+   "heroW": null,
+   "h1": "28px Anton \"KIMONO SIGNATURE\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →824",
+    "div.drawer__head →824",
+    "h2.t-label →506",
+    "button.icon-btn →816"
+   ]
+  }
+ },
+ "tablet": {
+  "home": {
+   "vw": 768,
+   "vh": 1024,
+   "pageWidth": 768,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 342,
+   "cardH": 481,
+   "gap": 32,
+   "edge": 26,
+   "headerH": 61,
+   "heroH": 594,
+   "heroW": 768,
+   "h1": "15px Anton \"HIDE — BUILT FOR THOSE WHO\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →1228",
+    "div.drawer__head →1228",
+    "h2.t-label →874",
+    "button.icon-btn →1208"
+   ]
+  },
+  "collection": {
+   "vw": 768,
+   "vh": 1024,
+   "pageWidth": 768,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 231,
+   "cardH": 341,
+   "gap": 12,
+   "edge": 26,
+   "headerH": 61,
+   "heroH": null,
+   "heroW": null,
+   "h1": "56.832px Anton \"THE COLLECTION\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →1228",
+    "div.drawer__head →1228",
+    "h2.t-label →874",
+    "button.icon-btn →1208"
+   ]
+  },
+  "product": {
+   "vw": 768,
+   "vh": 1024,
+   "pageWidth": 768,
+   "sideways": false,
+   "columns": 0,
+   "cardW": null,
+   "cardH": null,
+   "gap": null,
+   "edge": null,
+   "headerH": 61,
+   "heroH": null,
+   "heroW": null,
+   "h1": "28px Anton \"KIMONO SIGNATURE\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →1228",
+    "div.drawer__head →1228",
+    "h2.t-label →874",
+    "button.icon-btn →1208"
+   ]
+  }
+ },
+ "tablet-wide": {
+  "home": {
+   "vw": 1024,
+   "vh": 768,
+   "pageWidth": 1024,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 400,
+   "cardH": 553,
+   "gap": 32,
+   "edge": 96,
+   "headerH": 69,
+   "heroH": 445,
+   "heroW": 1024,
+   "h1": "15px Anton \"HIDE — BUILT FOR THOSE WHO\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →1484",
+    "div.drawer__head →1484",
+    "h2.t-label →1130",
+    "button.icon-btn →1464"
+   ]
+  },
+  "collection": {
+   "vw": 1024,
+   "vh": 768,
+   "pageWidth": 1024,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 471,
+   "cardH": 642,
+   "gap": 12,
+   "edge": 35,
+   "headerH": 69,
+   "heroH": null,
+   "heroW": null,
+   "h1": "75.776px Anton \"THE COLLECTION\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →1484",
+    "div.drawer__head →1484",
+    "h2.t-label →1130",
+    "button.icon-btn →1464"
+   ]
+  },
+  "product": {
+   "vw": 1024,
+   "vh": 768,
+   "pageWidth": 1024,
+   "sideways": false,
+   "columns": 0,
+   "cardW": null,
+   "cardH": null,
+   "gap": null,
+   "edge": null,
+   "headerH": 69,
+   "heroH": null,
+   "heroW": null,
+   "h1": "28px Anton \"KIMONO SIGNATURE\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →1484",
+    "div.drawer__head →1484",
+    "h2.t-label →1130",
+    "button.icon-btn →1464"
+   ]
+  }
+ },
+ "large": {
+  "home": {
+   "vw": 1920,
+   "vh": 1080,
+   "pageWidth": 1920,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 400,
+   "cardH": 553,
+   "gap": 32,
+   "edge": 544,
+   "headerH": 69,
+   "heroH": 626,
+   "heroW": 1920,
+   "h1": "15px Anton \"HIDE — BUILT FOR THOSE WHO\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →2380",
+    "div.drawer__head →2380",
+    "h2.t-label →2026",
+    "button.icon-btn →2360"
+   ]
+  },
+  "collection": {
+   "vw": 1920,
+   "vh": 1080,
+   "pageWidth": 1920,
+   "sideways": false,
+   "columns": 2,
+   "cardW": 746,
+   "cardH": 986,
+   "gap": 12,
+   "edge": 208,
+   "headerH": 69,
+   "heroH": null,
+   "heroW": null,
+   "h1": "112px Anton \"THE COLLECTION\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →2380",
+    "div.drawer__head →2380",
+    "h2.t-label →2026",
+    "button.icon-btn →2360"
+   ]
+  },
+  "product": {
+   "vw": 1920,
+   "vh": 1080,
+   "pageWidth": 1920,
+   "sideways": false,
+   "columns": 0,
+   "cardW": null,
+   "cardH": null,
+   "gap": null,
+   "edge": null,
+   "headerH": 69,
+   "heroH": null,
+   "heroW": null,
+   "h1": "42px Anton \"KIMONO SIGNATURE\"",
+   "body": "15px",
+   "beyond": [
+    "div.drawer__panel →2380",
+    "div.drawer__head →2380",
+    "h2.t-label →2026",
+    "button.icon-btn →2360"
+   ]
+  }
+ }
+}

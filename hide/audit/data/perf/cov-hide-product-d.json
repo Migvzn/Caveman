@@ -1,0 +1,53 @@
+{
+ "label": "hide-product",
+ "url": "http://localhost:4300/products/kimono-signature",
+ "kind": "d",
+ "js": {
+  "files": 3,
+  "totalKb": 92,
+  "usedKb": 41,
+  "unusedKb": 51,
+  "unusedPct": 55
+ },
+ "css": {
+  "files": 2,
+  "totalKb": 185,
+  "usedKb": 41,
+  "unusedKb": 143,
+  "unusedPct": 78
+ },
+ "jsTop": [
+  {
+   "file": "hide.js",
+   "totalKb": 64,
+   "unusedKb": 38,
+   "unusedPct": 59
+  },
+  {
+   "file": "product.js",
+   "totalKb": 13,
+   "unusedKb": 9,
+   "unusedPct": 64
+  },
+  {
+   "file": "inline (in the page)",
+   "totalKb": 14,
+   "unusedKb": 5,
+   "unusedPct": 32
+  }
+ ],
+ "cssTop": [
+  {
+   "file": "hide.css",
+   "totalKb": 182,
+   "unusedKb": 141,
+   "unusedPct": 78
+  },
+  {
+   "file": "inline (in the page)",
+   "totalKb": 3,
+   "unusedKb": 2,
+   "unusedPct": 76
+  }
+ ]
+}

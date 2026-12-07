@@ -1,0 +1,138 @@
+{
+ "lighthouseVersion": "13.7.0",
+ "fetchTime": "2026-12-07T20:20:11.820Z",
+ "requestedUrl": "http://localhost:4300/",
+ "finalDisplayedUrl": "http://localhost:4300/",
+ "runWarnings": [],
+ "environment": {
+  "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "benchmarkIndex": 1899.5
+ },
+ "configSettings": {
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+   "rttMs": 150,
+   "throughputKbps": 1638.4,
+   "requestLatencyMs": 562.5,
+   "downloadThroughputKbps": 1474.5600000000002,
+   "uploadThroughputKbps": 675,
+   "cpuSlowdownMultiplier": 4
+  },
+  "screenEmulation": {
+   "mobile": true,
+   "width": 412,
+   "height": 823,
+   "deviceScaleFactor": 1.75,
+   "disabled": false
+  },
+  "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+  "onlyCategories": [
+   "performance",
+   "accessibility",
+   "best-practices",
+   "seo"
+  ],
+  "locale": "en-US"
+ },
+ "categories": {
+  "performance": {
+   "score": 0.95
+  },
+  "accessibility": {
+   "score": 1
+  },
+  "best-practices": {
+   "score": 1
+  },
+  "seo": {
+   "score": 1
+  }
+ },
+ "audits": {
+  "first-contentful-paint": {
+   "score": 0.76,
+   "numericValue": 2251.427867831898,
+   "numericUnit": "millisecond",
+   "displayValue": "2.3 s"
+  },
+  "largest-contentful-paint": {
+   "score": 0.88,
+   "numericValue": 2551.427867831898,
+   "numericUnit": "millisecond",
+   "displayValue": "2.6 s"
+  },
+  "total-blocking-time": {
+   "score": 1,
+   "numericValue": 35,
+   "numericUnit": "millisecond",
+   "displayValue": "40 ms"
+  },
+  "cumulative-layout-shift": {
+   "score": 1,
+   "numericValue": 0,
+   "numericUnit": "unitless",
+   "displayValue": "0"
+  },
+  "speed-index": {
+   "score": 0.99,
+   "numericValue": 2251.427867831898,
+   "numericUnit": "millisecond",
+   "displayValue": "2.3 s"
+  },
+  "interactive": {
+   "score": 0.7,
+   "numericValue": 5573.120531485671,
+   "numericUnit": "millisecond",
+   "displayValue": "5.6 s"
+  },
+  "server-response-time": {
+   "score": 1,
+   "numericValue": 15,
+   "numericUnit": "millisecond",
+   "displayValue": "Root document took 20 ms"
+  },
+  "total-byte-weight": {
+   "score": 1,
+   "numericValue": 2606670,
+   "numericUnit": "byte",
+   "displayValue": "Total size was 2,546 KiB"
+  },
+  "bootup-time": {
+   "score": 1,
+   "numericValue": 251.9400000000001,
+   "numericUnit": "millisecond",
+   "displayValue": "0.3 s"
+  },
+  "mainthread-work-breakdown": {
+   "score": 1,
+   "numericValue": 1691.687999999998,
+   "numericUnit": "millisecond",
+   "displayValue": "1.7 s"
+  },
+  "unused-javascript": {
+   "score": 0.5,
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "Est savings of 36 KiB"
+  },
+  "unused-css-rules": {
+   "score": 0,
+   "numericValue": 750,
+   "numericUnit": "millisecond",
+   "displayValue": "Est savings of 138 KiB"
+  },
+  "color-contrast": {
+   "score": 1,
+   "numericValue": null,
+   "numericUnit": null,
+   "displayValue": null
+  },
+  "target-size": {
+   "score": 1,
+   "numericValue": null,
+   "numericUnit": null,
+   "displayValue": null
+  }
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "d": {
+  "intro": {
+   "states": [
+    [
+     116,
+     "shown o1"
+    ],
+    [
+     3344,
+     "shown o0.42"
+    ],
+    [
+     3468,
+     "shown o0.15"
+    ],
+    [
+     3591,
+     "hidden"
+    ],
+    [
+     4087,
+     "none"
+    ]
+   ],
+   "running": [
+    "1× Animation | hero-bounce | 2200 | 0 | cubic-bezier(0.65, 0, 0.35, 1)  [a.hero__down]  transform:translateY(0px) → transform:translateY(0px)"
+   ],
+   "htmlClass": "js cookie-hide motion"
+  },
+  "global": {
+   "tiny": [
+    "text. 6px \"VISA\"",
+    "text. 6px \"MASTER\"",
+    "text. 6px \"AMERIC\"",
+    "text. 6px \"APPLE_\"",
+    "text. 6px \"GOOGLE\"",
+    "text. 6px \"PAYPAL\"",
+    "text. 6px \"SHOPIF\"",
+    "div. 10px \"Preview · demo data\""
+   ],
+   "cursor": "crosshair",
+   "header": {
+    "h": 69,
+    "bg": "rgba(0, 0, 0, 0)",
+    "blend": "normal",
+    "wrapPos": "static",
+    "wrapBlend": "normal",
+    "behavior": "scroll-up"
+   },
+   "reveals": 25,
+   "revealTrans": "opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
+   "ambient": [],
+   "infinite": [
+    "hero-bounce 2200ms on a.hero__down",
+    "orb-float 6000ms on span.orb orb--a is-resting",
+    "orb-float 6000ms on span.orb orb--b is-resting",
+    "orb-float 6000ms on span.orb orb--a is-resting",
+    "orb-float 6000ms on span.orb orb--b is-resting"
+   ]
+  },
+  "headerOnScroll": [
+   {
+    "y": 0,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   },
+   {
+    "dy": 300,
+    "y": 300,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   },
+   {
+    "dy": 600,
+    "y": 900,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   },
+   {
+    "dy": 900,
+    "y": 1800,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   },
+   {
+    "dy": -200,
+    "y": 1600,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   },
+   {
+    "dy": -500,
+    "y": 1100,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   },
+   {
+    "dy": -1400,
+    "y": 0,
+    "top": 0,
+    "h": 69,
+    "tr": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "header-wrapper | site-header site-header--cartpill scheme-ivory"
+   }
+  ],
+  "menu": {
+   "megaNone": true
+  },
+  "search": {
+   "open": [
+    "1× Transition | background-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  backgroundColor:rgba(0, 0, 0, 0) → backgroundColor:rgb(248, 245, 239)",
+    "1× Transition | border-bottom-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  borderBottomColor:rgba(0, 0, 0, 0) → borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.16)",
+    "1× Transition | color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  color:rgb(255, 255, 255) → color:rgb(23, 21, 20)",
+    "1× Transition | opacity | 500 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [div.drawer__overlay]  opacity:0 → opacity:1",
+    "1× Transition | transform | 620 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [div.drawer__panel]  transform:translateY(-100%) → transform:none",
+    "1× Animation | hero-bounce | 2200 | 0 | cubic-bezier(0.65, 0, 0.35, 1)  [a.hero__down]  transform:translateY(0px) → transform:translateY(0px)",
+    "1× Transition | color | 500 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [a#CartToggle.icon-btn]  color:rgb(212, 211, 211) → color:rgb(91, 90, 89)"
+   ],
+   "typed": [
+    "1× Animation | hero-bounce | 2200 | 0 | cubic-bezier(0.65, 0, 0.35, 1)  [a.hero__down]  transform:translateY(0px) → transform:translateY(0px)"
+   ],
+   "res": {
+    "links": 4,
+    "text": "SUGGESTIONS kimono PAGES Size guide VIEW ALL RESULTS PRODUCTS KIMONO SIGNATURE €390.00"
+   },
+   "close": [
+    "1× Transition | background-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  backgroundColor:rgb(248, 245, 239) → backgroundColor:rgba(0, 0, 0, 0)",
+    "1× Transition | border-bottom-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.16) → borderBottomColor:rgba(0, 0, 0, 0)",
+    "1× Transition | color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  color:rgb(23, 21, 20) → color:rgb(255, 255, 255)",
+    "1× Transition | opacity | 160 | 0 | ease  [a.icon-btn]  opacity:1 → opacity:0.65"
+   ]
+  },
+  "shop": {
+   "hover": [
+    "4× Transition | opacity | 160 | 0 | ease  [a.icon-btn, span.card__dots]  opacity:0.65 → opacity:1",
+    "1× Transition | transform | 1200 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [img]  transform:none → transform:scale(1.04)",
+    "1× Animation | hero-bounce | 2200 | 0 | cubic-bezier(0.65, 0, 0.35, 1)  [a.hero__down]  transform:translateY(0px) → transform:translateY(0px)"
+   ],
+   "tab": [
+    "3× Transition | opacity | 160 | 0 | ease  [span.card__dots, i.is-active]  opacity:0 → opacity:1",
+    "1× Transition | color | 160 | 0 | ease  [button.hshop__tab]  color:rgb(23, 21, 20) → color:oklab(0.462427 0.001727 0.0046961)",
+    "1× Transition | transform | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.hshop__tab]  transform:scaleX(1) → transform:scaleX(0)",
+    "1× Transition | transform | 1200 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [img]  transform:scale(1.04) → transform:none",
+    "1× Animation | hero-bounce | 2200 | 0 | cubic-bezier(0.65, 0, 0.35, 1)  [a.hero__down]  transform:translateY(0px) → transform:translateY(0px)"
+   ],
+   "size": [
+    "1× Transition | border-bottom-color | 160 | 0 | ease  [button.shop-buy__size]  borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderBottomColor:rgb(23, 21, 20)",
+    "1× Transition | border-left-color | 160 | 0 | ease  [button.shop-buy__size]  borderLeftColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderLeftColor:rgb(23, 21, 20)",
+    "1× Transition | border-right-color | 160 | 0 | ease  [button.shop-buy__size]  borderRightColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderRightColor:rgb(23, 21, 20)",
+    "1× Transition | border-top-color | 160 | 0 | ease  [button.shop-buy__size]  borderTopColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderTopColor:rgb(23, 21, 20)",
+    "1× Transition | background-color | 160 | 0 | ease  [button.shop-buy__size]  backgroundColor:rgba(0, 0, 0, 0) → backgroundColor:rgb(23, 21, 20)"
+   ],
+   "labels": [
+    [
+     13,
+     "ADD TO BAG"
+    ]
+   ],
+   "add": [
+    "1× Transition | background-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  backgroundColor:rgba(0, 0, 0, 0) → backgroundColor:rgb(248, 245, 239)",
+    "1× Transition | border-bottom-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  borderBottomColor:rgba(0, 0, 0, 0) → borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.16)",
+    "1× Transition | color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  color:rgb(255, 255, 255) → color:rgb(23, 21, 20)",
+    "1× Transition | background-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  backgroundColor:rgb(78, 24, 39) → backgroundColor:rgb(69, 21, 34)",
+    "1× Transition | border-bottom-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderBottomColor:rgb(78, 24, 39) → borderBottomColor:rgb(69, 21, 34)",
+    "1× Transition | border-left-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderLeftColor:rgb(78, 24, 39) → borderLeftColor:rgb(69, 21, 34)",
+    "1× Transition | border-right-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderRightColor:rgb(78, 24, 39) → borderRightColor:rgb(69, 21, 34)",
+    "1× Transition | border-top-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderTopColor:rgb(78, 24, 39) → borderTopColor:rgb(69, 21, 34)",
+    "1× Transition | opacity | 500 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [div.drawer__overlay]  opacity:0 → opacity:1",
+    "1× Transition | transform | 620 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [div.drawer__panel.scheme-ivory]  transform:translateX(100%) → transform:none"
+   ],
+   "bag": {
+    "x": 980,
+    "w": 460,
+    "h": 900,
+    "bg": "rgb(248, 245, 239)",
+    "text": "YOUR BAG (1) Close KIMONO SIGNATURE Colour : Noir · Size : A2 €390.00 REMOVE KIMONO SIGNATURE SUBTOTAL €390.00 EUR Secure checkout. Shipping and taxes calculated at checkout. CHECKOUT View your bag",
+    "buttons": [
+     "Close 44x44",
+     " 96x120",
+     "KIMONO SIGNATURE 284x17",
+     "Decrease quantity for  40x38",
+     "Increase quantity for  40x38",
+     "REMOVE KIMONO SIGNATUR 56x34",
+     "CHECKOUT 396x60",
+     "View your bag 86x16"
+    ]
+   },
+   "close": [
+    "2× Transition | background-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill, button.btn.btn--primary]  backgroundColor:rgb(248, 245, 239) → backgroundColor:rgba(0, 0, 0, 0)",
+    "2× Transition | border-bottom-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill, button.btn.btn--primary]  borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.16) → borderBottomColor:rgba(0, 0, 0, 0)",
+    "1× Transition | color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  color:rgb(23, 21, 20) → color:rgb(255, 255, 255)",
+    "1× Transition | color | 500 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [a#CartToggle.icon-btn]  color:rgb(23, 21, 20) → color:rgb(81, 79, 79)",
+    "1× Transition | border-left-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderLeftColor:rgb(69, 21, 34) → borderLeftColor:rgb(104, 31, 53)"
+   ],
+   "escapeCloses": true
+  },
+  "pdp": {
+   "g": {
+    "track": "grid cols:440.156px 440.156px gap:8px overflow:visible snap:x mandatory",
+    "items": 5,
+    "gallery": "888x2005",
+    "info": "433x836 sticky",
+    "grid": "90.875px 90.875px 90.875px 90.875px 90.875px 90.875px 90.875",
+    "blocks": [
+     "product__block.product__head:68",
+     "product__block.product__block--tight:51",
+     "product__block.product__short:97",
+     "product__block:118",
+     "product__block.product__block--tight:24",
+     "product__block:124",
+     "product__block.assurance:122",
+     "product__block.accordion__item:60"
+    ]
+   },
+   "zoom": {
+    "open": [
+     "1× Transition | transform | 2400 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [img]  transform:scale(1.04) → transform:none",
+     "1× Animation | dialog-in | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [dialog.dialog.zoom]  opacity:0 → opacity:1"
+    ],
+    "close": []
+   },
+   "size": [
+    "1× Transition | border-bottom-color | 160 | 0 | ease  [label]  borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderBottomColor:rgb(23, 21, 20)",
+    "1× Transition | border-left-color | 160 | 0 | ease  [label]  borderLeftColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderLeftColor:rgb(23, 21, 20)",
+    "1× Transition | border-right-color | 160 | 0 | ease  [label]  borderRightColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderRightColor:rgb(23, 21, 20)",
+    "1× Transition | border-top-color | 160 | 0 | ease  [label]  borderTopColor:oklab(0.19767 0.00252072 0.00284523 / 0.4) → borderTopColor:rgb(23, 21, 20)",
+    "1× Transition | background-color | 160 | 0 | ease  [label]  backgroundColor:rgba(0, 0, 0, 0) → backgroundColor:rgb(23, 21, 20)"
+   ],
+   "after": {
+    "atc": "ADD TO BAG",
+    "url": "?variant=9008",
+    "price": "€390.00"
+   },
+   "guide": [
+    "1× Animation | dialog-in | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [dialog#SizeGuide-template--1050230226.dialog]  opacity:0 → opacity:1"
+   ],
+   "guideInfo": "dialog.dialog SIZE GUIDE Close SIZE HEIGHT WEIGHT A0 155 – 163 cm 50 – 60 kg A1 163 – 173 cm 60 – 75 kg A2 173 – 182 cm 75 – 88 kg A3 182 – 190 cm 88 – 102 kg A4 190 – 198 cm 102 – 115 kg Indicative guide, to be co",
+   "guideClose": [],
+   "accordion": [
+    "1× Transition | transform | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [span.accordion__icon]  transform:rotate(90deg) → transform:rotate(0deg)",
+    "1× Animation | unfold | 500 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [div.accordion__content.rte]  transform:translate3d(0px, -8px, 0px); opacity:0 → transform:none; opacity:1"
+   ],
+   "add": [
+    "1× Transition | background-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  backgroundColor:rgba(0, 0, 0, 0) → backgroundColor:rgb(248, 245, 239)",
+    "1× Transition | border-bottom-color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  borderBottomColor:rgba(0, 0, 0, 0) → borderBottomColor:oklab(0.19767 0.00252072 0.00284523 / 0.16)",
+    "1× Transition | color | 380 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [header.site-header.site-header--cartpill]  color:rgb(255, 255, 255) → color:rgb(23, 21, 20)",
+    "1× Transition | background-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  backgroundColor:rgb(78, 24, 39) → backgroundColor:rgb(69, 21, 34)",
+    "1× Transition | border-bottom-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderBottomColor:rgb(78, 24, 39) → borderBottomColor:rgb(69, 21, 34)",
+    "1× Transition | border-left-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderLeftColor:rgb(78, 24, 39) → borderLeftColor:rgb(69, 21, 34)",
+    "1× Transition | border-right-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderRightColor:rgb(78, 24, 39) → borderRightColor:rgb(69, 21, 34)",
+    "1× Transition | border-top-color | 95 | 0 | cubic-bezier(0.16, 1, 0.3, 1)  [button.btn.btn--primary]  borderTopColor:rgb(78, 24, 39) → borderTopColor:rgb(69, 21, 34)"
+   ],
+   "sticky": {
+    "shown": false,
+    "rect": "410,928 620x66",
+    "trans": "transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.38s"
+   }
+  }
+ }
+}
