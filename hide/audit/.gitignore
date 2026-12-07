@@ -3,3 +3,5 @@ data/shots/
 data/raw/
 data/rawlive/
 __pycache__/
+# Run logs of the measuring scripts
+data/perf/*.log
