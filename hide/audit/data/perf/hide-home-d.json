@@ -4,33 +4,33 @@
   "url": "http://localhost:4300/",
   "kind": "d",
   "runs": 3,
-  "ttfb": 19,
-  "fcp": 112,
-  "lcp": 112,
+  "ttfb": 30,
+  "fcp": 132,
+  "lcp": 132,
   "lcpEl": {
-   "t": 112,
-   "size": 419920,
-   "tag": "img",
-   "cls": "nch__poster",
-   "url": "hide-kimono-turn.jpg"
+   "t": 132,
+   "size": 193600,
+   "tag": "video",
+   "cls": "intro__video",
+   "url": "hide-emblem-poster.jpg"
   },
   "cls": 0,
   "tbt": 0,
   "longestTask": 0,
-  "loaf": 1,
-  "loafWorst": 59,
-  "dcl": 85,
-  "load": 119,
-  "dom": 626,
-  "htmlKb": 76,
-  "htmlDecodedKb": 76,
-  "requests": 25,
+  "loaf": 0,
+  "loafWorst": 0,
+  "dcl": 115,
+  "load": 150,
+  "dom": 606,
+  "htmlKb": 82,
+  "htmlDecodedKb": 82,
+  "requests": 22,
   "failed": 0,
-  "kb": 2253,
+  "kb": 1939,
   "byType": {
    "Document": {
     "n": 1,
-    "kb": 76
+    "kb": 82
    },
    "Font": {
     "n": 2,
@@ -38,19 +38,19 @@
    },
    "Stylesheet": {
     "n": 5,
-    "kb": 215
+    "kb": 217
    },
    "Script": {
-    "n": 3,
-    "kb": 75
+    "n": 2,
+    "kb": 71
    },
    "Image": {
-    "n": 11,
-    "kb": 1351
+    "n": 10,
+    "kb": 1329
    },
    "Media": {
-    "n": 3,
-    "kb": 505
+    "n": 2,
+    "kb": 207
    }
   },
   "scrollFps": 60,
@@ -63,7 +63,7 @@
   "scrollTbt": 0,
   "scrollLoaf": 0,
   "scrollLoafWorst": 0,
-  "scrollReached": 4622,
+  "scrollReached": 4336,
   "scrollCls": 0,
   "menuMs": null,
   "menuFps": null,
@@ -78,190 +78,42 @@
  "runs": [
   {
    "run": 1,
-   "loadWall": 121,
+   "loadWall": 154,
    "load": {
-    "ttfb": 19,
-    "dcl": 85,
-    "load": 119,
-    "htmlKb": 76,
-    "htmlDecodedKb": 76,
-    "dom": 626,
-    "now": 5128,
-    "fcp": 112,
+    "ttfb": 30,
+    "dcl": 120,
+    "load": 150,
+    "htmlKb": 82,
+    "htmlDecodedKb": 82,
+    "dom": 606,
+    "now": 5158,
+    "fcp": 132,
     "lcp": {
-     "t": 112,
-     "size": 419920,
-     "tag": "img",
-     "cls": "nch__poster",
-     "url": "hide-kimono-turn.jpg"
+     "t": 132,
+     "size": 193600,
+     "tag": "video",
+     "cls": "intro__video",
+     "url": "hide-emblem-poster.jpg"
     },
     "cls": 0,
     "shifts": [],
     "longtasks": 0,
     "longestTask": 0,
-    "tbt": 0,
-    "loaf": 1,
-    "loafWorst": 59,
-    "loafBlocking": 0,
-    "loafTop": [
-     {
-      "t": 30,
-      "d": 59,
-      "block": 0,
-      "scripts": [
-       "hide.js:29"
-      ]
-     }
-    ]
-   },
-   "net": {
-    "requests": 25,
-    "loaded": 25,
-    "failed": 0,
-    "kb": 2253,
-    "byType": {
-     "Document": {
-      "n": 1,
-      "kb": 76
-     },
-     "Font": {
-      "n": 2,
-      "kb": 32
-     },
-     "Stylesheet": {
-      "n": 5,
-      "kb": 215
-     },
-     "Script": {
-      "n": 3,
-      "kb": 75
-     },
-     "Image": {
-      "n": 11,
-      "kb": 1351
-     },
-     "Media": {
-      "n": 3,
-      "kb": 505
-     }
-    },
-    "hostsOk": 1,
-    "failedHosts": 0
-   },
-   "scroll": {
-    "asked": 4622,
-    "reached": 4622,
-    "frames": 527,
-    "seconds": 8.8,
-    "fps": 60,
-    "median": 16.7,
-    "p95": 16.7,
-    "worst": 17,
-    "over25": 0,
-    "over50": 0,
-    "over100": 0,
-    "pctOver25": 0,
-    "longtasks": 0,
     "tbt": 0,
     "loaf": 0,
     "loafWorst": 0,
-    "loafTop": [],
-    "clsDuring": 0
-   },
-   "ix": {
-    "menu": {
-     "error": "locator.click: Timeout 8000ms exceeded."
-    },
-    "bag": {
-     "frames": {
-      "frames": 67,
-      "seconds": 1.1,
-      "fps": 60,
-      "median": 16.7,
-      "p95": 16.7,
-      "worst": 17,
-      "over25": 0,
-      "over50": 0,
-      "over100": 0,
-      "pctOver25": 0
-     },
-     "interaction": 24,
-     "events": [
-      {
-       "id": 4456,
-       "name": "pointerdown",
-       "d": 24,
-       "t": 22880,
-       "input": 1,
-       "proc": 0
-      },
-      {
-       "id": 4456,
-       "name": "pointerup",
-       "d": 24,
-       "t": 22880,
-       "input": 2,
-       "proc": 0
-      },
-      {
-       "id": 4456,
-       "name": "click",
-       "d": 24,
-       "t": 22880,
-       "input": 2,
-       "proc": 2
-      }
-     ]
-    }
-   }
-  },
-  {
-   "run": 2,
-   "loadWall": 149,
-   "load": {
-    "ttfb": 41,
-    "dcl": 110,
-    "load": 147,
-    "htmlKb": 76,
-    "htmlDecodedKb": 76,
-    "dom": 626,
-    "now": 5157,
-    "fcp": 152,
-    "lcp": {
-     "t": 152,
-     "size": 419920,
-     "tag": "img",
-     "cls": "nch__poster",
-     "url": "hide-kimono-turn.jpg"
-    },
-    "cls": 0,
-    "shifts": [],
-    "longtasks": 0,
-    "longestTask": 0,
-    "tbt": 0,
-    "loaf": 1,
-    "loafWorst": 63,
     "loafBlocking": 0,
-    "loafTop": [
-     {
-      "t": 50,
-      "d": 63,
-      "block": 0,
-      "scripts": [
-       "hide.js:33"
-      ]
-     }
-    ]
+    "loafTop": []
    },
    "net": {
-    "requests": 25,
-    "loaded": 25,
+    "requests": 22,
+    "loaded": 22,
     "failed": 0,
-    "kb": 2253,
+    "kb": 1939,
     "byType": {
      "Document": {
       "n": 1,
-      "kb": 76
+      "kb": 82
      },
      "Font": {
       "n": 2,
@@ -269,29 +121,29 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 215
+      "kb": 217
      },
      "Script": {
-      "n": 3,
-      "kb": 75
+      "n": 2,
+      "kb": 71
      },
      "Image": {
-      "n": 11,
-      "kb": 1351
+      "n": 10,
+      "kb": 1329
      },
      "Media": {
-      "n": 3,
-      "kb": 505
+      "n": 2,
+      "kb": 207
      }
     },
     "hostsOk": 1,
     "failedHosts": 0
    },
    "scroll": {
-    "asked": 4622,
-    "reached": 4622,
-    "frames": 528,
-    "seconds": 8.8,
+    "asked": 4336,
+    "reached": 4336,
+    "frames": 496,
+    "seconds": 8.3,
     "fps": 60,
     "median": 16.7,
     "p95": 16.7,
@@ -327,71 +179,80 @@
      "interaction": 24,
      "events": [
       {
-       "id": 4278,
+       "id": 333,
        "name": "pointerdown",
        "d": 24,
-       "t": 22917,
-       "input": 1,
+       "t": 22383,
+       "input": 2,
        "proc": 1
       },
       {
-       "id": 4278,
+       "id": 333,
        "name": "pointerup",
        "d": 24,
-       "t": 22917,
-       "input": 2,
+       "t": 22384,
+       "input": 3,
        "proc": 0
       },
       {
-       "id": 4278,
+       "id": 333,
        "name": "click",
        "d": 24,
-       "t": 22917,
-       "input": 2,
-       "proc": 2
+       "t": 22384,
+       "input": 3,
+       "proc": 3
       }
      ]
     }
    }
   },
   {
-   "run": 3,
-   "loadWall": 113,
+   "run": 2,
+   "loadWall": 162,
    "load": {
-    "ttfb": 17,
-    "dcl": 85,
-    "load": 111,
-    "htmlKb": 76,
-    "htmlDecodedKb": 76,
-    "dom": 626,
-    "now": 5114,
-    "fcp": 84,
+    "ttfb": 30,
+    "dcl": 110,
+    "load": 160,
+    "htmlKb": 82,
+    "htmlDecodedKb": 82,
+    "dom": 606,
+    "now": 5164,
+    "fcp": 144,
     "lcp": {
-     "t": 84,
-     "size": 419920,
-     "tag": "img",
-     "cls": "nch__poster",
-     "url": "hide-kimono-turn.jpg"
+     "t": 144,
+     "size": 193600,
+     "tag": "video",
+     "cls": "intro__video",
+     "url": "hide-emblem-poster.jpg"
     },
     "cls": 0,
     "shifts": [],
     "longtasks": 0,
     "longestTask": 0,
     "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
+    "loaf": 1,
+    "loafWorst": 63,
     "loafBlocking": 0,
-    "loafTop": []
+    "loafTop": [
+     {
+      "t": 42,
+      "d": 63,
+      "block": 0,
+      "scripts": [
+       "hide.js:36"
+      ]
+     }
+    ]
    },
    "net": {
-    "requests": 25,
-    "loaded": 25,
+    "requests": 22,
+    "loaded": 22,
     "failed": 0,
-    "kb": 2253,
+    "kb": 1939,
     "byType": {
      "Document": {
       "n": 1,
-      "kb": 76
+      "kb": 82
      },
      "Font": {
       "n": 2,
@@ -399,29 +260,29 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 215
+      "kb": 217
      },
      "Script": {
-      "n": 3,
-      "kb": 75
+      "n": 2,
+      "kb": 71
      },
      "Image": {
-      "n": 11,
-      "kb": 1351
+      "n": 10,
+      "kb": 1329
      },
      "Media": {
-      "n": 3,
-      "kb": 505
+      "n": 2,
+      "kb": 207
      }
     },
     "hostsOk": 1,
     "failedHosts": 0
    },
    "scroll": {
-    "asked": 4622,
-    "reached": 4622,
-    "frames": 527,
-    "seconds": 8.8,
+    "asked": 4336,
+    "reached": 4336,
+    "frames": 496,
+    "seconds": 8.3,
     "fps": 60,
     "median": 16.7,
     "p95": 16.7,
@@ -443,11 +304,11 @@
     },
     "bag": {
      "frames": {
-      "frames": 67,
+      "frames": 68,
       "seconds": 1.1,
       "fps": 60,
       "median": 16.7,
-      "p95": 16.8,
+      "p95": 16.7,
       "worst": 17,
       "over25": 0,
       "over50": 0,
@@ -457,26 +318,156 @@
      "interaction": 24,
      "events": [
       {
-       "id": 6520,
+       "id": 5859,
        "name": "pointerdown",
        "d": 24,
-       "t": 22862,
-       "input": 1,
+       "t": 22376,
+       "input": 2,
        "proc": 1
       },
       {
-       "id": 6520,
+       "id": 5859,
        "name": "pointerup",
        "d": 24,
-       "t": 22863,
+       "t": 22376,
+       "input": 3,
+       "proc": 0
+      },
+      {
+       "id": 5859,
+       "name": "click",
+       "d": 24,
+       "t": 22376,
+       "input": 3,
+       "proc": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "loadWall": 135,
+   "load": {
+    "ttfb": 25,
+    "dcl": 115,
+    "load": 132,
+    "htmlKb": 82,
+    "htmlDecodedKb": 82,
+    "dom": 606,
+    "now": 5138,
+    "fcp": 128,
+    "lcp": {
+     "t": 128,
+     "size": 193600,
+     "tag": "video",
+     "cls": "intro__video",
+     "url": "hide-emblem-poster.jpg"
+    },
+    "cls": 0,
+    "shifts": [],
+    "longtasks": 0,
+    "longestTask": 0,
+    "tbt": 0,
+    "loaf": 0,
+    "loafWorst": 0,
+    "loafBlocking": 0,
+    "loafTop": []
+   },
+   "net": {
+    "requests": 22,
+    "loaded": 22,
+    "failed": 0,
+    "kb": 1939,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 82
+     },
+     "Font": {
+      "n": 2,
+      "kb": 32
+     },
+     "Stylesheet": {
+      "n": 5,
+      "kb": 217
+     },
+     "Script": {
+      "n": 2,
+      "kb": 71
+     },
+     "Image": {
+      "n": 10,
+      "kb": 1329
+     },
+     "Media": {
+      "n": 2,
+      "kb": 207
+     }
+    },
+    "hostsOk": 1,
+    "failedHosts": 0
+   },
+   "scroll": {
+    "asked": 4336,
+    "reached": 4336,
+    "frames": 497,
+    "seconds": 8.3,
+    "fps": 60,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 17,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0,
+    "pctOver25": 0,
+    "longtasks": 0,
+    "tbt": 0,
+    "loaf": 0,
+    "loafWorst": 0,
+    "loafTop": [],
+    "clsDuring": 0
+   },
+   "ix": {
+    "menu": {
+     "error": "locator.click: Timeout 8000ms exceeded."
+    },
+    "bag": {
+     "frames": {
+      "frames": 68,
+      "seconds": 1.1,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.7,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 24,
+     "events": [
+      {
+       "id": 9832,
+       "name": "pointerdown",
+       "d": 24,
+       "t": 22378,
+       "input": 2,
+       "proc": 1
+      },
+      {
+       "id": 9832,
+       "name": "pointerup",
+       "d": 24,
+       "t": 22378,
        "input": 2,
        "proc": 0
       },
       {
-       "id": 6520,
+       "id": 9832,
        "name": "click",
        "d": 24,
-       "t": 22863,
+       "t": 22378,
        "input": 2,
        "proc": 2
       }

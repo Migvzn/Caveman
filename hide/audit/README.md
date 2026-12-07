@@ -57,10 +57,10 @@ Avant la refonte, puis après (aperçu local, conditions ci-dessus). Tableau com
 
 | Page, profil | LCP avant | LCP après | CLS | Défilement | Poids avant | Poids après |
 | --- | --- | --- | --- | --- | --- | --- |
-| Accueil, ordinateur | 140 ms | 112 ms | 0 | 60 images/s | 2936 Kio | 2253 Kio |
+| Accueil, ordinateur | 140 ms | 132 ms | 0 | 60 images/s | 2936 Kio | 1939 Kio |
 | Collection, ordinateur | 116 ms | 116 ms | 0 | 60 images/s | 2176 Kio | 1762 Kio |
 | Fiche produit, ordinateur | 124 ms | 140 ms | 0 | 60 images/s | 1985 Kio | 2361 Kio |
-| Accueil, téléphone simulé | 3420 ms | 3332 ms | 0 | 59,7 images/s | 2936 Kio | 1595 Kio |
+| Accueil, téléphone simulé | 3420 ms | 3268 ms | 0 | 59,5 images/s | 2936 Kio | 1914 Kio |
 | Collection, téléphone simulé | 3588 ms | 3196 ms | 0 | 59,5 images/s | 2176 Kio | 1762 Kio |
 | Fiche produit, téléphone simulé | 2700 ms | 2664 ms | 0 | 59,7 images/s | 1449 Kio | 1124 Kio |
 
@@ -73,3 +73,8 @@ des images non redimensionnées. Ce chiffre est donc à reprendre sur la boutiqu
 Deux causes de retard ont été retirées pendant cette passe : le film du héros partait avant la fin du chargement et
 devenait le plus grand élément (5,1 s sur téléphone simulé), et les vignettes de la fiche produit chargeaient sur
 téléphone alors qu'elles n'y sont pas affichées.
+
+L'accueil a été mesuré une dernière fois après le passage au héros « logo et phrase » (sans film). Le plus grand
+élément y est l'image fixe de l'intro : elle est maintenant demandée avant les feuilles de style, et s'affiche en
+même temps que le premier contenu (3268 ms sur téléphone simulé, le temps que met la feuille de style principale,
+182 Kio sans compression, à arriver sur ce réseau bridé).

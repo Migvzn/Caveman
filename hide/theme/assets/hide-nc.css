@@ -307,3 +307,18 @@ input::placeholder, textarea::placeholder, .search-form__input::placeholder { co
 .shopify-section:has(> .iwt.scheme-stone) + .shopify-section > .iwt.scheme-stone,
 .shopify-section:has(> .iwt.scheme-burgundy) + .shopify-section > .iwt.scheme-burgundy,
 .shopify-section:has(> .iwt.scheme-carbon) + .shopify-section > .iwt.scheme-carbon { padding-top: 0; }
+
+/* ---- 20. Accueil : héros au logo, deux produits côte à côte dès le téléphone ---- */
+.lgh { max-width: calc(var(--page-width) + var(--gutter) * 2); margin-inline: auto; }
+@media (max-width: 749px) {
+  /* Deux pièces ou plus : deux colonnes. Une pièce seule garde toute la largeur. */
+  .hshop__grid:has(> .hshop__item:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Le nom tient sur une ligne, le prix passe dessous. */
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .card__info { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding-inline: 10px; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .card__info > * { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy { padding-inline: 8px; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__sizes { gap: 4px; }
+  /* Cinq tailles sur une ligne : 44px de haut, la largeur se partage. */
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__size { min-height: 44px; padding: 0; border-radius: var(--radius-s); font-size: 13px; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__add { padding-inline: 6px; font-size: 13px; }
+}

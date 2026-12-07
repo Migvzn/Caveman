@@ -60,3 +60,22 @@
   .ncs__text { padding: 32px; }
   .ncs__title { font-size: clamp(36px, 3.4vw, 48px); }
 }
+
+/* ---- Home: plain hero, the logo and one sentence ---- */
+.lgh { padding: 8px var(--gutter) 0; }
+.lgh__card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: clamp(340px, 48svh, 560px); padding: clamp(40px, 6vw, 72px) 24px; border-radius: var(--radius-card); background: var(--bg); color: var(--fg); }
+.lgh--short .lgh__card { min-height: clamp(260px, 36svh, 420px); }
+.lgh--tall .lgh__card { min-height: clamp(440px, 64svh, 720px); }
+.lgh__logo { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2vw, 26px); line-height: 0; }
+.lgh__emblem { display: block; width: clamp(64px, 8.4vw, 108px); }
+.lgh__wordmark { --logo-w: clamp(168px, 25vw, 330px); display: block; }
+.lgh__logo--file img { display: block; width: clamp(180px, 52vw, 340px); height: auto; }
+.lgh__line { max-width: 22ch; margin: clamp(24px, 3vw, 38px) 0 0; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.25; font-weight: 400; letter-spacing: -0.01em; color: var(--fg); }
+.lgh__btn { margin-top: 28px; }
+@media (min-width: 990px) { .lgh { padding: 8px 8px 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lgh__logo, .lgh__line, .lgh__btn { animation: lgh-in 500ms var(--ease, cubic-bezier(.23, 1, .32, 1)) both; }
+  .lgh__line { animation-delay: 120ms; }
+  .lgh__btn { animation-delay: 200ms; }
+}
+@keyframes lgh-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

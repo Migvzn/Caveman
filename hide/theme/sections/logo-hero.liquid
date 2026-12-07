@@ -1,0 +1,94 @@
+{{ 'nc-home.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  A plain opening for the home page: the HIDE logo, large, and one sentence under it.
+  No film and no photograph. The sentence is the page's main heading.
+  A logo file chosen here replaces the drawn logo; otherwise the emblem and the name are drawn in vector form
+  and take the colour of the text.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign line = s.text
+  if line == blank
+    assign line = 'sections.logo_hero.text' | t
+  endif
+-%}
+<section class="lgh lgh--{{ s.height }}">
+  <div class="lgh__card scheme-{{ s.color_scheme }}">
+    {%- if s.image != blank -%}
+      <div class="lgh__logo lgh__logo--file">
+        {{- s.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 340px, 52vw', loading: 'eager', fetchpriority: 'high', alt: shop.name -}}
+      </div>
+    {%- else -%}
+      <div class="lgh__logo" aria-hidden="true">
+        {%- unless s.logo_layout == 'wordmark' -%}{% render 'emblem', class: 'lgh__emblem' %}{%- endunless -%}
+        {%- unless s.logo_layout == 'emblem' -%}{% render 'logo', layout: 'wordmark', class: 'lgh__wordmark' %}{%- endunless -%}
+      </div>
+    {%- endif -%}
+    <h1 class="lgh__line">{% if s.image == blank %}<span class="visually-hidden">{{ shop.name | escape }}. </span>{% endif %}{{ line | escape }}</h1>
+    {%- if s.button_label != blank -%}
+      <a class="btn btn--primary lgh__btn" href="{{ s.button_link | default: '#shop' }}">{{ s.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Logo hero",
+  "tag": "div",
+  "class": "shopify-section--logo-hero",
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    {
+      "type": "select",
+      "id": "logo_layout",
+      "label": "Logo",
+      "options": [
+        { "value": "lockup", "label": "Emblem and name" },
+        { "value": "emblem", "label": "Emblem alone" },
+        { "value": "wordmark", "label": "Name alone" }
+      ],
+      "default": "lockup"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Your own logo file",
+      "info": "Replaces the drawn logo. On a dark colour, use a light file."
+    },
+    { "type": "header", "content": "Text" },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Sentence",
+      "info": "Left empty, the theme writes its own, in the visitor's language."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Section" },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" },
+        { "value": "stone", "label": "Stone" },
+        { "value": "burgundy", "label": "Burgundy" },
+        { "value": "carbon", "label": "Carbon" }
+      ],
+      "default": "burgundy"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "short", "label": "Short" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "tall", "label": "Tall" }
+      ],
+      "default": "medium"
+    }
+  ],
+  "presets": [{ "name": "Logo hero" }]
+}
+{% endschema %}

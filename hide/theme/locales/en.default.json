@@ -435,6 +435,9 @@
       "view_details": "View details",
       "title": "Shop",
       "tabs": "Sort the pieces"
+    },
+    "logo_hero": {
+      "text": "Built for those who go beyond."
     }
   }
 }

@@ -1,26 +1,11 @@
 {
   "sections": {
     "hero": {
-      "type": "nc-hero",
-      "blocks": {
-        "m1": {
-          "type": "message"
-        },
-        "m2": {
-          "type": "message"
-        },
-        "m3": {
-          "type": "message"
-        }
-      },
-      "block_order": [
-        "m1",
-        "m2",
-        "m3"
-      ],
+      "type": "logo-hero",
       "settings": {
-        "video_starter": "hide-kimono-turn.mp4",
-        "image_starter": "hide-gi-front.jpg"
+        "logo_layout": "lockup",
+        "color_scheme": "burgundy",
+        "height": "medium"
       }
     },
     "shop": {

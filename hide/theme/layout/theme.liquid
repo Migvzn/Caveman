@@ -55,6 +55,22 @@
       {{ 'hide-grotesk-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
       {{ 'hide-grotesk-700.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- endunless -%}
+    {%- comment -%}
+      When the intro is about to play, its still image is asked for now. This script stands before the style sheets
+      on purpose: a script placed after them waits for them, and the image would then arrive last.
+    {%- endcomment -%}
+    {%- if settings.intro_enabled and request.page_type == 'index' and settings.intro_style != 'drawn' -%}{%- unless request.design_mode -%}
+    <script>
+      try {
+        if ({% if settings.intro_frequency == 'always' %}true{% else %}!window.sessionStorage.getItem('hide:intro'){% endif %} && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var introStill = document.createElement('link');
+          introStill.rel = 'preload'; introStill.as = 'image'; introStill.fetchPriority = 'high';
+          introStill.href = {{ 'hide-emblem-poster.jpg' | asset_url | json }};
+          document.head.appendChild(introStill);
+        }
+      } catch (e) {}
+    </script>
+    {%- endunless -%}{%- endif -%}
     {% style %}
       {% render 'theme-tokens' %}
     {% endstyle %}

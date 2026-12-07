@@ -34,7 +34,7 @@ Les étapes 4, 5 et 8 restent recommandées : elles donnent des adresses propres
 3. **Politiques :** rédigez les politiques d'expédition et de retour (**Paramètres → Politiques**), pour que la ligne de retours et les liens du pied de page mènent quelque part.
 4. **Textes entre crochets :** remplissez-les ou retirez-les (voir « 7. Le design »).
 5. **Photos :** remplacez les photos des produits par les photos du kimono à plat ou sur cintre quand elles existent (**Produits** → médias).
-6. **Facultatif :** image ou film du héros, image de la fenêtre d'avant-première, dans l'éditeur de thème.
+6. **Facultatif :** votre fichier de logo pour le héros, image de la fenêtre d'avant-première, dans l'éditeur de thème.
 7. **Prix :** vérifiez-les (voir « 2. Les deux produits »).
 
 ### Importer le thème
@@ -242,10 +242,10 @@ Direction : la structure suit le brief du 7 décembre 2026, c'est-à-dire les pr
 | **Couleurs** | Ivoire `#F8F5EF` pour le fond, noir carbone `#171514` pour le texte, bordeaux profond `#451522` pour les boutons et un grand bloc par page, prune `#681F35` au survol, beige `#E9DFD0`. Réglables dans **Theme settings → Colours**. |
 | **Styles** | Le second style « Navy and sage » reste disponible en bas de **Theme settings** (« Theme style »). Il ne change que les couleurs. |
 | **Police** | Une seule famille, « HIDE Grotesk » (`assets/hide-grotesk-400.woff2` et `hide-grotesk-700.woff2`), voir « 9. Typographies ». |
-| **Titres** | Graisse 400. Seule la fin du titre de tête de l'accueil passe en 700. Tailles : 88, 48, 40, 22, 16, 15 et 13 px ; rien sous 12 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
+| **Titres** | Graisse 400. Tailles : 88, 48, 40, 22, 16, 15 et 13 px ; rien sous 12 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
 | **Coins** | 8 px pour les petits éléments, 10 px pour les images, 12 px pour les boutons et les champs, 18 px pour les cartes. Réglage : **Theme settings → Layout → Corners** : « Rounded » (« Soft » donne 2 px, « Square » aucun arrondi). |
 | **Boutons** | 50 px de haut, 56 px pour l'achat, pleins bordeaux. |
-| **Grille** | Marges de page de 16 px. Grilles de produits : 2 px entre les photos, 1 ou 2 colonnes sur téléphone, 2 à 4 sur ordinateur. |
+| **Grille** | Marges de page de 16 px. Grilles de produits : 2 px entre les photos, 2 colonnes sur téléphone dès qu'il y a deux produits, 2 à 4 sur ordinateur. |
 | **Espacements** | Trois rythmes de section, S / M / L : 32-48, 48-80 et 64-120 px. |
 | **Seuils** | Inchangés : 750, 990 et 1200 px. |
 
@@ -265,8 +265,8 @@ Ce que cette relecture a changé :
 
 Le modèle `templates/index.json` contient, dans l'ordre :
 
-1. **Héros** (section `nc-hero`) : une carte de texte à côté d'une grande image ou d'un film (empilés sur téléphone). Jusqu'à quatre messages défilent, chacun avec un titre, un texte et un bouton ; des tirets montrent l'avancement et un bouton met en pause.
-2. **La boutique** (`home-shop`) : les onglets « Tout », « Kimonos » et « Équipement ». Chaque produit montre ses tailles et son bouton d'ajout : on achète depuis l'accueil, sans ouvrir de fiche.
+1. **Héros** (section `logo-hero`, « Logo hero » dans l'éditeur) : un aplat bordeaux avec le logo HIDE en grand (l'emblème au-dessus du nom) et une phrase dessous, « Conçu pour ceux qui vont plus loin. ». Ni film ni photo. Réglages : le logo (emblème et nom, emblème seul, nom seul, ou votre propre fichier), la phrase, un bouton facultatif, la couleur et la hauteur. L'ancien héros avec image ou film (`nc-hero`, « Hero card ») reste disponible dans l'éditeur.
+2. **La boutique** (`home-shop`) : les deux produits côte à côte, sur ordinateur comme sur téléphone, sous les onglets « Tout », « Kimonos » et « Équipement ». Chaque produit montre ses tailles et son bouton d'ajout : on achète depuis l'accueil, sans ouvrir de fiche.
 3. **« La maison »** (`nc-stack`) : trois grandes cartes qui glissent l'une sur l'autre au défilement et mènent au lookbook (beige), à la fabrication (bordeaux) et au fondateur (carbone). Les deux produits ne paraissent donc qu'une fois sur l'accueil, dans la boutique. Chaque carte montre, par ordre de priorité, l'image choisie dans le bloc, sa photo de départ (réglage « Starter photograph », réglée par défaut), puis la photo du produit choisi dans le bloc si la photo de départ est sur « None ». Le réglage « Number the cards » ajoute un numéro aux cartes ; il est décoché.
 4. **Les cinq principes**, avec le lien « Notre philosophie ».
 
@@ -362,7 +362,7 @@ Le dossier `brand/` contient une proposition de monogramme, « le H croisé » :
 ### Animations
 
 - Seuls la position et l'opacité bougent. Durées : 160, 300 et 500 ms ; les tiroirs s'ouvrent en 380 ms et se ferment en 220 ms.
-- Rien ne tourne en boucle sans bouton pause : le film et le titre du héros s'arrêtent ensemble avec le bouton rond, les messages du bandeau avec le leur. L'emblème s'arrête quand l'appareil demande moins d'animations.
+- Rien ne tourne en boucle sans bouton pause : les messages du bandeau ont le leur. Le héros de l'accueil est fixe. L'emblème s'arrête quand l'appareil demande moins d'animations.
 - Tout s'arrête quand l'appareil demande moins d'animations.
 
 **Textes encore à remplir par la marque.** Chaque texte entre crochets (« [… à confirmer] ») dans la page du savoir-faire, la FAQ, la page de contact et les blocs « Détails et caractéristiques » et « Entretien » des fiches produit. Ils se modifient dans l'éditeur de thème ; remplissez-les ou retirez-les avant l'ouverture de la boutique.
@@ -383,7 +383,7 @@ Les descriptions livrées ne décrivent que ce que montrent les photos : la coul
 ## 9. Typographies
 
 - **Police :** une seule famille, « HIDE Grotesk », livrée dans le thème (`assets/hide-grotesk-400.woff2` et `assets/hide-grotesk-700.woff2`). C'est un sous-ensemble de TeX Gyre Heros, sous licence GUST Font License, libre pour un usage commercial.
-- **Usage :** titres en graisse 400 avec les derniers mots en 700 ; une majuscule en début de phrase seulement, aucun mot en capitales, aucun espacement des lettres.
+- **Usage :** titres en graisse 400 ; une majuscule en début de phrase seulement, aucun mot en capitales, aucun espacement des lettres.
 - **Réglages :** **Theme settings → Typography**. « Typeface » permet de choisir « From the Shopify library, chosen below » : les champs « Headings (library) » et « Text (library) » prennent alors la place de HIDE Grotesk. « Heading weight » ne sert qu'avec une police de la bibliothèque.
 - **Taille du logo :** **Theme settings → Logo**.
 
@@ -400,7 +400,7 @@ Le français est la langue par défaut. Les textes de l'interface existent dans 
 Les vraies photos de HIDE ont la priorité sur celles de départ. Emplacements :
 
 - **Produits :** les médias de chaque produit dans Shopify.
-- **Héros :** l'image ou le film, dans les réglages de la section `nc-hero`.
+- **Héros :** aucun média par défaut. Pour y mettre votre fichier de logo : réglage « Your own logo file » de la section « Logo hero ».
 - **Fenêtre d'avant-première :** l'image facultative, dans les réglages de sa section.
 - **Cartes « La maison » :** `nc-stack` montre l'image choisie dans le bloc ; sinon sa photo de départ (réglée par défaut) ; si celle-ci est sur « None », la photo du produit choisi dans le bloc.
 - **Emplacements vides :** une zone sans photo affiche un emplacement marqué « Photograph to come ».

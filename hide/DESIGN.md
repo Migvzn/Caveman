@@ -4,8 +4,8 @@ name: HIDE
 description: >
   Boutique Shopify d'une marque indépendante de jiu-jitsu brésilien. Deux produits :
   le kimono Signature et le sac baril. La structure des pages reprend celle de NOClout
-  (carte et image en tête, boutique sur l'accueil, cartes empilées, fenêtre d'accès en
-  avant-première). L'identité est celle de HIDE : cinq couleurs, un seul caractère,
+  (boutique sur l'accueil, cartes empilées, fenêtre d'accès en avant-première). L'accueil
+  s'ouvre sur le logo HIDE et une phrase. L'identité est celle de HIDE : cinq couleurs, un seul caractère,
   l'emblème qui tourne.
 colors:
   ivoire: "#F8F5EF"     # fond de page
@@ -64,10 +64,10 @@ deux graisses. Des coins arrondis nets, des surfaces plates, des traits fins.
 Ce qui rend le site reconnaissable, et qu'on ne retire pas :
 
 - l'emblème HIDE qui tourne dans l'en-tête, seul, sans le nom écrit à côté ;
-- la carte posée contre l'image en tête de l'accueil ;
+- le logo HIDE (emblème au-dessus du nom), grand, et une phrase en tête de l'accueil ;
 - la boutique dans l'accueil : onglets, tailles, ajout au panier sans quitter la page ;
 - la petite barre de navigation en bas de l'écran sur téléphone ;
-- la fin du titre de tête en gras, une seule fois par page.
+- deux produits côte à côte, dès le téléphone.
 
 ## Colors
 
@@ -78,7 +78,7 @@ style : on passe par les variables.
 |---|---|---|
 | `--c-ivory` | `#F8F5EF` | Fond de page. Texte sur bordeaux et sur carbone. |
 | `--c-stone` | `#E9DFD0` | Surfaces : fond des photos produit, cartes, champs au repos. |
-| `--c-burgundy` | `#451522` | Bouton principal, pied de page, un aplat par page au plus. |
+| `--c-burgundy` | `#451522` | Bouton principal, tête de l'accueil, pied de page. |
 | `--c-plum` | `#681F35` | Survol et appui du bordeaux. Jamais en aplat. |
 | `--c-carbon` | `#171514` | Texte. Fond des pages sombres (fondateur, lookbook). |
 
@@ -123,10 +123,10 @@ d'italique, pas de capitales forcées, pas d'espacement élargi.
 Règles :
 
 - La hiérarchie vient de la taille et de la place, pas de la graisse. Un titre a
-  une seule graisse. Exception unique : la fin du titre de tête de l'accueil
-  passe en 700.
+  une seule graisse. Exception unique : la section « Hero card », hors de
+  l'accueil par défaut, met la fin de son titre en 700.
 - Une majuscule en début de phrase seulement. Boutons et libellés ne finissent
-  pas par un point. Un titre peut en porter un quand il est une phrase (titre
+  pas par un point. Un titre peut en porter un quand il est une phrase (phrase
   de tête, bandeau de déclaration).
 - Pas de petite ligne au-dessus d'un titre pour l'annoncer. Si l'information
   compte, elle va dans le titre ou dans la phrase qui suit.
@@ -147,14 +147,16 @@ Règles :
 - Espacements sur une échelle : 8, 16, 24, 40, 64, 96 px. Entre sections :
   `--pad-s` (32 à 48 px), `--pad-m` (48 à 80 px), `--pad-l` (64 à 120 px).
   Deux sections qui se suivent sur le même fond se lisent comme une seule page.
-- L'accueil, dans l'ordre : bandeau d'annonce, en-tête, carte et image de tête,
+- L'accueil, dans l'ordre : bandeau d'annonce, en-tête, logo et phrase de tête,
   boutique, « La maison » (trois cartes empilées : lookbook, fabrication,
   fondateur), philosophie, pied de page. On peut acheter sans dépasser le
   deuxième écran. Les deux produits n'y paraissent qu'une fois, dans la
   boutique.
 - Sur téléphone, tout s'empile dans l'ordre de lecture ; la barre du bas reste
   visible, sauf sur la fiche produit où la barre d'achat prend sa place.
-- Zones tactiles de 44 px au moins, 8 px entre deux zones voisines.
+- Zones tactiles de 44 px au moins, 8 px entre deux zones voisines. Seule
+  exception : les cinq tailles d'un produit sur téléphone, voir « Pastilles de
+  taille ».
 
 ## Elevation & Depth
 
@@ -162,10 +164,10 @@ Le site est plat. La profondeur vient du changement de fond et d'un trait fin.
 
 - Séparation : un trait de 1 px en `--line`. Pas de bordure autour d'une carte
   produit : son fond pierre suffit.
-- Trois ombres seulement, pour ce qui est posé au-dessus de la page : la carte
-  de tête de l'accueil, la barre du bas sur téléphone, et les fenêtres (accès
-  en avant-première, guide des tailles, panier). Elles sont neutres, tirées du
-  carbone.
+- Deux ombres seulement, pour ce qui est posé au-dessus de la page : la barre
+  du bas sur téléphone, et les fenêtres (accès en avant-première, guide des
+  tailles, panier). Elles sont neutres, tirées du carbone. La section « Hero
+  card », si on la remet, garde la sienne.
 - Pas de flou d'arrière-plan, pas de verre dépoli, pas de lueur, pas de reflet.
 - Un dégradé ne sert qu'à garder un texte lisible sur une photo (voile carbone
   du bas vers le haut). Jamais d'une teinte à une autre, jamais en décor.
@@ -204,12 +206,17 @@ carbone, les autres un ton en dessous. Cachée sur la fiche produit.
 **Bandeau d'annonce.** Une ligne de petit texte sur fond carbone. S'il fait
 défiler plusieurs messages, un bouton pause visible permet de l'arrêter.
 
-**Tête de l'accueil.** Une carte pierre (titre de tête, une phrase, un bouton
-principal, trois traits de progression) posée contre une grande image ou un
-film. Le titre change toutes les quelques secondes ; sa fin est en gras. Un
-bouton rond sur l'image met en pause le film et le titre ensemble. Le titre,
-la phrase et le bouton sont visibles sans défiler à 1280 × 800 et sur un
-téléphone de 390 px.
+**Tête de l'accueil (section « Logo hero »).** Un aplat bordeaux aux coins de
+18 px, sans photo ni film. Au centre : l'emblème au-dessus du nom HIDE, en
+ivoire, puis une seule phrase de 18 à 24 px, qui est le titre de la page. Pas
+de bouton par défaut : la boutique commence juste dessous et ses premières
+photos se voient sans défiler. Trois hauteurs, quatre fonds possibles, et un
+fichier de logo peut remplacer le logo dessiné.
+
+**Tête avec image ou film (section « Hero card »).** Gardée dans le thème, hors
+de l'accueil par défaut : une carte pierre posée contre une grande image ou un
+film, un titre qui change, un bouton rond qui met en pause le film et le titre
+ensemble.
 
 **Boutons.** 50 px de haut (56 px pour l'achat), coins de 12 px, texte de 15 px.
 Principal : fond bordeaux, texte ivoire en 700, survol prune. Secondaire :
@@ -229,7 +236,10 @@ inventé, pas de compteur, pas de note tant qu'une application d'avis n'est pas
 installée.
 
 **Pastilles de taille.** 48 × 48 px au moins, coins de 8 px, un trait. Choisie :
-fond carbone, texte ivoire. Épuisée : barrée d'un trait, toujours lisible.
+fond carbone, texte ivoire. Épuisée : barrée d'un trait, toujours lisible. Sur
+téléphone, sous un produit de la boutique, les cinq tailles tiennent sur une
+ligne : 44 px de haut, la largeur partagée (32 px sur un écran de 390 px, 25 px
+sur un écran de 320 px), 4 px entre deux.
 
 **Fiche produit.** Galerie à gauche, achat à droite, collant en haut de
 l'écran sur ordinateur. Nom, prix, couleur, tailles, lien « Trouver ma
@@ -267,12 +277,13 @@ posée dedans, et l'année n'est écrite qu'une fois.
 - On n'anime que `transform` et `opacity`. Les couleurs d'un bouton changent en
   160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
 - L'intro dure une seconde, sur l'accueil seulement, une fois par visite.
-- Le film de tête ne démarre qu'une fois la page chargée : l'image fixe est ce
-  que le visiteur voit d'abord. Les vignettes et les images hors écran chargent
+- La tête de l'accueil n'a ni film ni photo : le logo et la phrase montent de
+  quelques pixels à l'arrivée, une fois. Dans « Hero card », le film ne démarre
+  qu'une fois la page chargée. Les vignettes et les images hors écran chargent
   à la demande.
 - Une section apparaît une fois, en montant de quelques pixels. Ce qui tourne
-  en boucle a un bouton pause : le film et le titre de tête, les messages du
-  bandeau. L'emblème, lui, s'arrête avec « réduire les animations ».
+  en boucle a un bouton pause : les messages du bandeau, le film et le titre de
+  « Hero card ». L'emblème, lui, s'arrête avec « réduire les animations ».
 - Avec « réduire les animations », tout apparaît d'un coup et l'emblème
   s'arrête. Sans JavaScript, tout le contenu reste visible.
 

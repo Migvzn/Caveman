@@ -443,6 +443,9 @@
       "view_details": "Voir le détail",
       "title": "Boutique",
       "tabs": "Trier les pièces"
+    },
+    "logo_hero": {
+      "text": "Conçu pour ceux qui vont plus loin."
     }
   }
 }
