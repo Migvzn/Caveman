@@ -1,6 +1,6 @@
-/* Sillage (plugin « axon ») : l'accueil d'Obsidian façon page AXON. Les projets du coffre et la semaine du
-   planning flottent sur le nuage de particules de axon/index.html. build.py assemble ce fichier avec
-   three.js (licence MIT) dans main.js, qui définit THREE avant ce code. */
+/* Sillage (plugin « axon ») : le tableau de bord du cahier des charges dans Obsidian. Il lit le planning
+   (05 Pilotage/Planning.md) et les fiches projet du coffre, et dessine l'avancement en cartes « bento ».
+   Aucune dépendance : build.py copie ce fichier tel quel dans main.js. */
 'use strict';
 
 var obsidian = require('obsidian');
@@ -12,654 +12,6 @@ var STATUTS = [
   { key: 'idée', label: 'Idées' },
   { key: 'archivé', label: 'Archivés' }
 ];
-var MATCAP = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAICUlEQVR42r1aXW/bOgy1ZdmOnaBoi2YYuj7s//+uoSi2otuK5sPf9+F0DENSitNsVw9BYjvJOeQhRVFKp2lK/oxhGJqmadu27/u+7wc2xnHEK38j3o/j2HUdvq4fnqZpmqY0TdM0jfxC6FboMU/o8d8avQmd/1zTNF3X9X1/8s/4dZBxzs3nYN56J9C2LeEg9PRQyPa73Q64p+ORWAPXp2kSPztNU1EUH7A93vskSfb7fdu2QG/KRnyn67qmafAxSZI0TZMkcc5pxLjFX/ldItO27TiO3vskSc6Vlt/tdhp9xPbb7ZYEkGUZ0OAKHgPQaZqccyR6Qs/f0yC7jOMIb8zn4KGcYRgo8oiD+M5utxuGIUmSLMs4LNgSTzrn+r4XZj6LxmazmaYpz/OZYe3bth2Ohxl52+0WRs3+DOdcmqaEHiYgWKSQNDC0qHiEtG0bcoVwiz+ZcJCa0jT13nvv8zzP85wTGMex7/uu6+AZbngkGYGbnGCGB3HYbDbOOfyCyQFZwXPlaNvv93vIOs/zoijKsiyKoigKEIDfCX3TNGT4CG7hAe0H0IAfYDgzC+NJH7E9RJ9lWZ7nCzbyPPfew/zc9vT1LMuGYYCLCKUAGkEvclTXdYIDf9KHdA/bO+eAvq7ruq6rqlosFkVRkPm7ruOu6Pue1KU9YMZuaMYgGrARcRAP2wQwHwN9WZZ1XS+Xy+VyWdd1URT0ZTI8rC6gJ5cN0CBg+Av9mNMzFyoi4IP5q6qCBzj6dwN4T7jnwzqXA0GyCRBuvEcmds557xG4kL5GLyQrcr+4JaoMuhiqOMTHYRh+//4d9ABxwESLMgtJsygKpE4Tup4pEXyahslW3wpFAji8vLwYMcARYB5FmZBlGRRCSVMPRJguYHkJbZZ6/GOILf8WIZQe4PqB+UHA/RmISFO7fd+jEqEinK8ETtIQ6E1KYozj+Pj4aMQAZR4OlKZV0BPou67b7/dN02ANJCpCjjvEQZff8eu0ZuIBfZDQfr9HNaZn9b7v27adpgmJjMoVrCJQjRMBPbVPs0dIWkJIz8/PX758eSfAK2f+HTwKiaMwxszAq18QoMWQrslnoj+LJGwtPcDVT8/BnG3bAjTVanSLVqE6DHQkcD70XlwxhScuwnxPT0+fP38+EID6eT1DyoFbYH4igLsdG5SOQugF9DkOCVFCpXPwAJYEVKuQeKhgxjRO6Ygz1EMnUzK2ySruGX2dQnm73dZ17ZF/UDPTwMeu64AeZBAA3I9Eg17Nyipk+AgNQVhfH4bh9fW1rmuP/6byXa+PMIuRfnihy2mYq6I5QzvHFI8ekPd7NUrLVnOBxyt7/Yu6CWAuqedAn0OM55gkSTxW9O+z2vEkgJIOszKf1yJWMRGf5ZA5ZMiyTdP4pmkogvXcAfShlo75uxHEkTZJfIiCjeBtNhuPAKAZAHOW2VMwZ3sh2dB/C1GFOjfmVzQNknfXdZ7qHBibOKCs0C0QPs9H8sZJDnP46IyM9ySWcRw9LZPhAXrFhKDXh2aVEvFDpC2liYXcImhkWUb/e0SAnGAuySMceIqIe8CcK8SiSidoTkMg8byhaaK/nMDJScN0hTnsroSQ0MkeoC53dU02k4Bpb1P6dIXn+jRNpYROEjAXU2ZRGUo+lwzR4XPOeVoJxNFT4H8sF32MgKiyKP/Qq3POo1wjWqKpFuohh5ZL5xLQhaDYZOEfeW8PUPM896g9iYBuiM+RUDyOzSykmfBqXNDAEC3KNE2Xy6XH5qQZvvHuMedgFvS638pDNoKV3MIHVw7Mn2VZWZaez88hDmIm/oseMLFqVny77RC+3h/SKFfRnDR6MgbmZyGxjjNXeRq9cw6tTg/RaxWJiAm1L8+VEF+OnnQCiUfoB43Dq6urdw8450BA76B8gMB8CXG1mNCp1aDVn+d5XdcHCSGZ6qf/fwK8wcELB66fLMsWi8VRKZHnOXpvJ3eyzM5rpH0wR0LEgXp7JH0xyPxoCh115nQoRzaFZhbVJ4PYDADQ0FuDtMlL5j/qjTrntBNCO6GhcihSUc+REHlAyJgyT5ZlRVHc3d0ZBGi3K76PO8cD8YnspAfMpAn03vuqqsqyPBDg/1EUxdvbm+6wX1gOmUEsYoAiQdueOHjvy7K8v7831gN8PqZdgjlbubQPF6/n4hLCEMUmlz5t2K1Wq+AW0/vZCe9xlIYHw8wgvoSAPptDLSnarauqar1en9gjg5A2mw1xuJxAREJ4FRMtFreUdnBGY7FYPDw8aCTebBw453B6J372amY9F1806iJZJE3sVX/69MkE43UXCcd10LGjLlLEAzwGzlrQ6Extoi/L8vb2FoVDkIA+R7FarX7+/GlyuNAD/KDaSd2XZXlzc3N9fR3aYz+KAXHv5ubm169fPB70Bvq5MSASQyjlk+5vb28j6A8xEDrCcH19XRTF9+/fxeb7uVlI5ANTORw96T6knCMPxA9g1HX99evXb9++4ZBlfC9aEOAleuislqgUkO+rqjJzjkFg5vGRh4eHHz9+vL29NU1Dk2h8Cz50yCmScDDXrlYrne+DBOYfflmv1+v1+vHxESc1Q5vBkTM1kRINVVpVVaJS+JsEMO7v75umeX5+3u/32N2BK8wgiaBHwuGZ/u7ujldp/4pAkiRlWWKn/+npiWiIHUXBQawJyfCATquTDwyfXDDwx9vt9vX1lQ6tc2/oFQmsjki9uro6mWT+LQFKU4SjaZrNZoMyhGchmDzP8+Vy+QGdRMZ/Zb8H3XAYyEoAAAAASUVORK5CYII=';
-
-/* ==================================================================== nuage de particules */
-
-function createAxon(host, pointerTarget) {
-  var doc = host.ownerDocument;
-  var win = doc.defaultView || window;
-  var canvas = doc.createElement('canvas');
-  canvas.className = 'axon-canvas';
-  host.appendChild(canvas);
-
-  var DPR = Math.min(win.devicePixelRatio || 1, 2);
-  var W = Math.max(host.clientWidth, 1);
-  var H = Math.max(host.clientHeight, 1);
-
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
-  } catch (e) {
-    console.warn('AXON : WebGL indisponible, le nuage reste éteint.', e);
-    canvas.remove();
-    return { destroy: function () {} };
-  }
-  renderer.setPixelRatio(DPR);
-  renderer.setSize(W, H, false);
-  renderer.setClearColor(0x000000, 1);
-
-  var isWebGL2 = renderer.capabilities.isWebGL2;
-  var ext = renderer.extensions;
-  var floatRenderable = isWebGL2 ? ext.has('EXT_color_buffer_float')
-                                 : (ext.has('OES_texture_float') && ext.has('WEBGL_color_buffer_float'));
-  var SIM_TYPE = floatRenderable ? THREE.FloatType : THREE.HalfFloatType;
-  var FLUID_TYPE = THREE.HalfFloatType;
-
-  var disposables = [];
-  function keep(x) { disposables.push(x); return x; }
-
-  /* ------------------------------------------------------------ passes plein écran */
-  var fsCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  var fsScene = new THREE.Scene();
-  var fsQuad = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)));
-  fsQuad.frustumCulled = false;
-  fsScene.add(fsQuad);
-
-  function runPass(material, target) {
-    fsQuad.material = material;
-    renderer.setRenderTarget(target);
-    renderer.render(fsScene, fsCamera);
-  }
-
-  var BASIC_VERT = [
-    'varying vec2 vUv;',
-    'void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }'
-  ].join('\n');
-
-  var NEIGHBOUR_VERT = [
-    'uniform vec2 texelSize;',
-    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
-    'void main() {',
-    '  vUv = uv;',
-    '  vL = vUv - vec2(texelSize.x, 0.0); vR = vUv + vec2(texelSize.x, 0.0);',
-    '  vT = vUv + vec2(0.0, texelSize.y); vB = vUv - vec2(0.0, texelSize.y);',
-    '  gl_Position = vec4(position.xy, 0.0, 1.0);',
-    '}'
-  ].join('\n');
-
-  function passMaterial(fragmentShader, uniforms, vertexShader) {
-    return keep(new THREE.ShaderMaterial({
-      uniforms: uniforms,
-      vertexShader: vertexShader || BASIC_VERT,
-      fragmentShader: fragmentShader,
-      depthTest: false,
-      depthWrite: false
-    }));
-  }
-
-  function makeTarget(w, h, type, filter) {
-    return keep(new THREE.WebGLRenderTarget(w, h, {
-      type: type,
-      format: THREE.RGBAFormat,
-      minFilter: filter,
-      magFilter: filter,
-      wrapS: THREE.ClampToEdgeWrapping,
-      wrapT: THREE.ClampToEdgeWrapping,
-      depthBuffer: false,
-      stencilBuffer: false
-    }));
-  }
-
-  function makeDouble(w, h, type, filter) {
-    var d = { read: makeTarget(w, h, type, filter), write: makeTarget(w, h, type, filter) };
-    d.swap = function () { var t = d.read; d.read = d.write; d.write = t; };
-    return d;
-  }
-
-  function clearTarget(t) { renderer.setRenderTarget(t); renderer.clear(); }
-
-  /* ------------------------------------------------------------ simulation de fluide */
-  var FLUID = {
-    SIM: 256,
-    DYE: 512,
-    VELOCITY_DISSIPATION: 0.98,
-    DENSITY_DISSIPATION: 0.97,
-    PRESSURE_DISSIPATION: 0.95,
-    PRESSURE_ITERATIONS: 5,
-    CURL: 30,
-    DT: 1 / 60
-  };
-  var simTexel = new THREE.Vector2(1 / FLUID.SIM, 1 / FLUID.SIM);
-
-  var velocity = makeDouble(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.LinearFilter);
-  var dye = makeDouble(FLUID.DYE, FLUID.DYE, FLUID_TYPE, THREE.LinearFilter);
-  var pressure = makeDouble(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.NearestFilter);
-  var divergenceRT = makeTarget(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.NearestFilter);
-  var curlRT = makeTarget(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.NearestFilter);
-  var maskRT = makeTarget(W, H, THREE.UnsignedByteType, THREE.LinearFilter);
-  [velocity.read, velocity.write, dye.read, dye.write, pressure.read, pressure.write, divergenceRT, curlRT, maskRT].forEach(clearTarget);
-
-  var splatMat = passMaterial([
-    'uniform sampler2D uTarget;',
-    'uniform float aspectRatio;',
-    'uniform vec3 color;',
-    'uniform vec2 pointA;',
-    'uniform vec2 pointB;',
-    'uniform float radius;',
-    'uniform float useMax;',
-    'varying vec2 vUv;',
-    'void main() {',
-    '  vec2 p = vUv - pointA;',
-    '  vec2 ba = pointB - pointA;',
-    '  p.x *= aspectRatio; ba.x *= aspectRatio;',
-    '  float h = clamp(dot(p, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);',
-    '  vec2 d = p - ba * h;',
-    '  vec3 splat = exp(-dot(d, d) / max(radius * radius, 1e-6)) * color;',
-    '  vec3 base = texture2D(uTarget, vUv).xyz;',
-    '  gl_FragColor = vec4(mix(base + splat, max(base, splat), useMax), 1.0);',
-    '}'
-  ].join('\n'), {
-    uTarget: { value: null }, aspectRatio: { value: 1 }, color: { value: new THREE.Vector3() },
-    pointA: { value: new THREE.Vector2() }, pointB: { value: new THREE.Vector2() }, radius: { value: 0.01 }, useMax: { value: 0 }
-  });
-
-  var curlMat = passMaterial([
-    'uniform sampler2D uVelocity;',
-    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
-    'void main() {',
-    '  float L = texture2D(uVelocity, vL).y;',
-    '  float R = texture2D(uVelocity, vR).y;',
-    '  float T = texture2D(uVelocity, vT).x;',
-    '  float B = texture2D(uVelocity, vB).x;',
-    '  gl_FragColor = vec4(0.5 * (R - L - T + B), 0.0, 0.0, 1.0);',
-    '}'
-  ].join('\n'), { uVelocity: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
-
-  var vorticityMat = passMaterial([
-    'uniform sampler2D uVelocity;',
-    'uniform sampler2D uCurl;',
-    'uniform float curl;',
-    'uniform float dt;',
-    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
-    'void main() {',
-    '  float L = texture2D(uCurl, vL).x;',
-    '  float R = texture2D(uCurl, vR).x;',
-    '  float T = texture2D(uCurl, vT).x;',
-    '  float B = texture2D(uCurl, vB).x;',
-    '  float C = texture2D(uCurl, vUv).x;',
-    '  vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));',
-    '  force /= length(force) + 0.0001;',
-    '  force *= curl * C;',
-    '  force.y *= -1.0;',
-    '  vec2 vel = texture2D(uVelocity, vUv).xy;',
-    '  gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);',
-    '}'
-  ].join('\n'), {
-    uVelocity: { value: null }, uCurl: { value: null }, curl: { value: FLUID.CURL },
-    dt: { value: FLUID.DT }, texelSize: { value: simTexel }
-  }, NEIGHBOUR_VERT);
-
-  var divergenceMat = passMaterial([
-    'uniform sampler2D uVelocity;',
-    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
-    'void main() {',
-    '  float L = texture2D(uVelocity, vL).x;',
-    '  float R = texture2D(uVelocity, vR).x;',
-    '  float T = texture2D(uVelocity, vT).y;',
-    '  float B = texture2D(uVelocity, vB).y;',
-    '  vec2 C = texture2D(uVelocity, vUv).xy;',
-    '  if (vL.x < 0.0) { L = -C.x; }',
-    '  if (vR.x > 1.0) { R = -C.x; }',
-    '  if (vT.y > 1.0) { T = -C.y; }',
-    '  if (vB.y < 0.0) { B = -C.y; }',
-    '  gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0);',
-    '}'
-  ].join('\n'), { uVelocity: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
-
-  var clearMat = passMaterial([
-    'uniform sampler2D uTexture;',
-    'uniform float value;',
-    'varying vec2 vUv;',
-    'void main() { gl_FragColor = value * texture2D(uTexture, vUv); }'
-  ].join('\n'), { uTexture: { value: null }, value: { value: FLUID.PRESSURE_DISSIPATION } });
-
-  var pressureMat = passMaterial([
-    'uniform sampler2D uPressure;',
-    'uniform sampler2D uDivergence;',
-    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
-    'void main() {',
-    '  float L = texture2D(uPressure, vL).x;',
-    '  float R = texture2D(uPressure, vR).x;',
-    '  float T = texture2D(uPressure, vT).x;',
-    '  float B = texture2D(uPressure, vB).x;',
-    '  float divergence = texture2D(uDivergence, vUv).x;',
-    '  gl_FragColor = vec4((L + R + B + T - divergence) * 0.25, 0.0, 0.0, 1.0);',
-    '}'
-  ].join('\n'), { uPressure: { value: null }, uDivergence: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
-
-  var gradientMat = passMaterial([
-    'uniform sampler2D uPressure;',
-    'uniform sampler2D uVelocity;',
-    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
-    'void main() {',
-    '  float L = texture2D(uPressure, vL).x;',
-    '  float R = texture2D(uPressure, vR).x;',
-    '  float T = texture2D(uPressure, vT).x;',
-    '  float B = texture2D(uPressure, vB).x;',
-    '  vec2 vel = texture2D(uVelocity, vUv).xy - vec2(R - L, T - B);',
-    '  gl_FragColor = vec4(vel, 0.0, 1.0);',
-    '}'
-  ].join('\n'), { uPressure: { value: null }, uVelocity: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
-
-  var advectionMat = passMaterial([
-    'uniform sampler2D uVelocity;',
-    'uniform sampler2D uSource;',
-    'uniform vec2 velTexel;',
-    'uniform float dt;',
-    'uniform float dissipation;',
-    'varying vec2 vUv;',
-    'void main() {',
-    '  vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * velTexel;',
-    '  gl_FragColor = dissipation * texture2D(uSource, coord);',
-    '  gl_FragColor.a = 1.0;',
-    '}'
-  ].join('\n'), {
-    uVelocity: { value: null }, uSource: { value: null }, velTexel: { value: simTexel },
-    dt: { value: FLUID.DT }, dissipation: { value: 1 }
-  });
-
-  var displayMat = passMaterial([
-    'uniform sampler2D uTexture;',
-    'varying vec2 vUv;',
-    'void main() {',
-    '  vec3 c = texture2D(uTexture, vUv).rgb;',
-    '  gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));',
-    '}'
-  ].join('\n'), { uTexture: { value: null } });
-
-  function splat(target, a, b, color, radius, useMax) {
-    splatMat.uniforms.uTarget.value = target.read.texture;
-    splatMat.uniforms.aspectRatio.value = W / H;
-    splatMat.uniforms.pointA.value.copy(a);
-    splatMat.uniforms.pointB.value.copy(b);
-    splatMat.uniforms.color.value.copy(color);
-    splatMat.uniforms.radius.value = radius;
-    splatMat.uniforms.useMax.value = useMax ? 1 : 0;
-    runPass(splatMat, target.write);
-    target.swap();
-  }
-
-  function fluidStep() {
-    curlMat.uniforms.uVelocity.value = velocity.read.texture;
-    runPass(curlMat, curlRT);
-
-    vorticityMat.uniforms.uVelocity.value = velocity.read.texture;
-    vorticityMat.uniforms.uCurl.value = curlRT.texture;
-    runPass(vorticityMat, velocity.write);
-    velocity.swap();
-
-    divergenceMat.uniforms.uVelocity.value = velocity.read.texture;
-    runPass(divergenceMat, divergenceRT);
-
-    clearMat.uniforms.uTexture.value = pressure.read.texture;
-    runPass(clearMat, pressure.write);
-    pressure.swap();
-
-    pressureMat.uniforms.uDivergence.value = divergenceRT.texture;
-    for (var i = 0; i < FLUID.PRESSURE_ITERATIONS; i++) {
-      pressureMat.uniforms.uPressure.value = pressure.read.texture;
-      runPass(pressureMat, pressure.write);
-      pressure.swap();
-    }
-
-    gradientMat.uniforms.uPressure.value = pressure.read.texture;
-    gradientMat.uniforms.uVelocity.value = velocity.read.texture;
-    runPass(gradientMat, velocity.write);
-    velocity.swap();
-
-    advectionMat.uniforms.uVelocity.value = velocity.read.texture;
-    advectionMat.uniforms.uSource.value = velocity.read.texture;
-    advectionMat.uniforms.dissipation.value = FLUID.VELOCITY_DISSIPATION;
-    runPass(advectionMat, velocity.write);
-    velocity.swap();
-
-    advectionMat.uniforms.uVelocity.value = velocity.read.texture;
-    advectionMat.uniforms.uSource.value = dye.read.texture;
-    advectionMat.uniforms.dissipation.value = FLUID.DENSITY_DISSIPATION;
-    runPass(advectionMat, dye.write);
-    dye.swap();
-
-    displayMat.uniforms.uTexture.value = dye.read.texture;
-    runPass(displayMat, maskRT);
-  }
-
-  /* ------------------------------------------------------------ curseur */
-  var mouse = new THREE.Vector2(W / 2, H / 2);
-  var lastFrameMouse = mouse.clone();
-  var lastSplatTime = 0;
-  var uvA = new THREE.Vector2(), uvB = new THREE.Vector2();
-  var velColor = new THREE.Vector3(), white = new THREE.Vector3(1, 1, 1);
-
-  function onPointerMove(e) {
-    var r = host.getBoundingClientRect();
-    mouse.set(e.clientX - r.left, e.clientY - r.top);
-  }
-  pointerTarget.addEventListener('pointermove', onPointerMove);
-
-  var SPLAT_FALLOFF = 0.25;
-  function clampMap(v, a, b, c, d) { var t = Math.min(Math.max((v - a) / (b - a), 0), 1); return c + (d - c) * t; }
-
-  function fluidInput(now) {
-    var dx = mouse.x - lastFrameMouse.x;
-    var dy = mouse.y - lastFrameMouse.y;
-    var len = Math.sqrt(dx * dx + dy * dy);
-    if (len > 0.01) {
-      var radius = clampMap(len, 0, 5, 0, 60) * 0.6;
-      var mult = clampMap(len, 0, 15, 0, 10);
-      var from = (now - lastSplatTime > 50) ? mouse : lastFrameMouse;
-      uvA.set(from.x / W, 1 - from.y / H);
-      uvB.set(mouse.x / W, 1 - mouse.y / H);
-      velColor.set(dx * mult, -dy * mult, 1);
-      var r = radius / 200 * SPLAT_FALLOFF;
-      splat(velocity, uvA, uvB, velColor, r, false);
-      splat(dye, uvA, uvB, white, r, true);
-      lastSplatTime = now;
-    }
-    lastFrameMouse.copy(mouse);
-  }
-
-  /* ------------------------------------------------------------ particules : données */
-  var SIZE = 512;
-  var COUNT = SIZE * SIZE;
-  var originData = new Float32Array(COUNT * 4);
-  var randomData = new Float32Array(COUNT * 4);
-  var uvData = new Float32Array(COUNT * 3);
-  for (var i = 0; i < COUNT; i++) {
-    originData[i * 4] = Math.random() * 2 - 1;
-    originData[i * 4 + 1] = Math.random() * 2 - 1;
-    originData[i * 4 + 2] = Math.random() * 2 - 1;
-    originData[i * 4 + 3] = 1;
-    randomData[i * 4] = Math.random();
-    randomData[i * 4 + 1] = Math.random();
-    randomData[i * 4 + 2] = Math.random();
-    randomData[i * 4 + 3] = Math.random();
-    uvData[i * 3] = ((i % SIZE) + 0.5) / SIZE;
-    uvData[i * 3 + 1] = (Math.floor(i / SIZE) + 0.5) / SIZE;
-    uvData[i * 3 + 2] = 0;
-  }
-  function dataTexture(data) {
-    var t = new THREE.DataTexture(data, SIZE, SIZE, THREE.RGBAFormat, THREE.FloatType);
-    t.minFilter = THREE.NearestFilter;
-    t.magFilter = THREE.NearestFilter;
-    t.needsUpdate = true;
-    return keep(t);
-  }
-  var originTex = dataTexture(originData);
-  var randomTex = dataTexture(randomData);
-  var positions = makeDouble(SIZE, SIZE, SIM_TYPE, THREE.NearestFilter);
-  var firstFrame = true;
-
-  /* ------------------------------------------------------------ particules : simulation */
-  var SHAPE_GLSL = [
-    'vec3 rotateByQuat(vec3 v, vec4 q) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }',
-    '',
-    'float sdfShape(vec3 p) {',
-    '  float r0 = length(p);',
-    '  if (r0 > 0.8) return r0 - 0.7;',
-    '  p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);',
-    '  p = rotateByQuat(p, vec4(0.5, 0.5, 0.5, 0.5));',
-    '  float a = atan(p.y, p.x);',
-    '  float R = 0.205 + 0.026 * sin(3.0 * a + 0.6) + 0.012 * sin(5.0 * a - 1.2);',
-    '  vec2 q = vec2(length(p.xy) - R, p.z - 0.03 * sin(2.0 * a + 0.4));',
-    '  float tw = 0.5 * a + 0.35 * sin(2.0 * a);',
-    '  float c = cos(tw), s = sin(tw);',
-    '  q = vec2(c * q.x - s * q.y, s * q.x + c * q.y);',
-    '  float th = 0.072 + 0.02 * sin(2.0 * a + 1.0) + 0.012 * sin(4.0 * a);',
-    '  float d = length(q * vec2(1.0, 1.55)) - th;',
-    '  return d * 0.6;',
-    '}',
-    '',
-    'vec3 sdfNormal(vec3 p) {',
-    '  const float e = 0.001;',
-    '  vec3 n = vec3(',
-    '    sdfShape(p + vec3(e, 0.0, 0.0)) - sdfShape(p - vec3(e, 0.0, 0.0)),',
-    '    sdfShape(p + vec3(0.0, e, 0.0)) - sdfShape(p - vec3(0.0, e, 0.0)),',
-    '    sdfShape(p + vec3(0.0, 0.0, e)) - sdfShape(p - vec3(0.0, 0.0, e)));',
-    '  return n / max(length(n), 1e-6);',
-    '}',
-    '',
-    'vec3 curlNoise(vec3 p) {',
-    '  p *= 12.0;',
-    '  float x = p.x, y = p.y, z = p.z;',
-    '  float dF3dy = 1.5 * cos(1.1 * x + 1.5 * y) + 0.95 * cos(1.9 * y - 0.8 * x);',
-    '  float dF2dz = 1.7 * cos(1.7 * z + 0.9 * x) - 0.65 * cos(2.3 * x - 1.3 * z);',
-    '  float dF1dz = 0.7 * cos(1.3 * y + 0.7 * z) + 1.05 * cos(2.1 * z - 1.1 * y);',
-    '  float dF3dx = 1.1 * cos(1.1 * x + 1.5 * y) - 0.4 * cos(1.9 * y - 0.8 * x);',
-    '  float dF2dx = 0.9 * cos(1.7 * z + 0.9 * x) + 1.15 * cos(2.3 * x - 1.3 * z);',
-    '  float dF1dy = 1.3 * cos(1.3 * y + 0.7 * z) - 0.55 * cos(2.1 * z - 1.1 * y);',
-    '  vec3 c = vec3(dF3dy - dF2dz, dF1dz - dF3dx, dF2dx - dF1dy);',
-    '  return c / max(length(c), 1e-6);',
-    '}'
-  ].join('\n');
-
-  var simMat = passMaterial([
-    'uniform sampler2D tPos;',
-    'uniform sampler2D tOrigin;',
-    'uniform sampler2D tFluidVel;',
-    'uniform sampler2D tFluidDen;',
-    'uniform float time;',
-    'uniform float HZ;',
-    'uniform float uCurlNoiseScale;',
-    'uniform float uCurlTimeScale;',
-    'uniform float uCurlNoiseSpeed;',
-    'uniform float uMouseStrength;',
-    'uniform mat4 uProjection;',
-    'uniform mat4 uModel;',
-    'uniform mat3 uNormal;',
-    'varying vec2 vUv;',
-    SHAPE_GLSL,
-    'void main() {',
-    '  vec3 pos = texture2D(tPos, vUv).xyz;',
-    '  vec3 origin = texture2D(tOrigin, vUv).xyz;',
-    '  if (length(pos) > 0.7) pos /= 2.0;',
-    '  pos += curlNoise(pos * 0.1 * uCurlNoiseScale + time * 0.1 * uCurlTimeScale) * uCurlNoiseSpeed * 0.0002 * HZ;',
-    '  vec3 gradient = sdfNormal(pos);',
-    '  float sdf = sdfShape(pos);',
-    '  pos += cross(normalize(pos + 1e-6), gradient) * 0.0005;',
-    '  pos += -gradient * sdf * 0.5;',
-    '  pos += (origin - pos) * 0.0002 * HZ;',
-    '  vec4 clip = uProjection * uModel * vec4(pos, 1.0);',
-    '  vec2 screenUV = clip.xy / clip.w * 0.5 + 0.5;',
-    '  vec3 flow = uNormal * vec3(texture2D(tFluidVel, screenUV).xy, 0.0);',
-    '  float density = min(texture2D(tFluidDen, screenUV).r, 1.0);',
-    '  pos += flow * 0.0001 * HZ * uMouseStrength * density;',
-    '  gl_FragColor = vec4(pos, 1.0);',
-    '}'
-  ].join('\n'), {
-    tPos: { value: null },
-    tOrigin: { value: originTex },
-    tFluidVel: { value: null },
-    tFluidDen: { value: null },
-    time: { value: 0 },
-    HZ: { value: 1 },
-    uCurlNoiseScale: { value: 1 },
-    uCurlTimeScale: { value: 0.5 },
-    uCurlNoiseSpeed: { value: 1 },
-    uMouseStrength: { value: 0.4 },
-    uProjection: { value: new THREE.Matrix4() },
-    uModel: { value: new THREE.Matrix4() },
-    uNormal: { value: new THREE.Matrix3() }
-  });
-
-  /* ------------------------------------------------------------ particules : rendu */
-  var matcapTex = keep(new THREE.TextureLoader().load(MATCAP));
-
-  var geometry = keep(new THREE.BufferGeometry());
-  geometry.setAttribute('position', new THREE.BufferAttribute(uvData, 3));
-  geometry.setAttribute('random', new THREE.BufferAttribute(randomData, 4));
-
-  var pointsMat = keep(new THREE.ShaderMaterial({
-    uniforms: {
-      tPos: { value: originTex },
-      tMatcap: { value: matcapTex },
-      time: { value: 0 },
-      uDPR: { value: DPR },
-      uFit: { value: 1 }
-    },
-    vertexShader: [
-      'uniform sampler2D tPos;',
-      'uniform float uDPR;',
-      'uniform float uFit;',
-      'attribute vec4 random;',
-      'varying vec4 vRandom;',
-      'varying float vScale;',
-      'void main() {',
-      '  vec3 pos = texture2D(tPos, position.xy).xyz;',
-      '  pos *= mix(1.0, 1.5, pow(random.y, 150.0));',
-      '  vec4 mv = modelViewMatrix * vec4(pos, 1.0);',
-      // uFit : recul de la caméra dans un panneau étroit. La taille est calculée à la distance du
-      // cadrage d'origine puis réduite d'autant, pour que l'anneau rapetisse sans s'empâter.
-      '  float dist = length(mv.xyz) / uFit;',
-      '  vScale = smoothstep(3.0, 15.0, dist) * mix(0.5, 1.0, random.z);',
-      '  gl_PointSize = 0.04 * uDPR * 2.0 * vScale * (1000.0 / dist) / uFit;',
-      '  gl_Position = projectionMatrix * mv;',
-      '  vRandom = random;',
-      '}'
-    ].join('\n'),
-    fragmentShader: [
-      'uniform sampler2D tMatcap;',
-      'uniform float time;',
-      'varying vec4 vRandom;',
-      'varying float vScale;',
-      'float softLight(float a, float b) { return b < 0.5 ? 2.0 * a * b + a * a * (1.0 - 2.0 * b) : sqrt(a) * (2.0 * b - 1.0) + 2.0 * a * (1.0 - b); }',
-      'float overlay(float a, float b) { return a < 0.5 ? 2.0 * a * b : 1.0 - 2.0 * (1.0 - a) * (1.0 - b); }',
-      'vec3 softLight(vec3 a, vec3 b) { return vec3(softLight(a.r, b.r), softLight(a.g, b.g), softLight(a.b, b.b)); }',
-      'vec3 overlay(vec3 a, vec3 b) { return vec3(overlay(a.r, b.r), overlay(a.g, b.g), overlay(a.b, b.b)); }',
-      'void main() {',
-      '  vec2 c = gl_PointCoord * 2.0 - 1.0;',
-      '  if (dot(c, c) > 1.0) discard;',
-      '  if (vScale < 0.1) discard;',
-      '  vec3 col = mix(vec3(mix(0.0, 0.2, vRandom.x)), vec3(0.6, 0.45, 1.0), pow(vRandom.z, 100.0));',
-      '  col *= 0.5 + (0.4 + sin(time * 4.0 + vRandom.y * 20.0)) * pow(vRandom.z, 10.0) * 2.5;',
-      '  col = max(col, 0.0);',
-      '  float ang = sin(time + vRandom.z * 20.0) * 0.5 + 1.0;',
-      '  float ca = cos(ang), sa = sin(ang);',
-      '  vec2 m = gl_PointCoord - 0.5;',
-      '  m = vec2(ca * m.x - sa * m.y, sa * m.x + ca * m.y) + 0.5;',
-      '  vec3 mc = texture2D(tMatcap, m).rgb;',
-      '  col = mix(col, softLight(col, mc), 0.8);',
-      '  col = mix(col, overlay(col, mc), 0.2);',
-      '  gl_FragColor = vec4(col, 1.0);',
-      '}'
-    ].join('\n'),
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthTest: true,
-    depthWrite: false
-  }));
-
-  var points = new THREE.Points(geometry, pointsMat);
-  points.frustumCulled = false;
-
-  /* ------------------------------------------------------------ scène, caméra */
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 1000);
-  var camBase = new THREE.Vector3();
-  // Panneau large : le cadrage de la page AXON. Panneau étroit ou en hauteur : la caméra recule
-  // pour que l'anneau tienne en largeur.
-  function frameCamera() {
-    var fit = Math.max(1, 1.5 / (W / H));
-    camBase.set(-1.17 * fit, 0, 6 * fit);
-    pointsMat.uniforms.uFit.value = fit;
-  }
-  frameCamera();
-  var camTarget = new THREE.Vector3();
-  camera.position.copy(camBase);
-  camera.lookAt(0, 0, 0);
-
-  var group = new THREE.Group();
-  var deg = THREE.MathUtils.degToRad;
-  group.position.set(0.343, 0.16, -1);
-  group.rotation.set(deg(-28.4), deg(390), deg(4.92));
-  group.scale.set(5, 5, 6);
-  group.add(points);
-  scene.add(group);
-
-  /* ------------------------------------------------------------ taille du panneau */
-  function resize() {
-    renderer.setSize(W, H, false);
-    camera.aspect = W / H;
-    camera.updateProjectionMatrix();
-    maskRT.setSize(W, H);
-    frameCamera();
-  }
-  var ro = new win.ResizeObserver(function () {
-    var w = host.clientWidth, h = host.clientHeight;
-    if (w > 0 && h > 0 && (w !== W || h !== H)) { W = w; H = h; resize(); }
-  });
-  ro.observe(host);
-
-  /* ------------------------------------------------------------ pause hors de vue */
-  // Le nuage s'arrête quand l'onglet est caché ou la fenêtre masquée (le navigateur suspend alors
-  // requestAnimationFrame) ; il continue quand Obsidian est visible sans avoir le focus.
-  var inView = true;
-  var io = new win.IntersectionObserver(function (entries) {
-    inView = entries[entries.length - 1].isIntersecting;
-  });
-  io.observe(host);
-
-  /* ------------------------------------------------------------ boucle */
-  var alive = true;
-  var raf = 0;
-  var lastTime = performance.now();
-  var t = 0;
-
-  function frame(now) {
-    if (!alive) return;
-    raf = win.requestAnimationFrame(frame);
-    var dt = Math.min(Math.max((now - lastTime) / 1000, 0), 1 / 20);
-    lastTime = now;
-    if (!inView || doc.hidden || host.clientWidth === 0) return;
-    t += dt;
-
-    camTarget.set(
-      camBase.x + (mouse.x / W * 2 - 1) * -1,
-      camBase.y + (mouse.y / H * 2 - 1) * 2,
-      camBase.z
-    );
-    camera.position.lerp(camTarget, 0.05);
-    camera.lookAt(0, 0, 0);
-    camera.updateMatrixWorld();
-    group.updateMatrixWorld();
-
-    fluidInput(now);
-    fluidStep();
-
-    var u = simMat.uniforms;
-    u.tPos.value = firstFrame ? originTex : positions.read.texture;
-    u.tFluidVel.value = velocity.read.texture;
-    u.tFluidDen.value = maskRT.texture;
-    u.time.value = t;
-    u.HZ.value = dt * 60;
-    u.uProjection.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    u.uModel.value.copy(group.matrixWorld);
-    u.uNormal.value.setFromMatrix4(camera.matrixWorld);
-    runPass(simMat, positions.write);
-    positions.swap();
-    firstFrame = false;
-
-    pointsMat.uniforms.tPos.value = positions.read.texture;
-    pointsMat.uniforms.time.value = t;
-    renderer.setRenderTarget(null);
-    renderer.render(scene, camera);
-  }
-  raf = win.requestAnimationFrame(frame);
-
-  return {
-    destroy: function () {
-      alive = false;
-      win.cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      pointerTarget.removeEventListener('pointermove', onPointerMove);
-      disposables.forEach(function (d) { d.dispose(); });
-      renderer.dispose();
-      renderer.forceContextLoss();
-      canvas.remove();
-    }
-  };
-}
 
 /* ==================================================================== données du coffre */
 
@@ -831,64 +183,144 @@ function mark() {
   return svg;
 }
 
+function svgEl(tag, attrs, parent) {
+  var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+/* ==================================================================== tableau de bord */
+/* Mise en page reprise du modèle « Finance Bento » (vasnev.art), fourni par l'utilisateur : cartes arrondies
+   en dégradé, chiffre en points, flux empilé, jauge en traits, vagues en miroir, colonnes en gélule,
+   infobulle. Tout est redessiné ici en DOM et SVG, avec les données du planning et des fiches projet. */
+
+var EMILE_KEY = '__emile';
+var COL = { done: '#FFFFFF', open: '#A9B2FF', late: '#FFB37A' };
+var ACC = '#E8FF1F', T2 = 'rgba(255,255,255,.56)', T3 = 'rgba(255,255,255,.38)', HAIR = 'rgba(255,255,255,.14)';
+var MONO = 'ui-monospace, SF Mono, Menlo, monospace';
+var MOIS_COURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+var GR = {
+  blue: { top: '#b9a6ff', base: '#2e43ff', bottom: '#6d7dff', core: '#05082a' },
+  graph: { top: '#9a9aa8', base: '#3a3a44', bottom: '#55555f', core: '#060608' },
+  pink: { top: '#ffb3d6', base: '#ff2a85', bottom: '#ff6aa8', core: '#3a031c' },
+  copper: { top: '#f6bf96', base: '#c2683a', bottom: '#dc8a5c', core: '#1d0b05' },
+  green: { top: '#a6e8c8', base: '#36956f', bottom: '#58b58c', core: '#061d15' },
+  lime: { top: '#f4ffb8', base: '#a3c400', bottom: '#c9e03a', core: '#121700' }
+};
+/* Chiffres en points, 5 × 7 */
+var DOTS = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'], '3': ['11111', '00010', '00100', '00010', '00001', '10001', '01110'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'], '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'], '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'], '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  '/': ['00001', '00010', '00010', '00100', '01000', '01000', '10000'], ' ': ['00', '00', '00', '00', '00', '00', '00']
+};
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function ease(t) { return 1 - Math.pow(1 - t, 3); }
+function reduceMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function shortDate(iso) { var d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + MOIS_COURT[d.getMonth()]; }
+function plural(n, one, many) { return n + ' ' + (n > 1 ? many : one); }
+function shortName(name) { return String(name).split(/[\s.]+/)[0].slice(0, 4); }
+function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function smoothPath(P, move) {
+  var d = (move === false ? 'L' : 'M') + P[0][0] + ',' + P[0][1];
+  for (var i = 0; i < P.length - 1; i++) {
+    var p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2, k = 0.17;
+    d += 'C' + (p1[0] + (p2[0] - p0[0]) * k) + ',' + (p1[1] + (p2[1] - p0[1]) * k) + ' ' +
+      (p2[0] - (p3[0] - p1[0]) * k) + ',' + (p2[1] - (p3[1] - p1[1]) * k) + ' ' + p2[0] + ',' + p2[1];
+  }
+  return d;
+}
+function polar(r, a) { return [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)]; }
+function gradient(g) {
+  return '<div class="g" style="background:linear-gradient(180deg,' + g.top + ' 0%,' + g.base + ' 36%,' + g.base + ' 74%,' + g.bottom + ' 100%)"></div>' +
+    '<div class="core" style="background:' + g.core + '"></div>';
+}
+/* Rangée de petits traits, allumés jusqu'à la fraction f */
+function ticks(W, f, n, opts) {
+  opts = opts || {};
+  var s = '';
+  for (var i = 0; i < n; i++) {
+    var x = 1 + i * (W - 2) / (n - 1), on = f > 0 && i / (n - 1) <= f;
+    s += '<line x1="' + x + '" x2="' + x + '" y1="' + (i % (opts.every || 6) === 0 ? 0 : (opts.short || 4)) + '" y2="' + (opts.h || 12) +
+      '" stroke="' + (on ? (opts.on || ACC) : 'rgba(255,255,255,.28)') + '" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  return s;
+}
+
+/* Chiffres du planning : par semaine, par projet, et les tâches à venir */
+function analyse(weeks, today) {
+  var A = { rows: [], total: 0, done: 0, late: 0, now: 0, later: 0, lateTasks: [], upcoming: [], proj: {}, cur: weekIndex(weeks, today) };
+  weeks.forEach(function (w, i) {
+    var r = { w: w, total: w.tasks.length, done: 0, open: 0, late: 0 };
+    w.tasks.forEach(function (t) {
+      t.week = w;
+      A.total++;
+      if (t.done) { r.done++; A.done++; }
+      else if (w.end < today) { r.late++; A.late++; A.lateTasks.push(t); }
+      else { r.open++; if (i === A.cur) A.now++; else A.later++; A.upcoming.push(t); }
+      t.projects.forEach(function (name) {
+        var p = A.proj[name] || (A.proj[name] = { done: 0, total: 0, open: 0, next: null, perWeek: weeks.map(function () { return 0; }) });
+        p.total++;
+        p.perWeek[i]++;
+        if (t.done) p.done++;
+        else { p.open++; if (!p.next && w.end >= today) p.next = t; }
+      });
+    });
+    A.rows.push(r);
+  });
+  A.lateTasks.forEach(function (t) { t.projects.forEach(function (n) { if (!A.proj[n].next) A.proj[n].next = t; }); });
+  return A;
+}
+
 /* Les méthodes et champs propres à la vue commencent par « ax » : Obsidian appelle lui-même des méthodes
    de View (open, close, ...), et une méthode du même nom ici les remplacerait. */
-var EMILE_KEY = '__emile';
-
-function meter(done, total, label) {
-  var m = el('div', 'axon-meter');
-  var fill = el('span');
-  fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
-  m.appendChild(fill);
-  m.setAttribute('role', 'progressbar');
-  m.setAttribute('aria-valuemin', '0');
-  m.setAttribute('aria-valuemax', String(total));
-  m.setAttribute('aria-valuenow', String(done));
-  m.setAttribute('aria-label', label);
-  m.title = label;
-  return m;
-}
-
-/* Repère d'état : une pastille et un texte, jamais la couleur seule */
-function alertMark(text) {
-  var a = el('span', 'axon-alert');
-  a.appendChild(el('span', 'axon-alert-icon', '!'));
-  a.appendChild(el('span', null, text));
-  return a;
-}
-
-function plural(n, one, many) { return n + ' ' + (n > 1 ? many : one); }
-
 class AxonView extends obsidian.ItemView {
   constructor(leaf) {
     super(leaf);
-    this.axEngine = null;
     this.axData = null;
     this.axPlanning = [];
     this.axWeekSel = null;
+    this.axScope = 'tous';
     this.axDraft = { text: '', project: '' };
     this.axFocusAdd = false;
+    this.axAnimated = false;
+    this.axPrev = {};
+    this.axEmileTodo = null;
+    this.axRedraw = null;
+    this.axFrames = new Set();
     this.axRefresh = obsidian.debounce(this.axRender.bind(this), 400, true);
   }
 
   getViewType() { return VIEW_TYPE; }
   getDisplayText() { return 'Sillage'; }
-  getIcon() { return 'sparkles'; }
+  getIcon() { return 'layout-dashboard'; }
 
   async onOpen() {
     var root = this.contentEl;
     while (root.firstChild) root.removeChild(root.firstChild);
     root.classList.add('axon-root');
-
-    this.axHub = el('div', 'axon-hub');
-    this.axStage = el('div', 'axon-stage');
-    this.axDash = el('div', 'axon-dash');
-    this.axHub.appendChild(this.axStage);
-    this.axHub.appendChild(this.axDash);
+    this.axHub = el('div', 'slg');
     root.appendChild(this.axHub);
 
+    var self = this, rz = 0, lastW = 0;
+    this.axRO = new ResizeObserver(function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () {
+        if (!self.axHub || self.axHub.clientWidth === lastW) return;
+        lastW = self.axHub.clientWidth;
+        if (self.axRedraw) self.axRedraw();
+      }, 120);
+    });
+    this.axRO.observe(this.axHub);
     this.axRender();
-    this.axEngine = createAxon(this.axStage, this.axHub);
 
     this.registerEvent(this.app.metadataCache.on('changed', this.axRefresh));
     this.registerEvent(this.app.metadataCache.on('resolved', this.axRefresh));
@@ -898,9 +330,18 @@ class AxonView extends obsidian.ItemView {
 
   async onClose() {
     if (this.axRefresh.cancel) this.axRefresh.cancel();
-    if (this.axEngine) { this.axEngine.destroy(); this.axEngine = null; }
+    if (this.axRO) this.axRO.disconnect();
+    this.axStopAnim();
     this.axHub = null;
   }
+
+  axRAF(cb) {
+    var self = this;
+    var id = requestAnimationFrame(function (t) { self.axFrames.delete(id); if (self.axHub) cb(t); });
+    this.axFrames.add(id);
+    return id;
+  }
+  axStopAnim() { this.axFrames.forEach(function (id) { cancelAnimationFrame(id); }); this.axFrames.clear(); }
 
   axOpen(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
   axRun(id) { this.app.commands.executeCommandById(id); }
@@ -909,21 +350,26 @@ class AxonView extends obsidian.ItemView {
     this.app.workspace.openLinkText(w ? PLANNING.replace(/\.md$/, '') + '#' + w.title : PLANNING, '', 'tab');
   }
 
-  /* Relit le coffre et le planning, puis redessine */
+  /* Relit le coffre, le planning et la page d'Emile, puis redessine */
   axRender() {
     if (!this.axHub) return;
     var self = this;
     this.axData = collect(this.app);
     var pf = this.app.vault.getAbstractFileByPath(PLANNING);
+    var ef = this.app.vault.getAbstractFileByPath(EMILE);
+    var reads = [];
     if (pf && pf.stat) {
-      this.app.vault.cachedRead(pf).then(function (text) {
-        self.axPlanning = parsePlanning(text);
-        if (self.axHub) self.axPaint();
-      }, function () { self.axPlanning = []; });
+      reads.push(this.app.vault.cachedRead(pf).then(function (text) { self.axPlanning = parsePlanning(text); }, function () { self.axPlanning = []; }));
     } else {
       this.axPlanning = [];
     }
-    this.axPaint();
+    if (ef && ef.stat) {
+      reads.push(this.app.vault.cachedRead(ef).then(function (text) { self.axEmileTodo = /\[!todo\][^\n]*à remplir/i.test(text); }, function () {}));
+    } else {
+      this.axEmileTodo = null;
+    }
+    if (reads.length) Promise.all(reads).then(function () { if (self.axHub) self.axPaint(); });
+    else this.axPaint();
   }
 
   /* Toute modification du planning passe par ici : fn reçoit le texte et rend le nouveau texte,
@@ -981,286 +427,615 @@ class AxonView extends obsidian.ItemView {
     var d = this.axData;
     var weeks = (this.axPlanning || []).filter(function (w) { return w.start; });
     var today = isoDate(new Date());
-    var cur = weekIndex(weeks, today);
-    var sel = cur;
+    var A = analyse(weeks, today);
+    var cur = A.cur, sel = cur;
     for (var k = 0; k < weeks.length; k++) if (weeks[k].start === this.axWeekSel) sel = k;
     var curWeek = cur >= 0 ? weeks[cur] : null;
     var week = sel >= 0 ? weeks[sel] : null;
-    var hasPlanning = this.axExists(PLANNING);
     var isNow = function (w) { return w.start <= today && today <= w.end; };
+    var hasPlanning = this.axExists(PLANNING);
+    var anim = !this.axAnimated && !reduceMotion();
+    var prev = this.axPrev;
+    var RAF = this.axRAF.bind(this);
 
-    /* chiffres : retards, reste à faire, avancement et prochaine tâche de chaque projet */
-    var late = [], ahead = 0, lastEnd = null, prog = {};
-    weeks.forEach(function (w) {
-      if (!lastEnd || w.end > lastEnd) lastEnd = w.end;
-      w.tasks.forEach(function (t) {
-        t.week = w;
-        if (!t.done && w.end < today) late.push(t);
-        else if (!t.done) ahead++;
-        t.projects.forEach(function (name) {
-          var p = prog[name] || (prog[name] = { done: 0, total: 0, next: null });
-          p.total++;
-          if (t.done) p.done++;
-          else if (!p.next && w.end >= today) p.next = t;
-        });
-      });
-    });
-    late.forEach(function (t) { t.projects.forEach(function (name) { if (!prog[name].next) prog[name].next = t; }); });
-
-    var dash = this.axDash;
-    var scroll = dash.scrollTop;
+    var root = this.contentEl;
+    var scroll = root.scrollTop;
     var hadFocus = !!this.axInput && document.activeElement === this.axInput;
-    dash.textContent = '';
+    this.axStopAnim();
+    var hub = this.axHub;
+    hub.textContent = '';
     this.axInput = null;
+    var redraws = [];
 
-    /* ---------------------------------------------------------- en-tête */
-    var head = el('header', 'axon-head');
-    var brand = el('div', 'axon-brand');
-    var names = el('div');
-    names.appendChild(el('div', 'axon-brand-name', 'Sillage'));
-    names.appendChild(el('div', 'axon-brand-sub', 'carnet de projets'));
-    brand.appendChild(mark());
-    brand.appendChild(names);
-    head.appendChild(brand);
+    /* projets suivis selon le filtre du haut */
+    var scoped = d.projects.filter(function (p) {
+      return self.axScope === 'actifs' ? p.statut === 'actif' : p.statut !== 'archivé';
+    });
+    var stat = function (p) { return A.proj[p.name] || { done: 0, total: 0, open: 0, next: null, perWeek: [] }; };
+
+    /* ---------------------------------------------------------- barre du haut */
     var now = new Date();
-    var date = el('div', 'axon-date');
-    date.appendChild(el('div', 'axon-date-day', cap(JOURS[now.getDay()]) + ' ' + now.getDate() + ' ' + MOIS[now.getMonth()]));
-    if (curWeek) date.appendChild(el('div', 'axon-date-week', (curWeek.name ? curWeek.name + ' · ' : '') + range(curWeek)));
-    head.appendChild(date);
-    dash.appendChild(head);
+    var top = el('div', 'top');
+    var h1 = el('h1', null, 'Cahier des charges');
+    h1.appendChild(el('span', null, 'Sillage · ' + JOURS[now.getDay()] + ' ' + now.getDate() + ' ' + MOIS[now.getMonth()]));
+    top.appendChild(h1);
+    var ctrls = el('div', 'ctrls');
+    var seg = el('div', 'seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', 'Projets suivis');
+    [['tous', 'Tous'], ['actifs', 'Actifs']].forEach(function (o) {
+      var b = el('button', null, o[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(self.axScope === o[0]));
+      b.addEventListener('click', function () { self.axScope = o[0]; self.axPaint(); });
+      seg.appendChild(b);
+    });
+    ctrls.appendChild(seg);
+    top.appendChild(ctrls);
+    var ava = el('div', 'ava');
+    ava.appendChild(mark());
+    top.appendChild(ava);
+    hub.appendChild(top);
 
-    /* ---------------------------------------------------------- chiffres clés */
-    var kpis = el('div', 'axon-kpis');
-    function kpi(label, value, sub, cls) {
-      var t = el('div', 'axon-kpi' + (cls ? ' ' + cls : ''));
-      t.appendChild(el('div', 'axon-kpi-label', label));
-      t.appendChild(el('div', 'axon-kpi-value', value));
-      var s = el('div', 'axon-kpi-sub');
-      if (typeof sub === 'string') s.textContent = sub; else s.appendChild(sub);
-      t.appendChild(s);
-      kpis.appendChild(t);
-      return t;
+    var grid = el('div', 'grid' + (anim ? '' : ' in still'));
+    hub.appendChild(grid);
+    var tip = el('div', 'tip');
+    hub.appendChild(tip);
+    function showTip(x, y, title, rows) {
+      tip.innerHTML = '<div class="t">' + esc(title) + '</div>' + rows.map(function (r) {
+        return '<div class="r"><span>' + (r[2] ? '<i style="background:' + r[2] + '"></i>' : '') + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+      }).join('');
+      tip.classList.add('on');
+      var b = tip.getBoundingClientRect();
+      var L = x + 16, T = y - b.height - 14;
+      if (L + b.width > window.innerWidth - 8) L = x - b.width - 16;
+      if (T < 8) T = y + 16;
+      tip.style.left = L + 'px';
+      tip.style.top = T + 'px';
     }
-    if (curWeek) {
-      var cOpen = curWeek.tasks.filter(function (t) { return !t.done; }).length;
-      var cDone = curWeek.tasks.length - cOpen;
-      var when = isNow(curWeek) ? 'cette semaine' : 'semaine du ' + frDate(curWeek.start);
-      kpi('À faire', pad2(cOpen), when);
-      var tDone = kpi('Faites', pad2(cDone), 'sur ' + curWeek.tasks.length + ' · ' + (curWeek.tasks.length ? Math.round(cDone / curWeek.tasks.length * 100) : 0) + ' %');
-      tDone.appendChild(meter(cDone, curWeek.tasks.length, cDone + ' faite(s) sur ' + curWeek.tasks.length + ' ' + when));
-      kpi('En retard', pad2(late.length), late.length ? alertMark('à rattraper') : 'rien en retard', late.length ? 'is-alert' : null);
-      kpi('Au planning', pad2(ahead), lastEnd ? 'jusqu\'au ' + frDate(lastEnd) : '');
-    } else {
-      var msg = hasPlanning ? 'aucune semaine datée' : 'pas encore de planning';
-      ['À faire', 'Faites', 'En retard', 'Au planning'].forEach(function (l) { kpi(l, '—', msg); });
+    function hideTip() { tip.classList.remove('on'); }
+
+    function card(id, cls, label, grad) {
+      var c = el('section', 'card c-' + id + (cls ? ' ' + cls : ''));
+      c.setAttribute('aria-label', label);
+      if (grad) c.insertAdjacentHTML('beforeend', gradient(grad));
+      var inner = el('div', 'in-c');
+      c.appendChild(inner);
+      if (grad) c.appendChild(el('div', 'rim'));
+      grid.appendChild(c);
+      return { card: c, inner: inner };
     }
-    dash.appendChild(kpis);
+    function tween(node, key, to, fmt, dur) {
+      var from = prev[key] == null ? 0 : prev[key];
+      prev[key] = to;
+      if (!anim || from === to) { node.textContent = fmt(to); return; }
+      var t0 = performance.now();
+      (function f(n) {
+        var t = Math.min(1, (n - t0) / (dur || 900));
+        node.textContent = fmt(from + (to - from) * ease(t));
+        if (t < 1) RAF(f);
+      })(t0);
+    }
 
-    var grid = el('div', 'axon-grid');
-    var main = el('div', 'axon-col is-main');
-    var side = el('div', 'axon-col is-side');
-    grid.appendChild(main);
-    grid.appendChild(side);
-    dash.appendChild(grid);
-
-    function panel(parent, cls, title, meta) {
-      var p = el('section', 'axon-panel ' + cls);
-      var h = el('div', 'axon-panel-head');
-      h.appendChild(el('h2', 'axon-panel-title', title));
-      if (meta) {
-        var m = el('div', 'axon-panel-meta');
-        if (typeof meta === 'string') m.textContent = meta; else m.appendChild(meta);
-        h.appendChild(m);
+    /* ---------------------------------------------------------- avancement : flux des semaines */
+    var nw = card('nw', 'h1', 'Avancement du planning', GR.blue);
+    nw.inner.innerHTML =
+      '<div class="row hrow" style="justify-content:space-between"><div class="ttl">Avancement</div>' +
+      '<div class="legend"><span><i style="background:' + COL.done + '"></i>Faites</span><span><i style="background:' + COL.open + '"></i>À faire</span><span><i style="background:' + COL.late + '"></i>En retard</span></div></div>' +
+      '<div class="row nrow" style="margin-top:16px;align-items:flex-end;gap:16px"><div class="nwn"></div>' +
+      '<div style="padding-bottom:6px"><div class="delta nwd"></div><div class="muted nwc" style="margin-top:3px"></div></div></div>' +
+      '<svg class="nws" aria-hidden="true"></svg>';
+    (function () {
+      var host = nw.inner.querySelector('.nwn');
+      var pitch = hub.clientWidth < 520 ? 5.4 : 7;
+      var svg = svgEl('svg', { class: 'dots', role: 'img', 'aria-label': A.done + ' tâches faites sur ' + A.total }, host);
+      var cells = [];
+      for (var c = 0; c < 40; c++) for (var r = 0; r < 7; r++) {
+        var ci = svgEl('circle', { cx: c * pitch + pitch / 2, cy: r * pitch + pitch / 2, r: pitch * 0.36, fill: '#fff', opacity: 0 }, svg);
+        ci.style.transitionDelay = (c * 7) + 'ms';
+        cells.push([c, r, ci]);
       }
-      p.appendChild(h);
-      parent.appendChild(p);
-      return p;
+      var setDots = function (text) {
+        var on = {}, x = 0;
+        for (var i = 0; i < text.length; i++) {
+          var g = DOTS[text[i]] || DOTS[' '], w = g[0].length;
+          for (var rr = 0; rr < 7; rr++) for (var kk = 0; kk < w; kk++) if (g[rr][kk] === '1') on[(x + kk) * 8 + rr] = 1;
+          x += w + 1;
+        }
+        var used = Math.max(1, x - 1);
+        cells.forEach(function (e) {
+          var v = !!on[e[0] * 8 + e[1]];
+          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.08 : 0));
+          e[2].style.transform = v ? 'none' : 'scale(.55)';
+        });
+        svg.setAttribute('width', used * pitch);
+        svg.setAttribute('height', 7 * pitch);
+        svg.setAttribute('viewBox', '0 0 ' + used * pitch + ' ' + 7 * pitch);
+      };
+      var from = prev.done == null ? 0 : prev.done;
+      prev.done = A.done;
+      if (!anim || from === A.done) { setDots(A.done + '/' + A.total); return; }
+      var t0 = performance.now(), last = '';
+      (function f(n) {
+        var t = Math.min(1, (n - t0) / 900);
+        var s = Math.round(from + (A.done - from) * ease(t)) + '/' + A.total;
+        if (s !== last) { setDots(s); last = s; }
+        if (t < 1) RAF(f);
+      })(t0);
+    })();
+    var doneNow = curWeek ? curWeek.tasks.filter(function (t) { return t.done; }).length : 0;
+    nw.inner.querySelector('.nwd').textContent = doneNow
+      ? '↑ ' + plural(doneNow, 'faite', 'faites') + ' cette semaine'
+      : pct(A.done, A.total) + ' % fait';
+    nw.inner.querySelector('.nwc').textContent = A.total
+      ? plural(A.total, 'tâche', 'tâches') + ' au planning, jusqu\'au ' + frDate(weeks[weeks.length - 1].end)
+      : (hasPlanning ? 'Le planning n\'a pas encore de semaine datée' : 'Pas encore de planning');
+    var nwGrow = anim ? 0 : 1;
+    function drawNW() {
+      var svg = nw.inner.querySelector('.nws'), W = nw.card.clientWidth, Hh = 226, topPad = 26, bot = 26, mid = topPad + (Hh - topPad - bot) / 2;
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', Hh);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
+      var D = A.rows.slice();
+      if (!D.length) { svg.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(255,255,255,.35)"/>'; return; }
+      if (D.length === 1) D.push(D[0]);
+      var n = D.length, tots = D.map(function (p) { return p.total; });
+      var mx = Math.max.apply(null, tots), mn = Math.min.apply(null, tots);
+      var floor = mn - Math.max((mx - mn) * 0.9, mx * 0.6), half = (Hh - topPad - bot) / 2;
+      var g = ease(nwGrow);
+      var X = function (i) { return -20 + i / (n - 1) * (W + 40); };
+      var lay = D.map(function (p) {
+        var th = p.total ? ((p.total - floor) / (mx - floor)) * half * 2 : 6;
+        var q = p.total ? th * g / 2 / p.total : 0;
+        var f = p.done * q, s = p.open * q, c = p.late * q;
+        return { f: f, fs: f + s, fsc: f + s + (p.total ? c : 3 * g) };
+      });
+      var band = function (key) {
+        var T = D.map(function (p, i) { return [X(i), mid - lay[i][key]]; });
+        var B = D.map(function (p, i) { return [X(i), mid + lay[i][key]]; }).reverse();
+        return smoothPath(T) + smoothPath(B, false) + 'Z';
+      };
+      var marks = [Math.round((n - 1) * 0.18), Math.round((n - 1) * 0.55), n - 1].filter(function (v, i, a) { return a.indexOf(v) === i; });
+      var uid = 'nw' + Math.random().toString(36).slice(2, 7);
+      svg.innerHTML =
+        '<defs><linearGradient id="' + uid + 'f" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
+        '<mask id="' + uid + 'm"><rect width="' + W + '" height="' + Hh + '" fill="url(#' + uid + 'f)"/></mask></defs>' +
+        '<g mask="url(#' + uid + 'm)"><path d="' + band('fsc') + '" fill="' + COL.late + '" opacity=".95"/><path d="' + band('fs') + '" fill="' + COL.open + '"/><path d="' + band('f') + '" fill="' + COL.done + '" opacity=".95"/></g>' +
+        marks.map(function (i, k) {
+          var x = Math.min(W - 40, Math.max(40, X(i)));
+          return '<g style="opacity:' + (g > 0.6 ? 1 : 0) + ';transition:opacity .4s ' + (k * 0.08) + 's">' +
+            '<line x1="' + x + '" x2="' + x + '" y1="' + (topPad - 4) + '" y2="' + (Hh - bot + 4) + '" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/>' +
+            '<rect x="' + (x - 38) + '" y="' + (topPad - 14) + '" width="76" height="22" rx="11" fill="#000"/><text x="' + x + '" y="' + (topPad + 1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="' + MONO + '">' + esc(plural(D[i].total, 'tâche', 'tâches')) + '</text>' +
+            '<rect x="' + (x - 32) + '" y="' + (Hh - bot - 8) + '" width="64" height="22" rx="11" fill="#000"/><text x="' + x + '" y="' + (Hh - bot + 7) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.7)" font-family="' + MONO + '">' + esc(shortDate(D[i].w.start)) + '</text></g>';
+        }).join('') +
+        '<line class="hl" y1="' + topPad + '" y2="' + (Hh - bot) + '" stroke="#fff" stroke-width="1.5" opacity="0"/>' +
+        '<rect width="' + W + '" height="' + Hh + '" fill="transparent" class="hit"/>';
+      var hit = svg.querySelector('.hit'), hl = svg.querySelector('.hl');
+      hit.onpointermove = function (e) {
+        var r = svg.getBoundingClientRect(), z = r.width / W, x = (e.clientX - r.left) / z;
+        var i = Math.max(0, Math.min(n - 1, Math.round((x + 20) / (W + 40) * (n - 1)))), p = D[i];
+        hl.setAttribute('x1', X(i)); hl.setAttribute('x2', X(i)); hl.setAttribute('opacity', 1);
+        showTip(r.left + X(i) * z, r.top + (mid - lay[i].fsc) * z, (p.w.name ? p.w.name + ' · ' : '') + range(p.w),
+          [['Faites', p.done, COL.done], ['À faire', p.open, COL.open], ['En retard', p.late, COL.late], ['Total', p.total]]);
+      };
+      hit.onpointerleave = function () { hl.setAttribute('opacity', 0); hideTip(); };
+      hit.onclick = function (e) {
+        var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / (r.width / W);
+        var i = Math.max(0, Math.min(n - 1, Math.round((x + 20) / (W + 40) * (n - 1))));
+        self.axWeekSel = D[i].w.start;
+        self.axPaint();
+      };
     }
-    function button(text, title, fn, cls) {
-      var b = el('span', 'axon-btn' + (cls ? ' ' + cls : ''), text);
-      b.title = title;
-      action(b, function (e) { e.stopPropagation(); fn(); });
-      return b;
+    redraws.push(drawNW);
+    if (anim) {
+      var nt0 = performance.now();
+      var growNW = function (n) { nwGrow = Math.min(1, (n - nt0) / 1100); drawNW(); if (nwGrow < 1) RAF(growNW); };
+      RAF(growNW);
     }
+
+    /* ---------------------------------------------------------- répartition : jauge en traits */
+    var al = card('alloc', 'h1', 'Répartition des tâches', GR.graph);
+    al.inner.innerHTML =
+      '<div class="row" style="justify-content:space-between"><div class="ttl">Répartition</div><span class="chip" style="background:rgba(255,255,255,.12)">' + esc(plural(A.total, 'tâche', 'tâches')) + '</span></div>' +
+      '<svg class="alg" width="300" height="168" viewBox="-150 -150 300 168" aria-hidden="true"></svg><div class="all"></div>';
+    (function () {
+      var parts = [['Faites', A.done, COL.done, 1], ['En retard', A.late, COL.late, 1], [curWeek && !isNow(curWeek) ? 'Semaine prochaine' : 'Cette semaine', A.now, COL.open, 1], ['Plus tard', A.later, COL.done, 0.35]];
+      var n = 56, s = '', acc = 0, edges = parts.map(function (p) { acc += A.total ? p[1] / A.total : 0; return acc; });
+      for (var i = 0; i <= n; i++) {
+        var f = i / n, a = 180 + f * 180, j = 0;
+        while (j < 3 && f > edges[j] + 1e-9) j++;
+        var p = A.total ? parts[j] : ['', 0, '#fff', 0.2];
+        var p1 = polar(136, a), p2 = polar(i % 7 === 0 ? 112 : 118, a);
+        s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="' + p[2] + '" stroke-opacity="' + p[3] +
+          '" stroke-width="3.2" stroke-linecap="round"' + (anim ? ' style="opacity:0;animation:slg-tk .4s ' + (i * 12) + 'ms forwards"' : '') + '/>';
+      }
+      s += '<text y="-22" text-anchor="middle" font-weight="200" font-size="52" fill="#fff" letter-spacing="-2">' + pct(A.done, A.total) +
+        '<tspan font-size="17" dy="-24" fill="' + T2 + '">%</tspan></text><text y="0" text-anchor="middle" font-size="12" font-weight="500" fill="' + T3 + '">fait</text>';
+      al.inner.querySelector('.alg').innerHTML = s;
+      al.inner.querySelector('.all').innerHTML = parts.map(function (p, k) {
+        return '<div class="row" style="height:27px;' + (k ? 'border-top:1px solid rgba(255,255,255,.1)' : '') + '"><i style="width:8px;height:8px;border-radius:50%;background:' + p[2] + ';opacity:' + (p[3] < 1 ? 0.5 : 1) + '"></i>' +
+          '<span style="flex:1;font-size:13px;font-weight:600">' + esc(p[0]) + '</span><span class="mono muted" style="width:44px;text-align:right">' + pct(p[1], A.total) + '%</span>' +
+          '<span class="mono" style="width:40px;text-align:right;font-size:13px">' + p[1] + '</span></div>';
+      }).join('');
+    })();
+
+    /* ---------------------------------------------------------- tuiles */
+    var t1 = card('todo', 'h2 kpi solid', 'À faire', GR.lime);
+    t1.inner.innerHTML =
+      '<div class="row" style="justify-content:space-between"><div class="cap">À faire</div><span class="chip">' + esc(curWeek ? (curWeek.name || 'Semaine') : 'Planning') + '</span></div>' +
+      '<div class="kbig"><svg width="30" height="34" viewBox="0 0 34 40" aria-hidden="true"><path d="M5 21l8.5 8.5L29 11" fill="none" stroke="#0b0b0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span class="big tv" style="font-size:52px">0</span><span class="unit">' + (A.now === 1 ? 'tâche' : 'tâches') + '</span></div>' +
+      '<div class="kcap">' + esc(curWeek ? range(curWeek) + ' · ' + plural(doneNow, 'faite', 'faites') : 'Aucune semaine datée') + '</div>';
+    tween(t1.inner.querySelector('.tv'), 'now', A.now, function (v) { return String(Math.round(v)); });
+
+    var first = weeks.length ? weeks[0].start : null, last = weeks.length ? weeks[weeks.length - 1].end : null;
+    var dayMs = 864e5, span = first ? (new Date(last) - new Date(first)) / dayMs + 1 : 0;
+    var elapsed = first ? Math.min(1, Math.max(0, ((new Date(today) - new Date(first)) / dayMs) / span)) : 0;
+    var daysLeft = last ? Math.max(0, Math.round((new Date(last) - new Date(today)) / dayMs)) : 0;
+    var weeksLeft = weeks.filter(function (w) { return w.end >= today; }).length;
+    var t2 = card('plan', 'h2 kpi glass', 'Planning');
+    t2.inner.innerHTML =
+      '<div class="row" style="justify-content:space-between"><div class="cap">Planning</div><span class="muted">' + esc(last ? 'fin le ' + shortDate(last) : '—') + '</span></div>' +
+      '<div class="row" style="margin-top:14px;align-items:baseline;justify-content:space-between"><span><span class="big pv" style="font-size:38px">0</span><span class="unit"> sem.</span></span>' +
+      '<span class="mono" style="font-size:20px;font-weight:500"><span class="pd">0</span><span class="muted" style="font-size:12px"> j restants</span></span></div>' +
+      '<svg class="pst" height="22" aria-hidden="true"></svg>';
+    tween(t2.inner.querySelector('.pv'), 'weeksLeft', weeksLeft, function (v) { return String(Math.round(v)); });
+    tween(t2.inner.querySelector('.pd'), 'daysLeft', daysLeft, function (v) { return String(Math.round(v)); });
+    function drawPlan() {
+      var svg = t2.inner.querySelector('.pst'), W = Math.max(60, t2.card.clientWidth - 48);
+      svg.setAttribute('width', W);
+      svg.innerHTML = ticks(W, elapsed, 36, { every: 6, short: 8, h: 20 });
+    }
+    redraws.push(drawPlan);
+
+    var nextList = A.lateTasks.concat(A.upcoming).slice(0, 3);
+    var t3 = card('next', 'h2 kpi glass', 'Prochaines tâches');
+    t3.inner.appendChild(el('div', 'row khead')).innerHTML = '<div class="cap">Prochaines tâches</div><span class="mono muted">' + (A.late + A.now + A.later) + ' ouvertes</span>';
+    var t3l = el('div', 'klist');
+    nextList.forEach(function (t, i) {
+      var r = el('div', 'row krow');
+      var late = t.week.end < today;
+      var b = el('i', 'kbadge' + (late ? ' is-late' : ''), late ? '!' : (t.names[0] || '·').charAt(0).toUpperCase());
+      r.appendChild(b);
+      r.appendChild(el('span', 'klabel', t.label));
+      r.appendChild(el('span', 'muted mono kdate', shortDate(t.week.start)));
+      r.title = (t.names[0] ? t.names[0] + ' : ' : '') + t.label + (late ? ' (en retard)' : '');
+      action(r, function () { self.axOpenWeek(t.week); });
+      t3l.appendChild(r);
+    });
+    if (!nextList.length) t3l.appendChild(el('div', 'muted', A.total ? 'Tout est fait.' : 'Rien au planning.'));
+    t3.inner.appendChild(t3l);
+
+    var prio = d.projects.filter(function (p) { return p.statut === 'actif'; })
+      .sort(function (a, b) { return stat(b).open - stat(a).open; }).slice(0, 2);
+    var t4 = card('prio', 'h2 kpi glass', 'Priorités');
+    t4.inner.innerHTML = '<div class="row" style="justify-content:space-between"><div class="cap">Priorités</div><span class="muted">' +
+      esc(plural(d.projects.filter(function (p) { return p.statut === 'actif'; }).length, 'actif', 'actifs')) + '</span></div>' +
+      prio.map(function (p, k) {
+        var s = stat(p);
+        return '<div class="prow" data-k="' + k + '" style="margin-top:' + (k ? 14 : 16) + 'px"><div class="row" style="justify-content:space-between;font-size:13px;font-weight:600"><span>' + esc(p.name) + '</span>' +
+          '<span class="mono" style="font-weight:500">' + pct(s.done, s.total) + '%<span class="muted"> de ' + esc(plural(s.total, 'tâche', 'tâches')) + '</span></span></div>' +
+          '<svg width="100%" height="12" style="margin-top:8px;display:block" class="gl" data-f="' + (s.total ? s.done / s.total : 0) + '" aria-hidden="true"></svg></div>';
+      }).join('');
+    t4.inner.querySelectorAll('.prow').forEach(function (row) {
+      var p = prio[+row.dataset.k];
+      row.title = 'Ouvrir ' + p.name;
+      action(row, function () { self.axOpen(p.file.path); });
+    });
+    function drawPrio() {
+      t4.inner.querySelectorAll('.gl').forEach(function (svg) {
+        var W = svg.getBoundingClientRect().width || 200;
+        svg.innerHTML = ticks(W, +svg.dataset.f, 40, { every: 8, short: 4, h: 12 });
+      });
+    }
+    redraws.push(drawPrio);
+
+    /* ---------------------------------------------------------- tâches de la semaine */
+    var tk = card('tasks', 'glass tall', 'Tâches de la semaine');
+    var head = el('div', 'row', null);
+    head.style.justifyContent = 'space-between';
+    var wTitle = !week ? 'Cette semaine' : isNow(week) ? 'Cette semaine' : week.end < today ? 'Semaine passée' : 'Semaine à venir';
+    head.appendChild(el('div', 'ttl', wTitle));
+    if (week) {
+      var nav = el('div', 'seg');
+      nav.setAttribute('role', 'group');
+      nav.setAttribute('aria-label', 'Changer de semaine');
+      var mk = function (txt, label, fn, off, pressed) {
+        var b = el('button', null, txt);
+        b.type = 'button';
+        b.title = label;
+        b.setAttribute('aria-label', label);
+        if (pressed) b.setAttribute('aria-pressed', 'true');
+        if (off) b.disabled = true;
+        b.addEventListener('click', fn);
+        nav.appendChild(b);
+      };
+      mk('‹', 'Semaine précédente', function () { self.axWeekSel = weeks[sel - 1].start; self.axPaint(); }, sel <= 0);
+      mk('Aujourd\'hui', 'Revenir à la semaine en cours', function () { self.axWeekSel = null; self.axPaint(); }, false, sel === cur);
+      mk('›', 'Semaine suivante', function () { self.axWeekSel = weeks[sel + 1].start; self.axPaint(); }, sel >= weeks.length - 1);
+      head.appendChild(nav);
+    }
+    tk.inner.appendChild(head);
+
     function taskRow(t, extra) {
-      var li = el('li', 'axon-task' + (t.done ? ' is-done' : ''));
-      var box = el('span', 'axon-box');
+      var li = el('li', 'task' + (t.done ? ' is-done' : ''));
+      var box = el('span', 'box');
       action(box, function (e) { e.stopPropagation(); self.axToggle(t); });
       box.setAttribute('role', 'checkbox');
       box.setAttribute('aria-checked', t.done ? 'true' : 'false');
-      box.title = t.done ? 'Décocher' : 'Cocher';
-      var txt = el('span', 'axon-task-text');
-      if (t.names.length) txt.appendChild(el('span', 'axon-task-project', t.names[0]));
-      txt.appendChild(el('span', 'axon-task-label', t.label));
+      box.setAttribute('aria-label', (t.done ? 'Décocher : ' : 'Cocher : ') + t.label);
+      li.appendChild(box);
+      var txt = el('span', 'ttext');
+      if (t.names.length) txt.appendChild(el('span', 'chip', t.names[0]));
+      txt.appendChild(el('span', 'tlabel', t.label));
       txt.title = 'Voir dans le planning';
       action(txt, function () { self.axOpenWeek(t.week); });
-      li.appendChild(box);
       li.appendChild(txt);
       if (extra) li.appendChild(extra);
       return li;
     }
 
-    /* ---------------------------------------------------------- en retard */
-    if (late.length) {
-      var lp = panel(main, 'is-late', 'En retard', alertMark(plural(late.length, 'tâche', 'tâches')));
-      var lul = el('ul', 'axon-tasks');
-      late.forEach(function (t) {
-        var extra = el('span', 'axon-task-side');
-        extra.appendChild(el('span', 'axon-task-when', 'semaine du ' + frDate(t.week.start)));
-        if (curWeek && curWeek.end >= today) {
-          extra.appendChild(button('→ cette semaine', 'Reporter cette tâche à la semaine en cours', function () { self.axMove(t, curWeek.start); }));
-        }
-        lul.appendChild(taskRow(t, extra));
+    if (week) {
+      var wd = week.tasks.filter(function (t) { return t.done; }).length;
+      var sub = el('div', 'row tsub');
+      sub.appendChild(el('span', 'muted', (week.name ? week.name + ' · ' : '') + range(week)));
+      sub.appendChild(el('span', 'mono', wd + ' / ' + week.tasks.length));
+      tk.inner.appendChild(sub);
+      var bar = svgEl('svg', { class: 'tbar', height: 12, 'aria-hidden': 'true' });
+      tk.inner.appendChild(bar);
+      redraws.push(function () {
+        var W = Math.max(60, tk.inner.clientWidth - 48);
+        bar.setAttribute('width', W);
+        bar.innerHTML = ticks(W, week.tasks.length ? wd / week.tasks.length : 0, 64, { every: 8, short: 4, h: 12 });
       });
-      lp.appendChild(lul);
-    }
 
-    /* ---------------------------------------------------------- semaine affichée */
-    var nav = el('span', 'axon-nav');
-    if (week) {
-      if (sel !== cur) nav.appendChild(button('aujourd\'hui', 'Revenir à la semaine en cours', function () { self.axWeekSel = null; self.axPaint(); }, 'is-text'));
-      var prev = button('‹', 'Semaine précédente', function () { self.axWeekSel = weeks[sel - 1].start; self.axPaint(); });
-      var next = button('›', 'Semaine suivante', function () { self.axWeekSel = weeks[sel + 1].start; self.axPaint(); });
-      if (sel <= 0) prev.classList.add('is-off');
-      if (sel >= weeks.length - 1) next.classList.add('is-off');
-      nav.appendChild(prev);
-      nav.appendChild(next);
-    }
-    var title = !week ? 'Cette semaine'
-      : isNow(week) ? 'Cette semaine'
-      : week.end < today ? 'Semaine passée' : 'Semaine à venir';
-    var wp = panel(main, 'is-week', title, week ? nav : null);
-    if (week) {
-      var wDone = week.tasks.filter(function (t) { return t.done; }).length;
-      var sub = el('div', 'axon-panel-sub');
-      sub.appendChild(el('span', null, (week.name ? week.name + ' · ' : '') + range(week)));
-      sub.appendChild(el('span', 'axon-figure', wDone + ' / ' + week.tasks.length));
-      wp.appendChild(sub);
-      wp.appendChild(meter(wDone, week.tasks.length, wDone + ' faite(s) sur ' + week.tasks.length));
-      var wul = el('ul', 'axon-tasks');
-      week.tasks.forEach(function (t) { wul.appendChild(taskRow(t)); });
-      wp.appendChild(wul);
-      if (!week.tasks.length) wp.appendChild(el('p', 'axon-empty', 'Rien de prévu cette semaine.'));
-      else if (wDone === week.tasks.length) wp.appendChild(el('p', 'axon-empty', 'Tout est fait.'));
+      if (A.lateTasks.length && sel === cur) {
+        var lh = el('div', 'row lhead');
+        lh.innerHTML = '<i class="ldot"></i><span>En retard</span><span class="mono muted">' + A.lateTasks.length + '</span>';
+        tk.inner.appendChild(lh);
+        var lul = el('ul', 'tasks is-late');
+        A.lateTasks.forEach(function (t) {
+          var side = el('span', 'tside');
+          side.appendChild(el('span', 'muted mono', shortDate(t.week.start)));
+          if (curWeek && curWeek.end >= today) {
+            var mv = el('button', 'pill', '→ cette semaine');
+            mv.type = 'button';
+            mv.title = 'Reporter à la semaine en cours';
+            mv.addEventListener('click', function (e) { e.stopPropagation(); self.axMove(t, curWeek.start); });
+            side.appendChild(mv);
+          }
+          lul.appendChild(taskRow(t, side));
+        });
+        tk.inner.appendChild(lul);
+      }
 
-      /* ajout d'une tâche dans la semaine affichée */
-      var form = el('form', 'axon-add');
-      var input = el('input', 'axon-add-text');
+      var ul = el('ul', 'tasks');
+      week.tasks.forEach(function (t) { ul.appendChild(taskRow(t)); });
+      tk.inner.appendChild(ul);
+      if (!week.tasks.length) tk.inner.appendChild(el('p', 'muted tempty', 'Rien de prévu cette semaine.'));
+      else if (wd === week.tasks.length) tk.inner.appendChild(el('p', 'muted tempty', 'Tout est fait.'));
+
+      var form = el('form', 'add');
+      var input = el('input', 'add-text');
       input.type = 'text';
-      input.placeholder = 'Nouvelle tâche…';
+      input.placeholder = 'Nouvelle tâche pour la semaine du ' + shortDate(week.start) + '…';
       input.value = this.axDraft.text;
       input.setAttribute('aria-label', 'Nouvelle tâche pour la semaine du ' + frDate(week.start));
       input.addEventListener('input', function () { self.axDraft.text = input.value; });
-      var select = el('select', 'axon-add-project');
+      var select = el('select', 'add-project');
       select.setAttribute('aria-label', 'Projet de la tâche');
       var opts = [['', 'Sans projet']];
       d.projects.forEach(function (p) { if (p.statut !== 'archivé') opts.push([p.name, p.name]); });
       if (this.axExists(EMILE)) opts.push([EMILE_KEY, 'Emile']);
-      opts.forEach(function (o) {
-        var opt = el('option', null, o[1]);
-        opt.value = o[0];
-        select.appendChild(opt);
-      });
+      opts.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; select.appendChild(op); });
       select.value = this.axDraft.project;
       if (select.value !== this.axDraft.project) { select.value = ''; this.axDraft.project = ''; }
       select.addEventListener('change', function () { self.axDraft.project = select.value; });
-      var add = el('button', 'axon-add-btn', 'Ajouter');
+      var add = el('button', 'add-btn', 'Ajouter');
       add.type = 'submit';
       form.appendChild(input);
       form.appendChild(select);
       form.appendChild(add);
       var start = week.start;
       form.addEventListener('submit', function (e) { e.preventDefault(); self.axAdd(start); });
-      wp.appendChild(form);
+      tk.inner.appendChild(form);
       this.axInput = input;
     } else {
-      wp.appendChild(el('p', 'axon-empty', hasPlanning
+      tk.inner.appendChild(el('p', 'muted tempty', hasPlanning
         ? 'Le planning n\'a pas de semaine datée. Titre attendu : ## AAAA-MM-JJ → AAAA-MM-JJ'
         : 'Pas encore de planning : crée ' + PLANNING + '.'));
     }
 
-    /* ---------------------------------------------------------- projets */
-    var actifs = d.projects.filter(function (p) { return p.statut === 'actif'; }).length;
-    var pause = d.projects.filter(function (p) { return p.statut === 'en pause'; }).length;
-    var pp = panel(side, 'is-projects', 'Projets', actifs + ' actifs · ' + pause + ' en pause');
-    var shown = d.projects.filter(function (p) { return p.statut !== 'archivé'; });
-    shown.forEach(function (p) {
-      var g = prog[p.name];
-      var row = el('div', 'axon-row');
-      var top = el('div', 'axon-row-head');
-      var nm = el('span', 'axon-row-name');
-      nm.appendChild(el('span', 'axon-dot is-' + slug(p.statut)));
-      nm.appendChild(el('span', null, p.name));
-      top.appendChild(nm);
-      top.appendChild(el('span', 'axon-figure', g ? g.done + ' / ' + g.total : '—'));
-      row.appendChild(top);
-      if (g) row.appendChild(meter(g.done, g.total, p.name + ' : ' + g.done + ' tâche(s) faite(s) sur ' + g.total));
-      var nextText = g && g.next ? g.next.label : (p.next || '');
-      if (nextText) row.appendChild(el('div', 'axon-row-next', 'Prochaine : ' + nextText));
-      row.title = 'Ouvrir ' + p.name + ' (' + p.statut + ')';
-      action(row, function () { self.axOpen(p.file.path); });
-      pp.appendChild(row);
-    });
-    if (!shown.length) pp.appendChild(el('p', 'axon-empty', 'Aucun projet. Une note devient un projet avec la propriété type: projet.'));
-    var archived = d.projects.length - shown.length;
-    if (archived) pp.appendChild(el('p', 'axon-foot', plural(archived, 'projet archivé', 'projets archivés') + ', non affichés'));
-
-    /* ---------------------------------------------------------- planning, semaine par semaine */
-    if (weeks.length) {
-      var openLink = button('ouvrir', 'Ouvrir le planning', function () { self.axOpenWeek(null); }, 'is-text');
-      var plp = panel(side, 'is-weeks', 'Planning', openLink);
-      weeks.forEach(function (w, i) {
-        var wd = w.tasks.filter(function (t) { return t.done; }).length;
-        var row = el('div', 'axon-row' + (i === sel ? ' is-selected' : ''));
-        var top = el('div', 'axon-row-head');
-        var nm = el('span', 'axon-row-name');
-        nm.appendChild(el('span', null, range(w)));
-        if (isNow(w)) nm.appendChild(el('span', 'axon-now', 'en cours'));
-        top.appendChild(nm);
-        var lateHere = w.end < today ? w.tasks.length - wd : 0;
-        var fig = el('span', 'axon-figure', wd + ' / ' + w.tasks.length);
-        if (lateHere) { top.appendChild(alertMark(lateHere + ' en retard')); }
-        top.appendChild(fig);
-        row.appendChild(top);
-        row.appendChild(meter(wd, w.tasks.length, range(w) + ' : ' + wd + ' faite(s) sur ' + w.tasks.length));
-        row.title = 'Afficher cette semaine';
-        action(row, function () { self.axWeekSel = w.start; self.axPaint(); });
-        plp.appendChild(row);
-      });
+    /* ---------------------------------------------------------- documents du cahier des charges */
+    var dc = card('docs', 'tall', 'Documents', GR.graph);
+    dc.inner.appendChild(el('div', 'ttl', 'Documents'));
+    var dl = el('div', 'docs');
+    function doc(letter, name, hint, fn, chip) {
+      var r = el('div', 'row drow');
+      r.appendChild(el('i', 'dicon', letter));
+      var t = el('span', 'dname');
+      t.appendChild(el('span', null, name));
+      if (hint) t.appendChild(el('span', 'muted dhint', hint));
+      r.appendChild(t);
+      if (chip) r.appendChild(chip);
+      action(r, fn);
+      dl.appendChild(r);
     }
-
-    /* ---------------------------------------------------------- accès et notes récentes */
-    var ap = panel(side, 'is-links', 'Accès');
-    var links = el('div', 'axon-links');
-    function link(text, fn) {
-      var a = el('a', 'axon-link', text);
-      action(a, fn);
-      links.appendChild(a);
+    if (this.axExists(CAHIER)) doc('C', 'Cahier des charges', 'objectifs, livrables, règles', function () { self.axOpen(CAHIER); });
+    if (hasPlanning) doc('P', 'Planning', plural(weeks.length, 'semaine', 'semaines'), function () { self.axOpenWeek(null); });
+    if (this.axExists(EMILE)) {
+      var ch = el('span', 'chip ' + (this.axEmileTodo ? 'is-todo' : 'is-ok'), this.axEmileTodo ? 'à remplir' : 'rempli');
+      doc('E', 'Emile', 'son cahier des charges', function () { self.axOpen(EMILE); }, ch);
     }
-    if (this.axExists(CAHIER)) link('Cahier des charges', function () { self.axOpen(CAHIER); });
-    if (hasPlanning) link('Planning', function () { self.axOpenWeek(null); });
-    if (this.axExists(EMILE)) link('Emile', function () { self.axOpen(EMILE); });
-    link('Graphe', function () { self.axRun('graph:open'); });
-    if (this.axExists('Carte des projets.canvas')) link('Carte des projets', function () { self.axOpen('Carte des projets.canvas'); });
-    if (this.axExists('Accueil.md')) link('Accueil', function () { self.axOpen('Accueil.md'); });
-    link('Note du jour', function () { self.axRun('daily-notes'); });
-    ap.appendChild(links);
+    doc('G', 'Graphe', 'toutes les notes', function () { self.axRun('graph:open'); });
+    if (this.axExists('Carte des projets.canvas')) doc('K', 'Carte des projets', null, function () { self.axOpen('Carte des projets.canvas'); });
+    if (this.axExists('Accueil.md')) doc('A', 'Accueil', 'tableaux du coffre', function () { self.axOpen('Accueil.md'); });
+    doc('J', 'Note du jour', null, function () { self.axRun('daily-notes'); });
+    dc.inner.appendChild(dl);
     if (d.recent.length) {
-      ap.appendChild(el('div', 'axon-subhead', 'Récent'));
+      dc.inner.appendChild(el('div', 'cap dcap', 'Récent'));
       d.recent.forEach(function (file) {
-        var r = el('div', 'axon-recent');
-        r.appendChild(el('span', 'axon-recent-name', file.basename));
-        r.appendChild(el('span', 'axon-recent-when', ago(file.stat.mtime)));
+        var r = el('div', 'row rrow');
+        r.appendChild(el('span', 'rname', file.basename));
+        r.appendChild(el('span', 'muted mono', ago(file.stat.mtime)));
         action(r, function () { self.axOpen(file.path); });
-        ap.appendChild(r);
+        dc.inner.appendChild(r);
       });
     }
 
-    dash.scrollTop = scroll;
+    /* ---------------------------------------------------------- charge : vagues en miroir */
+    var fl = card('flow', 'h3', 'Charge par semaine', GR.pink);
+    var avg = weeks.length ? A.total / weeks.length : 0;
+    fl.inner.innerHTML =
+      '<div class="row" style="justify-content:space-between"><div><div class="ttl">Charge</div><div class="muted" style="margin-top:4px">≈ <span class="mono" style="color:' + ACC + '">' +
+      avg.toFixed(1).replace('.', ',') + '</span> tâches par semaine</div></div>' +
+      '<div class="legend" style="flex-direction:column;gap:4px;align-items:flex-end"><span><i style="background:#fff"></i>Prévues</span><span><i style="background:#FFD0E6"></i>Faites</span></div></div>' +
+      '<svg class="fls" aria-hidden="true"></svg>';
+    var flGrow = anim ? 0 : 1;
+    function drawFlow() {
+      var svg = fl.inner.querySelector('.fls'), W = fl.card.clientWidth, Hh = 246, L = 44, R = W - 36, mid = Hh / 2, lab = 16, amp = mid - lab - 8;
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', Hh);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
+      var D = A.rows.slice();
+      if (!D.length) { svg.innerHTML = ''; return; }
+      if (D.length === 1) D.push(D[0]);
+      var n = D.length, top = Math.max.apply(null, D.map(function (r) { return r.total; }));
+      var step = Math.max(1, Math.ceil(top / 3)), max = step * 3;
+      var X = function (i) { return L + i / (n - 1) * (R - L); };
+      var g = ease(flGrow);
+      var path = function (key, dir) { return smoothPath(D.map(function (r, i) { return [X(i), mid + dir * (lab + r[key] / max * amp * g)]; })); };
+      var s = '';
+      [0, step, step * 2, step * 3].forEach(function (v) {
+        var yT = mid - lab - v / max * amp, yB = mid + lab + v / max * amp;
+        s += '<line x1="' + L + '" x2="' + R + '" y1="' + yT + '" y2="' + yT + '" stroke="' + HAIR + '"/><line x1="' + L + '" x2="' + R + '" y1="' + yB + '" y2="' + yB + '" stroke="' + HAIR + '"/>' +
+          '<text x="' + (L - 12) + '" y="' + (yT + 3.5) + '" text-anchor="end" font-size="10" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>' +
+          '<text x="' + (L - 12) + '" y="' + (yB + 3.5) + '" text-anchor="end" font-size="10" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>';
+      });
+      D.forEach(function (r, i) {
+        if (A.rows.length === 1 && i) return;
+        s += '<text x="' + X(i) + '" y="' + (mid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.8)" font-family="' + MONO + '">' + esc(shortDate(r.w.start)) + '</text>';
+      });
+      s += '<path d="' + path('total', -1) + '" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="' + path('done', 1) + '" fill="none" stroke="#FFD0E6" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<line class="hl" y1="10" y2="' + (Hh - 10) + '" stroke="#fff" stroke-opacity=".5" opacity="0"/><rect class="hit" x="' + (L - 10) + '" width="' + (R - L + 20) + '" height="' + Hh + '" fill="transparent"/>';
+      svg.innerHTML = s;
+      var hit = svg.querySelector('.hit'), hl = svg.querySelector('.hl');
+      hit.onpointermove = function (e) {
+        var r = svg.getBoundingClientRect(), z = r.width / W, x = (e.clientX - r.left) / z;
+        var i = Math.max(0, Math.min(n - 1, Math.round((x - L) / (R - L) * (n - 1)))), p = D[i];
+        hl.setAttribute('x1', X(i)); hl.setAttribute('x2', X(i)); hl.setAttribute('opacity', 1);
+        showTip(r.left + X(i) * z, r.top + (mid - lab - p.total / max * amp) * z, (p.w.name ? p.w.name + ' · ' : '') + range(p.w),
+          [['Prévues', p.total, '#fff'], ['Faites', p.done, '#FFD0E6'], ['Reste', p.total - p.done]]);
+      };
+      hit.onpointerleave = function () { hl.setAttribute('opacity', 0); hideTip(); };
+    }
+    redraws.push(drawFlow);
+    if (anim) {
+      var ft0 = performance.now();
+      var growFlow = function (n) { flGrow = Math.min(1, (n - ft0) / 1200); drawFlow(); if (flGrow < 1) RAF(growFlow); };
+      RAF(growFlow);
+    }
+
+    /* ---------------------------------------------------------- projets : part de chacun et rythme */
+    var withTasks = scoped.filter(function (p) { return stat(p).total; }).sort(function (a, b) { return stat(b).total - stat(a).total; });
+    var sOpen = 0, sDone = 0, sTotal = 0;
+    withTasks.forEach(function (p) { var s = stat(p); sOpen += s.open; sDone += s.done; sTotal += s.total; });
+    var pr = card('proj', 'h3', 'Projets', GR.copper);
+    pr.inner.innerHTML =
+      '<div class="row" style="justify-content:space-between"><div class="ttl">Projets</div><span class="muted">' + esc(plural(scoped.length, 'projet', 'projets')) + '</span></div>' +
+      '<div class="row" style="margin-top:14px;align-items:flex-end;justify-content:space-between"><span><span class="big prv">0</span><span class="unit"> à faire</span></span>' +
+      '<span style="padding-bottom:4px"><span class="delta">' + pct(sDone, sTotal) + ' %</span><span class="muted"> fait</span></span></div>' +
+      '<div class="prb"></div><div class="prl"></div>';
+    tween(pr.inner.querySelector('.prv'), 'projOpen', sOpen, function (v) { return String(Math.round(v)); });
+    (function () {
+      var topP = withTasks.slice(0, 3), rest = sTotal - topP.reduce(function (a, p) { return a + stat(p).total; }, 0);
+      var parts = topP.map(function (p, i) { return [shortName(p.name), stat(p).total / (sTotal || 1), [0.95, 0.6, 0.32][i]]; });
+      if (rest > 0) parts.push(['autres', rest / sTotal, 0.16]);
+      pr.inner.querySelector('.prb').innerHTML = sTotal
+        ? '<div class="sbar">' + parts.map(function (p) { return '<div class="crs" style="flex:0 0 calc(' + (p[1] * 100) + '% - 3px);background:rgba(255,255,255,' + p[2] + ')"></div>'; }).join('') + '</div>' +
+          '<div class="slab">' + parts.map(function (p) { return '<span class="mono muted" style="flex:0 0 calc(' + (p[1] * 100) + '% - 3px)">' + esc(p[0]) + ' ' + Math.round(p[1] * 100) + '%</span>'; }).join('') + '</div>'
+        : '<div class="muted" style="margin-top:16px">Aucune tâche liée à ces projets.</div>';
+      if (anim) RAF(function () { RAF(function () { pr.inner.querySelectorAll('.crs').forEach(function (b) { b.classList.add('on'); }); }); });
+      else pr.inner.querySelectorAll('.crs').forEach(function (b) { b.classList.add('on'); });
+      var list = pr.inner.querySelector('.prl');
+      topP.forEach(function (p, i) {
+        var s = stat(p), dd = s.perWeek, W = 96, H = 30;
+        var hi = Math.max.apply(null, dd.concat([1]));
+        var P = dd.map(function (v, k) { return [2 + k / Math.max(1, dd.length - 1) * (W - 6), H - 3 - v / hi * (H - 8)]; });
+        if (P.length === 1) P.push([W - 4, P[0][1]]);
+        var e = P[P.length - 1], gid = 'sg' + i + Math.random().toString(36).slice(2, 6);
+        var spark = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
+          '<path d="' + smoothPath(P) + 'L' + e[0] + ',' + H + 'L' + P[0][0] + ',' + H + 'Z" fill="url(#' + gid + ')"/><path d="' + smoothPath(P) + '" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="3" fill="' + (s.open ? ACC : '#fff') + '" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg>';
+        var row = el('div', 'row prow2');
+        row.innerHTML = '<div style="flex:1;min-width:0"><div class="pname">' + esc(p.name) + '</div><div class="mono muted" style="font-size:11px">' +
+          esc(s.next ? 'prochaine ' + shortDate(s.next.week.start) : 'rien d\'ouvert') + '</div></div>' + spark +
+          '<div style="width:64px;text-align:right"><div class="mono" style="font-size:13px">' + s.done + ' / ' + s.total + '</div><div class="mono" style="font-size:11px;color:' + (s.done ? ACC : T3) + '">' + pct(s.done, s.total) + ' %</div></div>';
+        row.title = 'Ouvrir ' + p.name + (s.next ? ' · prochaine tâche : ' + s.next.label : '');
+        action(row, function () { self.axOpen(p.file.path); });
+        list.appendChild(row);
+      });
+    })();
+
+    /* ---------------------------------------------------------- reste à faire : colonnes en gélule */
+    var caps = scoped.filter(function (p) { return stat(p).total; }).sort(function (a, b) { return stat(b).open - stat(a).open; }).slice(0, 5);
+    var cp = card('caps', 'h3', 'Reste à faire par projet', GR.green);
+    var most = caps[0];
+    cp.inner.innerHTML = '<div class="ttl">Reste à faire</div>' +
+      '<div style="margin-top:14px"><span class="big cpv" style="font-size:34px">0</span><span class="unit"> ' + (most && stat(most).open === 1 ? 'tâche' : 'tâches') + '</span></div>' +
+      '<div class="row" style="margin-top:6px;gap:8px"><span class="delta">' + esc(most ? most.name : '—') + '</span><span class="muted">' + (most ? 'le plus chargé' : '') + '</span></div>' +
+      '<svg class="cps" aria-hidden="true"></svg>';
+    tween(cp.inner.querySelector('.cpv'), 'most', most ? stat(most).open : 0, function (v) { return String(Math.round(v)); });
+    var capsGrown = !anim;
+    function drawCaps() {
+      var svg = cp.inner.querySelector('.cps'), W = Math.max(120, cp.card.clientWidth - 48), Hh = 150, pb = 18, bw = 22;
+      var n = Math.max(1, caps.length), gap = n > 1 ? (W - 24 - bw * n) / (n - 1) : 0;
+      var hi = Math.max(1, Math.max.apply(null, caps.map(function (p) { return stat(p).total; }).concat([1])));
+      var Y = function (v) { return (Hh - pb) * (1 - v / hi); };
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', Hh);
+      var s = '';
+      [0, Math.round(hi / 2), hi].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (v) {
+        s += '<text x="0" y="' + (Y(v) + 3.5) + '" font-size="9.5" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>';
+      });
+      caps.forEach(function (p, i) {
+        var st = stat(p), X = 24 + i * (bw + gap), hot = i === 0;
+        s += '<rect x="' + X + '" y="' + Y(hi) + '" width="' + bw + '" height="' + (Hh - pb - Y(hi)) + '" rx="' + bw / 2 + '" fill="rgba(0,0,0,.28)"/>' +
+          '<rect class="sb" x="' + X + '" y="' + (capsGrown ? Y(st.open) : Hh - pb) + '" width="' + bw + '" height="' + (capsGrown ? Hh - pb - Y(st.open) : 0) + '" rx="' + bw / 2 + '" fill="' + (hot ? ACC : '#fff') +
+          '" data-y="' + Y(st.open) + '" data-h="' + (Hh - pb - Y(st.open)) + '" style="transition:y .8s var(--ease) ' + (i * 70) + 'ms,height .8s var(--ease) ' + (i * 70) + 'ms"/>' +
+          '<text x="' + (X + bw / 2) + '" y="' + (Hh - 3) + '" text-anchor="middle" font-size="10" fill="' + (hot ? '#fff' : T3) + '" font-family="' + MONO + '">' + esc(shortName(p.name)) + '</text>' +
+          '<rect class="hit" x="' + (X - 4) + '" y="0" width="' + (bw + 8) + '" height="' + Hh + '" fill="transparent" data-i="' + i + '"/>';
+      });
+      svg.innerHTML = s;
+      if (!capsGrown) {
+        capsGrown = true;
+        RAF(function () { RAF(function () { svg.querySelectorAll('.sb').forEach(function (b) { b.setAttribute('y', b.dataset.y); b.setAttribute('height', b.dataset.h); }); }); });
+      }
+      svg.querySelectorAll('.hit').forEach(function (h) {
+        var p = caps[+h.dataset.i], st = stat(p);
+        h.onpointermove = function (e) { showTip(e.clientX, e.clientY, p.name, [['À faire', st.open, ACC], ['Faites', st.done, '#fff'], ['Total', st.total]]); };
+        h.onpointerleave = hideTip;
+        h.onclick = function () { self.axOpen(p.file.path); };
+      });
+    }
+    redraws.push(drawCaps);
+
+    /* ---------------------------------------------------------- mise en place */
+    this.axRedraw = function () { redraws.forEach(function (f) { f(); }); };
+    redraws.forEach(function (f) { if (f !== drawNW && f !== drawFlow) f(); });
+    if (!anim) { drawNW(); drawFlow(); }
+    if (anim) {
+      grid.querySelectorAll('.card').forEach(function (c, i) { c.style.transitionDelay = (i * 60) + 'ms'; });
+      RAF(function () { grid.classList.add('in'); });
+      this.axAnimated = true;
+    }
+
+    root.scrollTop = scroll;
     if (this.axInput && (hadFocus || this.axFocusAdd)) {
       this.axInput.focus({ preventScroll: true });
-      var n = this.axInput.value.length;
-      this.axInput.setSelectionRange(n, n);
+      var len = this.axInput.value.length;
+      this.axInput.setSelectionRange(len, len);
     }
     this.axFocusAdd = false;
   }
