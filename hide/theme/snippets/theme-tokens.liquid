@@ -5,7 +5,15 @@
   cut down to Latin and renamed. The theme settings can swap it for typefaces of the Shopify library, served by Shopify.
   Pinyon Script ships too, unmodified, under the SIL Open Font License 1.1 (Copyright 2022 The PinyonScript Project Authors,
   https://github.com/SorkinType/Pinyon). It writes the signature phrases only, and a theme setting switches it off.
+  HIDE Wide ships as well: Archivo (Copyright 2020 The Archivo Project Authors, SIL Open Font License 1.1) at its widest
+  and heaviest, cut down to Latin and renamed. It draws titles, menus, buttons, names and prices; long texts stay upright.
 {%- endcomment -%}
+{%- liquid
+  assign wide_face = false
+  if settings.type_wide and settings.type_source != 'library'
+    assign wide_face = true
+  endif
+-%}
 {%- if settings.type_source == 'library' -%}
   {%- liquid
     assign heading_font = settings.type_heading_font
@@ -37,13 +45,24 @@
     --weight-display: 400;
   }
 {%- endif %}
+{%- if wide_face %}
+  @font-face { font-family: 'HIDE Wide'; font-style: normal; font-weight: 100 900; font-display: block; src: url({{ 'hide-wide-900.woff2' | asset_url }}) format('woff2'); }
+  {%- comment -%} While it is on its way, the upright face of the running text, already loaded, holds its place, enlarged to the same width (145 %). {%- endcomment %}
+  @font-face { font-family: 'HIDE Wide Fallback'; font-style: normal; font-weight: 100 900; font-display: block; src: url({{ 'hide-grotesk-400.woff2' | asset_url }}) format('woff2'); size-adjust: 145%; }
+  :root {
+    --font-wide: 'HIDE Wide', 'HIDE Wide Fallback', 'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-display: var(--font-wide);
+  }
+{%- else %}
+  :root { --font-wide: var(--font-sans); }
+{%- endif %}
 {%- if settings.type_script %}
   @font-face { font-family: 'Pinyon Script'; font-style: normal; font-weight: 400; font-display: block; src: url({{ 'pinyon-script-400.woff2' | asset_url }}) format('woff2'); }
   {%- comment -%} While the script is on its way, its place is held by the upright face narrowed to the same width (80 %): nothing moves when it arrives. {%- endcomment %}
   @font-face { font-family: 'HIDE Script Fallback'; font-style: normal; font-weight: 400; font-display: block; src: url({{ 'hide-grotesk-400.woff2' | asset_url }}) format('woff2'); size-adjust: 80%; }
 {%- endif %}
 :root {
-  --font-nav: var(--font-sans);
+  --font-nav: var(--font-wide);
   --font-script: 'Pinyon Script', 'HIDE Script Fallback', 'Snell Roundhand', var(--font-display);
   --heading-case: {% if settings.type_heading_uppercase %}uppercase{% else %}none{% endif %};
   --heading-case-major: {% if settings.type_heading_uppercase %}uppercase{% else %}none{% endif %};
@@ -54,7 +73,9 @@
   --c-carbon: {{ settings.color_carbon }};
   --c-accent: {{ settings.color_accent | default: settings.color_stone }};
   --page-width: {{ settings.page_width }}px;
-  --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+  --heading-scale-base: {{ settings.heading_scale | divided_by: 100.0 }};
+  {%- comment -%} The wide face is 1.43 times as wide as the upright one: titles are set at 70 % to keep their measure. {%- endcomment %}
+  --heading-scale: {% if wide_face %}{{ settings.heading_scale | times: 0.7 | divided_by: 100.0 }}{% else %}{{ settings.heading_scale | divided_by: 100.0 }}{% endif %};
   --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
   --card-ratio: {{ settings.card_ratio }}%;
   --logo-width: {{ settings.logo_width }}px;

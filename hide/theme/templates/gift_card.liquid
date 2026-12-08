@@ -1,6 +1,6 @@
 {% layout none %}
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code }}"{% if settings.type_wide and settings.type_source != 'library' %} class="has-wide"{% endif %}>
   <head>
     {%- liquid
       assign initial_money = gift_card.initial_value | money

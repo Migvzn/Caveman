@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.cookie_banner_style %} cookie-hide{% endif %}{% if settings.type_script %} has-script{% endif %}">
+<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.cookie_banner_style %} cookie-hide{% endif %}{% if settings.type_script %} has-script{% endif %}{% if settings.type_wide and settings.type_source != 'library' %} has-wide{% endif %}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -53,7 +53,11 @@
 
     {%- unless settings.type_source == 'library' -%}
       {{ 'hide-grotesk-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-      {{ 'hide-grotesk-700.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {%- if settings.type_wide -%}
+        {{ 'hide-wide-900.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {%- else -%}
+        {{ 'hide-grotesk-700.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {%- endif -%}
     {%- endunless -%}
     {%- comment -%}
       When the intro is about to play, its still image is asked for now. This script stands before the style sheets

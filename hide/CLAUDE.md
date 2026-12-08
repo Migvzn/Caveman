@@ -53,6 +53,12 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
   au pied de page, ni dans le film.
 - De la calligraphie (Pinyon Script) pour les phrases de signature, selon les
   règles de `DESIGN.md`.
+- Les écritures courantes (titres, menus, boutons, noms, prix) sont dans un
+  caractère large et gras : la marque a demandé Akira Expanded. C'est une
+  police payante : ne jamais la prendre sur un site de polices gratuites, ne
+  jamais la mettre dans le dépôt public. Tant que la marque n'a pas fourni ses
+  fichiers sous licence, HIDE Wide (Archivo, libre) tient sa place. Les textes
+  longs restent en caractère droit.
 - De l'air entre les produits, du mouvement au défilement, et peu de pages :
   La Maison, Le fondateur, Aide. Une nouvelle rubrique entre d'abord dans
   l'une d'elles.

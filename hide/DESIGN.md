@@ -6,7 +6,8 @@ description: >
   le kimono Signature et le sac baril. La structure des pages reprend celle de NOClout
   (boutique sur l'accueil, cartes empilées, fenêtre d'accès en avant-première). L'accueil
   s'ouvre sur un film, l'emblème HIDE devant lui et une phrase écrite à la main. L'identité est celle de HIDE :
-  cinq couleurs, un caractère droit et une calligraphie pour signer, l'emblème seul, jamais le nom dessiné.
+  cinq couleurs, un caractère large et gras pour les titres et l'interface, un caractère droit pour lire,
+  une calligraphie pour signer, l'emblème seul, jamais le nom dessiné.
 colors:
   ivoire: "#F8F5EF"     # fond de page, fond des photos produit
   pierre: "#E9DFD0"     # surfaces : cartes, champs au repos
@@ -14,7 +15,8 @@ colors:
   prune: "#681F35"      # survol et appui du bordeaux
   carbone: "#171514"    # texte, fond des pages sombres (fondateur, lookbook)
 typography:
-  family: "HIDE Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif"
+  family: "HIDE Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif"   # textes à lire
+  wide: "HIDE Wide (Archivo, largeur 125, graisse 900)"   # titres, menus, boutons, noms, prix ; tailles de titre × 0,7
   script: "Pinyon Script, Snell Roundhand"   # phrases de signature seulement, 26 px au moins
   weights: [400, 700]
   display: { size: "44–88px", line: 1.0, tracking: "-0.035em", weight: 400 }
@@ -59,8 +61,9 @@ dans le même envoi.
 Une boutique courte, où l'on achète dès l'accueil. La page reste calme pour que
 le produit porte la couleur et le détail : fond ivoire, texte carbone, un seul
 bordeaux pour l'action principale et pour de rares grands aplats (le pied de
-page, une carte de l'accueil, un bandeau de déclaration). Un caractère droit,
-deux graisses, et une calligraphie qui ne fait que signer. Des coins arrondis nets, des surfaces plates, des traits fins.
+page, une carte de l'accueil, un bandeau de déclaration). Un caractère large et
+gras pour les titres et l'interface, un caractère droit pour lire, et une
+calligraphie qui ne fait que signer. Des coins arrondis nets, des surfaces plates, des traits fins.
 
 Ce qui rend le site reconnaissable, et qu'on ne retire pas :
 
@@ -104,9 +107,35 @@ pas partout : le voile derrière une fenêtre (`::backdrop`).
 
 ## Typography
 
+Trois caractères, un rôle chacun.
+
+Un caractère large et gras, **HIDE Wide** (`hide-wide-900.woff2`, 12 Kio) : les
+titres, les menus, les boutons, les onglets, les tailles, les noms de produit,
+les prix et les petits intitulés. C'est Archivo (licence SIL OFL) à sa plus
+grande largeur et à sa plus forte graisse, réduit au latin et renommé. Il tient
+la place d'**Akira Expanded**, que la marque a demandé le 8 décembre 2026 :
+Akira est une police payante, ses fichiers n'ont pas encore été fournis (voir
+« Known gaps »). Ses règles :
+
+- une seule graisse, la plus forte : pas de gras dans le gras, pas d'italique ;
+- il est environ 1,45 fois plus large que le caractère droit : les titres sont
+  donc composés à 70 % de leur taille (`--heading-scale`), le texte d'interface
+  à 11 px (`--wide`), un intitulé secondaire à 10 px (`--wide-s`), jamais moins ;
+- jamais un paragraphe, une description, une légende de photo, un champ de
+  formulaire, une liste de liens du pied de page ni la barre du bas du
+  téléphone : tout ce qui se lit sur plus d'une ligne reste en caractère droit ;
+- approche de −0,01 em sur les titres, +0,01 em sur le texte d'interface ;
+- la largeur maximale d'un titre se donne en `em`, pas en `ch` : la boîte reste
+  la même pendant que le fichier arrive ;
+- tant qu'il n'est pas arrivé, le caractère droit tient sa place à la même
+  largeur (`HIDE Wide Fallback`, 145 %) : rien ne bouge à son arrivée ;
+- le réglage **Theme settings → Typography → Wide bold face for titles, menus
+  and buttons** le retire partout d'un coup : le site revient au caractère
+  droit seul, aux tailles du tableau ci-dessous.
+
 Un caractère droit, **HIDE Grotesk**, en 400 et 700, servi depuis le thème
-(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`) : tout le site est écrit
-avec lui. Pas d'italique, pas de capitales forcées, pas d'espacement élargi.
+(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`) : tout ce qui se lit.
+Pas d'italique, pas de capitales forcées, pas d'espacement élargi.
 
 Une calligraphie, **Pinyon Script** (`pinyon-script-400.woff2`, licence SIL
 OFL), une ronde anglaise. Elle signe, elle n'écrit pas. Ses cinq emplacements :
@@ -139,6 +168,20 @@ combat du fondateur. Ses règles :
 | Nom du produit sur une carte | 15 px | — | 0 | 400 |
 | Bouton | 15 px | — | 0 | 400, 700 pour le principal |
 
+Ce tableau donne les tailles du caractère droit. Avec le caractère large
+(réglage par défaut), voici ce qui est réellement affiché :
+
+| Rôle, en caractère large | Téléphone | Ordinateur |
+|---|---|---|
+| Titre de page (`h1` d'une tête de page ou de collection) | 31 px | 62 px |
+| Titre de section (`h2`) | 20 px | 28 px |
+| Titre d'une carte de l'accueil, « La maison » | 22 px | 22 à 34 px |
+| Nom du produit sur sa fiche | 20 px | 26 px |
+| Prix sur la fiche | 14 px | 14 px |
+| Menu, bouton, onglet, taille, nom et prix sur une carte, intitulé | 11 px | 11 px |
+| Intitulé secondaire (nom d'une option, « Ajout rapide ») | 10 px | 10 px |
+| Lien du menu du téléphone | 17 px | — |
+
 Règles :
 
 - La hiérarchie vient de la taille et de la place, pas de la graisse. Un titre a
@@ -152,7 +195,9 @@ Règles :
 - Pas de numéros « 01, 02, 03 » sur ce qui n'est pas une suite d'étapes.
 - Pas de flèche collée au texte d'un lien, pas de points médians pour séparer
   des informations : une virgule ou une ligne par information.
-- Rien sous 12 px. Un paragraphe ne dépasse pas 62 caractères par ligne.
+- Rien sous 12 px en caractère droit ; le caractère large descend à 11 px, 10 px
+  pour un intitulé secondaire. Un paragraphe ne dépasse pas 62 caractères par
+  ligne.
 - Les prix s'écrivent avec des chiffres alignés (`tabular-nums`).
 
 ## Layout
@@ -364,8 +409,9 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 - Du doré, des dégradés de décor, du verre dépoli, des lueurs, des effets
   futuristes.
-- Une troisième police, de l'italique, des capitales espacées. La calligraphie
-  dans un menu, un bouton, un prix ou un paragraphe.
+- Une quatrième police, de l'italique, des capitales espacées. Le caractère
+  large dans un paragraphe, une légende ou un champ. La calligraphie dans un
+  menu, un bouton, un prix ou un paragraphe.
 - De faux avis, de faux compteurs de ventes, de fausses ruptures de stock, un
   compte à rebours.
 - Annoncer une fabrication, une composition, un grammage ou une certification
@@ -379,6 +425,12 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 ## Known gaps
 
+- **Akira Expanded** : la marque l'a demandée pour les écritures courantes.
+  C'est une police payante de Typologic ; sa version gratuite est réservée à un
+  usage personnel. Ses fichiers sous licence ne sont pas encore fournis :
+  HIDE Wide (Archivo, libre) tient sa place. Quand ils arrivent, ils remplacent
+  `hide-wide-900.woff2`, restent hors du dépôt public comme le film, et il faut
+  vérifier leurs accents français et leurs minuscules avant de livrer.
 - La photo du kimono à plat et celle du sac de face sont celles fournies par
   la marque le 8 décembre 2026, sur fond ivoire. Les autres vues (dos, épaule,
   revers, sac de côté) sont encore les images de départ, sur leurs propres

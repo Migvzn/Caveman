@@ -391,3 +391,56 @@ body:has(#MainContent > .shopify-section:first-child [data-overlay-header]) .sec
 .card__dots { mix-blend-mode: difference; }
 /* Au survol, la photo suivante ne déborde plus sur le bord de celle qui est affichée. */
 .card__slide { overflow: hidden; }
+
+/* 25. Caractère large (réglage « Wide bold face for titles, menus and buttons ») */
+/* Il écrit les titres, les menus, les boutons, les noms et les prix. Les textes longs restent dans le caractère droit. */
+.has-wide { --wide: 11px; --wide-s: 10px; }
+.has-wide :is(h1, h2, h3, h4, .t-display, .t-h1, .t-h2, .t-h3, .t-h4) { letter-spacing: -0.01em; }
+/* Titres dont la taille est écrite en dur : la même réduction à 70 % que --heading-scale */
+.has-wide .ncs__head { font-size: clamp(22px, 2.4vw, 34px); }
+.has-wide .ncs__title { font-size: 22px; }
+.has-wide .ncp__title { font-size: 22px; }
+.has-wide .nch__title { font-size: clamp(28px, 3.6vw, 54px); }
+.has-wide .menu-drawer__link { font-size: clamp(16px, 4.4vw, 21px); letter-spacing: 0; }
+.has-wide .mega__links a { font-size: 1.05rem; letter-spacing: 0; }
+.has-wide .sec-head__title { font-size: clamp(15px, 1.7vw, 23px); }
+.has-wide :is(.details__item-title, .details__trigger) { font-size: 15px; }
+.has-wide .accordion--faq .accordion__summary { font-size: clamp(12px, 1.05vw, 14px); }
+.has-wide .not-found__code { font-size: clamp(2.6rem, 8.4vw, 6.8rem); }
+.has-wide .footer__tagline { font-size: clamp(18px, 1.7vw, 23px); letter-spacing: -0.01em; }
+.has-wide:not(.has-script) .footer__sign { font-size: clamp(22px, 4.4vw, 66px); letter-spacing: -0.01em; }
+.has-wide .search-form__input { font-size: clamp(.8rem, 1.3vw, 1.05rem); letter-spacing: 0; }
+/* Le mot calligraphié garde sa taille quand le titre qui le porte rétrécit */
+.has-wide.has-script :is(.ncs__head, .ncs__title) strong, .has-wide.has-script .campaign__script { font-size: 2.15em; }
+/* Phrases longues : elles restent dans le caractère droit, à leur taille d'avant */
+.has-wide .rich-text__lead { font-family: var(--font-sans); font-size: calc(clamp(1.375rem, 2.2vw, 2rem) * var(--heading-scale-base, 1)); }
+.has-wide .quote__text { font-family: var(--font-sans); font-size: calc(clamp(1.05rem, 2.64vw, 2.625rem) * var(--heading-scale-base, 1)); letter-spacing: -0.03em; }
+.has-wide .manifesto__quote { font-family: var(--font-sans); font-size: calc(clamp(1.5rem, 5.76vw, 2.85rem) * var(--heading-scale-base, 1)); letter-spacing: -0.03em; }
+/* Noms de produit */
+.has-wide :is(.card__title, .cart-item__title, .sticky-buy__title, .fav-item__title, .recent__title, .predictive__product-title) { font-size: var(--wide); line-height: 1.3; letter-spacing: 0; }
+/* Menus, boutons, onglets, tailles, prix, petits intitulés */
+.has-wide :is(.btn, .hshop__tab, .pill, .shop-buy__size, .toolbar__btn, .lang-switch__item, .price, .sticky-buy__price, .accordion__summary, .announcement__item, .link, .arrow-link, .duo__link, .t-label:not(figcaption), .option__value label, .footer__col-title, .principles__name, .view-tag, .feature__label) { font-family: var(--font-wide); font-size: var(--wide); letter-spacing: .01em; }
+/* Éléments qui nommaient eux-mêmes le caractère droit */
+.has-wide :is(.card__title, .card__title a, .cart-item__title, .cart-item__title a, .sticky-buy__title, .fav-item__title, .recent__title, .predictive__product-title, .principles__title, .nav-desktop__link, .cart-toggle__label, .card__quick-label) { font-family: var(--font-wide); }
+.has-wide :is(.nav-desktop__link, .cart-toggle__label) { font-size: var(--wide); letter-spacing: .01em; }
+.has-wide :is(.card__quick-label, .option__legend-name) { font-size: var(--wide-s); }
+html.has-wide .hshop__grid .shop-buy :is(.btn, .shop-buy__size) { font-size: var(--wide); }
+@media (max-width: 420px) { html.has-wide .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy .btn { padding-inline: 6px; } }
+@media (max-width: 374px) { html.has-wide .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy .btn { font-size: var(--wide-s); } }
+.has-wide .product :is(.price, .price--lg) { font-size: 14px; }
+.has-wide :is(.reassurance__title, .card__size) { font-family: var(--font-wide); font-size: var(--wide-s); letter-spacing: .01em; }
+.has-wide .product__title { font-size: clamp(20px, 1.7vw, 26px); }
+.has-wide .page-head__title { font-size: calc(clamp(2rem, 4.4vw, 4.4rem) * var(--heading-scale, 1)); }
+/* La calligraphie garde la main sur le caractère large */
+.has-wide.has-script .profile__kicker { font-family: var(--font-script); font-size: clamp(44px, 5vw, 72px); letter-spacing: 0; }
+.has-wide .option__legend-name { align-items: baseline; }
+@media (min-width: 990px) { .has-wide .site-header__left .lang-switch { margin-left: 16px; } }
+/* Largeurs de titres en em et non en ch : la boîte est la même avant et après l'arrivée du caractère, aucune ligne ne saute */
+.has-wide :is(.page-hero__title, .campaign__title, .principles__title, .newsletter__title) { max-width: 11.35em; }
+.has-wide :is(.iwt__title, .article__title, .sec-head__title) { max-width: 13em; }
+.has-wide .password-page__title { max-width: 9.7em; }
+.has-wide .footer__tagline { max-width: 7.3em; }
+.has-wide :is(.campaign__title--signed, .newsletter--large .newsletter__title) { max-width: none; }
+
+/* 26. Tête de page sombre sous l'en-tête, sur téléphone : le titre passe sous la barre, jamais dessous */
+@media (max-width: 749px) { .page-hero[data-overlay-header]:not(.page-hero--image) .page-hero__inner { padding-top: calc(var(--header-h) + 24px); } }

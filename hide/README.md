@@ -36,6 +36,7 @@ Les étapes 4, 5 et 8 restent recommandées : elles donnent des adresses propres
 5. **Photos :** remplacez les photos des produits par les photos du kimono à plat ou sur cintre quand elles existent (**Produits** → médias).
 6. **Facultatif :** votre propre film ou votre fichier de logo pour le héros, image de la fenêtre d'avant-première, dans l'éditeur de thème.
 7. **Prix :** vérifiez-les (voir « 2. Les deux produits »).
+8. **Police Akira Expanded :** si vous la voulez à la place de la police large livrée, achetez sa licence et envoyez les fichiers (voir « 9. Typographies »).
 
 ### Importer le thème
 
@@ -239,7 +240,7 @@ Direction : la structure suit le brief du 7 décembre 2026, c'est-à-dire les pr
 |---|---|
 | **Couleurs** | Ivoire `#F8F5EF` pour le fond, noir carbone `#171514` pour le texte, bordeaux profond `#451522` pour les boutons et un grand bloc par page, prune `#681F35` au survol, beige `#E9DFD0`. Réglables dans **Theme settings → Colours**. |
 | **Styles** | Le second style « Navy and sage » reste disponible en bas de **Theme settings** (« Theme style »). Il ne change que les couleurs. |
-| **Police** | « HIDE Grotesk » pour tout le texte (`assets/hide-grotesk-400.woff2` et `hide-grotesk-700.woff2`) et une calligraphie, « Pinyon Script », pour les phrases de signature seulement (`assets/pinyon-script-400.woff2`), voir « 9. Typographies ». |
+| **Police** | « HIDE Wide », large et grasse, pour les titres, les menus, les boutons, les noms et les prix (`assets/hide-wide-900.woff2`) ; « HIDE Grotesk » pour les textes à lire (`assets/hide-grotesk-400.woff2` et `hide-grotesk-700.woff2`) ; et une calligraphie, « Pinyon Script », pour les phrases de signature seulement (`assets/pinyon-script-400.woff2`), voir « 9. Typographies ». |
 | **Logo** | L'emblème seul : ivoire sur fond sombre, bordeaux sur fond clair, jamais noir. Le nom « HIDE » n'est plus dessiné, ni sous l'emblème, ni au pied de page, ni dans le film. |
 | **Titres** | Graisse 400. Tailles : 88, 48, 40, 22, 16, 15 et 13 px ; rien sous 12 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
 | **Coins** | 8 px pour les petits éléments, 10 px pour les images, 12 px pour les boutons et les champs, 18 px pour les cartes. Réglage : **Theme settings → Layout → Corners** : « Rounded » (« Soft » donne 2 px, « Square » aucun arrondi). |
@@ -386,9 +387,11 @@ Les descriptions livrées ne décrivent que ce que montrent les photos : la coul
 
 ## 9. Typographies
 
+- **Police des titres et de l'interface :** « HIDE Wide », livrée dans le thème (`assets/hide-wide-900.woff2`, 12 Kio). C'est Archivo, Copyright 2020 The Archivo Project Authors, sous licence SIL Open Font License 1.1, libre pour un usage commercial, prise à sa plus grande largeur et à sa plus forte graisse, réduite au latin et renommée ; le texte de la licence est dans `brand/fonts/Archivo-OFL.txt`. Elle écrit les titres, les menus, les boutons, les onglets, les tailles, les noms de produit, les prix et les petits intitulés. Les paragraphes, les descriptions, les légendes, les champs et les liens du pied de page restent en HIDE Grotesk. Pour la retirer partout : **Theme settings → Typography**, décochez « Wide bold face for titles, menus and buttons ».
+- **Akira Expanded :** c'est la police que vous avez demandée. Elle est payante (éditeur : Typologic ; sa version gratuite est réservée à un usage personnel, pas à une boutique) : elle n'est donc pas dans le thème, et HIDE Wide tient sa place. Pour l'avoir : achetez la licence chez l'éditeur, en vérifiant qu'elle couvre l'usage sur un site web marchand, puis envoyez les fichiers (`.otf`, `.ttf` ou `.woff`, style Bold ou Super Bold). Ils remplaceront `hide-wide-900.woff2` ; ils resteront hors du dépôt public, comme le film.
 - **Police du texte :** « HIDE Grotesk », livrée dans le thème (`assets/hide-grotesk-400.woff2` et `assets/hide-grotesk-700.woff2`). C'est un sous-ensemble de TeX Gyre Heros, sous licence GUST Font License, libre pour un usage commercial.
 - **Calligraphie :** « Pinyon Script » (`assets/pinyon-script-400.woff2`, 39 Kio, fichier non modifié), une ronde anglaise, Copyright 2022 The PinyonScript Project Authors, sous licence SIL Open Font License 1.1, libre pour un usage commercial ; le texte de la licence est dans `brand/fonts/PinyonScript-OFL.txt`. Elle n'écrit que les phrases de signature : la phrase du héros, un mot dans les titres « La maison », la dernière ligne de l'affiche, la devise du pied de page, le nom de combat sur la fiche du fondateur. Elle ne sert jamais pour un menu, un prix, un bouton ou un paragraphe. Pour la retirer partout : **Theme settings → Typography**, décochez « Calligraphy on signature phrases » ; chaque phrase revient alors à HIDE Grotesk.
-- **Usage :** titres en graisse 400 ; une majuscule en début de phrase seulement, aucun mot en capitales, aucun espacement des lettres.
+- **Usage :** une majuscule en début de phrase seulement, aucun mot en capitales, aucun espacement des lettres.
 - **Réglages :** **Theme settings → Typography**. « Typeface » permet de choisir « From the Shopify library, chosen below » : les champs « Headings (library) » et « Text (library) » prennent alors la place de HIDE Grotesk. « Heading weight » ne sert qu'avec une police de la bibliothèque.
 - **Taille du logo :** **Theme settings → Logo**.
 

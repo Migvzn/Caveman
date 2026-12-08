@@ -178,6 +178,13 @@
       },
       {
         "type": "checkbox",
+        "id": "type_wide",
+        "label": "Wide bold face for titles, menus and buttons",
+        "default": true,
+        "info": "With the bundled typeface only. Long texts stay in the upright face. Untick to go back to one face."
+      },
+      {
+        "type": "checkbox",
         "id": "type_script",
         "label": "Calligraphy on signature phrases",
         "default": true,
