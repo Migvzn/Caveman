@@ -283,10 +283,13 @@ langue (FR, EN) à gauche, recherche, compte et panier à droite. Sur
 téléphone : menu, langue, emblème, recherche, panier. Le choix de la langue
 prend la couleur du texte de l'en-tête, jamais une couleur fixe.
 
-**Barre du bas (téléphone).** Fond ivoire, un trait, une ombre, coins de 18 px,
-440 px au plus, flottant à 10 px du bord. Cinq entrées au plus, chacune une
-icône de 20 px et un mot de 12 px. L'entrée de la page en cours est en
-carbone, les autres un ton en dessous. Cachée sur la fiche produit.
+**Barre du bas (téléphone).** Fond ivoire, un trait, une ombre, en pilule
+(coins de 18 px en Rounded), 440 px au plus, flottant à 16 px des bords en
+pilule, 10 px sinon. Cinq entrées au plus, chacune une icône de 20 px et un mot
+de 12 px. L'entrée de la page en cours est en carbone, les autres un ton en
+dessous. Sa croix (24 px, carbone) se pose sur le bout arrondi de la pilule ;
+les entrées restent à 4 px des bouts, ce qui garde le compteur du panier à
+l'écart de la croix, même sur un écran de 360 px. Cachée sur la fiche produit.
 
 **Bandeau d'annonce.** Une ligne de petit texte sur fond carbone. S'il fait
 défiler plusieurs messages, un bouton pause visible permet de l'arrêter.
@@ -337,7 +340,7 @@ Product cards → Colour behind product photographs → Natural beige** remet la
 vignette pierre. Sur une photo claire, les tirets de défilement d'une carte
 s'inversent pour rester lisibles.
 
-**Pastilles de taille.** 48 × 48 px au moins, coins de 8 px, un trait. Choisie :
+**Pastilles de taille.** 48 × 48 px au moins, en pilule (coins de 12 px en Rounded), un trait. Choisie :
 fond carbone, texte ivoire. Épuisée : barrée d'un trait, toujours lisible. Sur
 téléphone, sous un produit de la boutique, les cinq tailles tiennent sur une
 ligne : 44 px de haut, la largeur partagée (31 px sur un écran de 390 px, 24 px

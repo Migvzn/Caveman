@@ -448,7 +448,14 @@ html.has-wide .hshop__grid .shop-buy :is(.btn, .shop-buy__size) { font-size: var
 /* 27. Formes : pilule pour ce qui se presse, coins doux pour ce qui se regarde.
    Le réglage Corners choisit les valeurs ; ici, seulement ce que les jetons ne disent pas seuls. */
 .facet-pill span, .to-top, .film__toggle { border-radius: var(--radius-ctl); }
-.bottom-nav { border-radius: var(--radius-bar, var(--radius-card)); }
+/* A pill bar stands a little further from the screen's sides, and its close button sits on the round end, clear of
+   the bag count (theme-tokens.liquid). Other corners keep 10 px and the button off the corner. */
+.bottom-nav { border-radius: var(--radius-bar, var(--radius-card)); width: min(440px, calc(100% - 2 * var(--bar-inset, 10px))); }
+/* ul[role='list'] (hide.css) clears a list's padding: two classes to outweigh it. */
+.bottom-nav .bottom-nav__list { padding-inline: var(--bar-pad-x, 0px); }
+.bottom-nav__dismiss { translate: var(--bar-dismiss-shift, 0 0); }
+/* Bag and favourites counts are badges: they take the small controls' corners, like the close button beside them. */
+.cart-count { border-radius: var(--radius-ctl, 0px); }
 /* Rayon emboîté : le panneau d'achat rapide est posé à 8 px du bord de la photo */
 .card__quick, .card.is-quick-open .card__quick { border-radius: max(0px, calc(var(--radius-media) - 8px)); }
 /* Une zone de texte sur plusieurs lignes ne devient jamais une pilule */

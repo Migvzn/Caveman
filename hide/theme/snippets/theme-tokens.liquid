@@ -80,7 +80,7 @@
   --card-ratio: {{ settings.card_ratio }}%;
   --logo-width: {{ settings.logo_width }}px;
   --logo-width-mobile: {{ settings.logo_width_mobile }}px;
-  {%- comment -%} --radius-ctl: small controls (icon buttons, hearts, chips, badges, sizes). --radius-bar: the floating phone bar. {%- endcomment -%}
+  {%- comment -%} --radius-ctl: small controls (icon buttons, hearts, chips, badges, sizes). --radius-bar: the floating phone bar; a pill bar also gets --bar-inset (its margin from the screen's sides), --bar-pad-x (its entries kept off the round ends) and --bar-dismiss-shift (its close button, moved onto the round end, clear of the bag count). {%- endcomment -%}
   {%- case settings.button_shape -%}
     {%- when 'pill' %}
   --radius-s: 12px;
@@ -90,6 +90,9 @@
   --radius-field: 999px;
   --radius-card: 20px;
   --radius-bar: 999px;
+  --bar-inset: 16px;
+  --bar-pad-x: 4px;
+  --bar-dismiss-shift: 4px 10px;
   --field-pad-x: 20px;
   --field-label-x: 20px;
     {%- when 'round' %}
