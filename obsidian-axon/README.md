@@ -3,12 +3,12 @@
 Un thème sombre pour un coffre Obsidian, avec un tableau de bord des tâches. Le dossier garde son ancien nom, `obsidian-axon`, et le plugin son identifiant `axon`, pour que la mise à jour remplace l'ancienne version au lieu de s'installer à côté.
 
 - **Tableau de bord Sillage** (plugin `axon`) : un onglet plein écran, en « bento », le cahier des charges en cartes. Aucune dépendance. Les cartes, dans l'ordre :
-  - **Barre du haut** : titre « Cahier des charges », date, filtre des projets « Tous / Actifs ».
+  - **Barre du haut** : titre « Cahier des charges », puis la personne du cahier (propriété `pour` de la note) et la date.
   - **Avancement** : tâches faites sur le total en chiffres en points, flux des semaines (faites, à faire, en retard) avec infobulle ; un clic sur une semaine l'affiche dans la liste des tâches.
   - **Répartition** : jauge en traits (faites, en retard, cette semaine, plus tard).
   - **Quatre tuiles** : À faire (cette semaine), Planning (semaines et jours restants), Prochaines tâches, Priorités (projets actifs les plus chargés).
-  - **Cette semaine** : cocher une tâche, reporter une tâche en retard à la semaine en cours, changer de semaine, ajouter une tâche liée à un projet ou à Emile (écrit dans `05 Pilotage/Planning.md`).
-  - **Documents** : Cahier des charges, Planning, Emile (pastille « à remplir » tant que sa note contient l'encadré `[!todo] À remplir`), Graphe, Carte des projets, Accueil, Note du jour, puis les notes récentes.
+  - **Cette semaine** : cocher une tâche, reporter une tâche en retard à la semaine en cours, changer de semaine, ajouter une tâche liée à un projet (écrit dans `05 Pilotage/Planning.md`).
+  - **Documents** : Cahier des charges (`05 Pilotage/Cahier des charges — Mig.md`, ou l'ancien `Cahier des charges.md`), Planning, Graphe, Carte des projets, Accueil, Note du jour, puis les notes récentes.
   - **Charge** : vagues en miroir, tâches prévues au-dessus et faites en dessous, par semaine.
   - **Projets** : part de chaque projet dans le planning, rythme par semaine en mini-courbe, faites / total.
   - **Reste à faire** : colonnes en gélule des tâches ouvertes par projet.

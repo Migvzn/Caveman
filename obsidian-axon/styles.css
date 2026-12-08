@@ -54,7 +54,6 @@
   display: block; margin-top: 10px;
   font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--t2);
 }
-.slg .ctrls { flex: none; }
 .slg .ava {
   flex: none; width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center;
@@ -239,8 +238,6 @@
 .slg .dname { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .slg .dname > span:first-child { font-size: 14px; font-weight: 600; }
 .slg .dhint { font-size: 11.5px; }
-.slg .chip.is-todo { background: var(--acc); color: #0b0b0c; }
-.slg .chip.is-ok { background: rgba(255, 255, 255, 0.14); }
 .slg .dcap { margin: 18px 0 4px; }
 .slg .rrow { justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--hair); cursor: pointer; }
 .slg .dcap + .rrow { border-top: 0; }
@@ -305,7 +302,6 @@
   .slg .nws { margin: auto -20px -20px; }
   .slg .fls { margin: auto -20px -14px; }
   .slg .c-tasks .hrow .seg button { padding: 0 11px; }
-  .slg .ctrls { order: 3; flex-basis: 100%; }
   .slg .bento { border-radius: 22px; }
   .slg .grid > .kpi { grid-column: span 12; }
   .slg .in-c { padding: 20px; }

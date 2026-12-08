@@ -16,8 +16,8 @@ var STATUTS = [
 /* ==================================================================== données du coffre */
 
 var PLANNING = '05 Pilotage/Planning.md';
-var CAHIER = '05 Pilotage/Cahier des charges.md';
-var EMILE = '05 Pilotage/Cahier des charges — Emile.md';
+/* Le cahier des charges de Mig ; l'ancien nom reste lu si la note n'a pas été renommée */
+var CAHIERS = ['05 Pilotage/Cahier des charges — Mig.md', '05 Pilotage/Cahier des charges.md'];
 var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
@@ -195,7 +195,6 @@ function svgEl(tag, attrs, parent) {
    en dégradé, chiffre en points, flux empilé, jauge en traits, vagues en miroir, colonnes en gélule,
    infobulle. Tout est redessiné ici en DOM et SVG, avec les données du planning et des fiches projet. */
 
-var EMILE_KEY = '__emile';
 var COL = { done: '#FFFFFF', open: '#A9B2FF', late: '#FFB37A' };
 var ACC = '#E8FF1F', T2 = 'rgba(255,255,255,.56)', T3 = 'rgba(255,255,255,.38)', HAIR = 'rgba(255,255,255,.14)';
 var MONO = 'ui-monospace, SF Mono, Menlo, monospace';
@@ -288,12 +287,10 @@ class AxonView extends obsidian.ItemView {
     this.axData = null;
     this.axPlanning = [];
     this.axWeekSel = null;
-    this.axScope = 'tous';
     this.axDraft = { text: '', project: '' };
     this.axFocusAdd = false;
     this.axAnimated = false;
     this.axPrev = {};
-    this.axEmileTodo = null;
     this.axRedraw = null;
     this.axFrames = new Set();
     this.axRefresh = obsidian.debounce(this.axRender.bind(this), 400, true);
@@ -346,30 +343,34 @@ class AxonView extends obsidian.ItemView {
   axOpen(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
   axRun(id) { this.app.commands.executeCommandById(id); }
   axExists(path) { return !!this.app.vault.getAbstractFileByPath(path); }
+  /* Chemin du cahier des charges et sa personne (propriété « pour » de la note) */
+  axCahier() {
+    for (var i = 0; i < CAHIERS.length; i++) {
+      var f = this.app.vault.getAbstractFileByPath(CAHIERS[i]);
+      if (!f) continue;
+      var c = this.app.metadataCache.getFileCache(f);
+      var pour = c && c.frontmatter && c.frontmatter.pour;
+      return { path: CAHIERS[i], pour: typeof pour === 'string' && pour.trim() ? pour.trim() : null };
+    }
+    return null;
+  }
   axOpenWeek(w) {
     this.app.workspace.openLinkText(w ? PLANNING.replace(/\.md$/, '') + '#' + w.title : PLANNING, '', 'tab');
   }
 
-  /* Relit le coffre, le planning et la page d'Emile, puis redessine */
+  /* Relit le coffre et le planning, puis redessine */
   axRender() {
     if (!this.axHub) return;
     var self = this;
     this.axData = collect(this.app);
     var pf = this.app.vault.getAbstractFileByPath(PLANNING);
-    var ef = this.app.vault.getAbstractFileByPath(EMILE);
-    var reads = [];
     if (pf && pf.stat) {
-      reads.push(this.app.vault.cachedRead(pf).then(function (text) { self.axPlanning = parsePlanning(text); }, function () { self.axPlanning = []; }));
+      this.app.vault.cachedRead(pf).then(function (text) { self.axPlanning = parsePlanning(text); }, function () { self.axPlanning = []; })
+        .then(function () { if (self.axHub) self.axPaint(); });
     } else {
       this.axPlanning = [];
+      this.axPaint();
     }
-    if (ef && ef.stat) {
-      reads.push(this.app.vault.cachedRead(ef).then(function (text) { self.axEmileTodo = /\[!todo\][^\n]*à remplir/i.test(text); }, function () {}));
-    } else {
-      this.axEmileTodo = null;
-    }
-    if (reads.length) Promise.all(reads).then(function () { if (self.axHub) self.axPaint(); });
-    else this.axPaint();
   }
 
   /* Toute modification du planning passe par ici : fn reçoit le texte et rend le nouveau texte,
@@ -411,7 +412,7 @@ class AxonView extends obsidian.ItemView {
     var text = this.axDraft.text.replace(/\s+/g, ' ').replace(/^[-*+]\s*(\[[ xX]\]\s*)?/, '').trim();
     if (!text) { if (this.axInput) this.axInput.focus(); return; }
     var proj = this.axDraft.project;
-    var link = proj === EMILE_KEY ? ' — [[Cahier des charges — Emile|Emile]]' : proj ? ' — [[' + proj + ']]' : '';
+    var link = proj ? ' — [[' + proj + ']]' : '';
     var line = '- [ ] ' + text + link;
     var self = this;
     this.axEdit(function (data) { return insertInWeek(data, start, line); }).then(function (ok) {
@@ -447,31 +448,17 @@ class AxonView extends obsidian.ItemView {
     this.axInput = null;
     var redraws = [];
 
-    /* projets suivis selon le filtre du haut */
-    var scoped = d.projects.filter(function (p) {
-      return self.axScope === 'actifs' ? p.statut === 'actif' : p.statut !== 'archivé';
-    });
+    /* projets suivis : tout sauf les archivés */
+    var scoped = d.projects.filter(function (p) { return p.statut !== 'archivé'; });
+    var cahier = this.axCahier();
     var stat = function (p) { return A.proj[p.name] || { done: 0, total: 0, open: 0, next: null, perWeek: [] }; };
 
     /* ---------------------------------------------------------- barre du haut */
     var now = new Date();
     var top = el('div', 'top');
     var h1 = el('h1', null, 'Cahier des charges');
-    h1.appendChild(el('span', null, 'Sillage · ' + JOURS[now.getDay()] + ' ' + now.getDate() + ' ' + MOIS[now.getMonth()]));
+    h1.appendChild(el('span', null, (cahier && cahier.pour ? cahier.pour : 'Sillage') + ' · ' + JOURS[now.getDay()] + ' ' + now.getDate() + ' ' + MOIS[now.getMonth()]));
     top.appendChild(h1);
-    var ctrls = el('div', 'ctrls');
-    var seg = el('div', 'seg');
-    seg.setAttribute('role', 'group');
-    seg.setAttribute('aria-label', 'Projets suivis');
-    [['tous', 'Tous'], ['actifs', 'Actifs']].forEach(function (o) {
-      var b = el('button', null, o[1]);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(self.axScope === o[0]));
-      b.addEventListener('click', function () { self.axScope = o[0]; self.axPaint(); });
-      seg.appendChild(b);
-    });
-    ctrls.appendChild(seg);
-    top.appendChild(ctrls);
     var ava = el('div', 'ava');
     ava.appendChild(mark());
     top.appendChild(ava);
@@ -826,7 +813,6 @@ class AxonView extends obsidian.ItemView {
       select.setAttribute('aria-label', 'Projet de la tâche');
       var opts = [['', 'Sans projet']];
       d.projects.forEach(function (p) { if (p.statut !== 'archivé') opts.push([p.name, p.name]); });
-      if (this.axExists(EMILE)) opts.push([EMILE_KEY, 'Emile']);
       opts.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; select.appendChild(op); });
       select.value = this.axDraft.project;
       if (select.value !== this.axDraft.project) { select.value = ''; this.axDraft.project = ''; }
@@ -850,23 +836,18 @@ class AxonView extends obsidian.ItemView {
     var dc = card('docs', 'tall', 'Documents', GR.graph);
     dc.inner.appendChild(el('div', 'ttl', 'Documents'));
     var dl = el('div', 'docs');
-    function doc(letter, name, hint, fn, chip) {
+    function doc(letter, name, hint, fn) {
       var r = el('div', 'row drow');
       r.appendChild(el('i', 'dicon', letter));
       var t = el('span', 'dname');
       t.appendChild(el('span', null, name));
       if (hint) t.appendChild(el('span', 'muted dhint', hint));
       r.appendChild(t);
-      if (chip) r.appendChild(chip);
       action(r, fn);
       dl.appendChild(r);
     }
-    if (this.axExists(CAHIER)) doc('C', 'Cahier des charges', 'objectifs, livrables, règles', function () { self.axOpen(CAHIER); });
+    if (cahier) doc('C', 'Cahier des charges', (cahier.pour ? 'celui de ' + cahier.pour + ' : ' : '') + 'objectifs, livrables, règles', function () { self.axOpen(cahier.path); });
     if (hasPlanning) doc('P', 'Planning', plural(weeks.length, 'semaine', 'semaines'), function () { self.axOpenWeek(null); });
-    if (this.axExists(EMILE)) {
-      var ch = el('span', 'chip ' + (this.axEmileTodo ? 'is-todo' : 'is-ok'), this.axEmileTodo ? 'à remplir' : 'rempli');
-      doc('E', 'Emile', 'son cahier des charges', function () { self.axOpen(EMILE); }, ch);
-    }
     doc('G', 'Graphe', 'toutes les notes', function () { self.axRun('graph:open'); });
     if (this.axExists('Carte des projets.canvas')) doc('K', 'Carte des projets', null, function () { self.axOpen('Carte des projets.canvas'); });
     if (this.axExists('Accueil.md')) doc('A', 'Accueil', 'tableaux du coffre', function () { self.axOpen('Accueil.md'); });
