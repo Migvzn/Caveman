@@ -8,7 +8,7 @@ Le style de la page `axon/` appliqué à un coffre Obsidian.
   - le nombre de projets actifs, en haut à droite ;
   - une colonne avec les prochaines étapes, des raccourcis et les dernières notes modifiées.
 
-  Une carte ou une ligne s'ouvre dans un nouvel onglet. Le nuage s'arrête quand l'onglet est caché ou qu'Obsidian n'est pas au premier plan.
+  Une carte ou une ligne s'ouvre dans un nouvel onglet. Le nuage s'arrête quand l'onglet est caché ou la fenêtre recouverte. Dans un panneau étroit, la caméra recule pour garder l'anneau entier.
 - **Thème** (snippet `axon.css`) : tout Obsidian en noir, police à chasse fixe, capitales, gris et lavande `#aa88ff`. Le graphe est en points gris, avec les tags en lavande.
 
 ## Fichiers

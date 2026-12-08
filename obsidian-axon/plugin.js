@@ -551,7 +551,14 @@ function createAxon(host, pointerTarget) {
   /* ------------------------------------------------------------ scène, caméra */
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 1000);
-  var camBase = new THREE.Vector3(-1.17, 0, 6);
+  var camBase = new THREE.Vector3();
+  // Panneau large : le cadrage de la page AXON. Panneau étroit ou en hauteur : la caméra recule
+  // pour que l'anneau tienne en largeur.
+  function frameCamera() {
+    var fit = Math.max(1, 1.5 / (W / H));
+    camBase.set(-1.17 * fit, 0, 6 * fit);
+  }
+  frameCamera();
   var camTarget = new THREE.Vector3();
   camera.position.copy(camBase);
   camera.lookAt(0, 0, 0);
@@ -570,6 +577,7 @@ function createAxon(host, pointerTarget) {
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     maskRT.setSize(W, H);
+    frameCamera();
   }
   var ro = new win.ResizeObserver(function () {
     var w = host.clientWidth, h = host.clientHeight;
@@ -578,16 +586,13 @@ function createAxon(host, pointerTarget) {
   ro.observe(host);
 
   /* ------------------------------------------------------------ pause hors de vue */
+  // Le nuage s'arrête quand l'onglet est caché ou la fenêtre masquée (le navigateur suspend alors
+  // requestAnimationFrame) ; il continue quand Obsidian est visible sans avoir le focus.
   var inView = true;
-  var focused = doc.hasFocus();
   var io = new win.IntersectionObserver(function (entries) {
     inView = entries[entries.length - 1].isIntersecting;
   });
   io.observe(host);
-  function onFocus() { focused = true; }
-  function onBlur() { focused = false; }
-  win.addEventListener('focus', onFocus);
-  win.addEventListener('blur', onBlur);
 
   /* ------------------------------------------------------------ boucle */
   var alive = true;
@@ -600,7 +605,7 @@ function createAxon(host, pointerTarget) {
     raf = win.requestAnimationFrame(frame);
     var dt = Math.min(Math.max((now - lastTime) / 1000, 0), 1 / 20);
     lastTime = now;
-    if (!inView || !focused || doc.hidden || host.clientWidth === 0) return;
+    if (!inView || doc.hidden || host.clientWidth === 0) return;
     t += dt;
 
     camTarget.set(
@@ -642,8 +647,6 @@ function createAxon(host, pointerTarget) {
       win.cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      win.removeEventListener('focus', onFocus);
-      win.removeEventListener('blur', onBlur);
       pointerTarget.removeEventListener('pointermove', onPointerMove);
       disposables.forEach(function (d) { d.dispose(); });
       renderer.dispose();
