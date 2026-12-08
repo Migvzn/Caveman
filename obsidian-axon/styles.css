@@ -1,0 +1,146 @@
+/* AXON : l'écran d'accueil (vue « axon-hub ») */
+
+.workspace-leaf-content[data-type="axon-hub"] > .view-header {
+  display: none;
+}
+.workspace-leaf-content[data-type="axon-hub"] > .view-content.axon-root {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.axon-hub {
+  --axon-accent: #aa88ff;
+  --axon-text: #dddddd;
+  --axon-muted: #8a8a8a;
+  --axon-chip: #1c1c1c;
+  --axon-line: #2a2a2a;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: var(--axon-text);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  container-type: size;
+  container-name: axon;
+  user-select: none;
+}
+
+.axon-stage { position: absolute; inset: 0; }
+.axon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Le calque d'interface ne forme pas de contexte d'empilement : le texte se mélange (plus-lighter)
+   avec les particules en dessous. */
+.axon-ui { position: absolute; inset: 0; pointer-events: none; }
+.axon-brand, .axon-counter, .axon-tags { mix-blend-mode: plus-lighter; }
+/* La colonne de droite et les légendes des cartes passent sur la partie lumineuse de l'anneau :
+   elles gardent une ombre noire pour rester lisibles. */
+.axon-about, .axon-meta, .axon-empty { text-shadow: 0 0 3px #000, 0 0 10px #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+
+.axon-brand { position: absolute; top: 24px; left: 24px; display: flex; align-items: center; gap: 14px; }
+.axon-brand svg { width: 40px; height: 40px; flex: none; display: block; }
+.axon-brand-name { font-size: 20px; color: #fff; line-height: 1; }
+.axon-brand-sub { font-size: 11px; color: var(--axon-muted); margin-top: 2px; }
+
+.axon-counter {
+  position: absolute; top: 24px; right: 24px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--axon-line); background: #0a0a0a;
+  color: #fff; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: auto;
+}
+
+.axon-left {
+  position: absolute; top: 120px; left: 24px; bottom: 0; width: 320px;
+  display: flex; flex-direction: column;
+}
+.axon-tags { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+.axon-chip {
+  background: var(--axon-chip); padding: 5px 9px; font-size: 11px; color: #cfcfcf;
+  cursor: pointer; pointer-events: auto; transition: background-color 200ms, color 200ms;
+}
+.axon-chip:hover { background: #2a2a2a; color: #fff; }
+.axon-chip.is-active { background: #e6e6e6; color: #000; }
+.axon-chip:focus-visible, .axon-card:focus-visible, .axon-link:focus-visible, .axon-next:focus-visible {
+  outline: 1px solid var(--axon-accent); outline-offset: 2px;
+}
+
+.axon-list {
+  flex: 1; min-height: 0; margin-top: 40px;
+  overflow-y: auto; scrollbar-width: none; pointer-events: auto;
+}
+.axon-list::-webkit-scrollbar { display: none; }
+
+.axon-card { padding: 18px 0; border-top: 1px solid var(--axon-line); cursor: pointer; }
+.axon-thumb {
+  position: relative; height: 120px; border-radius: 2px; overflow: hidden;
+  background: #0a0a0a center / cover no-repeat; border: 1px solid #161616;
+  transition: border-color 300ms;
+}
+.axon-card:hover .axon-thumb { border-color: #3a3a3a; }
+.axon-thumb.has-cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1) 70%);
+}
+.axon-thumb-index, .axon-thumb-state, .axon-thumb-bottom { position: absolute; z-index: 1; }
+.axon-thumb-index { top: 12px; left: 14px; font-size: 11px; color: var(--axon-muted); }
+.axon-thumb-state { top: 12px; right: 14px; font-size: 11px; color: var(--axon-muted); display: flex; align-items: center; gap: 7px; }
+.axon-thumb-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #555; }
+.axon-thumb-state.is-actif { color: #fff; }
+.axon-thumb-state.is-actif::before { background: var(--axon-accent); box-shadow: 0 0 8px var(--axon-accent); }
+.axon-thumb-state.is-en-pause::before { background: #8a8a8a; }
+.axon-thumb-state.is-idee::before { background: #fff; }
+.axon-thumb-bottom { left: 14px; right: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+.axon-thumb-title { font-size: 20px; line-height: 1.05; color: #fff; overflow-wrap: anywhere; }
+.axon-thumb-next {
+  font-size: 11px; color: var(--axon-muted); line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.axon-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 12px; }
+.axon-meta span { white-space: pre-line; }
+.axon-meta span:first-child { color: #fff; }
+.axon-meta span:last-child { color: var(--axon-muted); text-align: right; flex: none; }
+.axon-empty { padding: 18px 0; border-top: 1px solid var(--axon-line); color: var(--axon-muted); font-size: 12px; text-transform: none; }
+
+.axon-about { position: absolute; right: 90px; top: 50%; transform: translateY(-50%); width: 380px; }
+.axon-about::before {
+  content: ""; position: absolute; inset: -70px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.35) 60%, transparent);
+}
+.axon-about-inner { max-height: calc(100cqh - 140px); overflow-y: auto; scrollbar-width: none; pointer-events: auto; }
+.axon-about-inner::-webkit-scrollbar { display: none; }
+.axon-about section + section { margin-top: 2.2em; }
+.axon-about h2 {
+  font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: inherit;
+  color: var(--axon-accent); margin: 0 0 1em; padding: 0; border: 0;
+}
+.axon-about p { text-align: justify; margin: 0 0 1em; }
+.axon-about ul { list-style: none; margin: 0; padding: 0; }
+.axon-next { margin: 0 0 0.6em; color: var(--axon-muted); cursor: pointer; pointer-events: auto; transition: opacity 300ms; }
+.axon-next-name { color: #fff; }
+.axon-next:hover { opacity: 0.7; }
+.axon-link {
+  display: block; width: fit-content; color: inherit; text-decoration: underline; margin: 4px 0;
+  cursor: pointer; pointer-events: auto; transition: opacity 300ms;
+}
+.axon-link:hover { opacity: 0.7; color: inherit; }
+
+@container axon (max-width: 1100px) {
+  .axon-about { right: 24px; width: 320px; }
+}
+@container axon (max-width: 760px) {
+  .axon-about { display: none; }
+  .axon-left { width: auto; right: 24px; }
+}
+@container axon (max-height: 520px) {
+  .axon-about { display: none; }
+}

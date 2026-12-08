@@ -1,0 +1,976 @@
+/* AXON pour Obsidian : un accueil où les projets du coffre flottent sur le nuage de particules
+   de la page axon/index.html. build.py assemble ce fichier avec three.js (licence MIT) dans main.js,
+   qui définit THREE avant ce code. */
+'use strict';
+
+var obsidian = require('obsidian');
+
+var VIEW_TYPE = 'axon-hub';
+var STATUTS = [
+  { key: 'actif', label: 'Actifs' },
+  { key: 'en pause', label: 'En pause' },
+  { key: 'idée', label: 'Idées' },
+  { key: 'archivé', label: 'Archivés' }
+];
+var MATCAP = 'data:image/png;base64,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';
+
+/* ==================================================================== nuage de particules */
+
+function createAxon(host, pointerTarget) {
+  var doc = host.ownerDocument;
+  var win = doc.defaultView || window;
+  var canvas = doc.createElement('canvas');
+  canvas.className = 'axon-canvas';
+  host.appendChild(canvas);
+
+  var DPR = Math.min(win.devicePixelRatio || 1, 2);
+  var W = Math.max(host.clientWidth, 1);
+  var H = Math.max(host.clientHeight, 1);
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  } catch (e) {
+    console.warn('AXON : WebGL indisponible, le nuage reste éteint.', e);
+    canvas.remove();
+    return { destroy: function () {} };
+  }
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(W, H, false);
+  renderer.setClearColor(0x000000, 1);
+
+  var isWebGL2 = renderer.capabilities.isWebGL2;
+  var ext = renderer.extensions;
+  var floatRenderable = isWebGL2 ? ext.has('EXT_color_buffer_float')
+                                 : (ext.has('OES_texture_float') && ext.has('WEBGL_color_buffer_float'));
+  var SIM_TYPE = floatRenderable ? THREE.FloatType : THREE.HalfFloatType;
+  var FLUID_TYPE = THREE.HalfFloatType;
+
+  var disposables = [];
+  function keep(x) { disposables.push(x); return x; }
+
+  /* ------------------------------------------------------------ passes plein écran */
+  var fsCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  var fsScene = new THREE.Scene();
+  var fsQuad = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)));
+  fsQuad.frustumCulled = false;
+  fsScene.add(fsQuad);
+
+  function runPass(material, target) {
+    fsQuad.material = material;
+    renderer.setRenderTarget(target);
+    renderer.render(fsScene, fsCamera);
+  }
+
+  var BASIC_VERT = [
+    'varying vec2 vUv;',
+    'void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }'
+  ].join('\n');
+
+  var NEIGHBOUR_VERT = [
+    'uniform vec2 texelSize;',
+    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
+    'void main() {',
+    '  vUv = uv;',
+    '  vL = vUv - vec2(texelSize.x, 0.0); vR = vUv + vec2(texelSize.x, 0.0);',
+    '  vT = vUv + vec2(0.0, texelSize.y); vB = vUv - vec2(0.0, texelSize.y);',
+    '  gl_Position = vec4(position.xy, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  function passMaterial(fragmentShader, uniforms, vertexShader) {
+    return keep(new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: vertexShader || BASIC_VERT,
+      fragmentShader: fragmentShader,
+      depthTest: false,
+      depthWrite: false
+    }));
+  }
+
+  function makeTarget(w, h, type, filter) {
+    return keep(new THREE.WebGLRenderTarget(w, h, {
+      type: type,
+      format: THREE.RGBAFormat,
+      minFilter: filter,
+      magFilter: filter,
+      wrapS: THREE.ClampToEdgeWrapping,
+      wrapT: THREE.ClampToEdgeWrapping,
+      depthBuffer: false,
+      stencilBuffer: false
+    }));
+  }
+
+  function makeDouble(w, h, type, filter) {
+    var d = { read: makeTarget(w, h, type, filter), write: makeTarget(w, h, type, filter) };
+    d.swap = function () { var t = d.read; d.read = d.write; d.write = t; };
+    return d;
+  }
+
+  function clearTarget(t) { renderer.setRenderTarget(t); renderer.clear(); }
+
+  /* ------------------------------------------------------------ simulation de fluide */
+  var FLUID = {
+    SIM: 256,
+    DYE: 512,
+    VELOCITY_DISSIPATION: 0.98,
+    DENSITY_DISSIPATION: 0.97,
+    PRESSURE_DISSIPATION: 0.95,
+    PRESSURE_ITERATIONS: 5,
+    CURL: 30,
+    DT: 1 / 60
+  };
+  var simTexel = new THREE.Vector2(1 / FLUID.SIM, 1 / FLUID.SIM);
+
+  var velocity = makeDouble(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.LinearFilter);
+  var dye = makeDouble(FLUID.DYE, FLUID.DYE, FLUID_TYPE, THREE.LinearFilter);
+  var pressure = makeDouble(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.NearestFilter);
+  var divergenceRT = makeTarget(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.NearestFilter);
+  var curlRT = makeTarget(FLUID.SIM, FLUID.SIM, FLUID_TYPE, THREE.NearestFilter);
+  var maskRT = makeTarget(W, H, THREE.UnsignedByteType, THREE.LinearFilter);
+  [velocity.read, velocity.write, dye.read, dye.write, pressure.read, pressure.write, divergenceRT, curlRT, maskRT].forEach(clearTarget);
+
+  var splatMat = passMaterial([
+    'uniform sampler2D uTarget;',
+    'uniform float aspectRatio;',
+    'uniform vec3 color;',
+    'uniform vec2 pointA;',
+    'uniform vec2 pointB;',
+    'uniform float radius;',
+    'uniform float useMax;',
+    'varying vec2 vUv;',
+    'void main() {',
+    '  vec2 p = vUv - pointA;',
+    '  vec2 ba = pointB - pointA;',
+    '  p.x *= aspectRatio; ba.x *= aspectRatio;',
+    '  float h = clamp(dot(p, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);',
+    '  vec2 d = p - ba * h;',
+    '  vec3 splat = exp(-dot(d, d) / max(radius * radius, 1e-6)) * color;',
+    '  vec3 base = texture2D(uTarget, vUv).xyz;',
+    '  gl_FragColor = vec4(mix(base + splat, max(base, splat), useMax), 1.0);',
+    '}'
+  ].join('\n'), {
+    uTarget: { value: null }, aspectRatio: { value: 1 }, color: { value: new THREE.Vector3() },
+    pointA: { value: new THREE.Vector2() }, pointB: { value: new THREE.Vector2() }, radius: { value: 0.01 }, useMax: { value: 0 }
+  });
+
+  var curlMat = passMaterial([
+    'uniform sampler2D uVelocity;',
+    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
+    'void main() {',
+    '  float L = texture2D(uVelocity, vL).y;',
+    '  float R = texture2D(uVelocity, vR).y;',
+    '  float T = texture2D(uVelocity, vT).x;',
+    '  float B = texture2D(uVelocity, vB).x;',
+    '  gl_FragColor = vec4(0.5 * (R - L - T + B), 0.0, 0.0, 1.0);',
+    '}'
+  ].join('\n'), { uVelocity: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
+
+  var vorticityMat = passMaterial([
+    'uniform sampler2D uVelocity;',
+    'uniform sampler2D uCurl;',
+    'uniform float curl;',
+    'uniform float dt;',
+    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
+    'void main() {',
+    '  float L = texture2D(uCurl, vL).x;',
+    '  float R = texture2D(uCurl, vR).x;',
+    '  float T = texture2D(uCurl, vT).x;',
+    '  float B = texture2D(uCurl, vB).x;',
+    '  float C = texture2D(uCurl, vUv).x;',
+    '  vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));',
+    '  force /= length(force) + 0.0001;',
+    '  force *= curl * C;',
+    '  force.y *= -1.0;',
+    '  vec2 vel = texture2D(uVelocity, vUv).xy;',
+    '  gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);',
+    '}'
+  ].join('\n'), {
+    uVelocity: { value: null }, uCurl: { value: null }, curl: { value: FLUID.CURL },
+    dt: { value: FLUID.DT }, texelSize: { value: simTexel }
+  }, NEIGHBOUR_VERT);
+
+  var divergenceMat = passMaterial([
+    'uniform sampler2D uVelocity;',
+    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
+    'void main() {',
+    '  float L = texture2D(uVelocity, vL).x;',
+    '  float R = texture2D(uVelocity, vR).x;',
+    '  float T = texture2D(uVelocity, vT).y;',
+    '  float B = texture2D(uVelocity, vB).y;',
+    '  vec2 C = texture2D(uVelocity, vUv).xy;',
+    '  if (vL.x < 0.0) { L = -C.x; }',
+    '  if (vR.x > 1.0) { R = -C.x; }',
+    '  if (vT.y > 1.0) { T = -C.y; }',
+    '  if (vB.y < 0.0) { B = -C.y; }',
+    '  gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0);',
+    '}'
+  ].join('\n'), { uVelocity: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
+
+  var clearMat = passMaterial([
+    'uniform sampler2D uTexture;',
+    'uniform float value;',
+    'varying vec2 vUv;',
+    'void main() { gl_FragColor = value * texture2D(uTexture, vUv); }'
+  ].join('\n'), { uTexture: { value: null }, value: { value: FLUID.PRESSURE_DISSIPATION } });
+
+  var pressureMat = passMaterial([
+    'uniform sampler2D uPressure;',
+    'uniform sampler2D uDivergence;',
+    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
+    'void main() {',
+    '  float L = texture2D(uPressure, vL).x;',
+    '  float R = texture2D(uPressure, vR).x;',
+    '  float T = texture2D(uPressure, vT).x;',
+    '  float B = texture2D(uPressure, vB).x;',
+    '  float divergence = texture2D(uDivergence, vUv).x;',
+    '  gl_FragColor = vec4((L + R + B + T - divergence) * 0.25, 0.0, 0.0, 1.0);',
+    '}'
+  ].join('\n'), { uPressure: { value: null }, uDivergence: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
+
+  var gradientMat = passMaterial([
+    'uniform sampler2D uPressure;',
+    'uniform sampler2D uVelocity;',
+    'varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;',
+    'void main() {',
+    '  float L = texture2D(uPressure, vL).x;',
+    '  float R = texture2D(uPressure, vR).x;',
+    '  float T = texture2D(uPressure, vT).x;',
+    '  float B = texture2D(uPressure, vB).x;',
+    '  vec2 vel = texture2D(uVelocity, vUv).xy - vec2(R - L, T - B);',
+    '  gl_FragColor = vec4(vel, 0.0, 1.0);',
+    '}'
+  ].join('\n'), { uPressure: { value: null }, uVelocity: { value: null }, texelSize: { value: simTexel } }, NEIGHBOUR_VERT);
+
+  var advectionMat = passMaterial([
+    'uniform sampler2D uVelocity;',
+    'uniform sampler2D uSource;',
+    'uniform vec2 velTexel;',
+    'uniform float dt;',
+    'uniform float dissipation;',
+    'varying vec2 vUv;',
+    'void main() {',
+    '  vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * velTexel;',
+    '  gl_FragColor = dissipation * texture2D(uSource, coord);',
+    '  gl_FragColor.a = 1.0;',
+    '}'
+  ].join('\n'), {
+    uVelocity: { value: null }, uSource: { value: null }, velTexel: { value: simTexel },
+    dt: { value: FLUID.DT }, dissipation: { value: 1 }
+  });
+
+  var displayMat = passMaterial([
+    'uniform sampler2D uTexture;',
+    'varying vec2 vUv;',
+    'void main() {',
+    '  vec3 c = texture2D(uTexture, vUv).rgb;',
+    '  gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));',
+    '}'
+  ].join('\n'), { uTexture: { value: null } });
+
+  function splat(target, a, b, color, radius, useMax) {
+    splatMat.uniforms.uTarget.value = target.read.texture;
+    splatMat.uniforms.aspectRatio.value = W / H;
+    splatMat.uniforms.pointA.value.copy(a);
+    splatMat.uniforms.pointB.value.copy(b);
+    splatMat.uniforms.color.value.copy(color);
+    splatMat.uniforms.radius.value = radius;
+    splatMat.uniforms.useMax.value = useMax ? 1 : 0;
+    runPass(splatMat, target.write);
+    target.swap();
+  }
+
+  function fluidStep() {
+    curlMat.uniforms.uVelocity.value = velocity.read.texture;
+    runPass(curlMat, curlRT);
+
+    vorticityMat.uniforms.uVelocity.value = velocity.read.texture;
+    vorticityMat.uniforms.uCurl.value = curlRT.texture;
+    runPass(vorticityMat, velocity.write);
+    velocity.swap();
+
+    divergenceMat.uniforms.uVelocity.value = velocity.read.texture;
+    runPass(divergenceMat, divergenceRT);
+
+    clearMat.uniforms.uTexture.value = pressure.read.texture;
+    runPass(clearMat, pressure.write);
+    pressure.swap();
+
+    pressureMat.uniforms.uDivergence.value = divergenceRT.texture;
+    for (var i = 0; i < FLUID.PRESSURE_ITERATIONS; i++) {
+      pressureMat.uniforms.uPressure.value = pressure.read.texture;
+      runPass(pressureMat, pressure.write);
+      pressure.swap();
+    }
+
+    gradientMat.uniforms.uPressure.value = pressure.read.texture;
+    gradientMat.uniforms.uVelocity.value = velocity.read.texture;
+    runPass(gradientMat, velocity.write);
+    velocity.swap();
+
+    advectionMat.uniforms.uVelocity.value = velocity.read.texture;
+    advectionMat.uniforms.uSource.value = velocity.read.texture;
+    advectionMat.uniforms.dissipation.value = FLUID.VELOCITY_DISSIPATION;
+    runPass(advectionMat, velocity.write);
+    velocity.swap();
+
+    advectionMat.uniforms.uVelocity.value = velocity.read.texture;
+    advectionMat.uniforms.uSource.value = dye.read.texture;
+    advectionMat.uniforms.dissipation.value = FLUID.DENSITY_DISSIPATION;
+    runPass(advectionMat, dye.write);
+    dye.swap();
+
+    displayMat.uniforms.uTexture.value = dye.read.texture;
+    runPass(displayMat, maskRT);
+  }
+
+  /* ------------------------------------------------------------ curseur */
+  var mouse = new THREE.Vector2(W / 2, H / 2);
+  var lastFrameMouse = mouse.clone();
+  var lastSplatTime = 0;
+  var uvA = new THREE.Vector2(), uvB = new THREE.Vector2();
+  var velColor = new THREE.Vector3(), white = new THREE.Vector3(1, 1, 1);
+
+  function onPointerMove(e) {
+    var r = host.getBoundingClientRect();
+    mouse.set(e.clientX - r.left, e.clientY - r.top);
+  }
+  pointerTarget.addEventListener('pointermove', onPointerMove);
+
+  var SPLAT_FALLOFF = 0.25;
+  function clampMap(v, a, b, c, d) { var t = Math.min(Math.max((v - a) / (b - a), 0), 1); return c + (d - c) * t; }
+
+  function fluidInput(now) {
+    var dx = mouse.x - lastFrameMouse.x;
+    var dy = mouse.y - lastFrameMouse.y;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    if (len > 0.01) {
+      var radius = clampMap(len, 0, 5, 0, 60) * 0.6;
+      var mult = clampMap(len, 0, 15, 0, 10);
+      var from = (now - lastSplatTime > 50) ? mouse : lastFrameMouse;
+      uvA.set(from.x / W, 1 - from.y / H);
+      uvB.set(mouse.x / W, 1 - mouse.y / H);
+      velColor.set(dx * mult, -dy * mult, 1);
+      var r = radius / 200 * SPLAT_FALLOFF;
+      splat(velocity, uvA, uvB, velColor, r, false);
+      splat(dye, uvA, uvB, white, r, true);
+      lastSplatTime = now;
+    }
+    lastFrameMouse.copy(mouse);
+  }
+
+  /* ------------------------------------------------------------ particules : données */
+  var SIZE = 512;
+  var COUNT = SIZE * SIZE;
+  var originData = new Float32Array(COUNT * 4);
+  var randomData = new Float32Array(COUNT * 4);
+  var uvData = new Float32Array(COUNT * 3);
+  for (var i = 0; i < COUNT; i++) {
+    originData[i * 4] = Math.random() * 2 - 1;
+    originData[i * 4 + 1] = Math.random() * 2 - 1;
+    originData[i * 4 + 2] = Math.random() * 2 - 1;
+    originData[i * 4 + 3] = 1;
+    randomData[i * 4] = Math.random();
+    randomData[i * 4 + 1] = Math.random();
+    randomData[i * 4 + 2] = Math.random();
+    randomData[i * 4 + 3] = Math.random();
+    uvData[i * 3] = ((i % SIZE) + 0.5) / SIZE;
+    uvData[i * 3 + 1] = (Math.floor(i / SIZE) + 0.5) / SIZE;
+    uvData[i * 3 + 2] = 0;
+  }
+  function dataTexture(data) {
+    var t = new THREE.DataTexture(data, SIZE, SIZE, THREE.RGBAFormat, THREE.FloatType);
+    t.minFilter = THREE.NearestFilter;
+    t.magFilter = THREE.NearestFilter;
+    t.needsUpdate = true;
+    return keep(t);
+  }
+  var originTex = dataTexture(originData);
+  var randomTex = dataTexture(randomData);
+  var positions = makeDouble(SIZE, SIZE, SIM_TYPE, THREE.NearestFilter);
+  var firstFrame = true;
+
+  /* ------------------------------------------------------------ particules : simulation */
+  var SHAPE_GLSL = [
+    'vec3 rotateByQuat(vec3 v, vec4 q) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }',
+    '',
+    'float sdfShape(vec3 p) {',
+    '  float r0 = length(p);',
+    '  if (r0 > 0.8) return r0 - 0.7;',
+    '  p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);',
+    '  p = rotateByQuat(p, vec4(0.5, 0.5, 0.5, 0.5));',
+    '  float a = atan(p.y, p.x);',
+    '  float R = 0.205 + 0.026 * sin(3.0 * a + 0.6) + 0.012 * sin(5.0 * a - 1.2);',
+    '  vec2 q = vec2(length(p.xy) - R, p.z - 0.03 * sin(2.0 * a + 0.4));',
+    '  float tw = 0.5 * a + 0.35 * sin(2.0 * a);',
+    '  float c = cos(tw), s = sin(tw);',
+    '  q = vec2(c * q.x - s * q.y, s * q.x + c * q.y);',
+    '  float th = 0.072 + 0.02 * sin(2.0 * a + 1.0) + 0.012 * sin(4.0 * a);',
+    '  float d = length(q * vec2(1.0, 1.55)) - th;',
+    '  return d * 0.6;',
+    '}',
+    '',
+    'vec3 sdfNormal(vec3 p) {',
+    '  const float e = 0.001;',
+    '  vec3 n = vec3(',
+    '    sdfShape(p + vec3(e, 0.0, 0.0)) - sdfShape(p - vec3(e, 0.0, 0.0)),',
+    '    sdfShape(p + vec3(0.0, e, 0.0)) - sdfShape(p - vec3(0.0, e, 0.0)),',
+    '    sdfShape(p + vec3(0.0, 0.0, e)) - sdfShape(p - vec3(0.0, 0.0, e)));',
+    '  return n / max(length(n), 1e-6);',
+    '}',
+    '',
+    'vec3 curlNoise(vec3 p) {',
+    '  p *= 12.0;',
+    '  float x = p.x, y = p.y, z = p.z;',
+    '  float dF3dy = 1.5 * cos(1.1 * x + 1.5 * y) + 0.95 * cos(1.9 * y - 0.8 * x);',
+    '  float dF2dz = 1.7 * cos(1.7 * z + 0.9 * x) - 0.65 * cos(2.3 * x - 1.3 * z);',
+    '  float dF1dz = 0.7 * cos(1.3 * y + 0.7 * z) + 1.05 * cos(2.1 * z - 1.1 * y);',
+    '  float dF3dx = 1.1 * cos(1.1 * x + 1.5 * y) - 0.4 * cos(1.9 * y - 0.8 * x);',
+    '  float dF2dx = 0.9 * cos(1.7 * z + 0.9 * x) + 1.15 * cos(2.3 * x - 1.3 * z);',
+    '  float dF1dy = 1.3 * cos(1.3 * y + 0.7 * z) - 0.55 * cos(2.1 * z - 1.1 * y);',
+    '  vec3 c = vec3(dF3dy - dF2dz, dF1dz - dF3dx, dF2dx - dF1dy);',
+    '  return c / max(length(c), 1e-6);',
+    '}'
+  ].join('\n');
+
+  var simMat = passMaterial([
+    'uniform sampler2D tPos;',
+    'uniform sampler2D tOrigin;',
+    'uniform sampler2D tFluidVel;',
+    'uniform sampler2D tFluidDen;',
+    'uniform float time;',
+    'uniform float HZ;',
+    'uniform float uCurlNoiseScale;',
+    'uniform float uCurlTimeScale;',
+    'uniform float uCurlNoiseSpeed;',
+    'uniform float uMouseStrength;',
+    'uniform mat4 uProjection;',
+    'uniform mat4 uModel;',
+    'uniform mat3 uNormal;',
+    'varying vec2 vUv;',
+    SHAPE_GLSL,
+    'void main() {',
+    '  vec3 pos = texture2D(tPos, vUv).xyz;',
+    '  vec3 origin = texture2D(tOrigin, vUv).xyz;',
+    '  if (length(pos) > 0.7) pos /= 2.0;',
+    '  pos += curlNoise(pos * 0.1 * uCurlNoiseScale + time * 0.1 * uCurlTimeScale) * uCurlNoiseSpeed * 0.0002 * HZ;',
+    '  vec3 gradient = sdfNormal(pos);',
+    '  float sdf = sdfShape(pos);',
+    '  pos += cross(normalize(pos + 1e-6), gradient) * 0.0005;',
+    '  pos += -gradient * sdf * 0.5;',
+    '  pos += (origin - pos) * 0.0002 * HZ;',
+    '  vec4 clip = uProjection * uModel * vec4(pos, 1.0);',
+    '  vec2 screenUV = clip.xy / clip.w * 0.5 + 0.5;',
+    '  vec3 flow = uNormal * vec3(texture2D(tFluidVel, screenUV).xy, 0.0);',
+    '  float density = min(texture2D(tFluidDen, screenUV).r, 1.0);',
+    '  pos += flow * 0.0001 * HZ * uMouseStrength * density;',
+    '  gl_FragColor = vec4(pos, 1.0);',
+    '}'
+  ].join('\n'), {
+    tPos: { value: null },
+    tOrigin: { value: originTex },
+    tFluidVel: { value: null },
+    tFluidDen: { value: null },
+    time: { value: 0 },
+    HZ: { value: 1 },
+    uCurlNoiseScale: { value: 1 },
+    uCurlTimeScale: { value: 0.5 },
+    uCurlNoiseSpeed: { value: 1 },
+    uMouseStrength: { value: 0.4 },
+    uProjection: { value: new THREE.Matrix4() },
+    uModel: { value: new THREE.Matrix4() },
+    uNormal: { value: new THREE.Matrix3() }
+  });
+
+  /* ------------------------------------------------------------ particules : rendu */
+  var matcapTex = keep(new THREE.TextureLoader().load(MATCAP));
+
+  var geometry = keep(new THREE.BufferGeometry());
+  geometry.setAttribute('position', new THREE.BufferAttribute(uvData, 3));
+  geometry.setAttribute('random', new THREE.BufferAttribute(randomData, 4));
+
+  var pointsMat = keep(new THREE.ShaderMaterial({
+    uniforms: {
+      tPos: { value: originTex },
+      tMatcap: { value: matcapTex },
+      time: { value: 0 },
+      uDPR: { value: DPR }
+    },
+    vertexShader: [
+      'uniform sampler2D tPos;',
+      'uniform float uDPR;',
+      'attribute vec4 random;',
+      'varying vec4 vRandom;',
+      'varying float vScale;',
+      'void main() {',
+      '  vec3 pos = texture2D(tPos, position.xy).xyz;',
+      '  pos *= mix(1.0, 1.5, pow(random.y, 150.0));',
+      '  vec4 mv = modelViewMatrix * vec4(pos, 1.0);',
+      '  float dist = length(mv.xyz);',
+      '  vScale = smoothstep(3.0, 15.0, dist) * mix(0.5, 1.0, random.z);',
+      '  gl_PointSize = 0.04 * uDPR * 2.0 * vScale * (1000.0 / dist);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  vRandom = random;',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform sampler2D tMatcap;',
+      'uniform float time;',
+      'varying vec4 vRandom;',
+      'varying float vScale;',
+      'float softLight(float a, float b) { return b < 0.5 ? 2.0 * a * b + a * a * (1.0 - 2.0 * b) : sqrt(a) * (2.0 * b - 1.0) + 2.0 * a * (1.0 - b); }',
+      'float overlay(float a, float b) { return a < 0.5 ? 2.0 * a * b : 1.0 - 2.0 * (1.0 - a) * (1.0 - b); }',
+      'vec3 softLight(vec3 a, vec3 b) { return vec3(softLight(a.r, b.r), softLight(a.g, b.g), softLight(a.b, b.b)); }',
+      'vec3 overlay(vec3 a, vec3 b) { return vec3(overlay(a.r, b.r), overlay(a.g, b.g), overlay(a.b, b.b)); }',
+      'void main() {',
+      '  vec2 c = gl_PointCoord * 2.0 - 1.0;',
+      '  if (dot(c, c) > 1.0) discard;',
+      '  if (vScale < 0.1) discard;',
+      '  vec3 col = mix(vec3(mix(0.0, 0.2, vRandom.x)), vec3(0.6, 0.45, 1.0), pow(vRandom.z, 100.0));',
+      '  col *= 0.5 + (0.4 + sin(time * 4.0 + vRandom.y * 20.0)) * pow(vRandom.z, 10.0) * 2.5;',
+      '  col = max(col, 0.0);',
+      '  float ang = sin(time + vRandom.z * 20.0) * 0.5 + 1.0;',
+      '  float ca = cos(ang), sa = sin(ang);',
+      '  vec2 m = gl_PointCoord - 0.5;',
+      '  m = vec2(ca * m.x - sa * m.y, sa * m.x + ca * m.y) + 0.5;',
+      '  vec3 mc = texture2D(tMatcap, m).rgb;',
+      '  col = mix(col, softLight(col, mc), 0.8);',
+      '  col = mix(col, overlay(col, mc), 0.2);',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n'),
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthTest: true,
+    depthWrite: false
+  }));
+
+  var points = new THREE.Points(geometry, pointsMat);
+  points.frustumCulled = false;
+
+  /* ------------------------------------------------------------ scène, caméra */
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 1000);
+  var camBase = new THREE.Vector3(-1.17, 0, 6);
+  var camTarget = new THREE.Vector3();
+  camera.position.copy(camBase);
+  camera.lookAt(0, 0, 0);
+
+  var group = new THREE.Group();
+  var deg = THREE.MathUtils.degToRad;
+  group.position.set(0.343, 0.16, -1);
+  group.rotation.set(deg(-28.4), deg(390), deg(4.92));
+  group.scale.set(5, 5, 6);
+  group.add(points);
+  scene.add(group);
+
+  /* ------------------------------------------------------------ taille du panneau */
+  function resize() {
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    maskRT.setSize(W, H);
+  }
+  var ro = new win.ResizeObserver(function () {
+    var w = host.clientWidth, h = host.clientHeight;
+    if (w > 0 && h > 0 && (w !== W || h !== H)) { W = w; H = h; resize(); }
+  });
+  ro.observe(host);
+
+  /* ------------------------------------------------------------ pause hors de vue */
+  var inView = true;
+  var focused = doc.hasFocus();
+  var io = new win.IntersectionObserver(function (entries) {
+    inView = entries[entries.length - 1].isIntersecting;
+  });
+  io.observe(host);
+  function onFocus() { focused = true; }
+  function onBlur() { focused = false; }
+  win.addEventListener('focus', onFocus);
+  win.addEventListener('blur', onBlur);
+
+  /* ------------------------------------------------------------ boucle */
+  var alive = true;
+  var raf = 0;
+  var lastTime = performance.now();
+  var t = 0;
+
+  function frame(now) {
+    if (!alive) return;
+    raf = win.requestAnimationFrame(frame);
+    var dt = Math.min(Math.max((now - lastTime) / 1000, 0), 1 / 20);
+    lastTime = now;
+    if (!inView || !focused || doc.hidden || host.clientWidth === 0) return;
+    t += dt;
+
+    camTarget.set(
+      camBase.x + (mouse.x / W * 2 - 1) * -1,
+      camBase.y + (mouse.y / H * 2 - 1) * 2,
+      camBase.z
+    );
+    camera.position.lerp(camTarget, 0.05);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    group.updateMatrixWorld();
+
+    fluidInput(now);
+    fluidStep();
+
+    var u = simMat.uniforms;
+    u.tPos.value = firstFrame ? originTex : positions.read.texture;
+    u.tFluidVel.value = velocity.read.texture;
+    u.tFluidDen.value = maskRT.texture;
+    u.time.value = t;
+    u.HZ.value = dt * 60;
+    u.uProjection.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    u.uModel.value.copy(group.matrixWorld);
+    u.uNormal.value.setFromMatrix4(camera.matrixWorld);
+    runPass(simMat, positions.write);
+    positions.swap();
+    firstFrame = false;
+
+    pointsMat.uniforms.tPos.value = positions.read.texture;
+    pointsMat.uniforms.time.value = t;
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+  }
+  raf = win.requestAnimationFrame(frame);
+
+  return {
+    destroy: function () {
+      alive = false;
+      win.cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      win.removeEventListener('focus', onFocus);
+      win.removeEventListener('blur', onBlur);
+      pointerTarget.removeEventListener('pointermove', onPointerMove);
+      disposables.forEach(function (d) { d.dispose(); });
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+    }
+  };
+}
+
+/* ==================================================================== données du coffre */
+
+function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
+function slug(s) { return norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-'); }
+function pad2(n) { return n < 10 ? '0' + n : String(n); }
+function asList(v) {
+  if (v == null) return [];
+  if (Array.isArray(v)) return v.map(String);
+  return String(v).split(/[,\s]+/).filter(Boolean);
+}
+function statutRank(s) {
+  for (var i = 0; i < STATUTS.length; i++) if (STATUTS[i].key === s) return i;
+  return STATUTS.length;
+}
+function isTemplate(file) { return file.path.indexOf('90 Modèles/') === 0; }
+
+function collect(app) {
+  var files = app.vault.getMarkdownFiles();
+  var projects = [];
+  var univers = 0;
+  files.forEach(function (f) {
+    if (f.path.indexOf('04 Univers/') === 0) univers++;
+    if (isTemplate(f)) return;
+    var cache = app.metadataCache.getFileCache(f);
+    var fm = cache && cache.frontmatter;
+    if (!fm || norm(fm.type) !== 'projet') return;
+    projects.push({
+      file: f,
+      name: f.basename,
+      statut: norm(fm.statut) || 'idée',
+      domaine: fm.domaine ? String(fm.domaine) : '',
+      next: fm.prochaine_etape ? String(fm.prochaine_etape) : '',
+      last: fm.derniere_activite ? String(fm.derniere_activite).slice(0, 10) : '',
+      tags: asList(fm.tags).map(function (t) { return norm(t).replace(/^#/, ''); })
+                           .filter(function (t) { return t && t !== 'projet'; }),
+      cover: fm.couverture || fm.cover || fm.image || fm.banner || null
+    });
+  });
+  projects.sort(function (a, b) {
+    return statutRank(a.statut) - statutRank(b.statut)
+      || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0)
+      || a.name.localeCompare(b.name, 'fr');
+  });
+  var recent = files.filter(function (f) { return !isTemplate(f); })
+                    .sort(function (a, b) { return b.stat.mtime - a.stat.mtime; })
+                    .slice(0, 4);
+  return { notes: files.length, univers: univers, projects: projects, recent: recent };
+}
+
+function ago(ms) {
+  var s = Math.max(0, (Date.now() - ms) / 1000);
+  if (s < 60) return "à l'instant";
+  if (s < 3600) return 'il y a ' + Math.round(s / 60) + ' min';
+  if (s < 86400) return 'il y a ' + Math.round(s / 3600) + ' h';
+  if (s < 86400 * 30) return 'il y a ' + Math.round(s / 86400) + ' j';
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+/* ==================================================================== interface */
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function action(node, fn) {
+  node.setAttribute('role', 'button');
+  node.tabIndex = 0;
+  node.addEventListener('click', fn);
+  node.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); }
+  });
+  return node;
+}
+
+function mark() {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 40 40');
+  svg.setAttribute('aria-hidden', 'true');
+  var circle = document.createElementNS(NS, 'circle');
+  circle.setAttribute('cx', '20'); circle.setAttribute('cy', '20'); circle.setAttribute('r', '18.5');
+  circle.setAttribute('fill', 'none'); circle.setAttribute('stroke', '#fff'); circle.setAttribute('stroke-width', '1.6');
+  var star = document.createElementNS(NS, 'polygon');
+  star.setAttribute('fill', '#fff');
+  star.setAttribute('points', '20,10 21.53,16.30 27.07,12.93 23.70,18.47 30,20 23.70,21.53 27.07,27.07 21.53,23.70 20,30 18.47,23.70 12.93,27.07 16.30,21.53 10,20 16.30,18.47 12.93,12.93 18.47,16.30');
+  svg.appendChild(circle);
+  svg.appendChild(star);
+  return svg;
+}
+
+class AxonView extends obsidian.ItemView {
+  constructor(leaf) {
+    super(leaf);
+    this.engine = null;
+    this.filter = 'tous';
+    this.refresh = obsidian.debounce(this.render.bind(this), 400, true);
+  }
+
+  getViewType() { return VIEW_TYPE; }
+  getDisplayText() { return 'AXON'; }
+  getIcon() { return 'sparkles'; }
+
+  async onOpen() {
+    var root = this.contentEl;
+    while (root.firstChild) root.removeChild(root.firstChild);
+    root.classList.add('axon-root');
+
+    this.hub = el('div', 'axon-hub');
+    this.stage = el('div', 'axon-stage');
+    var ui = el('div', 'axon-ui');
+
+    var brand = el('div', 'axon-brand');
+    var names = el('div');
+    names.appendChild(el('div', 'axon-brand-name', 'AXON'));
+    names.appendChild(el('div', 'axon-brand-sub', 'Carnet de projets'));
+    brand.appendChild(mark());
+    brand.appendChild(names);
+
+    this.counterEl = el('div', 'axon-counter');
+    var left = el('div', 'axon-left');
+    this.tagsEl = el('div', 'axon-tags');
+    this.listEl = el('div', 'axon-list');
+    left.appendChild(this.tagsEl);
+    left.appendChild(this.listEl);
+    this.aboutEl = el('div', 'axon-about');
+    this.aboutInner = el('div', 'axon-about-inner');
+    this.aboutEl.appendChild(this.aboutInner);
+
+    ui.appendChild(brand);
+    ui.appendChild(this.counterEl);
+    ui.appendChild(left);
+    ui.appendChild(this.aboutEl);
+    this.hub.appendChild(this.stage);
+    this.hub.appendChild(ui);
+    root.appendChild(this.hub);
+
+    this.render();
+    this.engine = createAxon(this.stage, this.hub);
+
+    this.registerEvent(this.app.metadataCache.on('changed', this.refresh));
+    this.registerEvent(this.app.metadataCache.on('resolved', this.refresh));
+    this.registerEvent(this.app.vault.on('rename', this.refresh));
+    this.registerEvent(this.app.vault.on('delete', this.refresh));
+  }
+
+  async onClose() {
+    if (this.refresh.cancel) this.refresh.cancel();
+    if (this.engine) { this.engine.destroy(); this.engine = null; }
+  }
+
+  open(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
+  run(id) { this.app.commands.executeCommandById(id); }
+
+  render() {
+    if (!this.hub) return;
+    var self = this;
+    var d = collect(this.app);
+    var actifs = d.projects.filter(function (p) { return p.statut === 'actif'; });
+
+    this.counterEl.textContent = pad2(actifs.length);
+    this.counterEl.title = actifs.length + (actifs.length > 1 ? ' projets actifs' : ' projet actif');
+
+    /* étiquettes : tous, statuts présents, puis tags des projets */
+    var chips = [{ key: 'tous', label: 'Tous' }];
+    STATUTS.forEach(function (s) {
+      if (d.projects.some(function (p) { return p.statut === s.key; })) chips.push({ key: 's:' + s.key, label: s.label });
+    });
+    var tags = [];
+    d.projects.forEach(function (p) { p.tags.forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); }); });
+    tags.sort().forEach(function (t) { chips.push({ key: 't:' + t, label: t }); });
+    if (!chips.some(function (c) { return c.key === self.filter; })) this.filter = 'tous';
+
+    this.tagsEl.textContent = '';
+    chips.forEach(function (c) {
+      var chip = el('span', 'axon-chip' + (c.key === self.filter ? ' is-active' : ''), c.label);
+      action(chip, function () { self.filter = c.key; self.render(); });
+      self.tagsEl.appendChild(chip);
+    });
+
+    /* cartes de projets */
+    var f = this.filter;
+    var shown = d.projects.filter(function (p) {
+      if (f === 'tous') return true;
+      if (f.indexOf('s:') === 0) return p.statut === f.slice(2);
+      return p.tags.indexOf(f.slice(2)) >= 0;
+    });
+    var scroll = this.listEl.scrollTop;
+    this.listEl.textContent = '';
+    shown.forEach(function (p, i) { self.listEl.appendChild(self.card(p, i)); });
+    if (!shown.length) {
+      this.listEl.appendChild(el('div', 'axon-empty', 'Aucun projet ici. Une note devient un projet avec la propriété type: projet.'));
+    }
+    this.listEl.scrollTop = scroll;
+
+    /* colonne de droite */
+    var about = this.aboutInner;
+    about.textContent = '';
+    function section(title) {
+      var s = el('section');
+      s.appendChild(el('h2', null, '[' + title + ']'));
+      about.appendChild(s);
+      return s;
+    }
+    function link(parent, text, fn) {
+      var a = el('a', 'axon-link', text);
+      action(a, fn);
+      parent.appendChild(a);
+    }
+
+    var info = section('info');
+    info.appendChild(el('p', null, d.notes + ' notes, dont ' + d.projects.length + ' projets et ' + d.univers + " fiches d'univers."));
+    info.appendChild(el('p', null, 'Passe la souris sur le nuage : il suit le curseur.'));
+
+    var cours = section('en cours');
+    var withNext = actifs.filter(function (p) { return p.next; });
+    if (withNext.length) {
+      var ul = el('ul');
+      withNext.forEach(function (p) {
+        var li = el('li', 'axon-next');
+        li.appendChild(el('span', 'axon-next-name', p.name));
+        li.appendChild(document.createTextNode(' -> ' + p.next));
+        action(li, function () { self.open(p.file.path); });
+        ul.appendChild(li);
+      });
+      cours.appendChild(ul);
+    } else {
+      cours.appendChild(el('p', null, 'Aucun projet actif avec une prochaine étape.'));
+    }
+
+    var explore = section('explorer');
+    link(explore, 'Graphe -> toutes les notes', function () { self.run('graph:open'); });
+    if (this.app.vault.getAbstractFileByPath('Carte des projets.canvas')) {
+      link(explore, 'Carte -> projets', function () { self.open('Carte des projets.canvas'); });
+    }
+    if (this.app.vault.getAbstractFileByPath('Accueil.md')) {
+      link(explore, 'Accueil -> tableaux', function () { self.open('Accueil.md'); });
+    }
+    link(explore, 'Jour -> note du jour', function () { self.run('daily-notes'); });
+    link(explore, 'Note -> nouvelle', function () { self.run('file-explorer:new-file'); });
+
+    if (d.recent.length) {
+      var recent = section('récent');
+      d.recent.forEach(function (file) {
+        link(recent, file.basename + ' -> ' + ago(file.stat.mtime), function () { self.open(file.path); });
+      });
+    }
+  }
+
+  coverUrl(p) {
+    if (!p.cover) return null;
+    var raw = String(Array.isArray(p.cover) ? p.cover[0] : p.cover).trim();
+    if (/^https?:\/\//.test(raw)) return raw;
+    var link = raw.replace(/^!?\[\[/, '').replace(/\]\]$/, '').split('|')[0];
+    var file = this.app.metadataCache.getFirstLinkpathDest(link, p.file.path);
+    return file ? this.app.vault.getResourcePath(file) : null;
+  }
+
+  card(p, i) {
+    var self = this;
+    var card = el('div', 'axon-card');
+    var thumb = el('div', 'axon-thumb');
+    var cover = this.coverUrl(p);
+    if (cover) {
+      thumb.classList.add('has-cover');
+      thumb.style.backgroundImage = 'url("' + cover.replace(/"/g, '%22') + '")';
+    }
+    thumb.appendChild(el('span', 'axon-thumb-index', pad2(i + 1)));
+    thumb.appendChild(el('span', 'axon-thumb-state is-' + slug(p.statut), p.statut));
+    var bottom = el('div', 'axon-thumb-bottom');
+    bottom.appendChild(el('span', 'axon-thumb-title', p.name));
+    if (p.next) bottom.appendChild(el('span', 'axon-thumb-next', p.next));
+    thumb.appendChild(bottom);
+    card.appendChild(thumb);
+
+    var meta = el('div', 'axon-meta');
+    meta.appendChild(el('span', null, (p.domaine || 'Projet') + (p.tags.length ? '\n' + p.tags.join(' · ') : '')));
+    meta.appendChild(el('span', null, 'Activité\n' + (p.last || '—')));
+    card.appendChild(meta);
+
+    card.title = 'Ouvrir ' + p.name;
+    action(card, function () { self.open(p.file.path); });
+    return card;
+  }
+}
+
+/* ==================================================================== plugin */
+
+class AxonPlugin extends obsidian.Plugin {
+  async onload() {
+    var self = this;
+    this.registerView(VIEW_TYPE, function (leaf) { return new AxonView(leaf); });
+    this.addRibbonIcon('sparkles', 'Ouvrir AXON', function () { self.activate(); });
+    this.addCommand({ id: 'ouvrir', name: "Ouvrir l'accueil AXON", callback: function () { self.activate(); } });
+
+    /* Au tout premier lancement, l'accueil AXON s'ouvre de lui-même ; ensuite Obsidian le garde
+       dans la disposition des onglets comme n'importe quel onglet. */
+    this.app.workspace.onLayoutReady(async function () {
+      var data = (await self.loadData()) || {};
+      if (!data.installe) {
+        await self.activate();
+        data.installe = true;
+        await self.saveData(data);
+      }
+    });
+  }
+
+  async activate() {
+    var ws = this.app.workspace;
+    var leaf = ws.getLeavesOfType(VIEW_TYPE)[0];
+    if (!leaf) {
+      leaf = ws.getLeaf('tab');
+      await leaf.setViewState({ type: VIEW_TYPE, active: true });
+    }
+    await ws.revealLeaf(leaf);
+  }
+}
+
+module.exports = AxonPlugin;

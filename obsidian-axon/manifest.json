@@ -1,0 +1,9 @@
+{
+  "id": "axon",
+  "name": "AXON",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Accueil AXON : les projets du coffre sur un nuage de particules qui suit le curseur.",
+  "author": "Claude Code",
+  "isDesktopOnly": true
+}
