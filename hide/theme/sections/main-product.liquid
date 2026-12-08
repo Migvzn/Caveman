@@ -96,6 +96,7 @@
                   {%- when 'model' -%}
                     <div class="media">{{ media | model_viewer_tag }}</div>
                 {%- endcase -%}
+              {%- if forloop.first -%}<span id="FirstProductMedia" hidden></span>{%- endif -%}
               </li>
             {%- else -%}
               {%- assign briefs = 'products.product.placeholder_briefs' | t | split: '|' -%}

@@ -241,10 +241,14 @@
           {
             "value": "round",
             "label": "Rounded"
+          },
+          {
+            "value": "pill",
+            "label": "Pill"
           }
         ],
-        "default": "square",
-        "info": "Applies to buttons, fields and photographs."
+        "default": "pill",
+        "info": "Pill rounds buttons, fields and small controls fully; photographs and panels keep soft corners."
       }
     ]
   },
@@ -300,8 +304,8 @@
       {
         "type": "checkbox",
         "id": "page_transitions",
-        "label": "Cross-fade between pages",
-        "info": "Uses the browser's native View Transitions. Visitors who ask for reduced motion never see any animation.",
+        "label": "Page transitions",
+        "info": "Native View Transitions: the content rises in and a product photo travels from its card to its page. Off under reduced motion.",
         "default": true
       }
     ]

@@ -66,6 +66,11 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
   public tant que la marque n'a pas dit le contraire : ses images ne sont pas
   toutes à elle.
 - Pas de doré, de dégradé de décor, de verre dépoli, de lueur.
+- Boutons, champs et petits contrôles en pilule (Corners « Pill »), à la
+  demande de la marque. Des animations fluides sur deux ressorts (`--spring`,
+  `--spring-soft`) : pression, pilule des onglets, cartes qui se replacent,
+  volets, passage d'une page à l'autre. Rien qui rebondit pour rien ; tout
+  s'arrête avec « réduire les animations ».
 
 ## Vérifier avant de livrer
 
@@ -76,7 +81,9 @@ Depuis ce dossier :
   long.
 - Aperçu local : `cd preview && npm install && npm start`, puis
   http://localhost:4300 (`?locale=en` pour l'anglais). L'aperçu ne redimensionne
-  pas les images : le poids des pages y est plus élevé que sur Shopify.
+  pas les images : le poids des pages y est plus élevé que sur Shopify. Il lit
+  les gabarits et les réglages à son démarrage : le relancer après les avoir
+  changés.
 - Regarder chaque écran modifié à 390, 768, 1280 et 1920 px.
 - Mesures : voir `audit/README.md`. Une seule mesure à la fois.
 - `python3 tools/build_zip.py` reconstruit `dist/hide-theme.zip` (sans le film

@@ -95,6 +95,9 @@
           @view-transition { navigation: auto; }
         }
       </style>
+      {%- comment -%} On a product page the first render waits until the first photo is parsed, so it can end the photo's travel. {%- endcomment -%}
+      {%- if template.name == 'product' and product.media.size > 0 -%}<link rel="expect" href="#FirstProductMedia" blocking="render">{%- endif -%}
+      {% render 'page-transitions' %}
     {%- endif -%}
 
     <script>

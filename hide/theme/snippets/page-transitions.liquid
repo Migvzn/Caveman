@@ -1,0 +1,97 @@
+{%- comment -%}
+  Cross-document View Transitions, as a progressive layer on @view-transition (theme.liquid).
+  - The new page's content (main) rises 12 px into place while the header stays still.
+  - A product photo travels from the card that was tapped to the product page, and back to its card when the visitor returns.
+  Names are given only for the length of one transition and only to one element each, never in the stylesheet, so a name is never
+  given twice (which would cancel the transition). Browsers without pagereveal keep the plain cross-fade; under reduced motion
+  @view-transition is off and these events carry no transition.
+{%- endcomment -%}
+<script>
+  (() => {
+    if (!('onpagereveal' in window)) return;
+    const KEY = 'hide:vt-media';
+    const named = [];
+    const name = (el, value) => { if (el) { el.style.viewTransitionName = value; named.push(el); } };
+    const clear = () => { named.splice(0).forEach((el) => { el.style.viewTransitionName = ''; }); };
+    const handleOf = (path) => { const m = /\/products\/([^/?#]+)/.exec(path || ''); return m ? m[1] : ''; };
+    const seen = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+    };
+    const productMedia = () => [...document.querySelectorAll('media-gallery .gallery__item .media')].find(seen);
+    const cardMedia = (link) => {
+      const card = link && link.closest('.card, .scard');
+      return card && card.querySelector('.card__visual, .scard__media');
+    };
+    let last = null;
+    addEventListener('click', (event) => {
+      const link = event.target.closest && event.target.closest('a[href*="/products/"]');
+      last = link ? { link, at: performance.now() } : null;
+    }, true);
+    addEventListener('pageswap', (event) => {
+      const vt = event.viewTransition;
+      sessionStorage.removeItem(KEY);
+      if (!vt) return;
+      clear();
+      const to = event.activation && event.activation.entry ? new URL(event.activation.entry.url).pathname : '';
+      let media = null;
+      let handle = '';
+      if (last && performance.now() - last.at < 4000) {
+        const path = new URL(last.link.href, location.href).pathname;
+        if (!to || to === path) { media = cardMedia(last.link); handle = handleOf(path); }
+      } else if (handleOf(location.pathname)) {
+        media = productMedia();
+        handle = handleOf(location.pathname);
+      }
+      if (media && handle && seen(media)) {
+        name(media, 'hide-media');
+        sessionStorage.setItem(KEY, handle);
+      }
+      vt.finished.finally(clear);
+    });
+    addEventListener('pageshow', (event) => { if (event.persisted) clear(); });
+    // The photo handed over may not be drawable yet on this page: a product photo still loading or decoding, a card photo
+    // waiting for its lazy load. It is drawn as soon as it can be (no fade of its own); until it is decoded the view it
+    // replaces stays whole (HOLD ms at most), then the two cross-fade, so the photo never lands on an empty frame.
+    // Loaded is not enough: a large photo can be loaded and not yet decoded, so the hold always waits for decode().
+    const HOLD = 900;
+    const settle = (vt, media) => {
+      const img = media.querySelector('img');
+      if (!img) return;
+      img.dataset.arrive = '1';
+      img.classList.remove('is-pending');
+      if (img.loading === 'lazy') img.loading = 'eager';
+      const root = document.documentElement;
+      let held = true;
+      const release = () => { held = false; root.classList.remove('vt-hold'); };
+      root.classList.add('vt-hold');
+      // decode() resolves before the photo is painted in the new view: let one frame paint it before the cross-fade.
+      const decoded = img.decode().catch(() => {})
+        .then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      decoded.then(release);
+      vt.ready.then(() => {
+        if (!held) return;
+        const keep = root.animate({ opacity: [1, 1] }, { duration: HOLD, pseudoElement: '::view-transition-old(hide-media)' });
+        decoded.then(() => keep.cancel());
+        keep.finished.then(release, () => {});
+      }, release);
+      vt.finished.finally(release);
+    };
+    addEventListener('pagereveal', (event) => {
+      const vt = event.viewTransition;
+      const handle = sessionStorage.getItem(KEY);
+      sessionStorage.removeItem(KEY);
+      if (!vt) return;
+      clear();
+      name(document.getElementById('MainContent'), 'hide-main');
+      if (handle) {
+        const media = handleOf(location.pathname) === handle
+          ? productMedia()
+          : [...document.querySelectorAll('a[href*="/products/' + CSS.escape(handle) + '"]')].map(cardMedia).find(seen);
+        if (media) { name(media, 'hide-media'); settle(vt, media); }
+      }
+      vt.finished.finally(clear);
+    });
+  })();
+</script>

@@ -1284,14 +1284,14 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
     .site-header__logo:hover .logo__emblem { transform: rotate(-8deg); }
     .details__trigger:hover .details__item-title { transform: translate3d(8px, 0, 0); }
   }
-  .btn { transition: background-color var(--t-med) var(--ease), color var(--t-med) var(--ease), border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
-  .btn:active { transform: scale(.975); }
+  .btn { transition: background-color var(--t-med) var(--ease), color var(--t-med) var(--ease), border-color var(--t-med) var(--ease), scale var(--t-spring) var(--spring); }
+  .btn:active { scale: .98; }
   .logo__emblem { transition: transform .7s var(--ease); }
   .details__item-title { transition: transform .5s var(--ease); }
 
   /* The bar at the bottom rises into place. */
   .bottom-nav.is-visible { transition: transform .5s var(--ease), visibility 0s; }
-  .bottom-nav__icon { transition: transform var(--t-fast) var(--ease); }
+  .bottom-nav__icon { transition: transform var(--t-spring) var(--spring); }
   .bottom-nav__item:active .bottom-nav__icon { transform: scale(.92); }
   .bottom-nav__item[aria-current='page'] .bottom-nav__icon { animation: nav-pop .5s var(--ease) .5s both; }
   @keyframes nav-pop { from { transform: translate3d(0, 4px, 0); opacity: .4; } }
@@ -2378,9 +2378,9 @@ a, button, summary, label, [role='button'] { touch-action: manipulation; }
 @media (hover: none) {
   a .media, button .media { transition: transform .6s var(--ease), opacity .4s var(--ease); }
   a:active .media, button:active .media { transform: scale(.985); opacity: .9; transition-duration: .18s; }
-  .icon-btn { transition: opacity var(--t-fast), transform .35s var(--ease); }
-  .icon-btn:active, .card__plus:active, .manifesto__btn:active, .hero__down:active { transform: scale(.88); transition-duration: .12s; }
-  .btn:active { transform: scale(.97); }
+  .icon-btn { transition: opacity var(--t-fast), scale var(--t-spring) var(--spring); }
+  .icon-btn:active, .card__plus:active, .manifesto__btn:active, .hero__down:active { scale: .9; }
+  .btn:active { scale: .97; }
   .arrow-link:active .icon { transform: translateX(8px); }
   .arrow-link:active, .menu-drawer__link:active, .footer__links a:active, .tabs__link:active, .accordion__summary:active { opacity: .55; }
   .arrow-link, .tabs__link, .accordion__summary { transition: opacity var(--t-fast); }

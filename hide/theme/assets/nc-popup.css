@@ -24,19 +24,19 @@
 .ncp__text { margin: 0; font-size: 15px; line-height: 1.5; opacity: .86; }
 .ncp__field { position: relative; }
 .ncp__input {
-  display: block; width: 100%; height: 52px; padding: 0 56px 0 16px; box-sizing: border-box; border-radius: var(--radius-field);
+  display: block; width: 100%; height: 52px; padding: 0 56px 0 var(--field-pad-x, 16px); box-sizing: border-box; border-radius: var(--radius-field);
   background: color-mix(in srgb, var(--c-ivory) 8%, transparent); border: 1px solid color-mix(in srgb, var(--c-ivory) 34%, transparent); color: var(--c-ivory);
   font: inherit; font-size: 16px; font-weight: 400;
 }
 .ncp__input::placeholder { color: var(--c-ivory); opacity: .6; }
 .ncp__input:focus-visible { border-color: var(--c-ivory); outline: 2px solid var(--c-ivory); outline-offset: 2px; }
 .ncp__submit {
-  position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: var(--radius-s);
-  background: var(--c-ivory); color: var(--c-burgundy); cursor: pointer; transition: background-color 160ms, transform 160ms;
+  position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: var(--radius-ctl);
+  background: var(--c-ivory); color: var(--c-burgundy); cursor: pointer; transition: background-color 160ms, scale var(--t-spring) var(--spring);
 }
 .ncp__submit svg { width: 18px; height: 18px; }
 .ncp__submit:hover { background: var(--c-stone); }
-.ncp__submit:active { transform: scale(.96); }
+.ncp__submit:active { scale: .92; }
 .ncp__legal { margin: 0; font-size: 13px; opacity: .7; }
 .ncp__decline { align-self: flex-start; min-height: 44px; padding: 0; background: none; border: 0; color: var(--c-ivory); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
 .ncp__error { margin: 0; font-size: 13px; font-weight: 700; color: var(--c-ivory); }

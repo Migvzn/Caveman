@@ -243,9 +243,9 @@ Direction : la structure suit le brief du 7 décembre 2026, c'est-à-dire les pr
 | **Police** | « HIDE Wide », large et grasse, pour les titres, les menus, les boutons, les noms et les prix (`assets/hide-wide-900.woff2`) ; « HIDE Grotesk » pour les textes à lire (`assets/hide-grotesk-400.woff2` et `hide-grotesk-700.woff2`) ; et une calligraphie, « Pinyon Script », pour les phrases de signature seulement (`assets/pinyon-script-400.woff2`), voir « 9. Typographies ». |
 | **Logo** | L'emblème seul : ivoire sur fond sombre, bordeaux sur fond clair, jamais noir. Le nom « HIDE » n'est plus dessiné, ni sous l'emblème, ni au pied de page, ni dans le film. |
 | **Titres** | Graisse 400. Tailles : 88, 48, 40, 22, 16, 15 et 13 px ; rien sous 12 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
-| **Coins** | 8 px pour les petits éléments, 10 px pour les images, 12 px pour les boutons et les champs, 18 px pour les cartes. Réglage : **Theme settings → Layout → Corners** : « Rounded » (« Soft » donne 2 px, « Square » aucun arrondi). |
-| **Boutons** | 50 px de haut, 56 px pour l'achat, pleins bordeaux. |
-| **Grille** | Marges de page de 16 px. Grilles de produits : 16 px entre deux produits sur téléphone, 32 à 48 px sur ordinateur, 44 à 80 px entre deux rangées ; photos aux coins de 10 px ; 2 colonnes sur téléphone dès qu'il y a deux produits, 2 à 4 sur ordinateur. Deux produits seuls ne s'étirent pas : la boutique de l'accueil se resserre à 960 px. |
+| **Coins** | En pilule pour tout ce qui se presse : boutons, champs, onglets, tailles, puces, sélecteur de quantité (les boutons d'icône sont ronds). 14 px pour les photos, 20 px pour les cartes. Réglage : **Theme settings → Layout → Corners** : « Pill » (« Rounded » revient à 12 px pour les boutons, « Soft » donne 2 px, « Square » aucun arrondi). |
+| **Boutons** | 50 px de haut, 56 px pour l'achat, pleins bordeaux, en pilule. Ils s'enfoncent légèrement sous le doigt et reviennent sur un ressort. |
+| **Grille** | Marges de page de 16 px. Grilles de produits : 16 px entre deux produits sur téléphone, 32 à 48 px sur ordinateur, 44 à 80 px entre deux rangées ; photos aux coins de 14 px ; 2 colonnes sur téléphone dès qu'il y a deux produits, 2 à 4 sur ordinateur. Deux produits seuls ne s'étirent pas : la boutique de l'accueil se resserre à 960 px. |
 | **Espacements** | Trois rythmes de section, S / M / L : 32-48, 48-80 et 64-120 px. |
 | **Seuils** | Inchangés : 750, 990 et 1200 px. |
 
@@ -364,7 +364,10 @@ Le dossier `brand/` contient une proposition de monogramme, « le H croisé » :
 
 ### Animations
 
-- Seuls la position et l'opacité bougent. Durées : 160, 300 et 500 ms ; les tiroirs s'ouvrent en 380 ms et se ferment en 220 ms.
+- Seuls la position, l'échelle, l'opacité et la découpe bougent, plus la hauteur des volets, que le navigateur calcule lui-même. Deux ressorts donnent le rythme : un vif pour ce qui répond au doigt, un doux pour ce qui se déplace. Durées : 160, 300 et 500 ms ; les tiroirs s'ouvrent en 380 ms et se ferment en 220 ms.
+- **Onglets de la boutique** : une pilule sombre glisse d'un onglet à l'autre, et les cartes se replacent au lieu de sauter (celles qui partent s'effacent, celles qui arrivent montent).
+- **Volets** (questions, livraison, filtres, sous-menus) : ils s'ouvrent et se ferment en suivant leur hauteur, dans les navigateurs qui savent le faire ; ailleurs, d'un coup, comme avant.
+- **Changement de page** : l'en-tête reste en place, le contenu monte de 12 px, et la photo d'un produit passe de sa carte à sa fiche, puis revient à sa carte au retour ; si la nouvelle photo n'est pas encore prête, l'ancienne reste nette jusqu'à ce qu'elle le soit, pour ne jamais montrer de cadre vide. Réglage : **Theme settings → Motion → Page transitions**. Navigateurs récents seulement ; les autres font un fondu.
 - Rien ne tourne en boucle sans bouton pause : les messages du bandeau et le film du héros ont chacun le leur. L'emblème, devant le film, ne bouge pas. L'emblème de l'en-tête s'arrête quand l'appareil demande moins d'animations ; le film du héros, lui, tourne chez tous les visiteurs, à votre demande, avec son bouton pause toujours visible (réglage « Film start » de la section pour revenir en arrière).
 - Les sections, les produits et les cartes apparaissent une fois au défilement, en montant de 14 px (**Theme settings → Motion**, « Reveal content on scroll », coché).
 - Au survol, la photo d'un produit grossit de 3,5 % en une seconde. Quand le héros quitte l'écran, le logo s'efface et le film glisse plus lentement que la page ; les photos des cartes « La maison » se posent pendant le défilement. Ces deux derniers effets n'existent que dans les navigateurs qui lient eux-mêmes une animation au défilement : aucun script ne tourne pour eux.

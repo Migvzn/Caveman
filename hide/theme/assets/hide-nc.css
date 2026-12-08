@@ -61,12 +61,12 @@ strong, b { font-weight: 700; }
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, transform 120ms var(--ease);
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, scale var(--t-spring) var(--spring);
 }
 .btn--primary { font-weight: 700; }
 .btn--tall { min-height: 56px; }
-.btn:active { transform: scale(.985); }
-.icon-btn { border-radius: var(--radius-s); }
+.btn:active { scale: .98; }
+.icon-btn { border-radius: var(--radius-ctl); }
 .input, .select, .textarea { border-radius: var(--radius-field); font-size: 16px; }
 .input, .select { min-height: 50px; }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -106,11 +106,11 @@ strong, b { font-weight: 700; }
 .card__title { font-family: var(--font-sans); font-size: 13px; line-height: 1.35; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .card__price { font-size: 16px; line-height: 1.3; }
 .card__meta { font-size: 13px; color: var(--fg-soft); }
-.card__badge { border-radius: var(--radius-s); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.card__badge { border-radius: var(--radius-ctl); font-size: 13px; letter-spacing: 0; text-transform: none; }
 .card__dots { gap: 4px; }
 .card__dots i { width: 24px; height: 2px; border-radius: 0; }
-.card__fav, .card__plus { border-radius: var(--radius-s); }
-.card__size { border-radius: var(--radius-s); }
+.card__fav, .card__plus { border-radius: var(--radius-ctl); }
+.card__size { border-radius: var(--radius-ctl); }
 
 /* La boutique de l'accueil : photos bord à bord, 2 px entre elles. */
 .hshop.hshop { padding-top: 24px; }
@@ -176,7 +176,7 @@ strong, b { font-weight: 700; }
 
 /* 13. Mouvement réduit --------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .btn:active { transform: none; }
+  .btn:active { scale: none; }
   .drawer .drawer__panel { transition-duration: 1ms; }
 }
 
@@ -319,7 +319,7 @@ input::placeholder, textarea::placeholder, .search-form__input::placeholder { co
   .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy { padding-inline: 0; }
   .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__sizes { gap: 4px; }
   /* Cinq tailles sur une ligne : 44px de haut, la largeur se partage. */
-  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__size { min-height: 44px; padding: 0; border-radius: var(--radius-s); font-size: 13px; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__size { min-height: 44px; padding: 0; border-radius: var(--radius-ctl); font-size: 13px; }
   .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__add { padding-inline: 6px; font-size: 13px; }
 }
 
@@ -444,3 +444,103 @@ html.has-wide .hshop__grid .shop-buy :is(.btn, .shop-buy__size) { font-size: var
 
 /* 26. Tête de page sombre sous l'en-tête, sur téléphone : le titre passe sous la barre, jamais dessous */
 @media (max-width: 749px) { .page-hero[data-overlay-header]:not(.page-hero--image) .page-hero__inner { padding-top: calc(var(--header-h) + 24px); } }
+
+/* 27. Formes : pilule pour ce qui se presse, coins doux pour ce qui se regarde.
+   Le réglage Corners choisit les valeurs ; ici, seulement ce que les jetons ne disent pas seuls. */
+.facet-pill span, .to-top, .film__toggle { border-radius: var(--radius-ctl); }
+.bottom-nav { border-radius: var(--radius-bar, var(--radius-card)); }
+/* Rayon emboîté : le panneau d'achat rapide est posé à 8 px du bord de la photo */
+.card__quick, .card.is-quick-open .card__quick { border-radius: max(0px, calc(var(--radius-media) - 8px)); }
+/* Une zone de texte sur plusieurs lignes ne devient jamais une pilule */
+textarea:is(.input, .textarea), .textarea { border-radius: min(var(--radius-field), 20px); }
+/* Le texte s'écarte de la courbe d'un champ en pilule ; les champs soulignés et les tris sans cadre gardent leur retrait */
+:where(.input, .select):not(.input--line) { padding-left: var(--field-pad-x, 16px); }
+:where(.input):not(.input--line) { padding-right: var(--field-pad-x, 16px); }
+:where(.textarea) { padding-inline: var(--field-pad-x, 16px); }
+/* L'étiquette s'aligne sur le texte du champ, pas sur sa courbe */
+.field__label { padding-inline-start: var(--field-label-x, 0px); }
+:where(.select):not(.input--line) { padding-right: calc(var(--field-pad-x, 16px) + 24px); background-position: calc(100% - var(--field-pad-x, 16px) - 4px) 50%, calc(100% - var(--field-pad-x, 16px) + 1px) 50%; }
+
+/* 28. Mouvement : deux ressorts calculés, des durées courtes, un seul langage.
+   --spring : amortissement 0,78, environ 2 % de dépassement, pour ce qui répond au doigt (pression, onglet, taille choisie).
+   --spring-soft : amortissement critique, aucun dépassement, pour ce qui se déplace (cartes qui se replacent, photo qui change de page).
+   Ce sont des réponses de ressort échantillonnées en linear() ; un navigateur qui ne les lit pas garde --ease. Seuls transform, scale,
+   opacity et clip-path sont animés ; la hauteur des volets passe par interpolate-size, natif. Sous « réduire les animations », rien ne bouge. */
+:root {
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --spring: var(--ease);
+  --spring-soft: var(--ease);
+  --t-spring: 520ms;
+  --t-spring-soft: 640ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, 0.0061 1.2%, 0.0247 2.5%, 0.056 3.9%, 0.1012 5.5%, 0.2013 8.2%, 0.4422 14.2%, 0.5486 17.1%, 0.6497 20%, 0.7357 22.9%, 0.8078 25.8%, 0.8674 28.7%, 0.9157 31.8%, 0.9541 35%, 0.9809 38.2%, 1.0002 41.7%, 1.0126 45.5%, 1.0189 49.9%, 1.0189 56.9%, 1.0029 81.2%, 1);
+    --spring-soft: linear(0, 0.0048 1.1%, 0.0196 2.3%, 0.0444 3.6%, 0.0815 5.1%, 0.1596 7.7%, 0.364 13.8%, 0.4622 16.9%, 0.5563 20.2%, 0.6369 23.4%, 0.7065 26.8%, 0.7662 30.1%, 0.8176 33.8%, 0.8606 37.5%, 0.8991 42%, 0.9298 46.9%, 0.9536 52.3%, 0.9714 58.6%, 0.9833 65.5%, 0.9914 73.8%, 1);
+  }
+}
+
+/* Pression : le contrôle s'enfonce sous le doigt et revient sur le ressort. Ce qui est déjà choisi ne s'enfonce pas. */
+@media (prefers-reduced-motion: no-preference) {
+  .hshop__tab, .shop-buy__size, .card__size, .facet-pill span { transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, scale var(--t-spring) var(--spring); }
+  .option__value label { transition: color 200ms var(--ease), border-color 160ms var(--ease), scale var(--t-spring) var(--spring); }
+  .chip { transition: border-color var(--t-fast), scale var(--t-spring) var(--spring); }
+  .card__fav, .fav-btn { transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), scale var(--t-spring) var(--spring); }
+  .icon-btn, .qty button { transition: opacity var(--t-fast), scale var(--t-spring) var(--spring); }
+  .card__plus { transition: transform var(--t-med) var(--ease), opacity var(--t-fast), background-color var(--t-fast), color var(--t-fast), scale var(--t-spring) var(--spring); }
+  .manifesto__btn { transition: background-color .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease), opacity .3s, scale var(--t-spring) var(--spring); }
+  .hero__down { transition: background-color .5s var(--ease), color .5s var(--ease), scale var(--t-spring) var(--spring); }
+  .toast__action { transition: scale var(--t-spring) var(--spring); }
+  .hshop__tab:not([aria-pressed='true']):active, .shop-buy__size:not([aria-pressed='true']):active, .card__size:active, .facet-pill input:not(:checked):active + span,
+  .chip:active, .option__value input:not(:checked):active + label, .toast__action:active { scale: .96; }
+  .icon-btn:active, .qty button:active, .card__fav:active, .card__plus:active, .fav-btn:active { scale: .9; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .btn:active, .atc:active { scale: .97; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .atc:active, .ncp__submit:active { scale: none; }
+}
+
+/* Onglets de la boutique : une seule pilule sombre glisse d'un onglet à l'autre ; les lettres sont redessinées en ivoire à
+   l'intérieur, si bien qu'une lettre s'éclaircit exactement là où la pilule la couvre. Sans script, l'onglet actif reste plein. */
+.hshop__tabs { border-bottom: 0; overflow: visible; }
+.hshop__tab::after { content: none; }
+.hshop__tabs.has-ink { position: relative; }
+.hshop__tabs.has-ink .hshop__tab[aria-pressed='true'] { background: transparent; color: var(--fg); }
+.hshop__ink { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--fg); color: var(--bg); clip-path: inset(0 100% 100% 0); }
+.hshop__ink.is-live { transition: clip-path var(--t-spring) var(--spring); }
+.hshop__ink-label { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+
+/* Filtre de la boutique : les cartes qui partent s'effacent sur place (copies inertes, retirées après 200 ms) */
+.hshop__grid { position: relative; }
+.hshop__ghost { position: absolute; z-index: 0; display: flex; flex-direction: column; min-width: 0; margin: 0; pointer-events: none; }
+
+/* Volets (questions, livraison, filtres, sous-menus) : la hauteur suit le contenu. Le <details> natif garde son clavier
+   et la recherche dans la page ; un navigateur sans interpolate-size ouvre d'un coup, comme avant. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    details:is(.accordion__item, .facet, :has(> .menu-drawer__link)) { interpolate-size: allow-keywords; }
+    details:is(.accordion__item, .facet, :has(> .menu-drawer__link))::details-content { height: 0; overflow: clip; transition: height 260ms var(--ease), content-visibility 260ms allow-discrete; }
+    details:is(.accordion__item, .facet, :has(> .menu-drawer__link))[open]::details-content { height: auto; transition-duration: 380ms; }
+  }
+}
+
+/* Changement de page : l'en-tête ne bouge pas, le contenu arrive en montant de 12 px, et la photo d'un produit passe de sa carte
+   à la fiche (et revient). Les noms ne sont posés que le temps d'une transition, par le script de la tête de page. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(hide-main) { animation: vt-arrive 420ms var(--ease) 60ms both; }
+  /* Above the content: a name that exists only on the new page (hide-main) would otherwise be stacked over the photo. */
+  ::view-transition-group(hide-media) { z-index: 1; animation-duration: 560ms; animation-timing-function: var(--spring-soft); }
+  ::view-transition-old(hide-media), ::view-transition-new(hide-media) { height: 100%; object-fit: cover; }
+  /* The new photo fades in over the old one, which stays whole underneath: if the new view is still blank for a frame,
+     the old one covers it (a symmetric cross-fade would let the page show through both). Alone, the old one fades out. */
+  ::view-transition-old(hide-media) { animation: none; }
+  ::view-transition-old(hide-media):only-child { animation: vt-leave 300ms var(--ease-in) both; }
+  ::view-transition-new(hide-media) { animation: vt-enter 300ms var(--ease) both; }
+  /* Until the new photo is decoded, it waits (page-transitions.liquid), so the photo never lands on an empty frame. */
+  html.vt-hold::view-transition-new(hide-media) { animation: none; opacity: 0; }
+}
+@keyframes vt-arrive { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+@keyframes vt-leave { to { opacity: 0; } }
+@keyframes vt-enter { from { opacity: 0; } }

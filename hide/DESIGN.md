@@ -38,13 +38,16 @@ motion:
   medium: 300ms
   slow: 500ms
   ease: "cubic-bezier(.23, 1, .32, 1)"
+  ease_in: "cubic-bezier(.4, 0, 1, 1)"
   ease_sheet: "cubic-bezier(.32, .72, 0, 1)"
+  spring: "ressort amorti à 0,78 (environ 2 % de dépassement), 520 ms, écrit en linear()"
+  spring_soft: "ressort à amortissement critique (aucun dépassement), 640 ms, écrit en linear()"
 components:
-  button: { height: 50px, tall: 56px, padding: "0 22px", radius: 12px, text: "15px" }
-  field: { height: 50px, padding: "12px 16px", radius: 12px, text: "16px" }
-  size_pill: { min: "48 × 48px", radius: 8px }
+  button: { height: 50px, tall: 56px, padding: "0 22px", radius: "pilule", text: "15px" }
+  field: { height: 50px, padding: "12px 20px", radius: "pilule (zone de texte : 20px)", text: "16px" }
+  size_pill: { min: "48 × 48px", radius: "pilule" }
   header: { height: "60px, 68px à partir de 990px" }
-  bottom_bar: { width: "440px au plus", radius: 18px, icon: 20px }
+  bottom_bar: { width: "440px au plus", radius: "pilule", icon: 20px }
 ---
 
 # HIDE, fiche de design
@@ -63,7 +66,7 @@ le produit porte la couleur et le détail : fond ivoire, texte carbone, un seul
 bordeaux pour l'action principale et pour de rares grands aplats (le pied de
 page, une carte de l'accueil, un bandeau de déclaration). Un caractère large et
 gras pour les titres et l'interface, un caractère droit pour lire, et une
-calligraphie qui ne fait que signer. Des coins arrondis nets, des surfaces plates, des traits fins.
+calligraphie qui ne fait que signer. Des boutons en pilule, des photos aux coins doux, des surfaces plates, des traits fins.
 
 Ce qui rend le site reconnaissable, et qu'on ne retire pas :
 
@@ -249,17 +252,25 @@ Le site est plat. La profondeur vient du changement de fond et d'un trait fin.
 
 ## Shapes
 
-| Variable | Valeur | Pour |
-|---|---|---|
-| `--radius-s` | 8 px | Pastilles de taille, boutons d'icône |
-| `--radius-media` | 10 px | Photos dans un texte ou une galerie |
-| `--radius-btn` | 12 px | Boutons |
-| `--radius-field` | 12 px | Champs |
-| `--radius-card` | 18 px | Cartes (photo de la carte produit comprise), fenêtres, barre du bas, pied de page |
-| — | 50 % | Pastilles de couleur, emblème |
+Réglage **Corners** (Theme settings → Layout). « Pill » est le réglage par
+défaut depuis le 8 décembre 2026, à la demande de la marque : tout ce qui se
+presse est en pilule, tout ce qui se regarde garde des coins doux.
 
-Un rayon intérieur est plus petit que le rayon du bloc qui le contient. Aucune
-forme en gélule pour un bouton de texte.
+| Variable | Pill | Rounded | Pour |
+|---|---|---|---|
+| `--radius-btn` | pilule | 12 px | Boutons, onglets, puces de filtre, sélecteur de quantité |
+| `--radius-ctl` | pilule | 12 px | Petits contrôles : boutons d'icône (ronds), cœurs, tailles, pastilles, badges |
+| `--radius-field` | pilule | 12 px | Champs d'une ligne ; une zone de texte s'arrête à 20 px |
+| `--radius-s` | 12 px | 8 px | Vignettes (panier, galerie), bandeau de livraison |
+| `--radius-media` | 14 px | 10 px | Photos des grilles et de la fiche produit |
+| `--radius-card` | 20 px | 18 px | Cartes, fenêtres, pied de page |
+| `--radius-bar` | pilule | 18 px | Barre du bas sur téléphone |
+| — | 50 % | 50 % | Pastilles de couleur, emblème |
+
+« Soft » met tout à 2 px, « Square » à 0. Un rayon intérieur est plus petit que
+le rayon du bloc qui le contient : un panneau posé à 8 px du bord d'une photo
+prend le rayon de la photo moins 8 px. Dans un champ en pilule, le texte et son
+étiquette s'écartent de 20 px du bord (`--field-pad-x`, `--field-label-x`).
 
 ## Components
 
@@ -365,11 +376,46 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 ## Motion
 
-- Trois durées : 160 ms (survol, appui), 300 ms (volets, onglets), 500 ms
-  (panneaux, apparition des sections). Deux courbes : `--ease` pour ce qui
-  arrive, `--ease-sheet` pour les panneaux.
-- On n'anime que `transform` et `opacity`. Les couleurs d'un bouton changent en
-  160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
+- Trois durées pour les changements d'état : 160 ms (survol, couleur), 300 ms,
+  500 ms (panneaux, apparition des sections). Trois courbes : `--ease` pour ce
+  qui arrive, `--ease-in` pour ce qui part (et part plus vite), `--ease-sheet`
+  pour les panneaux.
+- Deux ressorts, calculés comme la réponse d'un ressort amorti et écrits en
+  `linear()` : `--spring` (amortissement 0,78, environ 2 % de dépassement,
+  520 ms) pour ce qui répond au doigt, `--spring-soft` (amortissement critique,
+  aucun dépassement, 640 ms) pour ce qui se déplace. Un navigateur qui ne lit
+  pas `linear()` garde `--ease`. Le script prend les mêmes courbes dans la
+  feuille de style.
+- On anime `transform`, `scale`, `opacity` et `clip-path`. Les couleurs d'un
+  bouton changent en 160 ms. Jamais `transition: all`, jamais une largeur. Une
+  seule hauteur bouge : celle des volets, que le navigateur interpole lui-même
+  (`interpolate-size`) ; ailleurs, ils s'ouvrent d'un coup.
+- Pression : un bouton s'enfonce à 98 % (97 % au doigt), un onglet, une taille
+  ou une puce à 96 %, un bouton rond à 90 %, puis revient sur le ressort. Ce
+  qui est déjà choisi ne s'enfonce pas.
+- Onglets de la boutique : une pilule sombre glisse d'un onglet à l'autre ; les
+  lettres sont redessinées en ivoire dedans, si bien qu'elles changent de
+  couleur exactement là où elle passe. Taille choisie sur la fiche : la même
+  pastille sombre glisse sur le ressort.
+- Filtre de la boutique : les cartes qui restent glissent vers leur nouvelle
+  place, celles qui partent s'effacent sur place en 200 ms, celles qui arrivent
+  montent de 16 px, à 50 ms d'écart. Le filtre s'applique tout de suite ; un
+  second appui en route repart de là où sont les cartes.
+- Volets (questions, livraison, filtres, sous-menus) : 380 ms à l'ouverture,
+  260 ms à la fermeture. Le `<details>` natif garde son clavier et la recherche
+  dans la page.
+- Changement de page (View Transitions natives) : l'en-tête reste en place, le
+  contenu arrive en montant de 12 px ; la photo d'un produit passe de la carte
+  touchée à la fiche, et revient à sa carte au retour. Les noms de transition
+  ne sont posés que le temps d'un passage, sur un seul élément chacun
+  (`snippets/page-transitions.liquid`). Sans prise en charge : un fondu.
+- La photo passe au-dessus du contenu qui arrive. L'image de départ reste
+  entière pendant tout le trajet ; la photo d'arrivée apparaît par-dessus en
+  300 ms, une fois décodée (le trajet l'attend 0,9 s au plus). Un fondu croisé
+  laisserait voir la page à travers les deux images dès que la nouvelle a une
+  image de retard : le voyage n'aboutit jamais sur un cadre vide. Une photo qui
+  revient du cache (retour sur une page) s'affiche tout de suite ; seule une
+  vraie attente lui vaut son fondu d'arrivée.
 - L'intro avec l'emblème qui tourne est désactivée : le film de tête ouvre la
   page. Elle reste un réglage du thème.
 - Le film de tête démarre seul, chez tous les visiteurs, dès que son image

@@ -22,7 +22,7 @@
 .cart-drawer .cart-item__price { font-size: 15px; }
 .cart-drawer .cart-item__price s { color: var(--fg-soft); }
 .cart-drawer .cart-item__row { gap: 16px; padding-top: 8px; }
-.cart-drawer .qty { height: 32px; overflow: visible; border-radius: var(--radius-s); border: 1px solid var(--line-strong); }
+.cart-drawer .qty { height: 32px; overflow: visible; border-radius: var(--radius-ctl); border: 1px solid var(--line-strong); }
 .cart-drawer .qty .qty__btn { position: relative; width: 32px; height: 100%; }
 .cart-drawer .qty .qty__btn::after { content: ''; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 .cart-drawer .qty input { width: 32px; height: 100%; }
@@ -38,16 +38,16 @@
 .cart-suggest__name { font-size: 15px; font-weight: 700; }
 .cart-suggest .price { font-size: 13px; }
 .cart-suggest .shop-buy { margin-top: 0; padding-top: 0; }
-.cart-suggest .shop-buy__size { min-height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); }
+.cart-suggest .shop-buy__size { min-height: 44px; border-radius: var(--radius-ctl); border: 1px solid var(--line-strong); }
 .cart-suggest .shop-buy__size[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.cart-suggest .shop-buy__add { height: 48px; min-height: 48px; border-radius: 10px; }
+.cart-suggest .shop-buy__add { height: 48px; min-height: 48px; border-radius: var(--radius-btn); }
 
 /* Foot */
 .cart-drawer .drawer__foot { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .cart-summary__label { font-size: 15px; }
 .cart-summary__total { font-size: 16px; font-weight: 700; }
 .cart-summary__note { font-size: 13px; color: var(--fg-soft); }
-.cart-summary__checkout { height: 56px; min-height: 56px; border-radius: 10px; font-size: 16px; font-weight: 700; }
+.cart-summary__checkout { height: 56px; min-height: 56px; border-radius: var(--radius-btn); font-size: 16px; font-weight: 700; }
 .cart-foot-link { margin: 4px 0 0; text-align: center; font-size: 13px; }
 .cart-foot-link a { display: inline-flex; align-items: center; min-height: 44px; }
 .cart-empty__msg { margin: 0; font-size: 16px; }

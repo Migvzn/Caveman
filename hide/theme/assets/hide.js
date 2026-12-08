@@ -765,6 +765,122 @@
     }
   });
 
+  /* ---------- Motion helpers: the springs of the stylesheet, read once per use ---------- */
+  // WAAPI takes the same curves as the CSS: the computed value of a custom property is the linear() text itself.
+  const motionEasing = (name, fallback) => {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    if (!value || typeof KeyframeEffect !== 'function') return fallback;
+    try { new KeyframeEffect(null, null, { easing: value }); return value; } catch (error) { return fallback; }
+  };
+  // A card that arrives is shown at once inside its own entrance, never revealed a second time on scroll.
+  const settleReveal = (root) => $$('[data-reveal]:not(.is-revealed)', root).forEach((el) => {
+    el.style.transition = 'none';
+    el.classList.add('is-revealed');
+    void el.offsetWidth;
+    el.style.transition = '';
+  });
+
+  /* ---------- Shop filter: the cards rearrange instead of jumping ---------- */
+  // Measured before and after the change (FLIP). Cards that stay glide to their new place on the soft spring, cards that leave
+  // fade where they stood (an inert copy, removed after 200 ms), cards that arrive rise in, 50 ms apart. The filter itself is
+  // applied at once: nothing waits on the motion, and a second tap mid-way starts again from where the cards are.
+  function filterShop(shop, key) {
+    const grid = $('[data-shop-grid]', shop);
+    const items = $$('[data-shop-item]', shop);
+    const keep = (item) => key === 'all' || ` ${item.dataset.tabs} `.includes(` ${key} `);
+    if (!grid || typeof grid.animate !== 'function' || reducedMotion.matches) {
+      items.forEach((item) => { item.hidden = !keep(item); });
+      if (grid) { grid.classList.remove('is-swapping'); void grid.offsetWidth; grid.classList.add('is-swapping'); }
+      return;
+    }
+    const before = new Map();
+    items.forEach((item) => { if (!item.hidden) before.set(item, item.getBoundingClientRect()); });
+    $$('.hshop__ghost', grid).forEach((ghost) => ghost.remove());
+    items.forEach((item) => item.getAnimations().forEach((animation) => animation.cancel()));
+    items.forEach((item) => { item.hidden = !keep(item); });
+    const box = grid.getBoundingClientRect();
+    const soft = motionEasing('--spring-soft', 'cubic-bezier(.23, 1, .32, 1)');
+    const leave = motionEasing('--ease-in', 'cubic-bezier(.4, 0, 1, 1)');
+    const rise = motionEasing('--ease', 'cubic-bezier(.23, 1, .32, 1)');
+    before.forEach((rect, item) => {
+      if (!item.hidden) return;
+      const ghost = item.cloneNode(true);
+      ghost.removeAttribute('data-shop-item');
+      ghost.removeAttribute('data-tabs');
+      ghost.hidden = false;
+      ghost.className = 'hshop__ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.inert = true;
+      $$('[id], [name], [for], [form]', ghost).forEach((el) => ['id', 'name', 'for', 'form'].forEach((attr) => el.removeAttribute(attr)));
+      Object.assign(ghost.style, { left: `${rect.left - box.left}px`, top: `${rect.top - box.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+      grid.appendChild(ghost);
+      const fade = ghost.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 200, easing: leave, fill: 'forwards' });
+      fade.finished.then(() => ghost.remove(), () => ghost.remove());
+    });
+    let arriving = 0;
+    items.forEach((item) => {
+      if (item.hidden) return;
+      const was = before.get(item);
+      if (!was) {
+        settleReveal(item);
+        item.animate([{ opacity: 0, transform: 'translate3d(0, 16px, 0) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 90 + arriving * 50, easing: rise, fill: 'backwards' });
+        arriving += 1;
+        return;
+      }
+      const now = item.getBoundingClientRect();
+      const dx = was.left - now.left;
+      const dy = was.top - now.top;
+      if (Math.abs(dx) + Math.abs(dy) < 1) return;
+      item.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 640, easing: soft });
+    });
+  }
+
+  /* ---------- Shop tabs: one dark pill glides from tab to tab ---------- */
+  // The labels are drawn a second time, in ivory, inside the pill (aria-hidden), so a letter turns light exactly where the pill covers
+  // it, mid-way included. The pill is a clip-path over the whole row: it keeps its round ends whatever the width of the tab.
+  function setupShopInk(row) {
+    const tabs = $$('[data-shop-tab]', row);
+    if (tabs.length < 2 || $('.hshop__ink', row)) return;
+    const ink = document.createElement('span');
+    ink.className = 'hshop__ink';
+    ink.setAttribute('aria-hidden', 'true');
+    const copies = tabs.map((tab) => {
+      const copy = document.createElement('span');
+      copy.className = 'hshop__ink-label';
+      copy.textContent = tab.textContent.trim();
+      ink.appendChild(copy);
+      return copy;
+    });
+    row.appendChild(ink);
+    row.classList.add('has-ink');
+    const fonts = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'letterSpacing', 'textTransform', 'lineHeight', 'fontFeatureSettings', 'fontVariationSettings'];
+    const place = (instant) => {
+      const active = tabs.find((tab) => tab.getAttribute('aria-pressed') === 'true');
+      if (!active || !row.offsetWidth) return;
+      const style = getComputedStyle(active);
+      fonts.forEach((name) => { ink.style[name] = style[name]; });
+      tabs.forEach((tab, i) => {
+        Object.assign(copies[i].style, { left: `${tab.offsetLeft}px`, top: `${tab.offsetTop}px`, width: `${tab.offsetWidth}px`, height: `${tab.offsetHeight}px` });
+      });
+      const top = active.offsetTop;
+      const left = active.offsetLeft;
+      const right = row.clientWidth - left - active.offsetWidth;
+      const bottom = row.clientHeight - top - active.offsetHeight;
+      if (instant === true) ink.classList.remove('is-live');
+      ink.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${style.borderTopLeftRadius})`;
+      if (instant === true) { void ink.offsetWidth; ink.classList.add('is-live'); }
+    };
+    place(true);
+    new MutationObserver(() => place()).observe(row, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
+    if ('ResizeObserver' in window) {
+      const sizes = new ResizeObserver(() => place(true));
+      sizes.observe(row);
+      tabs.forEach((tab) => sizes.observe(tab));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(true));
+  }
+  $$('.hshop__tabs').forEach(setupShopInk);
+
   /* ---------- The shop on the page: tabs, then a size and a button ---------- */
   // A size is chosen first; the button then carries its variant and the quick add above takes it from there.
   document.addEventListener('click', (event) => {
@@ -778,15 +894,10 @@
       return;
     }
     const tab = event.target.closest('[data-shop-tab]');
-    if (!tab) return;
+    if (!tab || tab.getAttribute('aria-pressed') === 'true') return;
     const shop = tab.closest('[data-home-shop]');
-    const key = tab.dataset.shopTab;
     $$('[data-shop-tab]', shop).forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
-    $$('[data-shop-item]', shop).forEach((item) => {
-      item.hidden = key !== 'all' && !` ${item.dataset.tabs} `.includes(` ${key} `);
-    });
-    const grid = $('[data-shop-grid]', shop);
-    if (grid) { grid.classList.remove('is-swapping'); void grid.offsetWidth; grid.classList.add('is-swapping'); }
+    filterShop(shop, tab.dataset.shopTab);
   });
   // The button pressed before a size: it points at the sizes instead of adding anything.
   document.addEventListener('click', (event) => {
@@ -1333,8 +1444,13 @@
       // A photograph that already moves by itself (it drifts, or settles into place) is left alone.
       if (window.getComputedStyle(img).animationName !== 'none') return;
       img.classList.add('is-pending');
+      const from = performance.now();
       img.addEventListener('load', () => {
+        // Released meanwhile (a page transition draws it at once): nothing left to do.
+        if (!img.classList.contains('is-pending')) return;
         img.classList.remove('is-pending');
+        // From the cache (a return to the page), the photo is simply there; only a real wait earns the fade.
+        if (performance.now() - from < 120) return;
         img.classList.add('is-arriving');
         window.setTimeout(() => img.classList.remove('is-arriving'), 900);
       }, { once: true });
@@ -1391,7 +1507,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); setupLookbooks(); setupLoops(event.target); setupImages(event.target); });
+  document.addEventListener('shopify:section:load', (event) => { HIDE.observeReveal(event.target); syncFavorites(); setupLookbooks(); setupLoops(event.target); setupImages(event.target); $$('.hshop__tabs', event.target).forEach(setupShopInk); });
 })();
 
 /* ---------- Shop home: panels, tabs, dragged rows ---------- */
