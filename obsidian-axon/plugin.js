@@ -494,11 +494,13 @@ function createAxon(host, pointerTarget) {
       tPos: { value: originTex },
       tMatcap: { value: matcapTex },
       time: { value: 0 },
-      uDPR: { value: DPR }
+      uDPR: { value: DPR },
+      uFit: { value: 1 }
     },
     vertexShader: [
       'uniform sampler2D tPos;',
       'uniform float uDPR;',
+      'uniform float uFit;',
       'attribute vec4 random;',
       'varying vec4 vRandom;',
       'varying float vScale;',
@@ -506,9 +508,11 @@ function createAxon(host, pointerTarget) {
       '  vec3 pos = texture2D(tPos, position.xy).xyz;',
       '  pos *= mix(1.0, 1.5, pow(random.y, 150.0));',
       '  vec4 mv = modelViewMatrix * vec4(pos, 1.0);',
-      '  float dist = length(mv.xyz);',
+      // uFit : recul de la caméra dans un panneau étroit. La taille est calculée à la distance du
+      // cadrage d'origine puis réduite d'autant, pour que l'anneau rapetisse sans s'empâter.
+      '  float dist = length(mv.xyz) / uFit;',
       '  vScale = smoothstep(3.0, 15.0, dist) * mix(0.5, 1.0, random.z);',
-      '  gl_PointSize = 0.04 * uDPR * 2.0 * vScale * (1000.0 / dist);',
+      '  gl_PointSize = 0.04 * uDPR * 2.0 * vScale * (1000.0 / dist) / uFit;',
       '  gl_Position = projectionMatrix * mv;',
       '  vRandom = random;',
       '}'
@@ -557,6 +561,7 @@ function createAxon(host, pointerTarget) {
   function frameCamera() {
     var fit = Math.max(1, 1.5 / (W / H));
     camBase.set(-1.17 * fit, 0, 6 * fit);
+    pointsMat.uniforms.uFit.value = fit;
   }
   frameCamera();
   var camTarget = new THREE.Vector3();
