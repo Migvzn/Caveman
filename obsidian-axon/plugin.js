@@ -1,6 +1,6 @@
-/* AXON pour Obsidian : un accueil où les projets du coffre flottent sur le nuage de particules
-   de la page axon/index.html. build.py assemble ce fichier avec three.js (licence MIT) dans main.js,
-   qui définit THREE avant ce code. */
+/* Sillage (plugin « axon ») : l'accueil d'Obsidian façon page AXON. Les projets du coffre et la semaine du
+   planning flottent sur le nuage de particules de axon/index.html. build.py assemble ce fichier avec
+   three.js (licence MIT) dans main.js, qui définit THREE avant ce code. */
 'use strict';
 
 var obsidian = require('obsidian');
@@ -663,6 +663,11 @@ function createAxon(host, pointerTarget) {
 
 /* ==================================================================== données du coffre */
 
+var PLANNING = '05 Pilotage/Planning.md';
+var CAHIER = '05 Pilotage/Cahier des charges.md';
+var EMILE = '05 Pilotage/Cahier des charges — Emile.md';
+var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
 function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
 function slug(s) { return norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-'); }
 function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -680,9 +685,7 @@ function isTemplate(file) { return file.path.indexOf('90 Modèles/') === 0; }
 function collect(app) {
   var files = app.vault.getMarkdownFiles();
   var projects = [];
-  var univers = 0;
   files.forEach(function (f) {
-    if (f.path.indexOf('04 Univers/') === 0) univers++;
     if (isTemplate(f)) return;
     var cache = app.metadataCache.getFileCache(f);
     var fm = cache && cache.frontmatter;
@@ -706,8 +709,51 @@ function collect(app) {
   });
   var recent = files.filter(function (f) { return !isTemplate(f); })
                     .sort(function (a, b) { return b.stat.mtime - a.stat.mtime; })
-                    .slice(0, 4);
-  return { notes: files.length, univers: univers, projects: projects, recent: recent };
+                    .slice(0, 3);
+  return { notes: files.length, projects: projects, recent: recent };
+}
+
+/* Planning : une section par semaine, « ## AAAA-MM-JJ → AAAA-MM-JJ », puis des tâches
+   « - [ ] Ce qu'il faut faire — [[Projet]] ». */
+function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoDate(d); }
+function frDate(iso) { var d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + MOIS[d.getMonth()]; }
+
+function parsePlanning(text) {
+  var weeks = [];
+  var cur = null;
+  var link = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g;
+  text.split('\n').forEach(function (line, i) {
+    var h = /^##\s+(.*)$/.exec(line);
+    if (h) {
+      var dates = h[1].match(/\d{4}-\d{2}-\d{2}/g) || [];
+      cur = { title: h[1].trim(), start: dates[0] || null, end: dates[1] || (dates[0] ? addDays(dates[0], 6) : null), tasks: [] };
+      weeks.push(cur);
+      return;
+    }
+    var t = /^\s*[-*]\s+\[([ xX])\]\s+(.*)$/.exec(line);
+    if (!t || !cur) return;
+    var projects = [], names = [];
+    var m;
+    link.lastIndex = 0;
+    while ((m = link.exec(t[2]))) {
+      projects.push(m[1].trim().split('/').pop());
+      names.push((m[2] || m[1]).trim().split('/').pop());
+    }
+    var label = t[2].replace(/\s*[—–-]\s*(\[\[[^\]]+\]\][\s,·]*)+$/, '')
+                    .replace(link, function (all, target, alias) { return alias || target.split('/').pop(); })
+                    .replace(/`/g, '').trim();
+    cur.tasks.push({ line: i, raw: line, done: t[1] !== ' ', label: label, projects: projects, names: names });
+  });
+  return weeks;
+}
+
+function currentWeek(weeks) {
+  var t = isoDate(new Date());
+  var dated = weeks.filter(function (w) { return w.start; });
+  for (var i = 0; i < dated.length; i++) if (dated[i].start <= t && t <= dated[i].end) return dated[i];
+  for (var j = 0; j < dated.length; j++) if (dated[j].start > t) return dated[j];
+  return null;
 }
 
 function ago(ms) {
@@ -738,19 +784,21 @@ function action(node, fn) {
   return node;
 }
 
+/* Le signe de Sillage : un cercle et une comète qui laisse sa traînée */
 function mark() {
   var NS = 'http://www.w3.org/2000/svg';
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 40 40');
   svg.setAttribute('aria-hidden', 'true');
-  var circle = document.createElementNS(NS, 'circle');
-  circle.setAttribute('cx', '20'); circle.setAttribute('cy', '20'); circle.setAttribute('r', '18.5');
-  circle.setAttribute('fill', 'none'); circle.setAttribute('stroke', '#fff'); circle.setAttribute('stroke-width', '1.6');
-  var star = document.createElementNS(NS, 'polygon');
-  star.setAttribute('fill', '#fff');
-  star.setAttribute('points', '20,10 21.53,16.30 27.07,12.93 23.70,18.47 30,20 23.70,21.53 27.07,27.07 21.53,23.70 20,30 18.47,23.70 12.93,27.07 16.30,21.53 10,20 16.30,18.47 12.93,12.93 18.47,16.30');
-  svg.appendChild(circle);
-  svg.appendChild(star);
+  function add(tag, attrs) {
+    var n = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    svg.appendChild(n);
+  }
+  add('circle', { cx: '20', cy: '20', r: '18.5', fill: 'none', stroke: '#fff', 'stroke-width': '1.2' });
+  add('path', { d: 'M8.5 29.5 C 13 21, 20.5 15, 30 12.2', fill: 'none', stroke: '#fff', 'stroke-width': '1.4', 'stroke-linecap': 'round' });
+  add('path', { d: 'M11 32.5 C 16.5 25.5, 23 21, 30.5 18.5', fill: 'none', stroke: '#fff', 'stroke-opacity': '0.45', 'stroke-width': '1', 'stroke-linecap': 'round' });
+  add('circle', { cx: '30.4', cy: '12.1', r: '2.6', fill: '#fff' });
   return svg;
 }
 
@@ -761,11 +809,13 @@ class AxonView extends obsidian.ItemView {
     super(leaf);
     this.axEngine = null;
     this.axFilter = 'tous';
+    this.axData = null;
+    this.axPlanning = [];
     this.axRefresh = obsidian.debounce(this.axRender.bind(this), 400, true);
   }
 
   getViewType() { return VIEW_TYPE; }
-  getDisplayText() { return 'AXON'; }
+  getDisplayText() { return 'Sillage'; }
   getIcon() { return 'sparkles'; }
 
   async onOpen() {
@@ -779,12 +829,13 @@ class AxonView extends obsidian.ItemView {
 
     var brand = el('div', 'axon-brand');
     var names = el('div');
-    names.appendChild(el('div', 'axon-brand-name', 'AXON'));
-    names.appendChild(el('div', 'axon-brand-sub', 'Carnet de projets'));
+    names.appendChild(el('div', 'axon-brand-name', 'Sillage'));
+    names.appendChild(el('div', 'axon-brand-sub', 'carnet de projets'));
     brand.appendChild(mark());
     brand.appendChild(names);
 
     this.counterEl = el('div', 'axon-counter');
+    this.counterLabel = el('div', 'axon-counter-label');
     var left = el('div', 'axon-left');
     this.tagsEl = el('div', 'axon-tags');
     this.listEl = el('div', 'axon-list');
@@ -796,6 +847,7 @@ class AxonView extends obsidian.ItemView {
 
     ui.appendChild(brand);
     ui.appendChild(this.counterEl);
+    ui.appendChild(this.counterLabel);
     ui.appendChild(left);
     ui.appendChild(this.aboutEl);
     this.axHub.appendChild(this.axStage);
@@ -814,19 +866,75 @@ class AxonView extends obsidian.ItemView {
   async onClose() {
     if (this.axRefresh.cancel) this.axRefresh.cancel();
     if (this.axEngine) { this.axEngine.destroy(); this.axEngine = null; }
+    this.axHub = null;
   }
 
   axOpen(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
   axRun(id) { this.app.commands.executeCommandById(id); }
+  axExists(path) { return !!this.app.vault.getAbstractFileByPath(path); }
 
+  /* Relit le coffre et le planning, puis redessine */
   axRender() {
     if (!this.axHub) return;
     var self = this;
-    var d = collect(this.app);
+    this.axData = collect(this.app);
+    var pf = this.app.vault.getAbstractFileByPath(PLANNING);
+    if (pf && pf.stat) {
+      this.app.vault.cachedRead(pf).then(function (text) {
+        self.axPlanning = parsePlanning(text);
+        if (self.axHub) self.axPaint();
+      }, function () { self.axPlanning = []; });
+    } else {
+      this.axPlanning = [];
+    }
+    this.axPaint();
+  }
+
+  /* Coche ou décoche une tâche du planning, sur la ligne exacte qui a été affichée */
+  axToggle(task) {
+    var pf = this.app.vault.getAbstractFileByPath(PLANNING);
+    if (!pf) return;
+    var self = this;
+    this.app.vault.process(pf, function (data) {
+      var lines = data.split('\n');
+      var i = lines[task.line] === task.raw ? task.line : lines.indexOf(task.raw);
+      if (i < 0) return data;
+      lines[i] = lines[i].replace(/\[([ xX])\]/, function (m, c) { return c === ' ' ? '[x]' : '[ ]'; });
+      return lines.join('\n');
+    }).then(function () { self.axRender(); });
+  }
+
+  axPaint() {
+    var self = this;
+    var d = this.axData;
+    var weeks = this.axPlanning || [];
+    var week = currentWeek(weeks);
     var actifs = d.projects.filter(function (p) { return p.statut === 'actif'; });
 
-    this.counterEl.textContent = pad2(actifs.length);
-    this.counterEl.title = actifs.length + (actifs.length > 1 ? ' projets actifs' : ' projet actif');
+    /* progression de chaque projet : ses tâches dans le planning */
+    var prog = {};
+    weeks.forEach(function (w) {
+      w.tasks.forEach(function (t) {
+        t.projects.forEach(function (name) {
+          var p = prog[name] || (prog[name] = { done: 0, total: 0 });
+          p.total++;
+          if (t.done) p.done++;
+        });
+      });
+    });
+    this.axProg = prog;
+
+    /* compteur : ce qu'il reste à faire cette semaine (à défaut, les projets actifs) */
+    if (week) {
+      var left = week.tasks.filter(function (t) { return !t.done; }).length;
+      this.counterEl.textContent = pad2(left);
+      this.counterEl.title = left + (left > 1 ? ' tâches restent' : ' tâche reste') + ' cette semaine';
+      this.counterLabel.textContent = 'à faire';
+    } else {
+      this.counterEl.textContent = pad2(actifs.length);
+      this.counterEl.title = actifs.length + (actifs.length > 1 ? ' projets actifs' : ' projet actif');
+      this.counterLabel.textContent = 'actifs';
+    }
 
     /* étiquettes : tous, statuts présents, puis tags des projets */
     var chips = [{ key: 'tous', label: 'Tous' }];
@@ -841,7 +949,7 @@ class AxonView extends obsidian.ItemView {
     this.tagsEl.textContent = '';
     chips.forEach(function (c) {
       var chip = el('span', 'axon-chip' + (c.key === self.axFilter ? ' is-active' : ''), c.label);
-      action(chip, function () { self.axFilter = c.key; self.axRender(); });
+      action(chip, function () { self.axFilter = c.key; self.axPaint(); });
       self.tagsEl.appendChild(chip);
     });
 
@@ -862,6 +970,7 @@ class AxonView extends obsidian.ItemView {
 
     /* colonne de droite */
     var about = this.aboutInner;
+    var aboutScroll = about.scrollTop;
     about.textContent = '';
     function section(title) {
       var s = el('section');
@@ -875,36 +984,58 @@ class AxonView extends obsidian.ItemView {
       parent.appendChild(a);
     }
 
-    var info = section('info');
-    info.appendChild(el('p', null, d.notes + ' notes, dont ' + d.projects.length + ' projets et ' + d.univers + " fiches d'univers."));
-    info.appendChild(el('p', null, 'Passe la souris sur le nuage : il suit le curseur.'));
+    var sw = section('cette semaine');
+    if (week) {
+      sw.appendChild(el('div', 'axon-week', frDate(week.start) + ' — ' + frDate(week.end)));
+      if (!week.tasks.length) sw.appendChild(el('p', null, 'Rien de prévu cette semaine.'));
+      var ul = el('ul');
+      week.tasks.forEach(function (t) {
+        var li = el('li', 'axon-task' + (t.done ? ' is-done' : ''));
+        var box = el('span', 'axon-box');
+        box.title = t.done ? 'Décocher' : 'Cocher';
+        action(box, function (e) { e.stopPropagation(); self.axToggle(t); });
+        var txt = el('span', 'axon-task-text');
+        if (t.names.length) txt.appendChild(el('span', 'axon-next-name', t.names[0] + ' '));
+        txt.appendChild(document.createTextNode('-> ' + t.label));
+        action(txt, function () { self.axOpen(PLANNING); });
+        li.appendChild(box);
+        li.appendChild(txt);
+        ul.appendChild(li);
+      });
+      sw.appendChild(ul);
+      if (week.tasks.length && week.tasks.every(function (t) { return t.done; })) {
+        sw.appendChild(el('p', null, 'Tout est fait cette semaine.'));
+      }
+    } else if (this.axExists(PLANNING)) {
+      sw.appendChild(el('p', null, 'Aucune semaine datée en cours dans le planning.'));
+    } else {
+      sw.appendChild(el('p', null, 'Pas encore de planning.'));
+    }
 
     var cours = section('en cours');
     var withNext = actifs.filter(function (p) { return p.next; });
     if (withNext.length) {
-      var ul = el('ul');
+      var ul2 = el('ul');
       withNext.forEach(function (p) {
         var li = el('li', 'axon-next');
         li.appendChild(el('span', 'axon-next-name', p.name));
         li.appendChild(document.createTextNode(' -> ' + p.next));
         action(li, function () { self.axOpen(p.file.path); });
-        ul.appendChild(li);
+        ul2.appendChild(li);
       });
-      cours.appendChild(ul);
+      cours.appendChild(ul2);
     } else {
       cours.appendChild(el('p', null, 'Aucun projet actif avec une prochaine étape.'));
     }
 
     var explore = section('explorer');
+    if (this.axExists(CAHIER)) link(explore, 'Cahier des charges -> ce que j\'ai à faire', function () { self.axOpen(CAHIER); });
+    if (this.axExists(PLANNING)) link(explore, 'Planning -> semaine par semaine', function () { self.axOpen(PLANNING); });
+    if (this.axExists(EMILE)) link(explore, 'Emile -> son cahier des charges', function () { self.axOpen(EMILE); });
     link(explore, 'Graphe -> toutes les notes', function () { self.axRun('graph:open'); });
-    if (this.app.vault.getAbstractFileByPath('Carte des projets.canvas')) {
-      link(explore, 'Carte -> projets', function () { self.axOpen('Carte des projets.canvas'); });
-    }
-    if (this.app.vault.getAbstractFileByPath('Accueil.md')) {
-      link(explore, 'Accueil -> tableaux', function () { self.axOpen('Accueil.md'); });
-    }
+    if (this.axExists('Carte des projets.canvas')) link(explore, 'Carte -> projets', function () { self.axOpen('Carte des projets.canvas'); });
+    if (this.axExists('Accueil.md')) link(explore, 'Accueil -> tableaux', function () { self.axOpen('Accueil.md'); });
     link(explore, 'Jour -> note du jour', function () { self.axRun('daily-notes'); });
-    link(explore, 'Note -> nouvelle', function () { self.axRun('file-explorer:new-file'); });
 
     if (d.recent.length) {
       var recent = section('récent');
@@ -912,14 +1043,15 @@ class AxonView extends obsidian.ItemView {
         link(recent, file.basename + ' -> ' + ago(file.stat.mtime), function () { self.axOpen(file.path); });
       });
     }
+    about.scrollTop = aboutScroll;
   }
 
   axCover(p) {
     if (!p.cover) return null;
     var raw = String(Array.isArray(p.cover) ? p.cover[0] : p.cover).trim();
     if (/^https?:\/\//.test(raw)) return raw;
-    var link = raw.replace(/^!?\[\[/, '').replace(/\]\]$/, '').split('|')[0];
-    var file = this.app.metadataCache.getFirstLinkpathDest(link, p.file.path);
+    var target = raw.replace(/^!?\[\[/, '').replace(/\]\]$/, '').split('|')[0];
+    var file = this.app.metadataCache.getFirstLinkpathDest(target, p.file.path);
     return file ? this.app.vault.getResourcePath(file) : null;
   }
 
@@ -938,11 +1070,21 @@ class AxonView extends obsidian.ItemView {
     bottom.appendChild(el('span', 'axon-thumb-title', p.name));
     if (p.next) bottom.appendChild(el('span', 'axon-thumb-next', p.next));
     thumb.appendChild(bottom);
+
+    var prog = this.axProg && this.axProg[p.name];
+    if (prog && prog.total) {
+      var bar = el('div', 'axon-progress');
+      var fill = el('span');
+      fill.style.width = Math.round(prog.done / prog.total * 100) + '%';
+      bar.appendChild(fill);
+      bar.title = prog.done + ' tâche(s) faite(s) sur ' + prog.total + ' dans le planning';
+      thumb.appendChild(bar);
+    }
     card.appendChild(thumb);
 
     var meta = el('div', 'axon-meta');
     meta.appendChild(el('span', null, (p.domaine || 'Projet') + (p.tags.length ? '\n' + p.tags.join(' · ') : '')));
-    meta.appendChild(el('span', null, 'Activité\n' + (p.last || '—')));
+    meta.appendChild(el('span', null, (prog && prog.total ? 'Tâches ' + prog.done + ' / ' + prog.total : 'Activité') + '\n' + (p.last || '—')));
     card.appendChild(meta);
 
     card.title = 'Ouvrir ' + p.name;
@@ -957,10 +1099,10 @@ class AxonPlugin extends obsidian.Plugin {
   async onload() {
     var self = this;
     this.registerView(VIEW_TYPE, function (leaf) { return new AxonView(leaf); });
-    this.addRibbonIcon('sparkles', 'Ouvrir AXON', function () { self.activate(); });
-    this.addCommand({ id: 'ouvrir', name: "Ouvrir l'accueil AXON", callback: function () { self.activate(); } });
+    this.addRibbonIcon('sparkles', 'Ouvrir Sillage', function () { self.activate(); });
+    this.addCommand({ id: 'ouvrir', name: 'Ouvrir Sillage', callback: function () { self.activate(); } });
 
-    /* Au tout premier lancement, l'accueil AXON s'ouvre de lui-même ; ensuite Obsidian le garde
+    /* Au tout premier lancement, Sillage s'ouvre de lui-même ; ensuite Obsidian le garde
        dans la disposition des onglets comme n'importe quel onglet. */
     this.app.workspace.onLayoutReady(async function () {
       var data = (await self.loadData()) || {};
