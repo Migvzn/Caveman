@@ -746,12 +746,14 @@ function mark() {
   return svg;
 }
 
+/* Les méthodes et champs propres à la vue commencent par « ax » : Obsidian appelle lui-même des méthodes
+   de View (open, close, ...), et une méthode du même nom ici les remplacerait. */
 class AxonView extends obsidian.ItemView {
   constructor(leaf) {
     super(leaf);
-    this.engine = null;
-    this.filter = 'tous';
-    this.refresh = obsidian.debounce(this.render.bind(this), 400, true);
+    this.axEngine = null;
+    this.axFilter = 'tous';
+    this.axRefresh = obsidian.debounce(this.axRender.bind(this), 400, true);
   }
 
   getViewType() { return VIEW_TYPE; }
@@ -763,8 +765,8 @@ class AxonView extends obsidian.ItemView {
     while (root.firstChild) root.removeChild(root.firstChild);
     root.classList.add('axon-root');
 
-    this.hub = el('div', 'axon-hub');
-    this.stage = el('div', 'axon-stage');
+    this.axHub = el('div', 'axon-hub');
+    this.axStage = el('div', 'axon-stage');
     var ui = el('div', 'axon-ui');
 
     var brand = el('div', 'axon-brand');
@@ -788,29 +790,29 @@ class AxonView extends obsidian.ItemView {
     ui.appendChild(this.counterEl);
     ui.appendChild(left);
     ui.appendChild(this.aboutEl);
-    this.hub.appendChild(this.stage);
-    this.hub.appendChild(ui);
-    root.appendChild(this.hub);
+    this.axHub.appendChild(this.axStage);
+    this.axHub.appendChild(ui);
+    root.appendChild(this.axHub);
 
-    this.render();
-    this.engine = createAxon(this.stage, this.hub);
+    this.axRender();
+    this.axEngine = createAxon(this.axStage, this.axHub);
 
-    this.registerEvent(this.app.metadataCache.on('changed', this.refresh));
-    this.registerEvent(this.app.metadataCache.on('resolved', this.refresh));
-    this.registerEvent(this.app.vault.on('rename', this.refresh));
-    this.registerEvent(this.app.vault.on('delete', this.refresh));
+    this.registerEvent(this.app.metadataCache.on('changed', this.axRefresh));
+    this.registerEvent(this.app.metadataCache.on('resolved', this.axRefresh));
+    this.registerEvent(this.app.vault.on('rename', this.axRefresh));
+    this.registerEvent(this.app.vault.on('delete', this.axRefresh));
   }
 
   async onClose() {
-    if (this.refresh.cancel) this.refresh.cancel();
-    if (this.engine) { this.engine.destroy(); this.engine = null; }
+    if (this.axRefresh.cancel) this.axRefresh.cancel();
+    if (this.axEngine) { this.axEngine.destroy(); this.axEngine = null; }
   }
 
-  open(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
-  run(id) { this.app.commands.executeCommandById(id); }
+  axOpen(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
+  axRun(id) { this.app.commands.executeCommandById(id); }
 
-  render() {
-    if (!this.hub) return;
+  axRender() {
+    if (!this.axHub) return;
     var self = this;
     var d = collect(this.app);
     var actifs = d.projects.filter(function (p) { return p.statut === 'actif'; });
@@ -826,17 +828,17 @@ class AxonView extends obsidian.ItemView {
     var tags = [];
     d.projects.forEach(function (p) { p.tags.forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); }); });
     tags.sort().forEach(function (t) { chips.push({ key: 't:' + t, label: t }); });
-    if (!chips.some(function (c) { return c.key === self.filter; })) this.filter = 'tous';
+    if (!chips.some(function (c) { return c.key === self.axFilter; })) this.axFilter = 'tous';
 
     this.tagsEl.textContent = '';
     chips.forEach(function (c) {
-      var chip = el('span', 'axon-chip' + (c.key === self.filter ? ' is-active' : ''), c.label);
-      action(chip, function () { self.filter = c.key; self.render(); });
+      var chip = el('span', 'axon-chip' + (c.key === self.axFilter ? ' is-active' : ''), c.label);
+      action(chip, function () { self.axFilter = c.key; self.axRender(); });
       self.tagsEl.appendChild(chip);
     });
 
     /* cartes de projets */
-    var f = this.filter;
+    var f = this.axFilter;
     var shown = d.projects.filter(function (p) {
       if (f === 'tous') return true;
       if (f.indexOf('s:') === 0) return p.statut === f.slice(2);
@@ -844,7 +846,7 @@ class AxonView extends obsidian.ItemView {
     });
     var scroll = this.listEl.scrollTop;
     this.listEl.textContent = '';
-    shown.forEach(function (p, i) { self.listEl.appendChild(self.card(p, i)); });
+    shown.forEach(function (p, i) { self.listEl.appendChild(self.axCard(p, i)); });
     if (!shown.length) {
       this.listEl.appendChild(el('div', 'axon-empty', 'Aucun projet ici. Une note devient un projet avec la propriété type: projet.'));
     }
@@ -877,7 +879,7 @@ class AxonView extends obsidian.ItemView {
         var li = el('li', 'axon-next');
         li.appendChild(el('span', 'axon-next-name', p.name));
         li.appendChild(document.createTextNode(' -> ' + p.next));
-        action(li, function () { self.open(p.file.path); });
+        action(li, function () { self.axOpen(p.file.path); });
         ul.appendChild(li);
       });
       cours.appendChild(ul);
@@ -886,25 +888,25 @@ class AxonView extends obsidian.ItemView {
     }
 
     var explore = section('explorer');
-    link(explore, 'Graphe -> toutes les notes', function () { self.run('graph:open'); });
+    link(explore, 'Graphe -> toutes les notes', function () { self.axRun('graph:open'); });
     if (this.app.vault.getAbstractFileByPath('Carte des projets.canvas')) {
-      link(explore, 'Carte -> projets', function () { self.open('Carte des projets.canvas'); });
+      link(explore, 'Carte -> projets', function () { self.axOpen('Carte des projets.canvas'); });
     }
     if (this.app.vault.getAbstractFileByPath('Accueil.md')) {
-      link(explore, 'Accueil -> tableaux', function () { self.open('Accueil.md'); });
+      link(explore, 'Accueil -> tableaux', function () { self.axOpen('Accueil.md'); });
     }
-    link(explore, 'Jour -> note du jour', function () { self.run('daily-notes'); });
-    link(explore, 'Note -> nouvelle', function () { self.run('file-explorer:new-file'); });
+    link(explore, 'Jour -> note du jour', function () { self.axRun('daily-notes'); });
+    link(explore, 'Note -> nouvelle', function () { self.axRun('file-explorer:new-file'); });
 
     if (d.recent.length) {
       var recent = section('récent');
       d.recent.forEach(function (file) {
-        link(recent, file.basename + ' -> ' + ago(file.stat.mtime), function () { self.open(file.path); });
+        link(recent, file.basename + ' -> ' + ago(file.stat.mtime), function () { self.axOpen(file.path); });
       });
     }
   }
 
-  coverUrl(p) {
+  axCover(p) {
     if (!p.cover) return null;
     var raw = String(Array.isArray(p.cover) ? p.cover[0] : p.cover).trim();
     if (/^https?:\/\//.test(raw)) return raw;
@@ -913,11 +915,11 @@ class AxonView extends obsidian.ItemView {
     return file ? this.app.vault.getResourcePath(file) : null;
   }
 
-  card(p, i) {
+  axCard(p, i) {
     var self = this;
     var card = el('div', 'axon-card');
     var thumb = el('div', 'axon-thumb');
-    var cover = this.coverUrl(p);
+    var cover = this.axCover(p);
     if (cover) {
       thumb.classList.add('has-cover');
       thumb.style.backgroundImage = 'url("' + cover.replace(/"/g, '%22') + '")';
@@ -936,7 +938,7 @@ class AxonView extends obsidian.ItemView {
     card.appendChild(meta);
 
     card.title = 'Ouvrir ' + p.name;
-    action(card, function () { self.open(p.file.path); });
+    action(card, function () { self.axOpen(p.file.path); });
     return card;
   }
 }

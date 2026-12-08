@@ -22,6 +22,7 @@ def main(three_path, plugin_path, out_path):
     plugin = open(plugin_path, encoding="utf-8").read()
     out = (
         "/* AXON pour Obsidian. Contient three.js r150 : Copyright 2010-2023 Three.js Authors, licence MIT. */\n"
+        "if (typeof window !== 'undefined') delete window.__THREE__; // rechargement du plugin : pas d'avertissement « Multiple instances »\n"
         "var THREE = (function () {\n"
         "var module = { exports: {} }; var exports = module.exports; var define;\n"
         + three
