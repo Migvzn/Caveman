@@ -920,7 +920,9 @@
     if (!intro) return;
     const root = document.documentElement;
     const classes = ['has-intro', 'has-intro--video', 'has-intro--grow', 'is-intro-leaving', 'is-intro-opening'];
-    if (!root.classList.contains('has-intro')) { intro.remove(); return; }
+    // Once the intro is over, or when it does not play, the overlay stays where it is, hidden by the stylesheet: taking it
+    // out of <body> would restyle every element that follows it, a long frame on a phone.
+    if (!root.classList.contains('has-intro')) return;
     const exits = ['intro-out', 'intro-out-now', 'intro-fade', 'intro-fade-now', 'intro-end'];
     const listening = 'AbortController' in window ? new AbortController() : null;
     let finished = false;
@@ -929,7 +931,7 @@
       finished = true;
       if (listening) listening.abort();
       root.classList.remove(...classes);
-      intro.remove();
+      intro.querySelectorAll('video').forEach((film) => film.remove());
     };
     const skip = () => { if (!finished) root.classList.add('is-intro-leaving'); };
     // The intro keeps its own time in CSS. A script that arrives late, on a slow connection, reads that clock

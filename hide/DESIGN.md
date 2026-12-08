@@ -451,7 +451,10 @@ posée dedans, et l'année n'est écrite qu'une fois.
   toucher, une touche ou la molette la passe en 0,35 s ; jamais avec « réduire
   les animations », ni dans l'éditeur ; sans JavaScript, rien. Le script lit
   l'horloge de l'animation : arrivé en retard sur une connexion lente, il ne la
-  prolonge pas. Le film de l'emblème qui tourne et l'emblème tracé restent des
+  prolonge pas. À la fin, le calque reste dans la page, caché par la feuille de
+  style : le retirer, ou poser un délai en propriété personnalisée sur `<html>`,
+  ferait recalculer tous les éléments de la page dans la même image (40 ms sur un
+  téléphone lent). Le film de l'emblème qui tourne et l'emblème tracé restent des
   réglages du thème.
 - Le film de tête démarre seul, chez tous les visiteurs, dès que son image
   fixe est arrivée ; il s'arrête quand il sort de l'écran ou que l'onglet est

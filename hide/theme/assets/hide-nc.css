@@ -172,14 +172,16 @@ strong, b { font-weight: 700; }
 .has-intro .intro--video { animation-duration: .3s; animation-delay: 1.4s; }
 .has-intro.is-intro-leaving .intro,
 .has-intro.is-intro-leaving .intro--video { animation-duration: .3s; animation-delay: 0s; }
-.has-intro--video { --intro-reveal: 0ms; }
+.has-intro--video.motion [data-reveal] { transition-delay: var(--reveal-delay, 0ms); }
+.has-intro--video.motion :is(.hero__media .media img, .hero__media video, .page-hero__media .media img) { animation-delay: -400ms; }
 
 /* 12 bis. Introduction « l'emblème grandit » : fond beige, emblème bordeaux au centre. Il paraît, se pose,
    puis grandit vers vous et ouvre sur le site. 1,8 s, une seule fois par visite, sur l'accueil seulement.
    Seuls transform et opacity bougent : le compositeur joue tout, à 60 images par seconde, même pendant que
    la page se charge derrière. L'emblème est tracé à 560 px (760 px sur ordinateur) puis réduit à 17 % :
    il reste net en grandissant. Un clic, une touche, la molette ou un doigt posé la passent (0,35 s). */
-.has-intro--grow { --intro-reveal: 1250ms; }
+.has-intro--grow.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + 1250ms); }
+.has-intro--grow.motion :is(.hero__media .media img, .hero__media video, .page-hero__media .media img) { animation-delay: 850ms; }
 .has-intro .intro--grow { --logo-ink: var(--c-burgundy); background: none; overflow: hidden; animation: intro-end 1ms linear 1.8s forwards; }
 .has-intro .intro--grow::before { content: ''; position: absolute; inset: 0; background: var(--c-stone); animation: intro-veil 1.8s linear both; }
 .has-intro .intro--grow .intro__emblem {

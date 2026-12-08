@@ -454,8 +454,7 @@
       {
         "type": "richtext",
         "id": "cart_assurance",
-        "label": "Message under the checkout button",
-        "default": ""
+        "label": "Message under the checkout button"
       }
     ]
   },
@@ -476,8 +475,7 @@
       {
         "type": "text",
         "id": "size_chart_note",
-        "label": "Note under the table",
-        "default": ""
+        "label": "Note under the table"
       }
     ]
   },

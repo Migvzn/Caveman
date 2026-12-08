@@ -131,7 +131,7 @@
 
   function blocked() {
     var intro = document.querySelector('[data-intro]');
-    if (intro && html.classList.contains('has-intro') && intro.offsetParent !== null && getComputedStyle(intro).opacity !== '0') return true;
+    if (intro && html.classList.contains('has-intro') && getComputedStyle(intro).display !== 'none' && getComputedStyle(intro).opacity !== '0') return true;
     if (document.querySelector('hide-drawer.is-open, dialog[open]')) return true;
     var a = document.activeElement;
     if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable) && !root.contains(a)) return true;

@@ -1259,15 +1259,18 @@ body:has(.bottom-nav:not(.bottom-nav--mobile):not([hidden])) .footer { padding-b
 .has-intro.is-intro-leaving .intro__video { transform: scale(.92); opacity: 0; }
 @keyframes intro-fade { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-fade-now { to { opacity: 0; visibility: hidden; } }
-/* What sits behind the intro waits for it before coming in. */
-.has-intro--video { --intro-reveal: 3050ms; }
-.has-intro.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + var(--intro-reveal, 2200ms)); }
+/* What sits behind the intro waits for it before coming in. Each intro writes its delays out in full, on the elements that
+   wait: a custom property set on <html> would be inherited by every element, and taking the intro's class off at the end
+   would then restyle the whole page in one frame. */
+.has-intro.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + 2200ms); }
+.has-intro--video.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + 3050ms); }
 
 /* ---------- 37. Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Opening photographs settle into place. */
   .motion .hero__media .media img, .motion .hero__media video, .motion .page-hero__media .media img { animation: settle 2.6s var(--ease) both; }
-  .has-intro.motion .hero__media .media img, .has-intro.motion .hero__media video, .has-intro.motion .page-hero__media .media img { animation-delay: calc(var(--intro-reveal, 2200ms) - 400ms); }
+  .has-intro.motion :is(.hero__media .media img, .hero__media video, .page-hero__media .media img) { animation-delay: 1800ms; }
+  .has-intro--video.motion :is(.hero__media .media img, .hero__media video, .page-hero__media .media img) { animation-delay: 2650ms; }
   @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 
   /* Large photographs drift a little as the page scrolls past them. */

@@ -85,7 +85,9 @@ Depuis ce dossier :
 
 - `python3 tools/lint_schema.py` doit afficher « schema texts: 0 over the
   limits ». Shopify refuse une section dont un libellé de réglage est trop
-  long.
+  long, et tout `config/settings_schema.json` pour un seul réglage dont la
+  valeur par défaut est vide (`"default": ""`) : le thème arrive alors sans
+  aucun réglage. Un texte sans valeur par défaut n'a pas de `default`.
 - Aperçu local : `cd preview && npm install && npm start`, puis
   http://localhost:4300 (`?locale=en` pour l'anglais). L'aperçu ne redimensionne
   pas les images : le poids des pages y est plus élevé que sur Shopify. Il lit

@@ -2,7 +2,12 @@
 
 Theme Check accepts long labels, but a store refused three sections on 2026-12-07 (header, hero, product-duo): the only thing
 that set them apart from the fifty-five it kept was the length of a setting label, of an option label or of an info text.
-The limits below sit inside what that store did accept. Run after every change to a schema:
+The limits below sit inside what that store did accept.
+
+Shopify also refuses a whole file for one setting whose default is blank ("default can't be blank"): on 2026-12-08 the
+store refused config/settings_schema.json for size_chart_note, and every theme pushed since 2026-12-06 had come up with
+an empty settings_schema.json, so with no theme settings at all. A text setting with nothing to say has no default.
+Run after every change to a schema:
 
     python3 tools/lint_schema.py
 """
@@ -29,6 +34,8 @@ def check(where, settings):
                 odd = sorted(set(ch for ch in v if ord(ch) > 0x2000))
                 if odd:
                     problems.append(f'{where}: {key} of "{sid}" holds unusual characters {odd}')
+        if 'default' in s and isinstance(s['default'], str) and not s['default'].strip():
+            problems.append(f'{where}: default of "{sid}" is blank: Shopify refuses the whole file; leave the default out')
         for o in s.get('options', []):
             v = str(o.get('label', ''))
             if len(v) > LIMITS['option']:
