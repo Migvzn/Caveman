@@ -88,27 +88,28 @@
 .slg .c-proj { grid-column: span 4; }
 .slg .c-caps { grid-column: span 3; }
 
-.slg .card {
+.slg .bento {
   position: relative; overflow: hidden; border-radius: 28px; min-width: 0;
+  margin: 0; padding: 0; border: 0; background: none;
   display: flex; flex-direction: column;
   opacity: 0; transform: translateY(16px) scale(0.985);
   transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
 }
-.slg .grid.in .card { opacity: 1; transform: none; }
-.slg .grid.still .card { transition: none; }
-.slg .card.h1 { min-height: 376px; }
-.slg .card.h2 { min-height: 168px; }
-.slg .card.h3 { min-height: 340px; }
-.slg .card > .g { position: absolute; inset: 0; }
-.slg .card > .core {
+.slg .grid.in .bento { opacity: 1; transform: none; }
+.slg .grid.still .bento { transition: none; }
+.slg .bento.h1 { min-height: 376px; }
+.slg .bento.h2 { min-height: 168px; }
+.slg .bento.h3 { min-height: 340px; }
+.slg .bento > .g { position: absolute; inset: 0; }
+.slg .bento > .core {
   position: absolute; left: -12%; right: -12%; top: 24%; bottom: 24%;
   border-radius: 50%; filter: blur(44px); opacity: 0.85;
 }
-.slg .card > .rim {
+.slg .bento > .rim {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
-.slg .card.glass {
+.slg .bento.glass {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.09);
   -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
@@ -132,13 +133,13 @@
 .slg .legend { display: flex; gap: 14px; font-size: 12px; color: var(--t2); flex-wrap: wrap; }
 .slg .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .slg .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.22); }
-.slg .card:not(.glass) .ttl, .slg .card:not(.glass) .legend { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28); }
-.slg .card:not(.glass) .legend { color: rgba(255, 255, 255, 0.86); }
+.slg .bento:not(.glass) .ttl, .slg .bento:not(.glass) .legend { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28); }
+.slg .bento:not(.glass) .legend { color: rgba(255, 255, 255, 0.86); }
 
 /* ------------------------------------------------------------ avancement */
 .slg .nwn { line-height: 0; }
 .slg .dots circle { transition: opacity 0.35s, transform 0.35s var(--ease); transform-box: fill-box; transform-origin: center; }
-.slg .nws { position: absolute; left: 0; bottom: 0; display: block; }
+.slg .nws { display: block; flex: none; margin: auto -24px -24px; }
 .slg .c-nw .nrow { position: relative; z-index: 1; flex-wrap: wrap; row-gap: 8px; }
 .slg .hrow { flex-wrap: wrap; row-gap: 8px; }
 
@@ -248,7 +249,7 @@
 .slg .rrow .mono { flex: none; font-size: 11px; }
 
 /* ------------------------------------------------------------ charge */
-.slg .fls { position: absolute; left: 0; bottom: 6px; display: block; }
+.slg .fls { display: block; flex: none; margin: auto -24px -18px; }
 
 /* ------------------------------------------------------------ projets */
 .slg .sbar { display: flex; gap: 3px; margin-top: 18px; height: 10px; }
@@ -293,17 +294,18 @@
   .slg .c-caps { grid-column: span 5; }
 }
 @container slg (max-width: 767px) {
-  .slg .grid > .card { grid-column: span 12; }
+  .slg .grid > .bento { grid-column: span 12; }
   .slg .grid { gap: 12px; }
 }
 @container slg (max-width: 520px) {
   .slg { padding: 20px 14px 32px; }
   .slg .top { flex-wrap: wrap; }
   .slg .top h1 { font-size: 30px; flex-basis: calc(100% - 64px); }
-  .slg .card.c-nw { min-height: 460px; }
+  .slg .nws { margin: auto -20px -20px; }
+  .slg .fls { margin: auto -20px -14px; }
   .slg .c-tasks .hrow .seg button { padding: 0 11px; }
   .slg .ctrls { order: 3; flex-basis: 100%; }
-  .slg .card { border-radius: 22px; }
+  .slg .bento { border-radius: 22px; }
   .slg .in-c { padding: 20px; }
   .slg .add { flex-wrap: wrap; }
   .slg .add .add-text { flex-basis: 100%; }
@@ -311,5 +313,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slg .card, .slg .crs, .slg .dots circle, .slg .tip { transition: none; }
+  .slg .bento, .slg .crs, .slg .dots circle, .slg .tip { transition: none; }
 }

@@ -210,7 +210,7 @@ var GR = {
 };
 /* Chiffres en points, 5 × 7 */
 var DOTS = {
-  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '0': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
   '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'], '3': ['11111', '00010', '00100', '00010', '00001', '10001', '01110'],
   '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'], '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
   '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'], '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
@@ -496,7 +496,7 @@ class AxonView extends obsidian.ItemView {
     function hideTip() { tip.classList.remove('on'); }
 
     function card(id, cls, label, grad) {
-      var c = el('section', 'card c-' + id + (cls ? ' ' + cls : ''));
+      var c = el('section', 'bento c-' + id + (cls ? ' ' + cls : ''));
       c.setAttribute('aria-label', label);
       if (grad) c.insertAdjacentHTML('beforeend', gradient(grad));
       var inner = el('div', 'in-c');
@@ -545,7 +545,7 @@ class AxonView extends obsidian.ItemView {
         var used = Math.max(1, x - 1);
         cells.forEach(function (e) {
           var v = !!on[e[0] * 8 + e[1]];
-          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.09 : 0));
+          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.07 : 0));
           e[2].style.transform = v ? 'none' : 'scale(.55)';
         });
         svg.setAttribute('width', used * pitch);
@@ -1026,7 +1026,7 @@ class AxonView extends obsidian.ItemView {
     redraws.forEach(function (f) { if (f !== drawNW && f !== drawFlow) f(); });
     if (!anim) { drawNW(); drawFlow(); }
     if (anim) {
-      grid.querySelectorAll('.card').forEach(function (c, i) { c.style.transitionDelay = (i * 60) + 'ms'; });
+      grid.querySelectorAll('.bento').forEach(function (c, i) { c.style.transitionDelay = (i * 60) + 'ms'; });
       RAF(function () { grid.classList.add('in'); });
       this.axAnimated = true;
     }
