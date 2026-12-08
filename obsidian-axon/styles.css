@@ -300,7 +300,7 @@
   .slg { padding: 20px 14px 32px; }
   .slg .top { flex-wrap: wrap; }
   .slg .top h1 { font-size: 30px; flex-basis: calc(100% - 64px); }
-  .slg .card.c-nw { min-height: 430px; }
+  .slg .card.c-nw { min-height: 460px; }
   .slg .c-tasks .hrow .seg button { padding: 0 11px; }
   .slg .ctrls { order: 3; flex-basis: 100%; }
   .slg .card { border-radius: 22px; }

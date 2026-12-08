@@ -1,18 +1,21 @@
 # Sillage pour Obsidian
 
-Le style de la page `axon/` appliqué à un coffre Obsidian, avec un tableau de bord des tâches. Le dossier garde son ancien nom, `obsidian-axon`, et le plugin son identifiant `axon`, pour que la mise à jour remplace l'ancienne version au lieu de s'installer à côté.
+Un thème sombre pour un coffre Obsidian, avec un tableau de bord des tâches. Le dossier garde son ancien nom, `obsidian-axon`, et le plugin son identifiant `axon`, pour que la mise à jour remplace l'ancienne version au lieu de s'installer à côté.
 
-- **Tableau de bord Sillage** (plugin `axon`) : un onglet plein écran, le nuage de particules derrière des panneaux sombres.
-  - **Chiffres clés** : tâches à faire cette semaine, tâches faites (avec barre), tâches en retard, tâches restantes au planning.
-  - **En retard** : les tâches non cochées des semaines passées, chacune avec un bouton « → cette semaine » qui la déplace dans le planning.
-  - **Cette semaine** : les tâches à cocher, une barre d'avancement, ‹ › pour passer d'une semaine à l'autre, et un champ pour ajouter une tâche (texte + projet) à la semaine affichée.
-  - **Projets** : chaque projet actif ou en pause, avec sa barre (tâches du planning faites sur prévues) et sa prochaine tâche ; un clic ouvre la fiche.
-  - **Planning** : une ligne par semaine avec sa barre ; un clic l'affiche dans le panneau de la semaine.
-  - **Accès** : cahier des charges, planning, page d'Emile, graphe, carte, accueil, note du jour, et les notes modifiées récemment.
+- **Tableau de bord Sillage** (plugin `axon`) : un onglet plein écran, en « bento », le cahier des charges en cartes. Aucune dépendance. Les cartes, dans l'ordre :
+  - **Barre du haut** : titre « Cahier des charges », date, filtre des projets « Tous / Actifs ».
+  - **Avancement** : tâches faites sur le total en chiffres en points, flux des semaines (faites, à faire, en retard) avec infobulle ; un clic sur une semaine l'affiche dans la liste des tâches.
+  - **Répartition** : jauge en traits (faites, en retard, cette semaine, plus tard).
+  - **Quatre tuiles** : À faire (cette semaine), Planning (semaines et jours restants), Prochaines tâches, Priorités (projets actifs les plus chargés).
+  - **Cette semaine** : cocher une tâche, reporter une tâche en retard à la semaine en cours, changer de semaine, ajouter une tâche liée à un projet ou à Emile (écrit dans `05 Pilotage/Planning.md`).
+  - **Documents** : Cahier des charges, Planning, Emile (pastille « à remplir » tant que sa note contient l'encadré `[!todo] À remplir`), Graphe, Carte des projets, Accueil, Note du jour, puis les notes récentes.
+  - **Charge** : vagues en miroir, tâches prévues au-dessus et faites en dessous, par semaine.
+  - **Projets** : part de chaque projet dans le planning, rythme par semaine en mini-courbe, faites / total.
+  - **Reste à faire** : colonnes en gélule des tâches ouvertes par projet.
 
   Tout vient de `05 Pilotage/Planning.md` : une semaine par titre `## AAAA-MM-JJ → AAAA-MM-JJ · Nom`, une tâche par ligne `- [ ] texte — [[Projet]]`. Cocher, ajouter ou reporter depuis le tableau modifie cette note, ligne par ligne. Les projets sont les notes avec `type: projet`.
 
-  Sous 980 px de large, les panneaux passent sur une colonne ; sous 700 px, les chiffres clés passent en deux par deux. Le nuage s'arrête quand l'onglet est caché ou la fenêtre recouverte.
+  Mise en page reprise du composant React « FinanceBento » de vasnev.art (21st.dev), fourni par l'utilisateur, puis réécrite en JavaScript et SVG sans dépendance, avec les données du coffre.
 - **Thème** (snippet `sillage.css`) : tout Obsidian en noir, police à chasse fixe, gris et lavande `#aa88ff`. Les grands titres (titre de la note, niveaux 1 et 2) sont en **Sillage Display**, l'Italiana fine et étirée des sites de la marque. Le graphe est en points gris, avec les tags en lavande.
 
 ## Polices
@@ -28,22 +31,18 @@ Les deux sont sous SIL Open Font License 1.1 (textes dans `licences/`), intégr�
 
 | Fichier | Rôle |
 |---|---|
-| `plugin.js` | code du plugin (tableau de bord, lecture et écriture du planning, nuage) |
+| `plugin.js` | code du plugin (tableau de bord, lecture et écriture du planning) |
 | `styles.css` | mise en page du tableau de bord |
 | `manifest.json` | fiche du plugin pour Obsidian |
 | `sillage.css` | thème pour tout Obsidian |
 | `licences/` | licences des deux polices |
-| `build.py` | assemble `main.js` = three.js 0.150.1 (vérifié par empreinte) + `plugin.js` |
+| `build.py` | assemble `main.js` = `plugin.js` avec une ligne de bandeau |
 | `install.py` | copie le tout dans un coffre, Obsidian fermé, après une sauvegarde `.obsidian-avant-axon` |
 
 ## Installer
 
 ```bash
-curl -fsSL https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js -o three.min.js
-```
-
-```bash
-python3 build.py three.min.js plugin.js main.js
+python3 build.py plugin.js main.js
 ```
 
 ```bash

@@ -206,7 +206,7 @@ var GR = {
   pink: { top: '#e2558f', base: '#ff2a85', bottom: '#ff6aa8', core: '#3a031c' },
   copper: { top: '#b8693f', base: '#c2683a', bottom: '#dc8a5c', core: '#1d0b05' },
   green: { top: '#3f9e78', base: '#36956f', bottom: '#58b58c', core: '#061d15' },
-  lime: { top: '#f4ffb8', base: '#a3c400', bottom: '#c9e03a', core: '#121700' }
+  lime: { top: '#f4ffb8', base: '#c4e600', bottom: '#d9f23a', core: '#e8ff1f' }
 };
 /* Chiffres en points, 5 × 7 */
 var DOTS = {
@@ -545,7 +545,7 @@ class AxonView extends obsidian.ItemView {
         var used = Math.max(1, x - 1);
         cells.forEach(function (e) {
           var v = !!on[e[0] * 8 + e[1]];
-          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.12 : 0));
+          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.09 : 0));
           e[2].style.transform = v ? 'none' : 'scale(.55)';
         });
         svg.setAttribute('width', used * pitch);
@@ -971,7 +971,7 @@ class AxonView extends obsidian.ItemView {
         var row = el('div', 'row prow2');
         row.innerHTML = '<div style="flex:1;min-width:0"><div class="pname">' + esc(p.name) + '</div><div class="mono muted psub">' +
           esc(s.next ? 'prochaine ' + shortDate(s.next.week.start) : 'rien d\'ouvert') + '</div></div>' + spark +
-          '<div style="width:64px;text-align:right"><div class="mono" style="font-size:13px">' + s.done + ' / ' + s.total + '</div><div class="mono" style="font-size:11px;color:' + (s.done ? ACC : T3) + '">' + pct(s.done, s.total) + ' %</div></div>';
+          '<div style="width:64px;text-align:right"><div class="mono" style="font-size:13px">' + s.done + ' / ' + s.total + '</div><div class="mono" style="font-size:11px;color:' + (s.done ? ACC : 'rgba(255,255,255,.72)') + '">' + pct(s.done, s.total) + ' %</div></div>';
         row.title = 'Ouvrir ' + p.name + (s.next ? ' · prochaine tâche : ' + s.next.label : '');
         action(row, function () { self.axOpen(p.file.path); });
         list.appendChild(row);
@@ -990,7 +990,7 @@ class AxonView extends obsidian.ItemView {
     var capsGrown = !anim;
     function drawCaps() {
       var svg = cp.inner.querySelector('.cps'), W = Math.max(120, cp.card.clientWidth - 48), Hh = 150, pb = 18, bw = 22;
-      var n = Math.max(1, caps.length), gap = n > 1 ? (W - 24 - bw * n) / (n - 1) : 0;
+      var n = Math.max(1, caps.length), gap = n > 1 ? (W - 34 - bw * n) / (n - 1) : 0;
       var hi = Math.max(1, Math.max.apply(null, caps.map(function (p) { return stat(p).total; }).concat([1])));
       var Y = function (v) { return (Hh - pb) * (1 - v / hi); };
       svg.setAttribute('width', W);
