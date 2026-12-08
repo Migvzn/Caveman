@@ -279,7 +279,7 @@ Les sections `equipment` et `statement` ont quitté le modèle de l'accueil mais
 
 **Bandeau d'annonce.** Jusqu'à quatre messages, un seul à la fois, qui change toutes les 4 secondes (réglable de 3 à 8 s) ; il s'arrête sous le pointeur ou au focus, et un bouton pause à droite l'arrête pour de bon. Par défaut : « Livraison offerte en France et en Europe », « Kimono du A0 au A4 », « Paiement sécurisé ».
 
-**Intro.** Désactivée : le film du héros ouvre maintenant la page. L'emblème qui tourne (une seconde, sur l'accueil seulement, une fois par visite) reste disponible : **Theme settings → Motion**, « Opening animation with the emblem ».
+**Intro.** Sur l'accueil, une fois par visite : l'emblème bordeaux apparaît au centre d'un fond beige, puis grandit et s'ouvre sur le site (1,8 seconde en tout). Le film de tête démarre dessous pendant que l'emblème grandit. Un toucher, une touche ou la molette la passe. Elle ne s'affiche jamais aux visiteurs qui demandent moins d'animations, ni dans l'éditeur de thème, et rien n'est téléchargé pour elle. Réglages : **Theme settings → Motion** : « Opening animation with the emblem » (la retirer), « Show the opening animation » (une fois par visite, ou à chaque ouverture de l'accueil), « Intro style » (« The emblem grows » ; le film de l'emblème qui tourne et l'emblème tracé restent au choix).
 
 ### Fenêtre d'accès en avant-première
 

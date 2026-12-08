@@ -266,8 +266,8 @@
         "type": "checkbox",
         "id": "intro_enabled",
         "label": "Opening animation with the emblem",
-        "info": "The emblem turns once, white on black, then the page appears. Never shown to visitors who ask for reduced motion, nor in the theme editor.",
-        "default": false
+        "info": "Home page only. A tap, a key or the wheel skips it. Never shown to visitors who ask for reduced motion, nor in the theme editor.",
+        "default": true
       },
       {
         "type": "select",
@@ -280,7 +280,7 @@
           },
           {
             "value": "always",
-            "label": "On every page"
+            "label": "Every time the home page opens"
           }
         ],
         "default": "session"
@@ -291,6 +291,10 @@
         "label": "Intro style",
         "options": [
           {
+            "value": "grow",
+            "label": "The emblem grows, burgundy on beige"
+          },
+          {
             "value": "video",
             "label": "The emblem turning (film)"
           },
@@ -299,8 +303,8 @@
             "label": "The emblem drawn, on carbon black"
           }
         ],
-        "default": "video",
-        "info": "The film is bundled with the theme. If a browser cannot play it, the still emblem shows briefly instead."
+        "default": "grow",
+        "info": "Grows: 1.8 seconds, drawn in CSS, nothing to download. Turning: the bundled film; if it cannot play, the still emblem shows instead."
       },
       {
         "type": "checkbox",

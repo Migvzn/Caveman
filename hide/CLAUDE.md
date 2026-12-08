@@ -73,6 +73,11 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
   `--spring-soft`) : pression, pilule des onglets, cartes qui se replacent,
   volets, passage d'une page à l'autre. Rien qui rebondit pour rien ; tout
   s'arrête avec « réduire les animations ».
+- L'accueil s'ouvre sur une intro demandée par la marque le 8 décembre 2026 :
+  fond beige, emblème bordeaux au centre, qui grandit et ramène au site, une
+  fois par visite. Elle reste fluide (`transform` et `opacity` seulement,
+  1,8 s) et se passe d'un geste ; le site est à la vente, rien ne doit faire
+  attendre un acheteur.
 
 ## Vérifier avant de livrer
 

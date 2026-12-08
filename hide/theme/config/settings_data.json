@@ -28,7 +28,8 @@
       "color_plum": "#681F35",
       "color_accent": "#E9DFD0",
       "type_heading_uppercase": false,
-      "intro_enabled": false
+      "intro_enabled": true,
+      "intro_style": "grow"
     },
     "Navy and sage": {
       "logo_width": 72,
@@ -57,7 +58,8 @@
       "color_plum": "#BBE2F5",
       "color_accent": "#B7C6C2",
       "type_heading_uppercase": false,
-      "intro_enabled": false
+      "intro_enabled": true,
+      "intro_style": "grow"
     }
   }
 }

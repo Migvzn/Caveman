@@ -33,7 +33,7 @@
           <input type="hidden" name="contact[tags]" value="newsletter,prospect">
           <div class="ncp__field">
             <label for="NcpEmail" class="visually-hidden">{{ 'sections.newsletter_popup.label' | t }}</label>
-            <input id="NcpEmail" class="ncp__input" type="email" name="contact[email]" value="{{ form.email }}" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="{{ 'sections.newsletter_popup.placeholder' | t }}">
+            <input id="NcpEmail" class="ncp__input" type="email" name="contact[email]" value="{{ form.email | escape }}" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="{{ 'sections.newsletter_popup.placeholder' | t }}">
             <button type="submit" class="ncp__submit">{% render 'icon', name: 'arrow' %}<span class="visually-hidden">{{ 'sections.newsletter_popup.submit' | t }}</span></button>
           </div>
           {%- if form.errors -%}

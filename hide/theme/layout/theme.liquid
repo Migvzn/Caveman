@@ -65,7 +65,7 @@
       When the intro is about to play, its still image is asked for now. This script stands before the style sheets
       on purpose: a script placed after them waits for them, and the image would then arrive last.
     {%- endcomment -%}
-    {%- if settings.intro_enabled and request.page_type == 'index' and settings.intro_style != 'drawn' -%}{%- unless request.design_mode -%}
+    {%- if settings.intro_enabled and request.page_type == 'index' and settings.intro_style == 'video' -%}{%- unless request.design_mode -%}
     <script>
       try {
         if ({% if settings.intro_frequency == 'always' %}true{% else %}!window.sessionStorage.getItem('hide:intro'){% endif %} && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -107,12 +107,12 @@
       {%- if settings.reveal_on_scroll %}
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
       {%- endif %}
-      {%- comment %} The intro plays on the home page only, once per visit, for one second. {% endcomment %}
+      {%- comment %} The intro plays on the home page only, once per visit unless the settings say every time. {% endcomment %}
       {%- if settings.intro_enabled and request.page_type == 'index' %}{% unless request.design_mode %}
       try {
         var introSeen = {% if settings.intro_frequency == 'always' %}false{% else %}window.sessionStorage.getItem('hide:intro'){% endif %};
         if (!introSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('has-intro'{% if settings.intro_style != 'drawn' %}, 'has-intro--video'{% endif %});
+          document.documentElement.classList.add('has-intro'{% if settings.intro_style == 'video' %}, 'has-intro--video'{% elsif settings.intro_style == 'grow' %}, 'has-intro--grow'{% endif %});
           window.sessionStorage.setItem('hide:intro', '1');
         }
       } catch (e) {}
@@ -158,7 +158,7 @@
     <a class="skip-link btn btn--primary" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
 
     {%- if settings.intro_enabled and request.page_type == 'index' -%}{%- unless request.design_mode -%}
-      {%- if settings.intro_style != 'drawn' -%}
+      {%- if settings.intro_style == 'video' -%}
     <div class="intro intro--video" data-intro aria-hidden="true">
       <video class="intro__video" muted playsinline preload="none" width="720" height="720" data-intro-video
         data-src="{{ 'hide-emblem-intro.mp4' | asset_url }}" data-poster="{{ 'hide-emblem-poster.jpg' | asset_url }}"></video>
@@ -182,8 +182,11 @@
         later(1000);
       })();
     </script>
-  {%- else -%}
+  {%- elsif settings.intro_style == 'drawn' -%}
     <div class="intro" data-intro aria-hidden="true"><span class="intro__emblem">{% render 'emblem' %}</span></div>
+  {%- else -%}
+    {%- comment -%} Grow: the burgundy emblem on beige, centred; it grows and opens onto the page. CSS only, nothing to download. {%- endcomment -%}
+    <div class="intro intro--grow" data-intro aria-hidden="true"><span class="intro__emblem">{% render 'emblem' %}</span></div>
   {%- endif -%}
     {%- endunless -%}{%- endif -%}
 

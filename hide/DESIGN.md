@@ -440,8 +440,19 @@ posée dedans, et l'année n'est écrite qu'une fois.
   image de retard : le voyage n'aboutit jamais sur un cadre vide. Une photo qui
   revient du cache (retour sur une page) s'affiche tout de suite ; seule une
   vraie attente lui vaut son fondu d'arrivée.
-- L'intro avec l'emblème qui tourne est désactivée : le film de tête ouvre la
-  page. Elle reste un réglage du thème.
+- L'accueil s'ouvre sur une intro, à la demande de la marque : fond beige
+  `#E9DFD0`, emblème bordeaux `#451522` au centre. L'emblème apparaît
+  (0,55 s), se tient, puis grandit de plus en plus vite pendant que le beige
+  s'efface : on traverse l'emblème et l'on arrive sur le site, 1,8 s en tout.
+  Le film de tête démarre dessous dès que l'emblème commence à grandir
+  (0,85 s), pour bouger au moment où il se découvre. Seuls `transform` et
+  `opacity` bougent ; l'emblème est dessiné en grand puis réduit, pour rester
+  net en grandissant. Une fois par visite, sur l'accueil seulement ; un
+  toucher, une touche ou la molette la passe en 0,35 s ; jamais avec « réduire
+  les animations », ni dans l'éditeur ; sans JavaScript, rien. Le script lit
+  l'horloge de l'animation : arrivé en retard sur une connexion lente, il ne la
+  prolonge pas. Le film de l'emblème qui tourne et l'emblème tracé restent des
+  réglages du thème.
 - Le film de tête démarre seul, chez tous les visiteurs, dès que son image
   fixe est arrivée ; il s'arrête quand il sort de l'écran ou que l'onglet est
   caché. Si un téléphone refuse de lancer un film sans geste (économie de

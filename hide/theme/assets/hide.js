@@ -912,32 +912,45 @@
   }, true);
 
   /* ---------- Bottom shortcut bar ---------- */
-  // Opening animation: the emblem alone, turning on film or drawn in CSS.
-  // CSS and a few inline lines run it; this tidies up after it, lets a tap
-  // skip it, and removes it for good if anything stalls.
+  // Opening animation: the emblem alone, growing on beige, turning on film or drawn in CSS.
+  // CSS and a few inline lines run it; this tidies up after it, lets a tap, a key,
+  // the wheel or a finger skip it, and removes it for good if anything stalls.
   const setupIntro = () => {
     const intro = document.querySelector('[data-intro]');
     if (!intro) return;
     const root = document.documentElement;
-    const classes = ['has-intro', 'has-intro--video', 'is-intro-leaving'];
+    const classes = ['has-intro', 'has-intro--video', 'has-intro--grow', 'is-intro-leaving', 'is-intro-opening'];
     if (!root.classList.contains('has-intro')) { intro.remove(); return; }
-    const exits = ['intro-out', 'intro-out-now', 'intro-fade', 'intro-fade-now'];
+    const exits = ['intro-out', 'intro-out-now', 'intro-fade', 'intro-fade-now', 'intro-end'];
+    const listening = 'AbortController' in window ? new AbortController() : null;
     let finished = false;
     const done = () => {
       if (finished) return;
       finished = true;
+      if (listening) listening.abort();
       root.classList.remove(...classes);
       intro.remove();
     };
+    const skip = () => { if (!finished) root.classList.add('is-intro-leaving'); };
+    // The intro keeps its own time in CSS. A script that arrives late, on a slow connection, reads that clock
+    // rather than starting one of its own, and an intro that has already played out is cleared at once.
+    const clock = typeof intro.getAnimations === 'function' ? intro.getAnimations() : [];
+    if (clock.some((a) => exits.includes(a.animationName) && a.playState === 'finished')) { done(); return; }
+    const exit = clock.find((a) => exits.includes(a.animationName));
+    const elapsed = exit && typeof exit.currentTime === 'number' ? exit.currentTime : 0;
     intro.addEventListener('animationend', (e) => { if (e.target === intro && exits.includes(e.animationName)) done(); });
-    intro.addEventListener('click', () => root.classList.add('is-intro-leaving'));
+    intro.addEventListener('click', skip);
+    // Whoever is in a hurry is let through at once: nothing stands between a visitor and the shop.
+    if (listening) ['keydown', 'wheel', 'touchstart'].forEach((type) => window.addEventListener(type, skip, { passive: true, signal: listening.signal }));
+    // As the growing emblem opens onto the page, the page wakes up beneath it: its film starts, so it moves when it shows.
+    if (intro.classList.contains('intro--grow')) window.setTimeout(() => { if (!finished) root.classList.add('is-intro-opening'); }, Math.max(0, 850 - elapsed));
     window.setTimeout(done, 6500);
   };
 
   // While the opening film covers the page, nothing else plays beneath it: one film at a time, above all on a phone.
   const introCovers = () => {
     const state = document.documentElement.classList;
-    return 'MutationObserver' in window && state.contains('has-intro') && !state.contains('is-intro-leaving');
+    return 'MutationObserver' in window && state.contains('has-intro') && !state.contains('is-intro-leaving') && !state.contains('is-intro-opening');
   };
   const afterIntro = (run) => {
     if (!introCovers()) { run(); return; }
