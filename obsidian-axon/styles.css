@@ -172,3 +172,15 @@
   text-shadow: 0 0 6px #000, 0 0 14px #000, 0 0 24px rgba(0, 0, 0, 0.9);
 }
 .axon-box { background-color: rgba(0, 0, 0, 0.7); }
+
+/* Panneau étroit : la colonne de droite disparaît, la semaine passe en tête de la liste */
+.axon-week-inline { display: none; text-shadow: 0 0 3px #000, 0 0 10px #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+.axon-week-inline h2 {
+  font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: inherit;
+  color: var(--axon-accent); margin: 0 0 1em; padding: 0; border: 0;
+}
+.axon-week-inline ul { list-style: none; margin: 0; padding: 0; }
+.axon-week-inline p { margin: 0 0 1em; }
+@container axon (max-width: 760px) {
+  .axon-week-inline { display: block; margin: 0 0 44px; }
+}

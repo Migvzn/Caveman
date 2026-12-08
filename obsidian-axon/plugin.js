@@ -962,6 +962,10 @@ class AxonView extends obsidian.ItemView {
     });
     var scroll = this.listEl.scrollTop;
     this.listEl.textContent = '';
+    var inline = el('section', 'axon-week-inline');
+    inline.appendChild(el('h2', null, '[cette semaine]'));
+    fillWeek(inline);
+    this.listEl.appendChild(inline);
     shown.forEach(function (p, i) { self.listEl.appendChild(self.axCard(p, i)); });
     if (!shown.length) {
       this.listEl.appendChild(el('div', 'axon-empty', 'Aucun projet ici. Une note devient un projet avec la propriété type: projet.'));
@@ -984,32 +988,36 @@ class AxonView extends obsidian.ItemView {
       parent.appendChild(a);
     }
 
-    var sw = section('cette semaine');
-    if (week) {
-      sw.appendChild(el('div', 'axon-week', frDate(week.start) + ' — ' + frDate(week.end)));
-      if (!week.tasks.length) sw.appendChild(el('p', null, 'Rien de prévu cette semaine.'));
-      var ul = el('ul');
-      week.tasks.forEach(function (t) {
-        var li = el('li', 'axon-task' + (t.done ? ' is-done' : ''));
-        var box = el('span', 'axon-box');
-        box.title = t.done ? 'Décocher' : 'Cocher';
-        action(box, function (e) { e.stopPropagation(); self.axToggle(t); });
-        var txt = el('span', 'axon-task-text');
-        if (t.names.length) txt.appendChild(el('span', 'axon-next-name', t.names[0] + ' '));
-        txt.appendChild(document.createTextNode('-> ' + t.label));
-        action(txt, function () { self.axOpen(PLANNING); });
-        li.appendChild(box);
-        li.appendChild(txt);
-        ul.appendChild(li);
-      });
-      sw.appendChild(ul);
-      if (week.tasks.length && week.tasks.every(function (t) { return t.done; })) {
-        sw.appendChild(el('p', null, 'Tout est fait cette semaine.'));
+    fillWeek(section('cette semaine'));
+
+    /* la semaine : dans la colonne de droite, et en tête de liste quand le panneau est étroit */
+    function fillWeek(sw) {
+      if (week) {
+        sw.appendChild(el('div', 'axon-week', frDate(week.start) + ' — ' + frDate(week.end)));
+        if (!week.tasks.length) sw.appendChild(el('p', null, 'Rien de prévu cette semaine.'));
+        var ul = el('ul');
+        week.tasks.forEach(function (t) {
+          var li = el('li', 'axon-task' + (t.done ? ' is-done' : ''));
+          var box = el('span', 'axon-box');
+          box.title = t.done ? 'Décocher' : 'Cocher';
+          action(box, function (e) { e.stopPropagation(); self.axToggle(t); });
+          var txt = el('span', 'axon-task-text');
+          if (t.names.length) txt.appendChild(el('span', 'axon-next-name', t.names[0] + ' '));
+          txt.appendChild(document.createTextNode('-> ' + t.label));
+          action(txt, function () { self.axOpen(PLANNING); });
+          li.appendChild(box);
+          li.appendChild(txt);
+          ul.appendChild(li);
+        });
+        sw.appendChild(ul);
+        if (week.tasks.length && week.tasks.every(function (t) { return t.done; })) {
+          sw.appendChild(el('p', null, 'Tout est fait cette semaine.'));
+        }
+      } else if (self.axExists(PLANNING)) {
+        sw.appendChild(el('p', null, 'Aucune semaine datée en cours dans le planning.'));
+      } else {
+        sw.appendChild(el('p', null, 'Pas encore de planning.'));
       }
-    } else if (this.axExists(PLANNING)) {
-      sw.appendChild(el('p', null, 'Aucune semaine datée en cours dans le planning.'));
-    } else {
-      sw.appendChild(el('p', null, 'Pas encore de planning.'));
     }
 
     var cours = section('en cours');
