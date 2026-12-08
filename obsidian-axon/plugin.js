@@ -818,7 +818,7 @@ class AxonView extends obsidian.ItemView {
       var form = el('form', 'add');
       var input = el('input', 'add-text');
       input.type = 'text';
-      input.placeholder = 'Nouvelle tâche pour la semaine du ' + shortDate(week.start) + '…';
+      input.placeholder = 'Nouvelle tâche…';
       input.value = this.axDraft.text;
       input.setAttribute('aria-label', 'Nouvelle tâche pour la semaine du ' + frDate(week.start));
       input.addEventListener('input', function () { self.axDraft.text = input.value; });

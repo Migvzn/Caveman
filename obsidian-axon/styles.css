@@ -295,6 +295,7 @@
 }
 @container slg (max-width: 767px) {
   .slg .grid > .bento { grid-column: span 12; }
+  .slg .grid > .kpi { grid-column: span 6; }
   .slg .grid { gap: 12px; }
 }
 @container slg (max-width: 520px) {
@@ -306,6 +307,7 @@
   .slg .c-tasks .hrow .seg button { padding: 0 11px; }
   .slg .ctrls { order: 3; flex-basis: 100%; }
   .slg .bento { border-radius: 22px; }
+  .slg .grid > .kpi { grid-column: span 12; }
   .slg .in-c { padding: 20px; }
   .slg .add { flex-wrap: wrap; }
   .slg .add .add-text { flex-basis: 100%; }
