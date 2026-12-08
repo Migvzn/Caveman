@@ -383,3 +383,11 @@ html:not(.reveal-ready) [data-reveal], html.reveal-arming [data-reveal] { transi
 /* L'en-tête posé sur une tête de page sombre a son texte en ivoire : l'emblème le suit, puis redevient bordeaux quand l'en-tête se remplit. */
 body:has(#MainContent > .shopify-section:first-child [data-overlay-header]) .section-header:not(.is-solid) .site-header,
 .section-header.is-blend:not(.is-solid) .site-header { --logo-ink: var(--c-ivory); }
+
+/* 24. Photos produit sur la couleur de la page */
+/* Le fond des vignettes suit --card-media-bg (réglage « Colour behind product photographs »). */
+.duo__media .media { background: var(--card-media-bg); }
+/* Les tirets de défilement restent lisibles sur une photo claire comme sur une photo sombre. */
+.card__dots { mix-blend-mode: difference; }
+/* Au survol, la photo suivante ne déborde plus sur le bord de celle qui est affichée. */
+.card__slide { overflow: hidden; }

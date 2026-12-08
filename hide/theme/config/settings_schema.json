@@ -352,6 +352,23 @@
         "default": "125"
       },
       {
+        "type": "select",
+        "id": "card_ground",
+        "label": "Colour behind product photographs",
+        "options": [
+          {
+            "value": "page",
+            "label": "The colour of the page"
+          },
+          {
+            "value": "stone",
+            "label": "Natural beige"
+          }
+        ],
+        "default": "page",
+        "info": "Photographs taken on the page colour melt into the site. Beige frames photographs taken on another ground."
+      },
+      {
         "type": "checkbox",
         "id": "card_hover_image",
         "label": "Show second image on hover",

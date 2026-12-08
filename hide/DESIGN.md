@@ -8,8 +8,8 @@ description: >
   s'ouvre sur un film, l'emblème HIDE devant lui et une phrase écrite à la main. L'identité est celle de HIDE :
   cinq couleurs, un caractère droit et une calligraphie pour signer, l'emblème seul, jamais le nom dessiné.
 colors:
-  ivoire: "#F8F5EF"     # fond de page
-  pierre: "#E9DFD0"     # surfaces, fond des photos produit
+  ivoire: "#F8F5EF"     # fond de page, fond des photos produit
+  pierre: "#E9DFD0"     # surfaces : cartes, champs au repos
   bordeaux: "#451522"   # couleur de marque, bouton principal
   prune: "#681F35"      # survol et appui du bordeaux
   carbone: "#171514"    # texte, fond des pages sombres (fondateur, lookbook)
@@ -79,8 +79,8 @@ style : on passe par les variables.
 
 | Variable | Valeur | Rôle |
 |---|---|---|
-| `--c-ivory` | `#F8F5EF` | Fond de page. Texte sur bordeaux et sur carbone. |
-| `--c-stone` | `#E9DFD0` | Surfaces : fond des photos produit, cartes, champs au repos. |
+| `--c-ivory` | `#F8F5EF` | Fond de page, et fond des photos produit (les vignettes suivent `--card-media-bg`). Texte sur bordeaux et sur carbone. |
+| `--c-stone` | `#E9DFD0` | Surfaces : cartes, champs au repos. |
 | `--c-burgundy` | `#451522` | Bouton principal, tête de l'accueil, pied de page. |
 | `--c-plum` | `#681F35` | Survol et appui du bordeaux. Jamais en aplat. |
 | `--c-carbon` | `#171514` | Texte. Fond des pages sombres (fondateur, lookbook). |
@@ -190,7 +190,8 @@ Règles :
 Le site est plat. La profondeur vient du changement de fond et d'un trait fin.
 
 - Séparation : un trait de 1 px en `--line`. Pas de bordure autour d'une carte
-  produit : son fond pierre suffit.
+  produit, pas de vignette non plus : la photo est prise sur la couleur de la
+  page, le produit flotte, son ombre seule le pose.
 - Deux ombres seulement, pour ce qui est posé au-dessus de la page : la barre
   du bas sur téléphone, et les fenêtres (accès en avant-première, guide des
   tailles, panier). Elles sont neutres, tirées du carbone. La section « Hero
@@ -264,10 +265,21 @@ iPhone). Le libellé est au-dessus du champ, jamais dedans. L'erreur s'affiche
 sous le champ concerné, en texte. Au clavier, le champ actif porte un contour
 visible.
 
-**Carte produit.** Photo en 4 pour 5 sur fond pierre, coins de 18 px. Dessous :
+**Carte produit.** Photo en 4 pour 5 sur la couleur de la page : aucun cadre
+visible, le produit occupe environ 87 % de la largeur. Dessous :
 nom, prix, puis les tailles en pastilles et le bouton d'ajout. Pas de badge
 inventé, pas de compteur, pas de note tant qu'une application d'avis n'est pas
 installée.
+
+**Photo produit.** Un carré au fond uni, à la couleur exacte de la page
+(`#F8F5EF`), le produit centré, son ombre de contact conservée. Le produit
+lui-même n'est jamais retouché : seul le fond de studio est ramené à l'ivoire
+(`python3 tools/photo_ground.py photo.png sortie.jpg`). Le thème recadre le
+carré en 4 pour 5. Une photo d'ambiance garde son propre fond et ses coins de
+18 px. Pour des photos produit prises sur un autre fond : **Theme settings →
+Product cards → Colour behind product photographs → Natural beige** remet la
+vignette pierre. Sur une photo claire, les tirets de défilement d'une carte
+s'inversent pour rester lisibles.
 
 **Pastilles de taille.** 48 × 48 px au moins, coins de 8 px, un trait. Choisie :
 fond carbone, texte ivoire. Épuisée : barrée d'un trait, toujours lisible. Sur
@@ -342,6 +354,8 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 - Garder le fond calme et laisser la photo du produit porter la couleur.
 - Donner la priorité aux vraies photos de HIDE dès qu'elles existent.
+- Mettre toute photo produit sur la couleur de la page, sans toucher au produit
+  ni à son ombre.
 - Écrire ce qui est confirmé, et laisser entre crochets ce qui ne l'est pas.
 - Passer par les variables pour toute couleur, tout rayon, toute durée.
 - Vérifier chaque écran à 390, 768, 1280 et 1920 px avant de livrer.
@@ -365,8 +379,10 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 ## Known gaps
 
-- Les photos réelles du kimono (à plat ou sur cintre) ne sont pas encore dans
-  le thème : les images actuelles tiennent la place.
+- La photo du kimono à plat et celle du sac de face sont celles fournies par
+  la marque le 8 décembre 2026, sur fond ivoire. Les autres vues (dos, épaule,
+  revers, sac de côté) sont encore les images de départ, sur leurs propres
+  fonds.
 - Le film de tête reprend des images de combat et des photographies qui
   n'appartiennent pas à HIDE seule : les droits pour un site marchand sont à
   vérifier, et le fichier reste hors du dépôt public.

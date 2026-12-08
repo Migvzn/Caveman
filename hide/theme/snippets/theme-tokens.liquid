@@ -79,5 +79,5 @@
   --radius-field: 0px;
   --radius-card: 0px;
   {%- endcase %}
-  --card-media-bg: {{ settings.color_stone }};
+  --card-media-bg: {% if settings.card_ground == 'stone' %}{{ settings.color_stone }}{% else %}{{ settings.color_ivory }}{% endif %};
 }

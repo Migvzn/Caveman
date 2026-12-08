@@ -13,7 +13,7 @@
 .gallery__thumbs { display: none; }
 .gallery__track { display: flex; margin: 0; overscroll-behavior-x: contain; scrollbar-width: none; gap: 0; }
 .gallery__item { flex: 0 0 100%; }
-.gallery__item .media { aspect-ratio: 4 / 5; width: 100%; border-radius: 0; background: var(--c-stone); }
+.gallery__item .media { aspect-ratio: 4 / 5; width: 100%; border-radius: 0; background: var(--card-media-bg); }
 .gallery__item .media img, .gallery__item .media video { width: 100%; height: 100%; object-fit: cover; }
 .gallery__progress { display: none; }
 .gallery__dashes { display: flex; gap: 4px; padding: 12px var(--gutter) 0; }

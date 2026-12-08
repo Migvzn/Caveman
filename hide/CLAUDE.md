@@ -41,6 +41,8 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
 - Garder les produits, les prix, les variantes et les collections. Ne rien
   supprimer sans le justifier.
 - Les vraies photos de HIDE passent avant toute autre image.
+- Une photo produit est sur la couleur de la page (ivoire `#F8F5EF`) : seul le
+  fond change, jamais le produit ni son ombre (`tools/photo_ground.py`).
 - Garder l'emblème qui tourne, seul dans l'en-tête, et la barre du bas sur
   téléphone. Garder la page du fondateur.
 - La tête de l'accueil est un film en 16:9, qui tourne chez tous les
