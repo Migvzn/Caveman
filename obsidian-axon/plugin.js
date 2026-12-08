@@ -643,7 +643,7 @@ class AxonView extends obsidian.ItemView {
       var n = 56, s = '', acc = 0, edges = parts.map(function (p) { acc += A.total ? p[1] / A.total : 0; return acc; });
       for (var i = 0; i <= n; i++) {
         var f = i / n, a = 180 + f * 180, j = 0;
-        while (j < 3 && f > edges[j] + 1e-9) j++;
+        while (j < 3 && (f > edges[j] + 1e-9 || !parts[j][1])) j++;
         var p = A.total ? parts[j] : ['', 0, '#fff', 0.2];
         var p1 = polar(136, a), p2 = polar(i % 7 === 0 ? 112 : 118, a);
         s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="' + p[2] + '" stroke-opacity="' + p[3] +
@@ -992,7 +992,7 @@ class AxonView extends obsidian.ItemView {
       var svg = cp.inner.querySelector('.cps'), W = Math.max(120, cp.card.clientWidth - 48), Hh = 150, pb = 18, bw = 22;
       var n = Math.max(1, caps.length), gap = n > 1 ? (W - 34 - bw * n) / (n - 1) : 0;
       var hi = Math.max(1, Math.max.apply(null, caps.map(function (p) { return stat(p).total; }).concat([1])));
-      var Y = function (v) { return (Hh - pb) * (1 - v / hi); };
+      var Y = function (v) { return 8 + (Hh - pb - 8) * (1 - v / hi); };
       svg.setAttribute('width', W);
       svg.setAttribute('height', Hh);
       var s = '';
@@ -1004,7 +1004,7 @@ class AxonView extends obsidian.ItemView {
         s += '<rect x="' + X + '" y="' + Y(hi) + '" width="' + bw + '" height="' + (Hh - pb - Y(hi)) + '" rx="' + bw / 2 + '" fill="rgba(0,0,0,.28)"/>' +
           '<rect class="sb" x="' + X + '" y="' + (capsGrown ? Y(st.open) : Hh - pb) + '" width="' + bw + '" height="' + (capsGrown ? Hh - pb - Y(st.open) : 0) + '" rx="' + bw / 2 + '" fill="' + (hot ? ACC : '#fff') +
           '" data-y="' + Y(st.open) + '" data-h="' + (Hh - pb - Y(st.open)) + '" style="transition:y .8s var(--ease) ' + (i * 70) + 'ms,height .8s var(--ease) ' + (i * 70) + 'ms"/>' +
-          '<text x="' + (X + bw / 2) + '" y="' + (Hh - 3) + '" text-anchor="middle" font-size="10" fill="' + (hot ? '#fff' : T3) + '" font-family="' + MONO + '">' + esc(shortName(p.name)) + '</text>' +
+          '<text x="' + (X + bw / 2) + '" y="' + (Hh - 3) + '" text-anchor="middle" font-size="10" fill="' + (hot ? '#fff' : 'rgba(255,255,255,.78)') + '" font-family="' + MONO + '">' + esc(shortName(p.name)) + '</text>' +
           '<rect class="hit" x="' + (X - 4) + '" y="0" width="' + (bw + 8) + '" height="' + Hh + '" fill="transparent" data-i="' + i + '"/>';
       });
       svg.innerHTML = s;
