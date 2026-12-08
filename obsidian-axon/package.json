@@ -1,0 +1,16 @@
+{
+  "name": "sillage-obsidian",
+  "private": true,
+  "version": "1.3.0",
+  "description": "Plugin Obsidian Sillage : tableau de bord du cahier des charges et planète des projets.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
