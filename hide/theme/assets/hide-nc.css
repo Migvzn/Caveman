@@ -435,6 +435,32 @@ html.has-wide .hshop__grid .shop-buy :is(.btn, .shop-buy__size) { font-size: var
 .has-wide.has-script .profile__kicker { font-family: var(--font-script); font-size: clamp(44px, 5vw, 72px); letter-spacing: 0; }
 .has-wide .option__legend-name { align-items: baseline; }
 @media (min-width: 990px) { .has-wide .site-header__left .lang-switch { margin-left: 16px; } }
+
+/* Titres en HIDE Display (Italiana) : une linéale fine, dessinée d'après la calligraphie italienne. Elle écrit les titres,
+   les grands liens du menu et les grands chiffres ; ce qui se lit petit ou longtemps reste en HIDE Grotesk. */
+.has-display { font-synthesis-weight: none; }
+/* Un seul dessin, fin, déjà aéré : ni approche serrée ni approche ouverte */
+.has-display :is(.t-display, .t-h1, .t-h2, .t-h3, h1, h2, h3, .hero__title, .mega__links a, .menu-drawer__link, .details__item-title, .value__title, .footer__tagline, .not-found__code, .profile__figure, .hpan__title, .steps__n, .stile__size, .manifesto__mark, .manifesto__name, .principles__title) { letter-spacing: 0; }
+/* Titres qui nommaient eux-mêmes le caractère droit */
+html.has-display .principles__title { font-family: var(--font-display); }
+/* Le nom du produit sur sa fiche : le dessin est fin, il gagne en taille ce qu'il n'a pas en graisse */
+html.has-display .product__title { font-size: clamp(30px, 2.5vw, 40px); line-height: 1.08; }
+/* Sur téléphone, le titre des principes passe de 23 à 30 px : en trait fin, il doit rester au-dessus des intitulés en gras */
+html.has-display .principles__title { font-size: calc(clamp(30px, 5.64vw, 3.15rem) * var(--heading-scale, 1)); }
+/* Largeur des titres en em, pas en ch : le zéro d'Italiana est 24 % plus large que celui du caractère qui l'attend,
+   la boîte s'élargirait à son arrivée. Mêmes largeurs qu'une fois Italiana chargée (14 ch = 9,05 em). */
+.has-display :is(.page-hero__title, .campaign__title, .principles__title, .newsletter__title) { max-width: 9.05em; }
+.has-display :is(.iwt__title, .article__title, .sec-head__title) { max-width: 10.35em; }
+.has-display .password-page__title { max-width: 7.76em; }
+.has-display .footer__tagline { max-width: 5.82em; }
+.has-display :is(.campaign__title--signed, .newsletter--large .newsletter__title) { max-width: none; }
+/* Petits intitulés, noms de produit, champs, questions, phrases longues : le caractère droit */
+.has-display .t-h4, .has-display .search-form__input, .has-display .predictive__product-title, .has-display .cart-item__title,
+.has-display .card__title, .has-display .sticky-buy__title, .has-display .fav-item__title, .has-display .recent__title,
+.has-display .accordion--faq .accordion__summary, .has-display .rich-text__lead, .has-display .quote__text,
+.has-display .manifesto__quote, .has-display .hero__line, .has-display .view-tag, .has-display .feature__label, .has-display .duo__title, .has-display .duo__title a,
+.cookie-hide.has-display #shopify-pc__banner #shopify-pc__banner__body-title, .cookie-hide.has-display #shopify-pc__prefs__dialog header h2,
+.cookie-hide.has-display #shopify-pc__prefs__dialog .shopify-pc__prefs__intro h3, .cookie-hide.has-display #shopify-pc__prefs__dialog .shopify-pc__prefs__option label { font-family: var(--font-sans); }
 /* Largeurs de titres en em et non en ch : la boîte est la même avant et après l'arrivée du caractère, aucune ligne ne saute */
 .has-wide :is(.page-hero__title, .campaign__title, .principles__title, .newsletter__title) { max-width: 11.35em; }
 .has-wide :is(.iwt__title, .article__title, .sec-head__title) { max-width: 13em; }

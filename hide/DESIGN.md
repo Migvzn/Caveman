@@ -6,8 +6,8 @@ description: >
   le kimono Signature et le sac baril. La structure des pages reprend celle de NOClout
   (boutique sur l'accueil, cartes empilées, fenêtre d'accès en avant-première). L'accueil
   s'ouvre sur un film, l'emblème HIDE devant lui et une phrase écrite à la main. L'identité est celle de HIDE :
-  cinq couleurs, un caractère large et gras pour les titres et l'interface, un caractère droit pour lire,
-  une calligraphie pour signer, l'emblème seul, jamais le nom dessiné.
+  cinq couleurs, une linéale fine d'inspiration calligraphique pour les titres, un caractère droit pour
+  l'interface et la lecture, une calligraphie pour signer, l'emblème seul, jamais le nom dessiné.
 colors:
   ivoire: "#F8F5EF"     # fond de page, fond des photos produit
   pierre: "#E9DFD0"     # surfaces : cartes, champs au repos
@@ -16,9 +16,10 @@ colors:
   carbone: "#171514"    # texte, fond des pages sombres (fondateur, lookbook)
 typography:
   family: "HIDE Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif"   # textes à lire
-  wide: "HIDE Wide (Archivo, largeur 125, graisse 900)"   # titres, menus, boutons, noms, prix ; tailles de titre × 0,7
+  titles: "HIDE Display (Italiana), Helvetica Neue, Helvetica, Arial, sans-serif"   # titres seulement, 20 px au moins, approche 0
   script: "Pinyon Script, Snell Roundhand"   # phrases de signature seulement, 26 px au moins
   weights: [400, 700]
+  # approches ci-dessous : celles du caractère droit ; en HIDE Display (par défaut), les titres sont à 0
   display: { size: "44–88px", line: 1.0, tracking: "-0.035em", weight: 400 }
   h1: { size: "34–48px", line: 1.04, tracking: "-0.03em", weight: 400 }
   h2: { size: "28–40px", line: 1.08, tracking: "-0.025em", weight: 400 }
@@ -64,9 +65,9 @@ dans le même envoi.
 Une boutique courte, où l'on achète dès l'accueil. La page reste calme pour que
 le produit porte la couleur et le détail : fond ivoire, texte carbone, un seul
 bordeaux pour l'action principale et pour de rares grands aplats (le pied de
-page, une carte de l'accueil, un bandeau de déclaration). Un caractère large et
-gras pour les titres et l'interface, un caractère droit pour lire, et une
-calligraphie qui ne fait que signer. Des boutons en pilule, des photos aux coins doux, des surfaces plates, des traits fins.
+page, une carte de l'accueil, un bandeau de déclaration). Une linéale fine,
+dessinée d'après la calligraphie italienne, pour les titres, un caractère droit
+pour l'interface et la lecture, et une calligraphie qui ne fait que signer. Des boutons en pilule, des photos aux coins doux, des surfaces plates, des traits fins.
 
 Ce qui rend le site reconnaissable, et qu'on ne retire pas :
 
@@ -112,33 +113,42 @@ pas partout : le voile derrière une fenêtre (`::backdrop`).
 
 Trois caractères, un rôle chacun.
 
-Un caractère large et gras, **HIDE Wide** (`hide-wide-900.woff2`, 12 Kio) : les
-titres, les menus, les boutons, les onglets, les tailles, les noms de produit,
-les prix et les petits intitulés. C'est Archivo (licence SIL OFL) à sa plus
-grande largeur et à sa plus forte graisse, réduit au latin et renommé. Il tient
-la place d'**Akira Expanded**, que la marque a demandé le 8 décembre 2026 :
-Akira est une police payante, ses fichiers n'ont pas encore été fournis (voir
-« Known gaps »). Ses règles :
+Une linéale fine dessinée d'après la calligraphie italienne, **HIDE Display**
+(`hide-display-400.woff2`, 10 Kio) : les titres des pages et des sections, le
+nom du produit sur sa fiche, les liens du menu du téléphone, les grands
+chiffres (code 404). C'est **Italiana** (Santiago Orozco, licence SIL OFL),
+réduite au latin et renommée, comme la licence le demande pour une version
+modifiée. Le 8 décembre 2026, la marque a retiré le caractère large de style
+Akira et demandé « une calligraphie lisible, ou très sobre mais luxueuse » :
+Italiana tient des deux, des capitales romaines tracées d'un trait fin, sans
+empattement ni fioriture. Ses règles :
 
-- une seule graisse, la plus forte : pas de gras dans le gras, pas d'italique ;
-- il est environ 1,45 fois plus large que le caractère droit : les titres sont
-  donc composés à 70 % de leur taille (`--heading-scale`), le texte d'interface
-  à 11 px (`--wide`), un intitulé secondaire à 10 px (`--wide-s`), jamais moins ;
-- jamais un paragraphe, une description, une légende de photo, un champ de
-  formulaire, une liste de liens du pied de page ni la barre du bas du
-  téléphone : tout ce qui se lit sur plus d'une ligne reste en caractère droit ;
-- approche de −0,01 em sur les titres, +0,01 em sur le texte d'interface ;
-- la largeur maximale d'un titre se donne en `em`, pas en `ch` : la boîte reste
-  la même pendant que le fichier arrive ;
-- tant qu'il n'est pas arrivé, le caractère droit tient sa place à la même
-  largeur (`HIDE Wide Fallback`, 145 %) : rien ne bouge à son arrivée ;
-- le réglage **Theme settings → Typography → Wide bold face for titles, menus
-  and buttons** le retire partout d'un coup : le site revient au caractère
-  droit seul, aux tailles du tableau ci-dessous.
+- une seule graisse, fine : pas de gras, pas d'italique, pas de capitales
+  forcées ;
+- jamais sous 20 px : en dessous, le trait se perd. Ce qui se lit petit ou
+  longtemps reste en caractère droit : menus de l'ordinateur, boutons, onglets,
+  tailles, prix, noms de produit sur les cartes et dans le panier, champs,
+  questions de la FAQ, intitulés `h4`, citations, phrases d'introduction ;
+- approche 0 : le dessin est déjà aéré, il ne se serre pas ;
+- le nom du produit sur sa fiche passe à 30 px au moins (`clamp(30px, 2.5vw,
+  40px)`) et le titre des principes à 30 px sur téléphone : le trait fin gagne
+  en taille ce qu'il n'a pas en graisse ;
+- la largeur maximale d'un titre se donne en `em`, pas en `ch` : le zéro
+  d'Italiana est 24 % plus large que celui du caractère qui l'attend, la boîte
+  s'élargirait à son arrivée (14 ch valent 9,05 em) ;
+- tant qu'elle n'est pas arrivée, le caractère droit tient sa place à la même
+  largeur et sur les mêmes lignes (`HIDE Display Fallback` : 93,9 %, hauteurs
+  calées sur Italiana) : aucun décalage mesuré, même avec la police retenue
+  1,5 s ;
+- elle n'a ni « œ », ni « Ÿ », ni « € » : un titre qui en contient les reçoit
+  du caractère droit (voir « Known gaps ») ;
+- le réglage **Theme settings → Typography → Calligraphic face for titles** la
+  retire partout d'un coup : les titres reviennent au caractère droit, aux
+  tailles et aux approches du premier tableau ci-dessous.
 
 Un caractère droit, **HIDE Grotesk**, en 400 et 700, servi depuis le thème
-(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`) : tout ce qui se lit.
-Pas d'italique, pas de capitales forcées, pas d'espacement élargi.
+(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`) : l'interface et tout ce
+qui se lit. Pas d'italique, pas de capitales forcées, pas d'espacement élargi.
 
 Une calligraphie, **Pinyon Script** (`pinyon-script-400.woff2`, licence SIL
 OFL), une ronde anglaise. Elle signe, elle n'écrit pas. Ses cinq emplacements :
@@ -156,6 +166,12 @@ combat du fondateur. Ses règles :
   phrases** la retire partout d'un coup : chaque phrase revient au caractère
   droit, à sa taille d'avant.
 
+Le caractère large, **HIDE Wide** (Archivo à sa plus grande largeur et à sa
+plus forte graisse, `hide-wide-900.woff2`), reste dans le thème mais n'est plus
+chargé. Le réglage **Wide bold face for titles, menus and buttons**, éteint, le
+remettrait partout (titres à 70 %, interface à 11 px) à la place de HIDE
+Display. Ne pas le rallumer sans que la marque le demande.
+
 | Rôle | Taille | Interligne | Approche | Graisse |
 |---|---|---|---|---|
 | Titre de tête (`.t-display`) | 44 à 88 px | 1 | −0,035 em | 400 |
@@ -171,19 +187,25 @@ combat du fondateur. Ses règles :
 | Nom du produit sur une carte | 15 px | — | 0 | 400 |
 | Bouton | 15 px | — | 0 | 400, 700 pour le principal |
 
-Ce tableau donne les tailles du caractère droit. Avec le caractère large
-(réglage par défaut), voici ce qui est réellement affiché :
+Ce tableau donne la taille de chaque rôle et l'approche du caractère droit ;
+en HIDE Display (réglage par défaut), l'approche des titres est 0. Les titres
+réellement affichés en HIDE Display, mesurés dans l'aperçu :
 
-| Rôle, en caractère large | Téléphone | Ordinateur |
-|---|---|---|
-| Titre de page (`h1` d'une tête de page ou de collection) | 31 px | 62 px |
-| Titre de section (`h2`) | 20 px | 28 px |
-| Titre d'une carte de l'accueil, « La maison » | 22 px | 22 à 34 px |
-| Nom du produit sur sa fiche | 20 px | 26 px |
-| Prix sur la fiche | 14 px | 14 px |
-| Menu, bouton, onglet, taille, nom et prix sur une carte, intitulé | 11 px | 11 px |
-| Intitulé secondaire (nom d'une option, « Ajout rapide ») | 10 px | 10 px |
-| Lien du menu du téléphone | 17 px | — |
+| Titre, en HIDE Display | 390 px | 768 px | 1280 px | 1920 px |
+|---|---|---|---|---|
+| Titre de page (`h1` d'une tête de page ou de collection) | 44 px | 47 px | 78 px | 88 px |
+| Titre de la recherche, du panier (`.page-head__title`) | 26 px | 28 px | 46 px | 58 px |
+| Titre de section (`h2`, `.t-h2`) | 28 px | 28 px | 36 px | 40 px |
+| « La maison » et ses cartes (`.ncs__head`, `.ncs__title`) | 32 px | 32 à 36 px | 44 px | 48 px |
+| Titre des principes | 30 px | 43 px | 50 px | 50 px |
+| Titre de l'affiche, du bandeau de déclaration | 24 à 29 px | 30 à 42 px | 51 à 69 px | 70 à 72 px |
+| Nom du produit sur sa fiche | 30 px | 30 px | 32 px | 40 px |
+| Intitulé d'un point de La Maison (`.value__title`, `.details__trigger`) | 24 à 28 px | 24 à 28 px | 26 à 28 px | 28 à 32 px |
+| Lien du menu du téléphone | 22 px | 31 px | — | — |
+| Code 404 | 58 px | 92 px | 154 px | 154 px |
+
+Les menus de l'ordinateur, les boutons, les prix et les noms de produit sur une
+carte gardent les tailles du caractère droit du premier tableau.
 
 Règles :
 
@@ -198,9 +220,8 @@ Règles :
 - Pas de numéros « 01, 02, 03 » sur ce qui n'est pas une suite d'étapes.
 - Pas de flèche collée au texte d'un lien, pas de points médians pour séparer
   des informations : une virgule ou une ligne par information.
-- Rien sous 12 px en caractère droit ; le caractère large descend à 11 px, 10 px
-  pour un intitulé secondaire. Un paragraphe ne dépasse pas 62 caractères par
-  ligne.
+- Rien sous 12 px en caractère droit, rien sous 20 px en HIDE Display. Un
+  paragraphe ne dépasse pas 62 caractères par ligne.
 - Les prix s'écrivent avec des chiffres alignés (`tabular-nums`).
 
 ## Layout
@@ -458,9 +479,9 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 - Du doré, des dégradés de décor, du verre dépoli, des lueurs, des effets
   futuristes.
-- Une quatrième police, de l'italique, des capitales espacées. Le caractère
-  large dans un paragraphe, une légende ou un champ. La calligraphie dans un
-  menu, un bouton, un prix ou un paragraphe.
+- Une quatrième police à l'écran, de l'italique, des capitales espacées. HIDE
+  Display sous 20 px, dans un paragraphe, un bouton, un prix ou un champ. La
+  calligraphie dans un menu, un bouton, un prix ou un paragraphe.
 - De faux avis, de faux compteurs de ventes, de fausses ruptures de stock, un
   compte à rebours.
 - Annoncer une fabrication, une composition, un grammage ou une certification
@@ -474,12 +495,10 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 ## Known gaps
 
-- **Akira Expanded** : la marque l'a demandée pour les écritures courantes.
-  C'est une police payante de Typologic ; sa version gratuite est réservée à un
-  usage personnel. Ses fichiers sous licence ne sont pas encore fournis :
-  HIDE Wide (Archivo, libre) tient sa place. Quand ils arrivent, ils remplacent
-  `hide-wide-900.woff2`, restent hors du dépôt public comme le film, et il faut
-  vérifier leurs accents français et leurs minuscules avant de livrer.
+- **Italiana** n'a ni « œ », ni « Ÿ », ni « € » : dans un titre, ces signes
+  s'affichent en caractère droit, un peu plus gras que leurs voisins. Aucun
+  titre du thème n'en contient ; à vérifier si un nom de produit ou de page en
+  ajoute un (« Cœur », « Œuvre »).
 - La photo du kimono à plat et celle du sac de face sont celles fournies par
   la marque le 8 décembre 2026, sur fond ivoire. Les autres vues (dos, épaule,
   revers, sac de côté) sont encore les images de départ, sur leurs propres

@@ -178,10 +178,17 @@
       },
       {
         "type": "checkbox",
+        "id": "type_display",
+        "label": "Calligraphic face for titles",
+        "default": true,
+        "info": "HIDE Display (Italiana, SIL Open Font License), shipped with the theme. Menus, buttons, prices and texts stay in HIDE Grotesk."
+      },
+      {
+        "type": "checkbox",
         "id": "type_wide",
         "label": "Wide bold face for titles, menus and buttons",
-        "default": true,
-        "info": "With the bundled typeface only. Long texts stay in the upright face. Untick to go back to one face."
+        "default": false,
+        "info": "Archivo at its widest and heaviest. Off by default; ticked, it takes the place of the calligraphic face."
       },
       {
         "type": "checkbox",
