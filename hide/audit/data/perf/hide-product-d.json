@@ -4,11 +4,11 @@
   "url": "http://localhost:4300/products/kimono-signature",
   "kind": "d",
   "runs": 3,
-  "ttfb": 37,
-  "fcp": 140,
-  "lcp": 140,
+  "ttfb": 19,
+  "fcp": 104,
+  "lcp": 104,
   "lcpEl": {
-   "t": 140,
+   "t": 120,
    "size": 557634,
    "tag": "img",
    "cls": "",
@@ -17,16 +17,16 @@
   "cls": 0,
   "tbt": 0,
   "longestTask": 0,
-  "loaf": 1,
-  "loafWorst": 51,
-  "dcl": 116,
-  "load": 141,
-  "dom": 763,
+  "loaf": 0,
+  "loafWorst": 0,
+  "dcl": 82,
+  "load": 105,
+  "dom": 749,
   "htmlKb": 107,
   "htmlDecodedKb": 107,
   "requests": 25,
   "failed": 0,
-  "kb": 2361,
+  "kb": 2365,
   "byType": {
    "Document": {
     "n": 1,
@@ -38,7 +38,7 @@
    },
    "Stylesheet": {
     "n": 5,
-    "kb": 223
+    "kb": 227
    },
    "Script": {
     "n": 4,
@@ -78,18 +78,18 @@
  "runs": [
   {
    "run": 1,
-   "loadWall": 144,
+   "loadWall": 115,
    "load": {
-    "ttfb": 37,
-    "dcl": 117,
-    "load": 141,
+    "ttfb": 20,
+    "dcl": 82,
+    "load": 112,
     "htmlKb": 107,
     "htmlDecodedKb": 107,
-    "dom": 763,
-    "now": 5147,
-    "fcp": 140,
+    "dom": 749,
+    "now": 5121,
+    "fcp": 120,
     "lcp": {
-     "t": 140,
+     "t": 120,
      "size": 557634,
      "tag": "img",
      "cls": "",
@@ -101,15 +101,15 @@
     "longestTask": 0,
     "tbt": 0,
     "loaf": 1,
-    "loafWorst": 62,
+    "loafWorst": 56,
     "loafBlocking": 0,
     "loafTop": [
      {
-      "t": 49,
-      "d": 62,
+      "t": 29,
+      "d": 56,
       "block": 0,
       "scripts": [
-       "hide.js:39"
+       "hide.js:28"
       ]
      }
     ]
@@ -118,7 +118,7 @@
     "requests": 25,
     "loaded": 25,
     "failed": 0,
-    "kb": 2361,
+    "kb": 2365,
     "byType": {
      "Document": {
       "n": 1,
@@ -130,7 +130,7 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 223
+      "kb": 227
      },
      "Script": {
       "n": 4,
@@ -151,7 +151,7 @@
    "scroll": {
     "asked": 6000,
     "reached": 6655,
-    "frames": 679,
+    "frames": 678,
     "seconds": 11.3,
     "fps": 60,
     "median": 16.7,
@@ -174,11 +174,11 @@
     },
     "bag": {
      "frames": {
-      "frames": 67,
+      "frames": 68,
       "seconds": 1.1,
       "fps": 60,
       "median": 16.7,
-      "p95": 16.7,
+      "p95": 16.8,
       "worst": 17,
       "over25": 0,
       "over50": 0,
@@ -188,28 +188,28 @@
      "interaction": 24,
      "events": [
       {
-       "id": 2635,
+       "id": 1914,
        "name": "pointerdown",
        "d": 24,
-       "t": 25408,
+       "t": 25371,
        "input": 2,
-       "proc": 0
+       "proc": 1
       },
       {
-       "id": 2635,
+       "id": 1914,
        "name": "pointerup",
        "d": 24,
-       "t": 25408,
-       "input": 2,
+       "t": 25371,
+       "input": 3,
        "proc": 0
       },
       {
-       "id": 2635,
+       "id": 1914,
        "name": "click",
        "d": 24,
-       "t": 25408,
-       "input": 2,
-       "proc": 2
+       "t": 25371,
+       "input": 4,
+       "proc": 4
       }
      ]
     }
@@ -217,18 +217,18 @@
   },
   {
    "run": 2,
-   "loadWall": 147,
+   "loadWall": 107,
    "load": {
-    "ttfb": 49,
-    "dcl": 116,
-    "load": 145,
+    "ttfb": 19,
+    "dcl": 75,
+    "load": 105,
     "htmlKb": 107,
     "htmlDecodedKb": 107,
-    "dom": 763,
-    "now": 5151,
-    "fcp": 156,
+    "dom": 749,
+    "now": 5109,
+    "fcp": 104,
     "lcp": {
-     "t": 156,
+     "t": 104,
      "size": 557634,
      "tag": "img",
      "cls": "",
@@ -239,25 +239,16 @@
     "longtasks": 0,
     "longestTask": 0,
     "tbt": 0,
-    "loaf": 1,
-    "loafWorst": 51,
+    "loaf": 0,
+    "loafWorst": 0,
     "loafBlocking": 0,
-    "loafTop": [
-     {
-      "t": 62,
-      "d": 51,
-      "block": 0,
-      "scripts": [
-       "hide.js:31"
-      ]
-     }
-    ]
+    "loafTop": []
    },
    "net": {
     "requests": 25,
     "loaded": 25,
     "failed": 0,
-    "kb": 2361,
+    "kb": 2365,
     "byType": {
      "Document": {
       "n": 1,
@@ -269,7 +260,7 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 223
+      "kb": 227
      },
      "Script": {
       "n": 4,
@@ -327,26 +318,26 @@
      "interaction": 24,
      "events": [
       {
-       "id": 8799,
+       "id": 2737,
        "name": "pointerdown",
        "d": 24,
-       "t": 25403,
-       "input": 1,
-       "proc": 0
+       "t": 25355,
+       "input": 2,
+       "proc": 1
       },
       {
-       "id": 8799,
+       "id": 2737,
        "name": "pointerup",
        "d": 24,
-       "t": 25403,
+       "t": 25355,
        "input": 2,
        "proc": 0
       },
       {
-       "id": 8799,
+       "id": 2737,
        "name": "click",
        "d": 24,
-       "t": 25403,
+       "t": 25355,
        "input": 2,
        "proc": 2
       }
@@ -356,18 +347,18 @@
   },
   {
    "run": 3,
-   "loadWall": 113,
+   "loadWall": 98,
    "load": {
-    "ttfb": 26,
-    "dcl": 83,
-    "load": 111,
+    "ttfb": 17,
+    "dcl": 85,
+    "load": 97,
     "htmlKb": 107,
     "htmlDecodedKb": 107,
-    "dom": 763,
-    "now": 5116,
-    "fcp": 116,
+    "dom": 749,
+    "now": 5100,
+    "fcp": 84,
     "lcp": {
-     "t": 116,
+     "t": 84,
      "size": 557634,
      "tag": "img",
      "cls": "",
@@ -387,7 +378,7 @@
     "requests": 25,
     "loaded": 25,
     "failed": 0,
-    "kb": 2361,
+    "kb": 2365,
     "byType": {
      "Document": {
       "n": 1,
@@ -399,7 +390,7 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 223
+      "kb": 227
      },
      "Script": {
       "n": 4,
@@ -443,7 +434,7 @@
     },
     "bag": {
      "frames": {
-      "frames": 67,
+      "frames": 68,
       "seconds": 1.1,
       "fps": 60,
       "median": 16.7,
@@ -457,28 +448,28 @@
      "interaction": 24,
      "events": [
       {
-       "id": 817,
+       "id": 4972,
        "name": "pointerdown",
        "d": 24,
-       "t": 25350,
-       "input": 2,
-       "proc": 1
-      },
-      {
-       "id": 817,
-       "name": "pointerup",
-       "d": 24,
-       "t": 25350,
-       "input": 3,
+       "t": 25342,
+       "input": 1,
        "proc": 0
       },
       {
-       "id": 817,
+       "id": 4972,
+       "name": "pointerup",
+       "d": 24,
+       "t": 25342,
+       "input": 2,
+       "proc": 0
+      },
+      {
+       "id": 4972,
        "name": "click",
        "d": 24,
-       "t": 25350,
-       "input": 3,
-       "proc": 3
+       "t": 25342,
+       "input": 2,
+       "proc": 2
       }
      ]
     }

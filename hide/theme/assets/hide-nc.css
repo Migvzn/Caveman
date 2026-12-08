@@ -314,11 +314,47 @@ input::placeholder, textarea::placeholder, .search-form__input::placeholder { co
   /* Deux pièces ou plus : deux colonnes. Une pièce seule garde toute la largeur. */
   .hshop__grid:has(> .hshop__item:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Le nom tient sur une ligne, le prix passe dessous. */
-  .hshop__grid:has(> .hshop__item:nth-child(2)) .card__info { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding-inline: 10px; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .card__info { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding-inline: 2px; }
   .hshop__grid:has(> .hshop__item:nth-child(2)) .card__info > * { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
-  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy { padding-inline: 8px; }
+  .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy { padding-inline: 0; }
   .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__sizes { gap: 4px; }
   /* Cinq tailles sur une ligne : 44px de haut, la largeur se partage. */
   .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__size { min-height: 44px; padding: 0; border-radius: var(--radius-s); font-size: 13px; }
   .hshop__grid:has(> .hshop__item:nth-child(2)) .shop-buy__add { padding-inline: 6px; font-size: 13px; }
 }
+
+/* 21. De l'air entre les pièces, et du mouvement ------------------------------------- */
+/* Les pièces ne se touchent plus : une marge sur les côtés, un vrai intervalle entre deux pièces, des photos aux coins arrondis. */
+.hshop > .container { padding-inline: var(--gutter); }
+.hshop__title, .hshop__tabs, .hshop__more { padding-inline: 0; }
+.hshop__grid, .product-grid { gap: 44px 16px; }
+.product-grid { margin-inline: 0; }
+.hshop .card__media, .hshop .card__visual, .product-grid .card__media, .product-grid .card__visual { border-radius: var(--radius-media); }
+.hshop .card__media, .product-grid .card__media { overflow: hidden; }
+.hshop .card__info, .product-grid .card__info { padding-inline: 2px; }
+.hshop .shop-buy { padding-inline: 0; }
+.hshop__more { margin-top: 48px; }
+@media (min-width: 750px) {
+  .hshop__grid, .product-grid { gap: 64px 32px; }
+  /* Deux pièces seules ne s'étirent pas sur toute la largeur : la boutique se resserre autour d'elles. */
+  .hshop > .container:not(:has(.hshop__item:nth-child(3))) { max-width: calc(960px + var(--gutter) * 2); margin-inline: auto; }
+}
+@media (min-width: 1200px) { .hshop__grid, .product-grid { gap: 80px 48px; } }
+
+/* Mouvement : lent, une seule fois, jamais en boucle. Rien ne bouge pour qui demande moins d'animations. */
+/* Ce qui est à l'écran à l'ouverture n'attend pas le script pour se montrer : l'état caché ne vaut qu'une fois le script
+   arrivé (reveal-ready), et seulement pour ce qui attend plus bas dans la page. */
+html:not(.reveal-ready) [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+html:not(.reveal-ready) [data-reveal], html.reveal-arming [data-reveal] { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .hshop .card__media img, .product-grid .card__media img { transition: transform 1.1s var(--ease), opacity var(--t-slow) var(--ease); }
+    .hshop .card:hover .card__media img, .product-grid .card:hover .card__media img { transform: scale(1.035); }
+  }
+  /* Les photos des cartes de la maison arrivent un peu agrandies et se posent pendant le défilement.
+     Le navigateur lie lui-même l'animation au défilement : aucun script, et rien du tout là où il ne sait pas le faire. */
+  @supports (animation-timeline: view()) {
+    .ncs__media img { animation: nc-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  }
+}
+@keyframes nc-settle { from { transform: scale(1.1); } to { transform: none; } }

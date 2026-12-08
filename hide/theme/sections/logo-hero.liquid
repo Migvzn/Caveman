@@ -1,7 +1,12 @@
 {{ 'nc-home.css' | asset_url | stylesheet_tag }}
 {%- comment -%}
-  A plain opening for the home page: the HIDE logo, large, and one sentence under it.
-  No film and no photograph. The sentence is the page's main heading.
+  The opening of the home page: the HIDE logo, still, and one sentence under it. The sentence is the page's main heading.
+  With a film (a video file from the store, or the film that ships with the theme), the film plays behind the logo in a
+  16:9 frame, edge to edge, without sound, under a dark veil. The logo and the sentence turn to ivory. The logo does not move.
+  Without a film: a plain card in the chosen colour.
+  The film waits for the page to finish loading, stops when it leaves the screen, and has a pause button. It does not start
+  by itself for a visitor who asks for reduced motion or for data saving: the still image stays, and the button plays it.
+  Under the veil the still does not need to be sharp: a phone is given the half-size one, which leaves the line to the style sheets.
   A logo file chosen here replaces the drawn logo; otherwise the emblem and the name are drawn in vector form
   and take the colour of the text.
 {%- endcomment -%}
@@ -11,22 +16,80 @@
   if line == blank
     assign line = 'sections.logo_hero.text' | t
   endif
+  assign film = false
+  assign film_src = ''
+  assign film_small = ''
+  if s.video != blank
+    assign main_h = 0
+    assign small_h = 0
+    for source in s.video.sources
+      if source.format == 'mp4'
+        if source.height <= 720 and source.height > main_h
+          assign main_h = source.height
+          assign film_src = source.url
+        endif
+        if source.height <= 480 and source.height > small_h
+          assign small_h = source.height
+          assign film_small = source.url
+        endif
+      endif
+    endfor
+    if film_src == ''
+      for source in s.video.sources
+        if source.format == 'mp4'
+          assign film_src = source.url
+          break
+        endif
+      endfor
+    endif
+  elsif s.film_starter == 'fight'
+    assign film_src = 'hide-hero-fight.mp4' | asset_url
+    assign film_small = 'hide-hero-fight-s.mp4' | asset_url
+  endif
+  if film_src != ''
+    assign film = true
+  endif
+  assign scheme = s.color_scheme
+  if film
+    assign scheme = 'carbon'
+  endif
 -%}
-<section class="lgh lgh--{{ s.height }}">
-  <div class="lgh__card scheme-{{ s.color_scheme }}">
-    {%- if s.image != blank -%}
-      <div class="lgh__logo lgh__logo--file">
-        {{- s.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 340px, 52vw', loading: 'eager', fetchpriority: 'high', alt: shop.name -}}
-      </div>
-    {%- else -%}
-      <div class="lgh__logo" aria-hidden="true">
-        {%- unless s.logo_layout == 'wordmark' -%}{% render 'emblem', class: 'lgh__emblem' %}{%- endunless -%}
-        {%- unless s.logo_layout == 'emblem' -%}{% render 'logo', layout: 'wordmark', class: 'lgh__wordmark' %}{%- endunless -%}
+<section class="lgh lgh--{{ s.height }}{% if film %} lgh--film lgh--m-{{ s.mobile_frame }}{% endif %}">
+  <div class="lgh__card scheme-{{ scheme }}"{% if film %} data-lgh style="--veil: {{ s.overlay }}%"{% endif %}>
+    {%- if film -%}
+      <div class="lgh__media">
+        {%- if s.video != blank -%}
+          {%- if s.video.preview_image != blank -%}
+            {{- s.video.preview_image | image_url: width: 1600 | image_tag: class: 'lgh__still', widths: '640, 960, 1280, 1600', sizes: '(max-width: 749px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: '' -}}
+          {%- endif -%}
+        {%- else -%}
+          <img class="lgh__still" src="{{ 'hide-hero-fight.jpg' | asset_url }}" srcset="{{ 'hide-hero-fight-s.jpg' | asset_url }} 640w, {{ 'hide-hero-fight.jpg' | asset_url }} 1280w" sizes="(max-width: 749px) 50vw, 100vw" alt="" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
+        {%- endif -%}
+        <video class="lgh__film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1280" height="720" data-lgh-film data-src="{{ film_src }}"{% if film_small != '' %} data-src-small="{{ film_small }}"{% endif %}></video>
       </div>
     {%- endif -%}
-    <h1 class="lgh__line">{% if s.image == blank %}<span class="visually-hidden">{{ shop.name | escape }}. </span>{% endif %}{{ line | escape }}</h1>
-    {%- if s.button_label != blank -%}
-      <a class="btn btn--primary lgh__btn" href="{{ s.button_link | default: '#shop' }}">{{ s.button_label | escape }}</a>
+    <div class="lgh__body">
+      {%- if s.image != blank -%}
+        <div class="lgh__logo lgh__logo--file">
+          {{- s.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 340px, 52vw', loading: 'eager', fetchpriority: 'high', alt: shop.name -}}
+        </div>
+      {%- else -%}
+        <div class="lgh__logo" aria-hidden="true">
+          {%- unless s.logo_layout == 'wordmark' -%}{% render 'emblem', class: 'lgh__emblem' %}{%- endunless -%}
+          {%- unless s.logo_layout == 'emblem' -%}{% render 'logo', layout: 'wordmark', class: 'lgh__wordmark' %}{%- endunless -%}
+        </div>
+      {%- endif -%}
+      <h1 class="lgh__line">{% if s.image == blank %}<span class="visually-hidden">{{ shop.name | escape }}. </span>{% endif %}{{ line | escape }}</h1>
+      {%- if s.button_label != blank -%}
+        <a class="btn btn--primary lgh__btn" href="{{ s.button_link | default: '#shop' }}">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    {%- if film -%}
+      <button type="button" class="lgh__toggle" data-lgh-toggle data-label-play="{{ 'general.accessibility.play_film' | t | escape }}" data-label-pause="{{ 'general.accessibility.pause_film' | t | escape }}" aria-label="{{ 'general.accessibility.play_film' | t | escape }}">
+        <svg class="lgh__icon lgh__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z"/></svg>
+        <svg class="lgh__icon lgh__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg>
+      </button>
+      <script src="{{ 'nc-home.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
   </div>
 </section>
@@ -37,6 +100,45 @@
   "tag": "div",
   "class": "shopify-section--logo-hero",
   "settings": [
+    { "type": "header", "content": "Film" },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Your own film",
+      "info": "16:9, a few seconds, without sound. It replaces the film below."
+    },
+    {
+      "type": "select",
+      "id": "film_starter",
+      "label": "Film that ships with the theme",
+      "options": [
+        { "value": "none", "label": "None: a plain colour" },
+        { "value": "fight", "label": "The HIDE film, black and white" }
+      ],
+      "default": "fight"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Dark veil over the film",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 60,
+      "info": "Keeps the logo readable over bright images."
+    },
+    {
+      "type": "select",
+      "id": "mobile_frame",
+      "label": "Frame on a phone",
+      "options": [
+        { "value": "wide", "label": "16:9, the whole image" },
+        { "value": "tall", "label": "4:5, taller, sides cut" }
+      ],
+      "default": "wide",
+      "info": "In 16:9 the button is left out on a phone."
+    },
     { "type": "header", "content": "Logo" },
     {
       "type": "select",
@@ -53,7 +155,7 @@
       "type": "image_picker",
       "id": "image",
       "label": "Your own logo file",
-      "info": "Replaces the drawn logo. On a dark colour, use a light file."
+      "info": "Replaces the drawn logo. On a film or a dark colour, use a light file."
     },
     { "type": "header", "content": "Text" },
     {
@@ -64,7 +166,7 @@
     },
     { "type": "text", "id": "button_label", "label": "Button label" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "header", "content": "Section" },
+    { "type": "header", "content": "Without a film" },
     {
       "type": "select",
       "id": "color_scheme",

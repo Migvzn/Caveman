@@ -79,3 +79,47 @@
   .lgh__btn { animation-delay: 200ms; }
 }
 @keyframes lgh-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---- Home: the film behind the logo, in a 16:9 frame from edge to edge ---- */
+.lgh.lgh--film { max-width: none; padding: 0; }
+.lgh--film .lgh__card { position: relative; isolation: isolate; width: 100%; min-height: 0; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--header-h, 64px) - 40px); padding: 16px; border-radius: 0; overflow: hidden; background: var(--c-carbon); color: var(--c-ivory); }
+.lgh__media { position: absolute; inset: 0; z-index: -1; }
+.lgh__still, .lgh__film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.lgh__film { opacity: 0; transition: opacity 700ms var(--ease, cubic-bezier(.23, 1, .32, 1)); }
+.lgh__card.is-started .lgh__film { opacity: 1; }
+/* One flat veil, no gradient: the film has very bright frames and the logo has to stay readable on each of them. */
+.lgh__media::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--c-carbon) var(--veil, 50%), transparent); }
+.lgh__body { display: flex; flex-direction: column; align-items: center; }
+.lgh--film .lgh__logo { gap: clamp(8px, 1.5vw, 24px); }
+.lgh--film .lgh__emblem { width: clamp(36px, 6.4vw, 104px); }
+.lgh--film .lgh__wordmark { --logo-w: clamp(116px, 21vw, 320px); }
+.lgh--film .lgh__line { max-width: none; margin-top: clamp(10px, 2vw, 32px); font-size: clamp(14px, 1.5vw, 22px); color: var(--c-ivory); }
+.lgh--film .lgh__btn { margin-top: clamp(16px, 2vw, 28px); }
+.lgh__toggle { position: absolute; right: 4px; bottom: 4px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--c-ivory); transition: color 200ms ease; }
+/* The button is 44 px to the finger; the disc drawn inside it is smaller on a phone, where the frame is low. */
+.lgh__toggle::before { content: ''; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--c-ivory) 55%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--c-carbon) 55%, transparent); transition: background-color 200ms ease, border-color 200ms ease; }
+.lgh__toggle:focus-visible { outline: 2px solid var(--c-ivory); outline-offset: 2px; }
+.lgh__toggle[hidden] { display: none; }
+.lgh__icon { position: relative; width: 14px; height: 14px; fill: currentColor; }
+.lgh__icon--pause, .lgh__card.is-playing .lgh__icon--play { display: none; }
+.lgh__card.is-playing .lgh__icon--pause { display: block; }
+@media (hover: hover) { .lgh__toggle:hover { color: var(--c-carbon); } .lgh__toggle:hover::before { background: var(--c-ivory); border-color: var(--c-ivory); } }
+@media (max-width: 749px) {
+  .lgh--film.lgh--m-wide .lgh__btn { display: none; }
+  .lgh--film.lgh--m-tall .lgh__card { aspect-ratio: 4 / 5; }
+  .lgh--film.lgh--m-tall .lgh__emblem { width: 60px; }
+  .lgh--film.lgh--m-tall .lgh__wordmark { --logo-w: 184px; }
+  .lgh--film.lgh--m-tall .lgh__logo { gap: 16px; }
+  .lgh--film.lgh--m-tall .lgh__line { margin-top: 22px; font-size: 17px; }
+}
+@media (min-width: 990px) { .lgh__toggle { right: 20px; bottom: 20px; } .lgh__toggle::before { inset: 0; } }
+/* As the frame leaves the screen the logo lets go first and the film follows more slowly. Only where the browser ties an
+   animation to the scroll by itself: nothing runs in script, and nothing moves for a visitor who asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lgh--film .lgh__body { animation: lgh-away linear both; animation-timeline: view(); animation-range: exit 0% exit 70%; }
+    .lgh--film .lgh__media { animation: lgh-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes lgh-away { to { opacity: 0; transform: translate3d(0, -22px, 0); } }
+@keyframes lgh-drift { to { transform: translate3d(0, 9%, 0); } }

@@ -4,8 +4,8 @@
       "type": "page-hero",
       "settings": {
         "kicker": "",
-        "title": "Écrivez-nous",
-        "intro": "<p>Conseil de taille, commande, retour : nous répondons à chaque message</p>",
+        "title": "Aide",
+        "intro": "<p>Les questions fréquentes, le guide des tailles et un formulaire pour nous écrire</p>",
         "starter": "none",
         "overlay": 0,
         "overlay_header": false,
@@ -18,7 +18,7 @@
         "heading": "Envoyer un message",
         "text": "<p>Indiquez votre taille et votre poids pour un conseil de taille, ou votre numéro de commande pour toute question sur une livraison</p>",
         "color_scheme": "ivory",
-        "padding_top": "s",
+        "padding_top": "m",
         "padding_bottom": "l"
       }
     },
@@ -80,14 +80,56 @@
         "heading": "Questions fréquentes",
         "text": "",
         "color_scheme": "ivory",
-        "padding_top": "l",
-        "padding_bottom": "l"
+        "padding_top": "s",
+        "padding_bottom": "m"
+      }
+    },
+    "sizes": {
+      "type": "size-guide",
+      "blocks": {
+        "measure": {
+          "type": "step",
+          "settings": {
+            "title": "Mesurer",
+            "text": "<p>Tenez-vous droit, sans chaussures. Notez votre taille, puis votre poids.</p>"
+          }
+        },
+        "read": {
+          "type": "step",
+          "settings": {
+            "title": "Lire le tableau",
+            "text": "<p>Trouvez la ligne qui contient à la fois votre taille et votre poids.</p>"
+          }
+        },
+        "between": {
+          "type": "step",
+          "settings": {
+            "title": "Entre deux tailles",
+            "text": "<p>Écrivez-nous avec votre taille et votre poids. Nous vous dirons quelle taille nous choisirions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "measure",
+        "read",
+        "between"
+      ],
+      "settings": {
+        "heading": "Guide des tailles",
+        "text": "<p>Trouvez votre taille à partir de votre hauteur et de votre poids</p>",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "ivory",
+        "padding_top": "m",
+        "padding_bottom": "m",
+        "anchor": "tailles"
       }
     }
   },
   "order": [
     "hero",
-    "form",
-    "faq"
+    "faq",
+    "sizes",
+    "form"
   ]
 }

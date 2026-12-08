@@ -3,6 +3,9 @@
     "hero": {
       "type": "logo-hero",
       "settings": {
+        "film_starter": "fight",
+        "overlay": 60,
+        "mobile_frame": "wide",
         "logo_layout": "lockup",
         "color_scheme": "burgundy",
         "height": "medium"
@@ -48,21 +51,12 @@
           "type": "card",
           "settings": {
             "words": "",
-            "link": "/pages/lookbook",
-            "starter": "hide-gi-shoulder.jpg",
+            "link": "/pages/philosophy#fabrication",
+            "starter": "hide-gi-lapel.jpg",
             "color_scheme": "stone"
           }
         },
         "c2": {
-          "type": "card",
-          "settings": {
-            "words": "",
-            "link": "/pages/craft",
-            "starter": "hide-gi-lapel.jpg",
-            "color_scheme": "burgundy"
-          }
-        },
-        "c3": {
           "type": "card",
           "settings": {
             "words": "",
@@ -74,8 +68,7 @@
       },
       "block_order": [
         "c1",
-        "c2",
-        "c3"
+        "c2"
       ]
     },
     "philosophy": {
@@ -149,11 +142,42 @@
         "size": "large",
         "show_orbs": true
       }
+    },
+    "campaign": {
+      "type": "campaign",
+      "blocks": {
+        "one": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "alt": "Le dos du kimono, emblème brodé et logotype"
+          }
+        },
+        "two": {
+          "type": "image",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "alt": "Emblème brodé sur le revers"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two"
+      ],
+      "settings": {
+        "heading": "Rien à prouver.\nTout à maîtriser.",
+        "button_label": "",
+        "height": "medium",
+        "overlay": 35,
+        "color_scheme": "carbon"
+      }
     }
   },
   "order": [
     "hero",
     "shop",
+    "campaign",
     "stack",
     "philosophy",
     "newsletter"

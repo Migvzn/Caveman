@@ -13,9 +13,9 @@ T = '/home/user/Caveman/hide/theme/templates/'
 # What stands in for the page's own title and text, where the page template relies on them.
 HEADINGS = {
     'size-guide': {
-        'kicker': 'Client services',
-        'title': 'Size guide',
-        'intro': '<p>Find your size from your height and your weight</p>',
+        'kicker': '',
+        'title': 'Guide des tailles',
+        'intro': '<p>Trouvez votre taille à partir de votre taille et de votre poids</p>',
         'starter': 'none', 'overlay': 0, 'overlay_header': False, 'color_scheme': 'ivory',
     },
 }

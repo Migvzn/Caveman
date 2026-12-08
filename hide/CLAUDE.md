@@ -43,6 +43,14 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
 - Les vraies photos de HIDE passent avant toute autre image.
 - Garder l'emblème qui tourne, seul dans l'en-tête, et la barre du bas sur
   téléphone. Garder la page du fondateur.
+- La tête de l'accueil est un film en 16:9 avec le logo blanc, fixe, devant :
+  pas de logo qui tourne à cet endroit, pas de retour à une tête sans film.
+- De l'air entre les produits, du mouvement au défilement, et peu de pages :
+  La Maison, Le fondateur, Aide. Une nouvelle rubrique entre d'abord dans
+  l'une d'elles.
+- Le film de tête fourni (`theme/assets/hide-hero-fight*`) reste hors du dépôt
+  public tant que la marque n'a pas dit le contraire : ses images ne sont pas
+  toutes à elle.
 - Pas de doré, de dégradé de décor, de verre dépoli, de lueur.
 
 ## Vérifier avant de livrer
@@ -57,4 +65,6 @@ Depuis ce dossier :
   pas les images : le poids des pages y est plus élevé que sur Shopify.
 - Regarder chaque écran modifié à 390, 768, 1280 et 1920 px.
 - Mesures : voir `audit/README.md`. Une seule mesure à la fois.
-- `python3 tools/build_zip.py` reconstruit `dist/hide-theme.zip`.
+- `python3 tools/build_zip.py` reconstruit `dist/hide-theme.zip` (sans le film
+  de tête) et, quand le film est présent, `dist/hide-theme-film.zip` (complet,
+  hors dépôt) : c'est ce second fichier qui se livre.

@@ -3,7 +3,7 @@
   A piece with a single variant has the button alone. A sold-out size is struck through and cannot be chosen:
   availability is read from the product, nothing is invented.
   The button carries the variant once a size is chosen; the quick add of the theme does the rest.
-  Parameters: product
+  Parameters: product, reveal_delay (in milliseconds: the block then comes in on scroll, with its card)
   Usage: render 'shop-buy', product: product
 {%- endcomment -%}
 {%- liquid
@@ -19,7 +19,7 @@
   assign base = product.selected_or_first_available_variant
   assign size_cols = size_count | at_most: 5
 -%}
-<div class="shop-buy" data-shop-buy>
+<div class="shop-buy" data-shop-buy{% if reveal_delay != nil %} data-reveal style="--reveal-delay: {{ reveal_delay }}ms"{% endif %}>
   {%- if product.available == false -%}
     <button type="button" class="btn btn--outline btn--block shop-buy__add" disabled>{{ 'products.product.sold_out' | t }}</button>
   {%- elsif size_index != nil and product.variants.size > 1 -%}

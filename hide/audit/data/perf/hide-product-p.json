@@ -4,29 +4,29 @@
   "url": "http://localhost:4300/products/kimono-signature",
   "kind": "p",
   "runs": 3,
-  "ttfb": 152,
-  "fcp": 2612,
-  "lcp": 2664,
+  "ttfb": 151,
+  "fcp": 2632,
+  "lcp": 2692,
   "lcpEl": {
-   "t": 2664,
+   "t": 2692,
    "size": 190125,
    "tag": "img",
    "cls": "",
    "url": "hide-kimono-flat.jpg"
   },
   "cls": 0,
-  "tbt": 13,
-  "longestTask": 63,
-  "loaf": 3,
-  "loafWorst": 2409,
-  "dcl": 3671,
-  "load": 5727,
-  "dom": 763,
+  "tbt": 33,
+  "longestTask": 83,
+  "loaf": 2,
+  "loafWorst": 2430,
+  "dcl": 3694,
+  "load": 5742,
+  "dom": 749,
   "htmlKb": 107,
   "htmlDecodedKb": 107,
   "requests": 18,
   "failed": 0,
-  "kb": 1124,
+  "kb": 1128,
   "byType": {
    "Document": {
     "n": 1,
@@ -38,7 +38,7 @@
    },
    "Stylesheet": {
     "n": 5,
-    "kb": 223
+    "kb": 227
    },
    "Script": {
     "n": 4,
@@ -53,11 +53,11 @@
     "kb": 45
    }
   },
-  "scrollFps": 59.7,
+  "scrollFps": 59.6,
   "scrollMedian": 16.7,
   "scrollP95": 16.8,
   "scrollWorst": 33,
-  "scrollOver25pct": 0.5,
+  "scrollOver25pct": 0.7,
   "scrollOver50": 0,
   "scrollOver100": 0,
   "scrollTbt": 0,
@@ -65,31 +65,31 @@
   "scrollLoafWorst": 0,
   "scrollReached": 3654,
   "scrollCls": 0,
-  "menuMs": 96,
-  "menuFps": 57.8,
-  "menuWorst": 50,
+  "menuMs": 40,
+  "menuFps": 60,
+  "menuWorst": 17,
   "searchMs": null,
   "searchFps": null,
   "searchWorst": null,
-  "bagMs": 64,
-  "bagFps": 59.2,
-  "bagWorst": 33
+  "bagMs": 40,
+  "bagFps": 60,
+  "bagWorst": 17
  },
  "runs": [
   {
    "run": 1,
-   "loadWall": 5736,
+   "loadWall": 5745,
    "load": {
-    "ttfb": 152,
-    "dcl": 3671,
-    "load": 5733,
+    "ttfb": 151,
+    "dcl": 3751,
+    "load": 5742,
     "htmlKb": 107,
     "htmlDecodedKb": 107,
-    "dom": 763,
-    "now": 12743,
-    "fcp": 2612,
+    "dom": 749,
+    "now": 12751,
+    "fcp": 2636,
     "lcp": {
-     "t": 2664,
+     "t": 2692,
      "size": 190125,
      "tag": "img",
      "cls": "",
@@ -98,24 +98,24 @@
     "cls": 0,
     "shifts": [],
     "longtasks": 1,
-    "longestTask": 57,
-    "tbt": 7,
+    "longestTask": 109,
+    "tbt": 59,
     "loaf": 2,
-    "loafWorst": 2409,
-    "loafBlocking": 10,
+    "loafWorst": 2435,
+    "loafBlocking": 62,
     "loafTop": [
      {
-      "t": 187,
-      "d": 2409,
+      "t": 182,
+      "d": 2435,
       "block": 0,
       "scripts": []
      },
      {
-      "t": 3604,
-      "d": 70,
-      "block": 10,
+      "t": 3625,
+      "d": 114,
+      "block": 62,
       "scripts": [
-       "hide.js:55"
+       "hide.js:107"
       ]
      }
     ]
@@ -124,7 +124,7 @@
     "requests": 18,
     "loaded": 18,
     "failed": 0,
-    "kb": 1124,
+    "kb": 1128,
     "byType": {
      "Document": {
       "n": 1,
@@ -136,7 +136,7 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 223
+      "kb": 227
      },
      "Script": {
       "n": 4,
@@ -157,16 +157,16 @@
    "scroll": {
     "asked": 3654,
     "reached": 3654,
-    "frames": 420,
+    "frames": 418,
     "seconds": 7,
-    "fps": 59.9,
+    "fps": 59.6,
     "median": 16.7,
-    "p95": 16.7,
+    "p95": 16.8,
     "worst": 33,
-    "over25": 1,
+    "over25": 3,
     "over50": 0,
     "over100": 0,
-    "pctOver25": 0.2,
+    "pctOver25": 0.7,
     "longtasks": 0,
     "tbt": 0,
     "loaf": 0,
@@ -177,42 +177,225 @@
    "ix": {
     "menu": {
      "frames": {
-      "frames": 73,
+      "frames": 75,
       "seconds": 1.2,
-      "fps": 59.2,
+      "fps": 60,
       "median": 16.7,
-      "p95": 16.8,
-      "worst": 33,
-      "over25": 1,
+      "p95": 16.7,
+      "worst": 17,
+      "over25": 0,
       "over50": 0,
       "over100": 0,
-      "pctOver25": 1.4
+      "pctOver25": 0
+     },
+     "interaction": 56,
+     "events": [
+      {
+       "id": 750,
+       "name": "pointerdown",
+       "d": 56,
+       "t": 20813,
+       "input": 7,
+       "proc": 2
+      },
+      {
+       "id": 750,
+       "name": "pointerup",
+       "d": 56,
+       "t": 20813,
+       "input": 10,
+       "proc": 0
+      },
+      {
+       "id": 750,
+       "name": "click",
+       "d": 56,
+       "t": 20813,
+       "input": 22,
+       "proc": 13
+      }
+     ]
+    },
+    "bag": {
+     "frames": {
+      "frames": 71,
+      "seconds": 1.2,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.7,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
      },
      "interaction": 40,
      "events": [
       {
-       "id": 5821,
+       "id": 764,
        "name": "pointerdown",
        "d": 40,
-       "t": 20804,
-       "input": 7,
+       "t": 22743,
+       "input": 10,
        "proc": 1
       },
       {
-       "id": 5821,
+       "id": 764,
        "name": "pointerup",
        "d": 40,
-       "t": 20804,
-       "input": 9,
+       "t": 22743,
+       "input": 12,
        "proc": 0
       },
       {
-       "id": 5821,
+       "id": 764,
        "name": "click",
        "d": 40,
-       "t": 20804,
-       "input": 18,
-       "proc": 11
+       "t": 22743,
+       "input": 21,
+       "proc": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "loadWall": 5744,
+   "load": {
+    "ttfb": 152,
+    "dcl": 3693,
+    "load": 5741,
+    "htmlKb": 107,
+    "htmlDecodedKb": 107,
+    "dom": 749,
+    "now": 12751,
+    "fcp": 2628,
+    "lcp": {
+     "t": 2696,
+     "size": 190125,
+     "tag": "img",
+     "cls": "",
+     "url": "hide-kimono-flat.jpg"
+    },
+    "cls": 0,
+    "shifts": [],
+    "longtasks": 1,
+    "longestTask": 83,
+    "tbt": 33,
+    "loaf": 2,
+    "loafWorst": 2430,
+    "loafBlocking": 36,
+    "loafTop": [
+     {
+      "t": 188,
+      "d": 2430,
+      "block": 0,
+      "scripts": []
+     },
+     {
+      "t": 3593,
+      "d": 87,
+      "block": 36,
+      "scripts": [
+       "hide.js:83"
+      ]
+     }
+    ]
+   },
+   "net": {
+    "requests": 18,
+    "loaded": 18,
+    "failed": 0,
+    "kb": 1128,
+    "byType": {
+     "Document": {
+      "n": 1,
+      "kb": 107
+     },
+     "Font": {
+      "n": 2,
+      "kb": 32
+     },
+     "Stylesheet": {
+      "n": 5,
+      "kb": 227
+     },
+     "Script": {
+      "n": 4,
+      "kb": 93
+     },
+     "Image": {
+      "n": 5,
+      "kb": 624
+     },
+     "Media": {
+      "n": 1,
+      "kb": 45
+     }
+    },
+    "hostsOk": 1,
+    "failedHosts": 0
+   },
+   "scroll": {
+    "asked": 3654,
+    "reached": 3654,
+    "frames": 419,
+    "seconds": 7,
+    "fps": 59.6,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 33,
+    "over25": 3,
+    "over50": 0,
+    "over100": 0,
+    "pctOver25": 0.7,
+    "longtasks": 0,
+    "tbt": 0,
+    "loaf": 0,
+    "loafWorst": 0,
+    "loafTop": [],
+    "clsDuring": 0
+   },
+   "ix": {
+    "menu": {
+     "frames": {
+      "frames": 75,
+      "seconds": 1.2,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.7,
+      "worst": 17,
+      "over25": 0,
+      "over50": 0,
+      "over100": 0,
+      "pctOver25": 0
+     },
+     "interaction": 40,
+     "events": [
+      {
+       "id": 7958,
+       "name": "pointerdown",
+       "d": 40,
+       "t": 20818,
+       "input": 12,
+       "proc": 1
+      },
+      {
+       "id": 7958,
+       "name": "pointerup",
+       "d": 40,
+       "t": 20818,
+       "input": 13,
+       "proc": 0
+      },
+      {
+       "id": 7958,
+       "name": "click",
+       "d": 40,
+       "t": 20818,
+       "input": 22,
+       "proc": 9
       }
      ]
     },
@@ -232,217 +415,28 @@
      "interaction": 40,
      "events": [
       {
-       "id": 5835,
+       "id": 7972,
        "name": "pointerdown",
        "d": 40,
-       "t": 22733,
-       "input": 15,
-       "proc": 2
-      },
-      {
-       "id": 5835,
-       "name": "pointerup",
-       "d": 40,
-       "t": 22733,
-       "input": 18,
-       "proc": 0
-      },
-      {
-       "id": 5835,
-       "name": "click",
-       "d": 40,
-       "t": 22733,
-       "input": 25,
-       "proc": 8
-      }
-     ]
-    }
-   }
-  },
-  {
-   "run": 2,
-   "loadWall": 5730,
-   "load": {
-    "ttfb": 151,
-    "dcl": 3720,
-    "load": 5727,
-    "htmlKb": 107,
-    "htmlDecodedKb": 107,
-    "dom": 763,
-    "now": 12737,
-    "fcp": 2600,
-    "lcp": {
-     "t": 2660,
-     "size": 190125,
-     "tag": "img",
-     "cls": "",
-     "url": "hide-kimono-flat.jpg"
-    },
-    "cls": 0,
-    "shifts": [],
-    "longtasks": 2,
-    "longestTask": 86,
-    "tbt": 47,
-    "loaf": 4,
-    "loafWorst": 2397,
-    "loafBlocking": 55,
-    "loafTop": [
-     {
-      "t": 188,
-      "d": 2397,
-      "block": 0,
-      "scripts": []
-     },
-     {
-      "t": 3618,
-      "d": 90,
-      "block": 39,
-      "scripts": [
-       "hide.js:82"
-      ]
-     },
-     {
-      "t": 2645,
-      "d": 77,
-      "block": 16,
-      "scripts": []
-     }
-    ]
-   },
-   "net": {
-    "requests": 18,
-    "loaded": 18,
-    "failed": 0,
-    "kb": 1124,
-    "byType": {
-     "Document": {
-      "n": 1,
-      "kb": 107
-     },
-     "Font": {
-      "n": 2,
-      "kb": 32
-     },
-     "Stylesheet": {
-      "n": 5,
-      "kb": 223
-     },
-     "Script": {
-      "n": 4,
-      "kb": 93
-     },
-     "Image": {
-      "n": 5,
-      "kb": 624
-     },
-     "Media": {
-      "n": 1,
-      "kb": 45
-     }
-    },
-    "hostsOk": 1,
-    "failedHosts": 0
-   },
-   "scroll": {
-    "asked": 3654,
-    "reached": 3654,
-    "frames": 419,
-    "seconds": 7,
-    "fps": 59.7,
-    "median": 16.7,
-    "p95": 16.8,
-    "worst": 33,
-    "over25": 2,
-    "over50": 0,
-    "over100": 0,
-    "pctOver25": 0.5,
-    "longtasks": 0,
-    "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
-    "loafTop": [],
-    "clsDuring": 0
-   },
-   "ix": {
-    "menu": {
-     "frames": {
-      "frames": 76,
-      "seconds": 1.3,
-      "fps": 57,
-      "median": 16.7,
-      "p95": 16.8,
-      "worst": 67,
-      "over25": 2,
-      "over50": 1,
-      "over100": 0,
-      "pctOver25": 2.6
-     },
-     "interaction": 104,
-     "events": [
-      {
-       "id": 6990,
-       "name": "pointerdown",
-       "d": 104,
-       "t": 20850,
+       "t": 22750,
        "input": 16,
-       "proc": 4
+       "proc": 1
       },
       {
-       "id": 6990,
+       "id": 7972,
        "name": "pointerup",
-       "d": 104,
-       "t": 20850,
-       "input": 22,
+       "d": 40,
+       "t": 22750,
+       "input": 17,
        "proc": 0
       },
       {
-       "id": 6990,
+       "id": 7972,
        "name": "click",
-       "d": 104,
-       "t": 20850,
-       "input": 48,
-       "proc": 33
-      }
-     ]
-    },
-    "bag": {
-     "frames": {
-      "frames": 71,
-      "seconds": 1.2,
-      "fps": 59.2,
-      "median": 16.7,
-      "p95": 16.7,
-      "worst": 33,
-      "over25": 1,
-      "over50": 0,
-      "over100": 0,
-      "pctOver25": 1.4
-     },
-     "interaction": 64,
-     "events": [
-      {
-       "id": 7004,
-       "name": "pointerdown",
-       "d": 64,
-       "t": 22820,
-       "input": 12,
-       "proc": 2
-      },
-      {
-       "id": 7004,
-       "name": "pointerup",
-       "d": 64,
-       "t": 22820,
-       "input": 15,
-       "proc": 0
-      },
-      {
-       "id": 7004,
-       "name": "click",
-       "d": 64,
-       "t": 22820,
-       "input": 30,
-       "proc": 13
+       "d": 40,
+       "t": 22750,
+       "input": 25,
+       "proc": 7
       }
      ]
     }
@@ -450,18 +444,18 @@
   },
   {
    "run": 3,
-   "loadWall": 5723,
+   "loadWall": 5744,
    "load": {
-    "ttfb": 152,
-    "dcl": 3660,
-    "load": 5720,
+    "ttfb": 151,
+    "dcl": 3694,
+    "load": 5742,
     "htmlKb": 107,
     "htmlDecodedKb": 107,
-    "dom": 763,
-    "now": 12731,
-    "fcp": 2616,
+    "dom": 749,
+    "now": 12750,
+    "fcp": 2632,
     "lcp": {
-     "t": 2668,
+     "t": 2632,
      "size": 190125,
      "tag": "img",
      "cls": "",
@@ -470,33 +464,25 @@
     "cls": 0,
     "shifts": [],
     "longtasks": 1,
-    "longestTask": 63,
-    "tbt": 13,
-    "loaf": 3,
-    "loafWorst": 2411,
-    "loafBlocking": 17,
+    "longestTask": 68,
+    "tbt": 18,
+    "loaf": 2,
+    "loafWorst": 2406,
+    "loafBlocking": 21,
     "loafTop": [
      {
-      "t": 184,
-      "d": 2411,
+      "t": 206,
+      "d": 2406,
       "block": 0,
       "scripts": []
      },
      {
-      "t": 3581,
-      "d": 84,
-      "block": 17,
+      "t": 3618,
+      "d": 79,
+      "block": 21,
       "scripts": [
-       "hide.js:63",
-       "product.js:6",
-       "nc-product.js:5"
+       "hide.js:67"
       ]
-     },
-     {
-      "t": 2653,
-      "d": 52,
-      "block": 0,
-      "scripts": []
      }
     ]
    },
@@ -504,7 +490,7 @@
     "requests": 18,
     "loaded": 18,
     "failed": 0,
-    "kb": 1124,
+    "kb": 1128,
     "byType": {
      "Document": {
       "n": 1,
@@ -516,7 +502,7 @@
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 223
+      "kb": 227
      },
      "Script": {
       "n": 4,
@@ -537,16 +523,16 @@
    "scroll": {
     "asked": 3654,
     "reached": 3654,
-    "frames": 419,
+    "frames": 417,
     "seconds": 7,
-    "fps": 59.7,
+    "fps": 59.4,
     "median": 16.7,
     "p95": 16.8,
     "worst": 33,
-    "over25": 2,
+    "over25": 4,
     "over50": 0,
     "over100": 0,
-    "pctOver25": 0.5,
+    "pctOver25": 1,
     "longtasks": 0,
     "tbt": 0,
     "loaf": 0,
@@ -557,83 +543,83 @@
    "ix": {
     "menu": {
      "frames": {
-      "frames": 78,
-      "seconds": 1.3,
-      "fps": 57.8,
+      "frames": 73,
+      "seconds": 1.2,
+      "fps": 60,
       "median": 16.7,
       "p95": 16.8,
-      "worst": 50,
-      "over25": 2,
+      "worst": 17,
+      "over25": 0,
       "over50": 0,
       "over100": 0,
-      "pctOver25": 2.6
+      "pctOver25": 0
      },
-     "interaction": 96,
+     "interaction": 40,
      "events": [
       {
-       "id": 4338,
+       "id": 1022,
        "name": "pointerdown",
-       "d": 96,
-       "t": 20849,
-       "input": 19,
-       "proc": 4
-      },
-      {
-       "id": 4338,
-       "name": "pointerup",
-       "d": 96,
-       "t": 20849,
-       "input": 24,
+       "d": 40,
+       "t": 20784,
+       "input": 12,
        "proc": 1
       },
       {
-       "id": 4338,
+       "id": 1022,
+       "name": "pointerup",
+       "d": 40,
+       "t": 20784,
+       "input": 14,
+       "proc": 0
+      },
+      {
+       "id": 1022,
        "name": "click",
-       "d": 96,
-       "t": 20849,
-       "input": 43,
-       "proc": 23
+       "d": 40,
+       "t": 20784,
+       "input": 22,
+       "proc": 9
       }
      ]
     },
     "bag": {
      "frames": {
-      "frames": 72,
+      "frames": 69,
       "seconds": 1.2,
-      "fps": 58.4,
+      "fps": 60,
       "median": 16.7,
-      "p95": 16.8,
-      "worst": 50,
-      "over25": 1,
+      "p95": 16.7,
+      "worst": 17,
+      "over25": 0,
       "over50": 0,
       "over100": 0,
-      "pctOver25": 1.4
+      "pctOver25": 0
      },
-     "interaction": 88,
+     "interaction": 32,
      "events": [
       {
-       "id": 4352,
+       "id": 1036,
        "name": "pointerdown",
-       "d": 88,
-       "t": 22860,
-       "input": 8,
-       "proc": 2
+       "d": 32,
+       "t": 22701,
+       "input": 10,
+       "proc": 1
       },
       {
-       "id": 4352,
+       "id": 1036,
        "name": "pointerup",
-       "d": 88,
-       "t": 22860,
-       "input": 11,
+       "d": 32,
+       "t": 22701,
+       "input": 12,
        "proc": 0
       },
       {
-       "id": 4352,
+       "id": 1036,
        "name": "click",
-       "d": 88,
-       "t": 22860,
-       "input": 31,
-       "proc": 24
+       "d": 32,
+       "t": 22701,
+       "input": 19,
+       "proc": 5
       }
      ]
     }

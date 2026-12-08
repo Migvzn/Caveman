@@ -20,8 +20,9 @@
   assign size_index = size_position | minus: 1
   assign chart = settings.size_chart | newline_to_br | split: '<br />'
   capture guide_url
-    render 'house-url', page_handle: 'size-guide'
+    render 'house-url', page_handle: 'contact'
   endcapture
+  assign guide_url = guide_url | append: '#tailles'
 -%}
 <section class="spick scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="container container--mid">

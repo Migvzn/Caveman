@@ -2,7 +2,7 @@
 
 Le thème officiel de HIDE, marque indépendante d'équipement de Jiu-Jitsu brésilien. Signature : « Beyond performance »
 
-- **Archive à importer :** `dist/hide-theme.zip`. Le contenu du dossier `theme/` est à la racine de l'archive.
+- **Archive à importer :** `hide-theme-film.zip`, remise à part : c'est le thème complet, avec le film du héros. `dist/hide-theme.zip`, dans ce dépôt public, est le même thème sans ce film (voir « Accueil »). Le contenu du dossier `theme/` est à la racine de l'archive.
 - **Kit boutique :** `store/` contient le fichier d'import des deux produits, leurs photos et le logo pour la page de paiement.
 - **Paiement :** le checkout Shopify natif. Aucun checkout personnalisé.
 
@@ -10,10 +10,10 @@ Le thème officiel de HIDE, marque indépendante d'équipement de Jiu-Jitsu bré
 
 À faire dans l'admin Shopify, dans cet ordre. Chaque étape est détaillée plus bas.
 
-1. **Importer le thème** (`dist/hide-theme.zip`) et le publier.
+1. **Importer le thème** (`hide-theme-film.zip`) et le publier.
 2. **Importer les deux produits** (`store/hide-products.csv`).
 3. **Créer la collection** « The Signature Collection ».
-4. **Créer les pages**, dont le guide des tailles.
+4. **Créer les trois pages** : La Maison, Le fondateur, Aide.
 5. **Créer les menus** (facultatif : la navigation intégrée suffit).
 6. **Habiller la page de paiement** (logo et couleurs).
 7. **Activer la bannière cookies** de Shopify.
@@ -21,7 +21,7 @@ Le thème officiel de HIDE, marque indépendante d'équipement de Jiu-Jitsu bré
 
 **Ce qui marche dès l'import, sans rien créer :**
 
-- **Les menus.** Tant qu'aucun menu n'est choisi, le thème affiche sa navigation intégrée : Nouveautés, Kimonos, Équipement, La Maison, puis Le fondateur, La fabrication, Le lookbook, Guide des tailles et Contact.
+- **Les menus.** Tant qu'aucun menu n'est choisi, le thème affiche sa navigation intégrée : Nouveautés, Kimonos, Équipement, La Maison, puis Le fondateur et Aide et contact.
 - **Les pages de la marque.** Tant qu'une page n'existe pas, le thème ouvre sa version intégrée (voir « Pages »).
 - **Le catalogue.** Les produits et collections de l'ancienne boutique ne sont plus listés (voir « Retirer l'ancienne boutique »).
 
@@ -34,7 +34,7 @@ Les étapes 4, 5 et 8 restent recommandées : elles donnent des adresses propres
 3. **Politiques :** rédigez les politiques d'expédition et de retour (**Paramètres → Politiques**), pour que la ligne de retours et les liens du pied de page mènent quelque part.
 4. **Textes entre crochets :** remplissez-les ou retirez-les (voir « 7. Le design »).
 5. **Photos :** remplacez les photos des produits par les photos du kimono à plat ou sur cintre quand elles existent (**Produits** → médias).
-6. **Facultatif :** votre fichier de logo pour le héros, image de la fenêtre d'avant-première, dans l'éditeur de thème.
+6. **Facultatif :** votre propre film ou votre fichier de logo pour le héros, image de la fenêtre d'avant-première, dans l'éditeur de thème.
 7. **Prix :** vérifiez-les (voir « 2. Les deux produits »).
 
 ### Importer le thème
@@ -103,14 +103,12 @@ Créez chaque page et choisissez le modèle indiqué dans « Modèle de thème �
 
 | Page | Identifiant conseillé | Modèle |
 |---|---|---|
-| La philosophie | `philosophy` | `page.philosophy` |
-| Notre savoir-faire | `craft` | `page.craft` |
+| La Maison | `philosophy` | `page.philosophy` (philosophie, six points de construction, lookbook) |
 | Le fondateur | `founder` | `page.founder` (film, présentation, fiche de combattant) |
-| Le lookbook | `lookbook` | `page.lookbook` (mur de photographies) |
-| Contact | `contact` | `page.contact` (formulaire et FAQ) |
-| Questions fréquentes | `faq` | `page.faq` |
-| Guide des tailles | `size-guide` | `page.size-guide` |
+| Aide et contact | `contact` | `page.contact` (questions fréquentes, guide des tailles, formulaire) |
 | Mentions légales | `legal-notice` | `page` |
+
+**Trois pages au lieu de sept.** Le savoir-faire et le lookbook sont maintenant sur la page La Maison ; les questions fréquentes et le guide des tailles sont sur la page Aide. Les anciens modèles (`page.craft`, `page.lookbook`, `page.faq`, `page.size-guide`) restent dans le thème, sans lien dans les menus : une page déjà créée avec l'un d'eux continue de s'afficher.
 
 **Avant que ces pages existent.** Chaque page de la marque (toutes sauf les mentions légales) a une version intégrée au thème, ouverte à l'adresse `/collections/all?view=` suivie de l'identifiant, par exemple `/collections/all?view=founder`.
 
@@ -124,8 +122,8 @@ Créez chaque page et choisissez le modèle indiqué dans « Modèle de thème �
 Le thème fonctionne sans aucun menu : il affiche alors sa navigation intégrée.
 
 - **En-tête :** Nouveautés, Kimonos, Équipement, La Maison.
-- **Menu du téléphone :** les mêmes, puis Le fondateur, La fabrication, Le lookbook, Guide des tailles, Contact.
-- **Recherche :** les suggestions reprennent Kimonos, Équipement, La Maison et Guide des tailles.
+- **Menu du téléphone :** les mêmes, puis Le fondateur, Aide et contact.
+- **Recherche :** les suggestions reprennent Kimonos, Équipement, La Maison et Aide et contact.
 - **Pied de page :** des colonnes de liens séparées par un trait. La colonne des mentions légales liste les politiques de la boutique (**Paramètres → Politiques**).
 
 Où mènent les liens intégrés :
@@ -136,7 +134,7 @@ Où mènent les liens intégrés :
 | Kimonos | La collection `kimonos` si elle existe ; sinon la fiche du kimono (`kimono-signature`). |
 | Équipement | La collection `equipment` si elle existe ; sinon la fiche du sac (`sac-baril`). |
 | La Maison | La page « philosophy ». |
-| Shipping and returns | La politique d'expédition de la boutique ; à défaut celle de retour ; à défaut la page des questions. |
+| Shipping and returns | La politique d'expédition de la boutique ; à défaut celle de retour ; à défaut la page Aide. |
 
 Pour composer vos propres menus, créez-les dans **Navigation**, puis choisissez-les dans l'éditeur de thème :
 
@@ -176,7 +174,7 @@ La vraie solution reste de vider la boutique :
 Un seul tableau sert toute la boutique. Il s'affiche à deux endroits :
 
 - **sur la fiche produit**, dans la fenêtre « Trouver ma taille », ouverte par le lien du même nom sous les tailles : le visiteur saisit sa taille et son poids, et la fenêtre répond par une taille du tableau (voir « 7. Le design ») ;
-- **sur la page Guide des tailles** (modèle `page.size-guide`), suivi de trois conseils et d'un bouton vers le contact.
+- **sur la page Aide** (modèle `page.contact`), entre les questions fréquentes et le formulaire, suivi de trois conseils. Adresse directe : `/pages/contact#tailles`.
 
 Le tableau a été confirmé correct par la marque le 7 décembre 2026.
 
@@ -245,7 +243,7 @@ Direction : la structure suit le brief du 7 décembre 2026, c'est-à-dire les pr
 | **Titres** | Graisse 400. Tailles : 88, 48, 40, 22, 16, 15 et 13 px ; rien sous 12 px. Une majuscule en début de phrase seulement : aucun mot en capitales, aucun espacement des lettres ; un interlettrage serré sur les grands titres seulement. |
 | **Coins** | 8 px pour les petits éléments, 10 px pour les images, 12 px pour les boutons et les champs, 18 px pour les cartes. Réglage : **Theme settings → Layout → Corners** : « Rounded » (« Soft » donne 2 px, « Square » aucun arrondi). |
 | **Boutons** | 50 px de haut, 56 px pour l'achat, pleins bordeaux. |
-| **Grille** | Marges de page de 16 px. Grilles de produits : 2 px entre les photos, 2 colonnes sur téléphone dès qu'il y a deux produits, 2 à 4 sur ordinateur. |
+| **Grille** | Marges de page de 16 px. Grilles de produits : 16 px entre deux produits sur téléphone, 32 à 48 px sur ordinateur, 44 à 80 px entre deux rangées ; photos aux coins de 10 px ; 2 colonnes sur téléphone dès qu'il y a deux produits, 2 à 4 sur ordinateur. Deux produits seuls ne s'étirent pas : la boutique de l'accueil se resserre à 960 px. |
 | **Espacements** | Trois rythmes de section, S / M / L : 32-48, 48-80 et 64-120 px. |
 | **Seuils** | Inchangés : 750, 990 et 1200 px. |
 
@@ -256,7 +254,7 @@ Cinq outils sont rangés dans `.claude/` à la racine du dépôt et ont servi à
 Ce que cette relecture a changé :
 
 - **Titres :** plus de petite ligne au-dessus des titres, plus de numéros « 01, 02 », plus de flèches ni de points médians, une seule graisse par titre.
-- **Accueil :** les produits n'y paraissent plus trois fois ; les cartes mènent au lookbook, à la fabrication et au fondateur.
+- **Accueil :** les produits n'y paraissent plus trois fois ; les cartes mènent à la fabrication et au fondateur.
 - **Grand écran :** la page ne s'étire plus au-delà de 1520 px.
 - **Accessibilité :** contour visible au clavier, zones tactiles de 44 px, textes de 12 px au moins, boutons pause, annonce des erreurs de formulaire, retour du focus après une fenêtre.
 - **Sécurité :** les valeurs saisies par le visiteur (tri, note du panier, formulaires, adresses) sont échappées avant d'être réaffichées.
@@ -265,18 +263,21 @@ Ce que cette relecture a changé :
 
 Le modèle `templates/index.json` contient, dans l'ordre :
 
-1. **Héros** (section `logo-hero`, « Logo hero » dans l'éditeur) : un aplat bordeaux avec le logo HIDE en grand (l'emblème au-dessus du nom) et une phrase dessous, « Conçu pour ceux qui vont plus loin. ». Ni film ni photo. Réglages : le logo (emblème et nom, emblème seul, nom seul, ou votre propre fichier), la phrase, un bouton facultatif, la couleur et la hauteur. L'ancien héros avec image ou film (`nc-hero`, « Hero card ») reste disponible dans l'éditeur.
-2. **La boutique** (`home-shop`) : les deux produits côte à côte, sur ordinateur comme sur téléphone, sous les onglets « Tout », « Kimonos » et « Équipement ». Chaque produit montre ses tailles et son bouton d'ajout : on achète depuis l'accueil, sans ouvrir de fiche.
-3. **« La maison »** (`nc-stack`) : trois grandes cartes qui glissent l'une sur l'autre au défilement et mènent au lookbook (beige), à la fabrication (bordeaux) et au fondateur (carbone). Les deux produits ne paraissent donc qu'une fois sur l'accueil, dans la boutique. Chaque carte montre, par ordre de priorité, l'image choisie dans le bloc, sa photo de départ (réglage « Starter photograph », réglée par défaut), puis la photo du produit choisi dans le bloc si la photo de départ est sur « None ». Le réglage « Number the cards » ajoute un numéro aux cartes ; il est décoché.
-4. **Les cinq principes**, avec le lien « Notre philosophie ».
+1. **Héros** (section `logo-hero`, « Logo hero » dans l'éditeur) : un film en 16:9, d'un bord à l'autre de l'écran, sans le son, sous un voile sombre. Devant lui, le logo HIDE en ivoire (l'emblème au-dessus du nom), fixe, et la phrase « Conçu pour ceux qui vont plus loin. ». Le film démarre une fois la page chargée, s'arrête quand il sort de l'écran, et un bouton rond en bas à droite le met en pause. Un téléphone reçoit un fichier plus léger (645 Kio, contre 1,3 Mo sur ordinateur). Réglages : votre propre film (« Your own film », envoyé dans Shopify), le film livré avec le thème, la force du voile (60 % par défaut), le cadre sur téléphone (16:9 ou 4:5), le logo, la phrase, un bouton facultatif. Sans film, la section redevient un aplat de couleur avec le logo. L'ancien héros (`nc-hero`, « Hero card ») reste disponible dans l'éditeur.
+2. **La boutique** (`home-shop`) : les deux produits côte à côte, sur ordinateur comme sur téléphone, sous les onglets « Tout », « Kimonos » et « Équipement ». Chaque produit montre ses tailles et son bouton d'ajout : on achète depuis l'accueil, sans ouvrir de fiche. Les deux produits sont séparés par un vrai intervalle et leurs photos ont les coins arrondis.
+3. **Une phrase sur deux photographies** (`campaign`) : « Rien à prouver. Tout à maîtriser. »
+4. **« La maison »** (`nc-stack`) : deux grandes cartes qui glissent l'une sur l'autre au défilement et mènent à la fabrication (beige ; la page La Maison, à la hauteur des six points de construction) et au fondateur (carbone). Les deux produits ne paraissent donc qu'une fois sur l'accueil, dans la boutique. Chaque carte montre, par ordre de priorité, l'image choisie dans le bloc, sa photo de départ (réglage « Starter photograph », réglée par défaut), puis la photo du produit choisi dans le bloc si la photo de départ est sur « None ». Le réglage « Number the cards » ajoute un numéro aux cartes ; il est décoché.
+5. **Les cinq principes**, avec le lien « Notre philosophie ».
+
+**Droits sur le film du héros.** Le montage fourni reprend des images de combat (un logo UFC y est visible) et, d'après les notes du projet, des photographies de panthère sous licence CC BY-SA, qui demandent de citer leur auteur. Vérifiez que vous avez les droits pour un site marchand. Pour cette raison le film n'est pas dans ce dépôt public : il est dans l'archive `hide-theme-film.zip`. Sans lui, le héros montre le logo sur un fond carbone.
 
 La section de la lettre d'information reste dans le modèle, désactivée : l'inscription est déjà dans le pied de page, juste en dessous. Pour la remettre : éditeur de thème, section « Newsletter », icône de l'œil.
 
-Les sections `equipment`, `statement` et `campaign` ont quitté le modèle de l'accueil mais restent disponibles dans l'éditeur, comme toutes les anciennes sections.
+Les sections `equipment` et `statement` ont quitté le modèle de l'accueil mais restent disponibles dans l'éditeur, comme toutes les anciennes sections.
 
 **Bandeau d'annonce.** Jusqu'à quatre messages, un seul à la fois, qui change toutes les 4 secondes (réglable de 3 à 8 s) ; il s'arrête sous le pointeur ou au focus, et un bouton pause à droite l'arrête pour de bon. Par défaut : « Livraison offerte en France et en Europe », « Kimono du A0 au A4 », « Paiement sécurisé ».
 
-**Intro.** Le film de l'emblème, une seconde, sur l'accueil seulement, une fois par visite. Jamais sur une fiche produit, et sautée si l'appareil demande moins d'animations. Réglage : **Theme settings → Motion** (« Intro style »).
+**Intro.** Désactivée : le film du héros ouvre maintenant la page. L'emblème qui tourne (une seconde, sur l'accueil seulement, une fois par visite) reste disponible : **Theme settings → Motion**, « Opening animation with the emblem ».
 
 ### Fenêtre d'accès en avant-première
 
@@ -290,7 +291,7 @@ La section `sections/newsletter-popup.liquid` invite à s'inscrire pour l'accès
 
 ### Page collection
 
-- **Grille :** 2 à 4 colonnes sur ordinateur (réglage « Columns on desktop »), 1 ou 2 sur téléphone, 2 px entre les photos.
+- **Grille :** 2 à 4 colonnes sur ordinateur (réglage « Columns on desktop »), 1 ou 2 sur téléphone, 16 px entre deux produits sur téléphone et 32 à 48 px sur ordinateur.
 - **Filtres et tri :** ceux de Shopify (voir « Filtres »).
 
 ### Fiche produit
@@ -312,7 +313,7 @@ La section `sections/newsletter-popup.liquid` invite à s'inscrire pour l'accès
 
 ### Pages éditoriales
 
-Philosophie, savoir-faire, fondateur, lookbook, guide des tailles, contact et questions fréquentes : même contenu et même ordre qu'avant, avec la nouvelle typographie et les nouveaux coins. Leurs textes sont désormais écrits en français dans les modèles.
+Trois pages : **La Maison** (philosophie, six points de construction, lookbook), **Le fondateur** et **Aide** (questions fréquentes, guide des tailles, formulaire). Les anciens modèles séparés (savoir-faire, lookbook, questions, guide des tailles) restent dans le thème, sans lien dans les menus. Les textes sont écrits en français dans les modèles.
 
 ### Page « Le fondateur »
 
@@ -337,7 +338,7 @@ Ce qui n'a **pas** été repris de l'affiche du partenaire :
 
 ### Lookbook
 
-Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté.
+Un mur de dix photographies, sur fond carbone, que l'on parcourt de côté. Il se trouve maintenant sur la page La Maison.
 
 - **Sur ordinateur :** la page s'arrête et le mur défile latéralement avec la molette, jusqu'à la carte finale qui mène à la collection.
 - **Sur téléphone :** une bande à faire glisser du doigt.
@@ -362,7 +363,9 @@ Le dossier `brand/` contient une proposition de monogramme, « le H croisé » :
 ### Animations
 
 - Seuls la position et l'opacité bougent. Durées : 160, 300 et 500 ms ; les tiroirs s'ouvrent en 380 ms et se ferment en 220 ms.
-- Rien ne tourne en boucle sans bouton pause : les messages du bandeau ont le leur. Le héros de l'accueil est fixe. L'emblème s'arrête quand l'appareil demande moins d'animations.
+- Rien ne tourne en boucle sans bouton pause : les messages du bandeau et le film du héros ont chacun le leur. Le logo, devant le film, ne bouge pas. L'emblème de l'en-tête s'arrête quand l'appareil demande moins d'animations.
+- Les sections, les produits et les cartes apparaissent une fois au défilement, en montant de 14 px (**Theme settings → Motion**, « Reveal content on scroll », coché).
+- Au survol, la photo d'un produit grossit de 3,5 % en une seconde. Quand le héros quitte l'écran, le logo s'efface et le film glisse plus lentement que la page ; les photos des cartes « La maison » se posent pendant le défilement. Ces deux derniers effets n'existent que dans les navigateurs qui lient eux-mêmes une animation au défilement : aucun script ne tourne pour eux.
 - Tout s'arrête quand l'appareil demande moins d'animations.
 
 **Textes encore à remplir par la marque.** Chaque texte entre crochets (« [… à confirmer] ») dans la page du savoir-faire, la FAQ, la page de contact et les blocs « Détails et caractéristiques » et « Entretien » des fiches produit. Ils se modifient dans l'éditeur de thème ; remplissez-les ou retirez-les avant l'ouverture de la boutique.
@@ -400,7 +403,7 @@ Le français est la langue par défaut. Les textes de l'interface existent dans 
 Les vraies photos de HIDE ont la priorité sur celles de départ. Emplacements :
 
 - **Produits :** les médias de chaque produit dans Shopify.
-- **Héros :** aucun média par défaut. Pour y mettre votre fichier de logo : réglage « Your own logo file » de la section « Logo hero ».
+- **Héros :** le film livré (`hide-hero-fight.mp4`, sa version pour téléphone et ses deux images fixes). Pour le remplacer : réglage « Your own film » de la section « Logo hero ». Pour y mettre votre fichier de logo : « Your own logo file ».
 - **Fenêtre d'avant-première :** l'image facultative, dans les réglages de sa section.
 - **Cartes « La maison » :** `nc-stack` montre l'image choisie dans le bloc ; sinon sa photo de départ (réglée par défaut) ; si celle-ci est sur « None », la photo du produit choisi dans le bloc.
 - **Emplacements vides :** une zone sans photo affiche un emplacement marqué « Photograph to come ».
@@ -410,7 +413,7 @@ Les vraies photos de HIDE ont la priorité sur celles de départ. Emplacements :
 - **`DESIGN.md`** : la fiche de design de HIDE (couleurs, caractère, tailles, rayons, composants, ce qu'on fait et ce qu'on ne fait pas). Toute modification du thème la suit.
 - **`CLAUDE.md`** : les consignes pour travailler sur ce dossier avec Claude, dont l'emploi des skills.
 - **`theme/`** : le thème Shopify, c'est-à-dire le contenu du ZIP.
-- **`dist/hide-theme.zip`** : l'archive prête à importer.
+- **`dist/hide-theme.zip`** : le thème sans le film du héros. `python3 tools/build_zip.py` écrit aussi `dist/hide-theme-film.zip`, l'archive complète à importer, quand le film est présent dans `theme/assets/` ; ce second fichier et le film restent hors du dépôt (`.gitignore`).
 - **`store/`** : `hide-products.csv` (import des deux produits), `photos/` (les deux photos à plat) et les logos de la page de paiement.
 - **`brand/`** : l'emblème et le logo en SVG, les licences des polices, la **proposition de monogramme** (`hide-monogram.svg`, `hide-monogram-seal.svg`, `hide-monogram-pattern.svg`) et sa planche (`identity-sheet.png`, source `identity-sheet.html`), les fichiers de Cormorant Garamond et Manrope dont cette planche a besoin (`fonts/`), et `hide-teaser-9x16.mp4`, le teaser vertical de 14 secondes pour Instagram (sans son, sans prix ni date). **Le teaser date d'une ancienne direction artistique** : il n'a pas été refait.
 - **`film/`** : le projet Remotion du teaser, pour changer ses textes ou ses photos et le rendre à nouveau (voir `film/README.md`). Il ne fait pas partie du thème.

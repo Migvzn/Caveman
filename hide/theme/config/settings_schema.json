@@ -224,7 +224,10 @@
             "value": "soft",
             "label": "Slightly softened"
           },
-          { "value": "round", "label": "Rounded" }
+          {
+            "value": "round",
+            "label": "Rounded"
+          }
         ],
         "default": "square",
         "info": "Applies to buttons, fields and photographs."
@@ -239,7 +242,7 @@
         "id": "intro_enabled",
         "label": "Opening animation with the emblem",
         "info": "The emblem turns once, white on black, then the page appears. Never shown to visitors who ask for reduced motion, nor in the theme editor.",
-        "default": true
+        "default": false
       },
       {
         "type": "select",
@@ -278,7 +281,7 @@
         "type": "checkbox",
         "id": "reveal_on_scroll",
         "label": "Reveal content on scroll",
-        "default": false
+        "default": true
       },
       {
         "type": "checkbox",

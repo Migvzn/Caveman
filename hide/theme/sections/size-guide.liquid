@@ -1,6 +1,6 @@
 
 {%- assign s = section.settings -%}
-<section class="size-guide scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}">
+<section class="size-guide scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="container container--narrow">
     {%- if s.heading != blank -%}
       <div class="section-head" data-reveal><h2 class="t-h2 section-head__title">{{ s.heading | escape }}</h2></div>
@@ -57,6 +57,12 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "A short word. A link ending in # and this word opens the page at this section."
     },
     {
       "type": "select",

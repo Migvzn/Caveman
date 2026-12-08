@@ -139,19 +139,27 @@ Règles :
 ## Layout
 
 - Contenu centré, 1520 px au plus, marge de 16 px de chaque côté. Sur un très
-  grand écran, la tête de l'accueil, la boutique, les cartes et le pied de page
-  restent dans cette largeur ; seul le fond d'une section va d'un bord à
+  grand écran, la boutique, les cartes et le pied de page restent dans cette
+  largeur ; seuls le film de tête et le fond d'une section vont d'un bord à
   l'autre.
 - Grille de 12 colonnes à partir de 990 px. Trois points de rupture : 750, 990
   et 1200 px. Tout se lit à 320 px de large sans défilement horizontal.
 - Espacements sur une échelle : 8, 16, 24, 40, 64, 96 px. Entre sections :
   `--pad-s` (32 à 48 px), `--pad-m` (48 à 80 px), `--pad-l` (64 à 120 px).
   Deux sections qui se suivent sur le même fond se lisent comme une seule page.
-- L'accueil, dans l'ordre : bandeau d'annonce, en-tête, logo et phrase de tête,
-  boutique, « La maison » (trois cartes empilées : lookbook, fabrication,
-  fondateur), philosophie, pied de page. On peut acheter sans dépasser le
-  deuxième écran. Les deux produits n'y paraissent qu'une fois, dans la
-  boutique.
+- L'accueil, dans l'ordre : bandeau d'annonce, en-tête, film de tête avec le
+  logo, boutique, une phrase sur deux photographies, « La maison » (deux cartes
+  empilées : fabrication, fondateur), philosophie, pied de page. On peut
+  acheter sans dépasser le deuxième écran. Les deux produits n'y paraissent
+  qu'une fois, dans la boutique.
+- Les produits ne se touchent pas : 16 px entre deux produits sur téléphone,
+  32 px à partir de 750 px, 48 px à partir de 1200 px ; 44, 64 puis 80 px entre
+  deux rangées. Deux produits seuls ne s'étirent pas : la boutique de l'accueil
+  se resserre à 960 px.
+- Trois pages de marque seulement : La Maison (philosophie, six points de
+  construction, lookbook), Le fondateur, Aide (questions, guide des tailles,
+  formulaire). Une nouvelle rubrique entre dans l'une d'elles avant de devenir
+  une page.
 - Sur téléphone, tout s'empile dans l'ordre de lecture ; la barre du bas reste
   visible, sauf sur la fiche produit où la barre d'achat prend sa place.
 - Zones tactiles de 44 px au moins, 8 px entre deux zones voisines. Seule
@@ -206,12 +214,16 @@ carbone, les autres un ton en dessous. Cachée sur la fiche produit.
 **Bandeau d'annonce.** Une ligne de petit texte sur fond carbone. S'il fait
 défiler plusieurs messages, un bouton pause visible permet de l'arrêter.
 
-**Tête de l'accueil (section « Logo hero »).** Un aplat bordeaux aux coins de
-18 px, sans photo ni film. Au centre : l'emblème au-dessus du nom HIDE, en
-ivoire, puis une seule phrase de 18 à 24 px, qui est le titre de la page. Pas
-de bouton par défaut : la boutique commence juste dessous et ses premières
-photos se voient sans défiler. Trois hauteurs, quatre fonds possibles, et un
-fichier de logo peut remplacer le logo dessiné.
+**Tête de l'accueil (section « Logo hero »).** Un film en 16:9, d'un bord à
+l'autre, sans coins arrondis, sans le son. Sur le film, un voile carbone uni de
+60 % (jamais un dégradé) : le film a des images très claires et le logo doit
+rester lisible sur chacune. Au centre : l'emblème au-dessus du nom HIDE, en
+ivoire, fixe, puis une seule phrase de 14 à 22 px, qui est le titre de la
+page. Le logo ne tourne pas et ne s'anime pas en boucle. En bas à droite, un
+bouton rond met le film en pause. Sur ordinateur le cadre ne dépasse pas la
+hauteur de l'écran ; sur téléphone il reste en 16:9 (un réglage le passe en
+4:5). Pas de bouton par défaut : la boutique commence juste dessous. Sans
+film, la section est un aplat de couleur aux coins de 18 px avec le même logo.
 
 **Tête avec image ou film (section « Hero card »).** Gardée dans le thème, hors
 de l'accueil par défaut : une carte pierre posée contre une grande image ou un
@@ -238,7 +250,7 @@ installée.
 **Pastilles de taille.** 48 × 48 px au moins, coins de 8 px, un trait. Choisie :
 fond carbone, texte ivoire. Épuisée : barrée d'un trait, toujours lisible. Sur
 téléphone, sous un produit de la boutique, les cinq tailles tiennent sur une
-ligne : 44 px de haut, la largeur partagée (32 px sur un écran de 390 px, 25 px
+ligne : 44 px de haut, la largeur partagée (31 px sur un écran de 390 px, 24 px
 sur un écran de 320 px), 4 px entre deux.
 
 **Fiche produit.** Galerie à gauche, achat à droite, collant en haut de
@@ -276,16 +288,24 @@ posée dedans, et l'année n'est écrite qu'une fois.
   arrive, `--ease-sheet` pour les panneaux.
 - On n'anime que `transform` et `opacity`. Les couleurs d'un bouton changent en
   160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
-- L'intro dure une seconde, sur l'accueil seulement, une fois par visite.
-- La tête de l'accueil n'a ni film ni photo : le logo et la phrase montent de
-  quelques pixels à l'arrivée, une fois. Dans « Hero card », le film ne démarre
-  qu'une fois la page chargée. Les vignettes et les images hors écran chargent
-  à la demande.
-- Une section apparaît une fois, en montant de quelques pixels. Ce qui tourne
-  en boucle a un bouton pause : les messages du bandeau, le film et le titre de
-  « Hero card ». L'emblème, lui, s'arrête avec « réduire les animations ».
-- Avec « réduire les animations », tout apparaît d'un coup et l'emblème
-  s'arrête. Sans JavaScript, tout le contenu reste visible.
+- L'intro avec l'emblème qui tourne est désactivée : le film de tête ouvre la
+  page. Elle reste un réglage du thème.
+- Le film de tête ne démarre qu'une fois la page chargée, s'arrête quand il
+  sort de l'écran ou que l'onglet est caché, et son image fixe tient la place
+  en attendant. Un téléphone reçoit un fichier deux fois plus petit. Le logo
+  et la phrase montent de quelques pixels à l'arrivée, une fois.
+- Une section, un produit ou une carte apparaît une fois, en montant de 14 px
+  (700 ms), au moment où il entre dans l'écran. Ce qui tourne en boucle a un
+  bouton pause : les messages du bandeau, le film de tête. L'emblème de
+  l'en-tête, lui, s'arrête avec « réduire les animations ».
+- Au survol, la photo d'un produit grossit de 3,5 % en une seconde.
+- Deux effets suivent le défilement, sans script, là où le navigateur sait le
+  faire seul (`animation-timeline: view()`) : le logo s'efface et le film
+  glisse plus lentement quand la tête quitte l'écran ; les photos des cartes
+  « La maison » arrivent agrandies de 10 % et se posent. Ailleurs, rien.
+- Les vignettes et les images hors écran chargent à la demande.
+- Avec « réduire les animations », tout apparaît d'un coup, le film ne part pas
+  seul et l'emblème s'arrête. Sans JavaScript, tout le contenu reste visible.
 
 ## Do's and Don'ts
 
@@ -314,6 +334,9 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 - Les photos réelles du kimono (à plat ou sur cintre) ne sont pas encore dans
   le thème : les images actuelles tiennent la place.
+- Le film de tête reprend des images de combat et des photographies qui
+  n'appartiennent pas à HIDE seule : les droits pour un site marchand sont à
+  vérifier, et le fichier reste hors du dépôt public.
 - La fiche technique du kimono est vide tant que les informations ne sont pas
   fournies. Les textes entre crochets sont à confirmer.
 - Le délai de retour n'est pas décidé : le site renvoie à la page de politique.

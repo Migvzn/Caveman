@@ -52,4 +52,41 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else start(); });
     label();
   });
+
+  // The film behind the logo. It starts once the page has finished loading, so it never competes with the first paint;
+  // a phone gets the lighter file. It stops when it leaves the screen or the tab, and the button stops it for good.
+  document.querySelectorAll('[data-lgh]').forEach((card) => {
+    const video = card.querySelector('[data-lgh-film]');
+    const toggle = card.querySelector('[data-lgh-toggle]');
+    if (!video || !toggle || card.dataset.lghReady) return;
+    card.dataset.lghReady = '1';
+    let wanted = !calm && !saver;
+    let inView = false;
+    let dead = false;
+    const label = () => {
+      const on = !video.paused && !dead;
+      card.classList.toggle('is-playing', on);
+      toggle.setAttribute('aria-label', on ? toggle.dataset.labelPause : toggle.dataset.labelPlay);
+    };
+    const play = () => {
+      if (dead) return;
+      if (!video.getAttribute('src')) {
+        const small = video.dataset.srcSmall;
+        video.src = small && matchMedia('(max-width: 749px)').matches ? small : video.dataset.src;
+      }
+      const p = video.play();
+      if (p && p.catch) p.catch(label);
+    };
+    let loaded = document.readyState === 'complete';
+    const start = () => { if (loaded && inView && wanted && !document.hidden) play(); };
+    if (!loaded) window.addEventListener('load', () => { loaded = true; start(); }, { once: true });
+    video.addEventListener('playing', () => { card.classList.add('is-started'); label(); });
+    video.addEventListener('pause', label);
+    // A film that cannot be read leaves the still and the logo: the button would do nothing, so it goes.
+    video.addEventListener('error', () => { dead = true; toggle.hidden = true; card.classList.remove('is-started'); label(); });
+    toggle.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    new IntersectionObserver((en) => { inView = en[en.length - 1].isIntersecting; if (inView) start(); else video.pause(); }, { threshold: 0.25 }).observe(card);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else start(); });
+    label();
+  });
 })();

@@ -293,7 +293,20 @@
       targets.forEach((el) => el.classList.add('is-revealed'));
       return;
     }
+    // What is already on the screen when this script arrives is never hidden: it was painted with the page and stays.
+    // Only then does the hidden state apply (reveal-ready), to what waits further down.
+    const html = document.documentElement;
+    if (!html.classList.contains('reveal-ready')) {
+      const fold = window.innerHeight;
+      targets.forEach((el) => {
+        const box = el.getBoundingClientRect();
+        if (box.width > 0 && box.bottom > 0 && box.top < fold) el.classList.add('is-revealed');
+      });
+      html.classList.add('reveal-arming', 'reveal-ready');
+      requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('reveal-arming')));
+    }
     targets.forEach((el) => {
+      if (el.classList.contains('is-revealed')) return;
       const clipped = window.getComputedStyle(el).clipPath !== 'none' && el.parentElement;
       if (!clipped) { revealObserver.observe(el); return; }
       const parent = el.parentElement;

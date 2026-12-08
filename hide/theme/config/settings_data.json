@@ -8,7 +8,7 @@
       "heading_scale": 100,
       "body_scale": 100,
       "page_width": 1520,
-      "reveal_on_scroll": false,
+      "reveal_on_scroll": true,
       "page_transitions": true,
       "card_ratio": "125",
       "card_hover_image": true,
@@ -23,7 +23,8 @@
       "button_shape": "round",
       "color_plum": "#681F35",
       "color_accent": "#E9DFD0",
-      "type_heading_uppercase": false
+      "type_heading_uppercase": false,
+      "intro_enabled": false
     },
     "Navy and sage": {
       "logo_width": 72,
@@ -32,7 +33,7 @@
       "heading_scale": 100,
       "body_scale": 100,
       "page_width": 1520,
-      "reveal_on_scroll": false,
+      "reveal_on_scroll": true,
       "page_transitions": true,
       "card_ratio": "125",
       "card_hover_image": true,
@@ -47,7 +48,8 @@
       "button_shape": "round",
       "color_plum": "#BBE2F5",
       "color_accent": "#B7C6C2",
-      "type_heading_uppercase": false
+      "type_heading_uppercase": false,
+      "intro_enabled": false
     }
   }
 }

@@ -2,7 +2,7 @@
   A link address that works in this shop (url), or fallback when it is empty.
   An address chosen with the link picker always exists. An address typed into the templates that ship with the theme
   may name a page, a product, a collection or a policy the shop does not have yet: the nearest thing that exists is used instead.
-    /pages/craft            the page, or the view of the same name that ships with the theme
+    /pages/craft            the page, or the view of the same name that ships with the theme (an anchor after # is kept)
     /products/sac-baril     the product, or the product of the house whose handle shares a word with it, or all products
     /collections/kimonos    the collection, or all products
     /policies/refund-policy the policy once it is written, or the contact page
@@ -11,6 +11,10 @@
   assign address = url | default: fallback | default: ''
   assign out = address
   assign bare = address | split: '?' | first | split: '#' | first
+  assign hash = ''
+  if address contains '#'
+    assign hash = address | split: '#' | last | prepend: '#'
+  endif
   assign parts = bare | split: '/'
   if parts.size == 3 and parts[0] == ''
     assign kind = parts[1]
@@ -19,11 +23,11 @@
       when 'pages'
         assign target = pages[name]
         if target.id != blank
-          assign out = target.url
+          assign out = target.url | append: hash
         else
           assign views = 'philosophy,craft,founder,lookbook,size-guide,contact,faq' | split: ','
           if views contains name
-            assign out = routes.all_products_collection_url | append: '?view=' | append: name
+            assign out = routes.all_products_collection_url | append: '?view=' | append: name | append: hash
           endif
         endif
       when 'products'

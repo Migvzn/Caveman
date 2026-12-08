@@ -3,21 +3,22 @@
   set: main, nav, collections, maison, service or search. bare: true prints the links without list items.
   New arrivals, Kimonos and Equipment point to the collections of the same handle (new-arrivals, kimonos, equipment)
   as soon as they exist in the store. Until then: the newest products first, the kimono, the bag (see find-product).
+  Three pages only: the house (philosophy, making and lookbook on one page), the founder, and help (questions, size guide, form).
 {%- endcomment -%}
 {%- liquid
   case set
     when 'main'
-      assign keys = 'new,kimonos,equipment,house,founder,craft,lookbook,size-guide,contact'
+      assign keys = 'new,kimonos,equipment,house,founder,contact'
     when 'nav'
       assign keys = 'new,kimonos,equipment,house'
     when 'collections'
       assign keys = 'new,kimonos,equipment,collection'
     when 'maison'
-      assign keys = 'house,founder,craft,lookbook'
+      assign keys = 'house,founder'
     when 'service'
-      assign keys = 'contact,faq,shipping,size-guide'
+      assign keys = 'contact,shipping'
     when 'search'
-      assign keys = 'kimonos,equipment,house,size-guide'
+      assign keys = 'kimonos,equipment,house,contact'
     else
       assign keys = ''
   endcase
@@ -73,7 +74,7 @@
           assign url = shop.refund_policy.url
         else
           capture url
-            render 'house-url', page_handle: 'faq'
+            render 'house-url', page_handle: 'contact'
           endcapture
         endif
       else

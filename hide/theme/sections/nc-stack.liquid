@@ -61,7 +61,7 @@
       assign shown = shown | plus: 1
       assign idx = shown | minus: 1
     -%}
-    <div class="ncs__card scheme-{{ scheme }}" style="--i: {{ idx }}" {{ block.shopify_attributes }}>
+    <div class="ncs__card scheme-{{ scheme }}" style="--i: {{ idx }}" data-reveal="fade" {{ block.shopify_attributes }}>
       <div class="ncs__text">
         {%- if section.settings.show_numbers %}<span class="ncs__num">{% if shown < 10 %}0{% endif %}{{ shown }}</span>{% endif -%}
         <div class="ncs__body">
@@ -69,7 +69,7 @@
           {%- if text != blank -%}<p class="ncs__copy">{{ text | escape }}</p>{%- endif -%}
           {%- if found -%}<p class="ncs__price">{% render 'price', product: found %}</p>{%- endif -%}
           {%- if url != blank -%}
-            <a class="btn ncs__link{% if scheme == 'burgundy' or scheme == 'carbon' %} ncs__link--ivory{% else %} btn--primary{% endif %}" href="{{ url }}">{{ 'sections.nc_stack.cta' | t }}</a>
+            <a class="btn ncs__link{% if scheme == 'burgundy' or scheme == 'carbon' %} ncs__link--ivory{% else %} btn--primary{% endif %}" href="{% render 'safe-url', url: url, fallback: routes.all_products_collection_url %}">{{ 'sections.nc_stack.cta' | t }}</a>
           {%- endif -%}
         </div>
       </div>
@@ -84,7 +84,7 @@
 {%- endcapture -%}
 {%- if shown > 0 -%}
 <section class="ncs">
-  <h2 class="ncs__head">{% if section.settings.heading != blank %}{{ section.settings.heading | escape }}{% else %}{{ 'sections.nc_stack.title' | t }}{% endif %} <strong>{% if section.settings.heading_bold != blank %}{{ section.settings.heading_bold | escape }}{% else %}{{ 'sections.nc_stack.title_bold' | t }}{% endif %}</strong></h2>
+  <h2 class="ncs__head" data-reveal>{% if section.settings.heading != blank %}{{ section.settings.heading | escape }}{% else %}{{ 'sections.nc_stack.title' | t }}{% endif %} <strong>{% if section.settings.heading_bold != blank %}{{ section.settings.heading_bold | escape }}{% else %}{{ 'sections.nc_stack.title_bold' | t }}{% endif %}</strong></h2>
   {{ cards }}
 </section>
 {%- endif -%}

@@ -40,7 +40,7 @@
       "settings": {
         "heading": "Jugé dans\nles détails",
         "button_label": "Savoir-faire",
-        "button_link": "/pages/craft",
+        "button_link": "/pages/philosophy#fabrication",
         "height": "medium",
         "overlay": 35,
         "color_scheme": "carbon"

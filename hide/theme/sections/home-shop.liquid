@@ -60,7 +60,7 @@
       -%}
       <li class="hshop__item" data-shop-item data-tabs="{{ item_tabs | strip }}">
         {% render 'product-card', product: product, sizes: sizes, priority: priority, reveal_delay: delay, quick: false %}
-        {% render 'shop-buy', product: product %}
+        {% render 'shop-buy', product: product, reveal_delay: delay %}
       </li>
     {%- endif -%}
   {%- endfor -%}

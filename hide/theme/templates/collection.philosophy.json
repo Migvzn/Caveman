@@ -118,6 +118,215 @@
         "image_caption": "L’emblème, sur le revers"
       }
     },
+    "details": {
+      "type": "details-index",
+      "blocks": {
+        "weave": {
+          "type": "detail",
+          "settings": {
+            "title": "Le tissage",
+            "text": "<p>Le tissage décide du comportement d’un kimono sur le corps : comment il respire, comment il répond à une prise, comment il tombe quand vous vous tenez debout.</p>",
+            "spec": "[Tissage et poids du tissu à confirmer]",
+            "starter": "hide-detail-weave.jpg",
+            "caption": "Macro du tissage, lumière rasante"
+          }
+        },
+        "collar": {
+          "type": "detail",
+          "settings": {
+            "title": "Le col",
+            "text": "<p>L’échange commence au col. Son épaisseur, sa rigidité et sa finition façonnent chaque prise, donnée ou refusée.</p>",
+            "spec": "[Construction du col à confirmer]",
+            "starter": "hide-detail-collar.jpg",
+            "caption": "Le col vu de dos, lignes matelassées en gros plan"
+          }
+        },
+        "stitching": {
+          "type": "detail",
+          "settings": {
+            "title": "Les coutures",
+            "text": "<p>Les coutures portent la charge de chaque traction. Là où un kimono travaille le plus, le renfort est une question de géométrie autant que de résistance.</p>",
+            "spec": "[Détails des renforts à confirmer]",
+            "starter": "hide-detail-cut.jpg",
+            "caption": "Renfort du genou, lignes de couture en gros plan"
+          }
+        },
+        "embroidery": {
+          "type": "detail",
+          "settings": {
+            "title": "La broderie",
+            "text": "<p>Ton sur ton, au plus près du tissu. Le motif sur l’épaule ne se montre qu’à la lumière.</p>",
+            "spec": "[Technique de broderie à confirmer]",
+            "starter": "hide-detail-embroidery.jpg",
+            "caption": "Broderie de l’épaule, lumière rasante"
+          }
+        },
+        "cut": {
+          "type": "detail",
+          "settings": {
+            "title": "La coupe",
+            "text": "<p>Un kimono doit suivre le corps sans le gêner : de la place pour bouger, et rien de flottant qui n’a pas lieu d’être.</p>",
+            "spec": "[Gamme de tailles et coupe à confirmer]",
+            "starter": "hide-gi-front.jpg",
+            "caption": "Le kimono entier, vue de face, sur un support"
+          }
+        },
+        "finishing": {
+          "type": "detail",
+          "settings": {
+            "title": "La finition",
+            "text": "<p>L’emblème sur le revers, les bords, les étiquettes. Les derniers détails sont ceux avec lesquels vous vivez le plus longtemps.</p>",
+            "spec": "[Détails de finition à confirmer]",
+            "starter": "hide-gi-lapel.jpg",
+            "caption": "Emblème brodé sur le revers"
+          }
+        }
+      },
+      "block_order": [
+        "weave",
+        "collar",
+        "stitching",
+        "embroidery",
+        "cut",
+        "finishing"
+      ],
+      "settings": {
+        "heading": "Six points de construction",
+        "text": "<p>Six endroits où un kimono montre comment il a été construit. Les caractéristiques apparaissent ici dès qu’elles sont confirmées.</p>",
+        "link_label": "",
+        "link": "",
+        "color_scheme": "carbon",
+        "padding_top": "l",
+        "padding_bottom": "l",
+        "kicker": "",
+        "anchor": "fabrication"
+      }
+    },
+    "wall": {
+      "type": "lookbook",
+      "blocks": {
+        "front": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-front.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Le kimono Signature, vu de face",
+            "alt": "Le kimono Signature, vue de face"
+          }
+        },
+        "back": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-back.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Le col arrière, avec l’emblème et le nom",
+            "alt": "Dos du kimono, emblème et logotype sous le col"
+          }
+        },
+        "lapel": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-lapel.jpg",
+            "brief": "",
+            "shape": "square",
+            "caption": "L’emblème sur le revers",
+            "alt": "L’emblème HIDE sur le revers"
+          }
+        },
+        "shoulder": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-gi-shoulder.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Ton sur ton sur l’épaule",
+            "alt": "Motif ton sur ton sur l’épaule"
+          }
+        },
+        "weave": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-detail-weave.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Le tissage, de près",
+            "alt": "Vue rapprochée du tissage"
+          }
+        },
+        "collar": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-detail-collar.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Le col",
+            "alt": "Vue rapprochée du col"
+          }
+        },
+        "embroidery": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-detail-embroidery.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "La broderie",
+            "alt": "Vue rapprochée de la broderie"
+          }
+        },
+        "bag": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-bag.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Le sac baril",
+            "alt": "Le sac baril, vue de trois quarts"
+          }
+        },
+        "plinth": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-bag-plinth.jpg",
+            "brief": "",
+            "shape": "tall",
+            "caption": "Le sac baril, sur son socle",
+            "alt": "Le sac baril sur un socle"
+          }
+        },
+        "bagfront": {
+          "type": "plate",
+          "settings": {
+            "starter": "hide-sac-flat.jpg",
+            "brief": "",
+            "shape": "square",
+            "caption": "Le sac baril, vu de face",
+            "alt": "Le sac baril bordeaux, vu de face"
+          }
+        }
+      },
+      "block_order": [
+        "front",
+        "back",
+        "lapel",
+        "shoulder",
+        "weave",
+        "collar",
+        "embroidery",
+        "bag",
+        "plinth",
+        "bagfront"
+      ],
+      "settings": {
+        "heading": "Lookbook",
+        "color_scheme": "carbon",
+        "closing_heading": "La collection",
+        "closing_text": "",
+        "closing_button_label": "Découvrir la collection",
+        "closing_button_link": ""
+      }
+    },
     "quote": {
       "type": "quote",
       "settings": {
@@ -169,6 +378,8 @@
     "pillars",
     "restraint",
     "precision",
+    "details",
+    "wall",
     "quote",
     "discipline",
     "closing"
