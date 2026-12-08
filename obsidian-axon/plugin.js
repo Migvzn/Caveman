@@ -201,11 +201,11 @@ var ACC = '#E8FF1F', T2 = 'rgba(255,255,255,.56)', T3 = 'rgba(255,255,255,.38)',
 var MONO = 'ui-monospace, SF Mono, Menlo, monospace';
 var MOIS_COURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 var GR = {
-  blue: { top: '#b9a6ff', base: '#2e43ff', bottom: '#6d7dff', core: '#05082a' },
+  blue: { top: '#6f5ff0', base: '#2e43ff', bottom: '#6d7dff', core: '#05082a' },
   graph: { top: '#9a9aa8', base: '#3a3a44', bottom: '#55555f', core: '#060608' },
-  pink: { top: '#ffb3d6', base: '#ff2a85', bottom: '#ff6aa8', core: '#3a031c' },
-  copper: { top: '#f6bf96', base: '#c2683a', bottom: '#dc8a5c', core: '#1d0b05' },
-  green: { top: '#a6e8c8', base: '#36956f', bottom: '#58b58c', core: '#061d15' },
+  pink: { top: '#e2558f', base: '#ff2a85', bottom: '#ff6aa8', core: '#3a031c' },
+  copper: { top: '#b8693f', base: '#c2683a', bottom: '#dc8a5c', core: '#1d0b05' },
+  green: { top: '#3f9e78', base: '#36956f', bottom: '#58b58c', core: '#061d15' },
   lime: { top: '#f4ffb8', base: '#a3c400', bottom: '#c9e03a', core: '#121700' }
 };
 /* Chiffres en points, 5 × 7 */
@@ -527,11 +527,11 @@ class AxonView extends obsidian.ItemView {
       '<svg class="nws" aria-hidden="true"></svg>';
     (function () {
       var host = nw.inner.querySelector('.nwn');
-      var pitch = hub.clientWidth < 520 ? 5.4 : 7;
+      var pitch = hub.clientWidth < 520 ? 7 : 9;
       var svg = svgEl('svg', { class: 'dots', role: 'img', 'aria-label': A.done + ' tâches faites sur ' + A.total }, host);
       var cells = [];
-      for (var c = 0; c < 40; c++) for (var r = 0; r < 7; r++) {
-        var ci = svgEl('circle', { cx: c * pitch + pitch / 2, cy: r * pitch + pitch / 2, r: pitch * 0.36, fill: '#fff', opacity: 0 }, svg);
+      for (var c = 0; c < 44; c++) for (var r = 0; r < 7; r++) {
+        var ci = svgEl('circle', { cx: c * pitch + pitch / 2, cy: r * pitch + pitch / 2, r: pitch * 0.38, fill: '#fff', opacity: 0 }, svg);
         ci.style.transitionDelay = (c * 7) + 'ms';
         cells.push([c, r, ci]);
       }
@@ -545,7 +545,7 @@ class AxonView extends obsidian.ItemView {
         var used = Math.max(1, x - 1);
         cells.forEach(function (e) {
           var v = !!on[e[0] * 8 + e[1]];
-          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.08 : 0));
+          e[2].setAttribute('opacity', v ? 1 : (e[0] < used ? 0.12 : 0));
           e[2].style.transform = v ? 'none' : 'scale(.55)';
         });
         svg.setAttribute('width', used * pitch);
@@ -732,7 +732,7 @@ class AxonView extends obsidian.ItemView {
 
     /* ---------------------------------------------------------- tâches de la semaine */
     var tk = card('tasks', 'glass tall', 'Tâches de la semaine');
-    var head = el('div', 'row', null);
+    var head = el('div', 'row hrow', null);
     head.style.justifyContent = 'space-between';
     var wTitle = !week ? 'Cette semaine' : isNow(week) ? 'Cette semaine' : week.end < today ? 'Semaine passée' : 'Semaine à venir';
     head.appendChild(el('div', 'ttl', wTitle));
@@ -893,7 +893,7 @@ class AxonView extends obsidian.ItemView {
       '<svg class="fls" aria-hidden="true"></svg>';
     var flGrow = anim ? 0 : 1;
     function drawFlow() {
-      var svg = fl.inner.querySelector('.fls'), W = fl.card.clientWidth, Hh = 246, L = 44, R = W - 36, mid = Hh / 2, lab = 16, amp = mid - lab - 8;
+      var svg = fl.inner.querySelector('.fls'), W = fl.card.clientWidth, Hh = 246, L = 44, R = W - 36, mid = Hh / 2, lab = 16, amp = mid - lab - 14;
       svg.setAttribute('width', W);
       svg.setAttribute('height', Hh);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
@@ -908,13 +908,13 @@ class AxonView extends obsidian.ItemView {
       var s = '';
       [0, step, step * 2, step * 3].forEach(function (v) {
         var yT = mid - lab - v / max * amp, yB = mid + lab + v / max * amp;
-        s += '<line x1="' + L + '" x2="' + R + '" y1="' + yT + '" y2="' + yT + '" stroke="' + HAIR + '"/><line x1="' + L + '" x2="' + R + '" y1="' + yB + '" y2="' + yB + '" stroke="' + HAIR + '"/>' +
-          '<text x="' + (L - 12) + '" y="' + (yT + 3.5) + '" text-anchor="end" font-size="10" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>' +
+        s += '<line x1="' + L + '" x2="' + R + '" y1="' + yT + '" y2="' + yT + '" stroke="' + HAIR + '"/><line x1="' + L + '" x2="' + R + '" y1="' + yB + '" y2="' + yB + '" stroke="' + HAIR + '"/>';
+        if (v) s += '<text x="' + (L - 12) + '" y="' + (yT + 3.5) + '" text-anchor="end" font-size="10" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>' +
           '<text x="' + (L - 12) + '" y="' + (yB + 3.5) + '" text-anchor="end" font-size="10" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>';
       });
       D.forEach(function (r, i) {
         if (A.rows.length === 1 && i) return;
-        s += '<text x="' + X(i) + '" y="' + (mid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.8)" font-family="' + MONO + '">' + esc(shortDate(r.w.start)) + '</text>';
+        s += '<text x="' + X(i) + '" y="' + (mid + 4) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.8)" font-family="' + MONO + '">' + esc(shortDate(r.w.start)) + '</text>';
       });
       s += '<path d="' + path('total', -1) + '" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' +
         '<path d="' + path('done', 1) + '" fill="none" stroke="#FFD0E6" stroke-width="2.4" stroke-linecap="round"/>' +
@@ -950,11 +950,11 @@ class AxonView extends obsidian.ItemView {
     tween(pr.inner.querySelector('.prv'), 'projOpen', sOpen, function (v) { return String(Math.round(v)); });
     (function () {
       var topP = withTasks.slice(0, 3), rest = sTotal - topP.reduce(function (a, p) { return a + stat(p).total; }, 0);
-      var parts = topP.map(function (p, i) { return [shortName(p.name), stat(p).total / (sTotal || 1), [0.95, 0.6, 0.32][i]]; });
-      if (rest > 0) parts.push(['autres', rest / sTotal, 0.16]);
+      var parts = topP.map(function (p, i) { return [p.name.split(' ')[0].slice(0, 9), stat(p).total / (sTotal || 1), [0.95, 0.6, 0.32][i], p.name]; });
+      if (rest > 0) parts.push(['autres', rest / sTotal, 0.16, 'Autres projets']);
       pr.inner.querySelector('.prb').innerHTML = sTotal
         ? '<div class="sbar">' + parts.map(function (p) { return '<div class="crs" style="flex:0 0 calc(' + (p[1] * 100) + '% - 3px);background:rgba(255,255,255,' + p[2] + ')"></div>'; }).join('') + '</div>' +
-          '<div class="slab">' + parts.map(function (p) { return '<span class="mono muted" style="flex:0 0 calc(' + (p[1] * 100) + '% - 3px)">' + esc(p[0]) + ' ' + Math.round(p[1] * 100) + '%</span>'; }).join('') + '</div>'
+          '<div class="slab">' + parts.map(function (p) { return '<span class="mono muted" title="' + esc(p[3] + ' : ' + Math.round(p[1] * 100) + ' %') + '" style="flex:0 0 calc(' + (p[1] * 100) + '% - 3px)">' + (p[1] >= 0.2 ? esc(p[0]) + ' ' : '') + Math.round(p[1] * 100) + '%</span>'; }).join('') + '</div>'
         : '<div class="muted" style="margin-top:16px">Aucune tâche liée à ces projets.</div>';
       if (anim) RAF(function () { RAF(function () { pr.inner.querySelectorAll('.crs').forEach(function (b) { b.classList.add('on'); }); }); });
       else pr.inner.querySelectorAll('.crs').forEach(function (b) { b.classList.add('on'); });
@@ -969,7 +969,7 @@ class AxonView extends obsidian.ItemView {
           '<path d="' + smoothPath(P) + 'L' + e[0] + ',' + H + 'L' + P[0][0] + ',' + H + 'Z" fill="url(#' + gid + ')"/><path d="' + smoothPath(P) + '" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
           '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="3" fill="' + (s.open ? ACC : '#fff') + '" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg>';
         var row = el('div', 'row prow2');
-        row.innerHTML = '<div style="flex:1;min-width:0"><div class="pname">' + esc(p.name) + '</div><div class="mono muted" style="font-size:11px">' +
+        row.innerHTML = '<div style="flex:1;min-width:0"><div class="pname">' + esc(p.name) + '</div><div class="mono muted psub">' +
           esc(s.next ? 'prochaine ' + shortDate(s.next.week.start) : 'rien d\'ouvert') + '</div></div>' + spark +
           '<div style="width:64px;text-align:right"><div class="mono" style="font-size:13px">' + s.done + ' / ' + s.total + '</div><div class="mono" style="font-size:11px;color:' + (s.done ? ACC : T3) + '">' + pct(s.done, s.total) + ' %</div></div>';
         row.title = 'Ouvrir ' + p.name + (s.next ? ' · prochaine tâche : ' + s.next.label : '');
@@ -997,7 +997,7 @@ class AxonView extends obsidian.ItemView {
       svg.setAttribute('height', Hh);
       var s = '';
       [0, Math.round(hi / 2), hi].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (v) {
-        s += '<text x="0" y="' + (Y(v) + 3.5) + '" font-size="9.5" fill="' + T3 + '" font-family="' + MONO + '">' + v + '</text>';
+        s += '<text x="0" y="' + (Y(v) + 3.5) + '" font-size="10.5" fill="' + T2 + '" font-family="' + MONO + '">' + v + '</text>';
       });
       caps.forEach(function (p, i) {
         var st = stat(p), X = 24 + i * (bw + gap), hot = i === 0;

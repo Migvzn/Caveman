@@ -131,13 +131,15 @@
 }
 .slg .legend { display: flex; gap: 14px; font-size: 12px; color: var(--t2); flex-wrap: wrap; }
 .slg .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.slg .legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.slg .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.22); }
+.slg .card:not(.glass) .ttl, .slg .card:not(.glass) .legend { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28); }
+.slg .card:not(.glass) .legend { color: rgba(255, 255, 255, 0.86); }
 
 /* ------------------------------------------------------------ avancement */
 .slg .nwn { line-height: 0; }
 .slg .dots circle { transition: opacity 0.35s, transform 0.35s var(--ease); transform-box: fill-box; transform-origin: center; }
 .slg .nws { position: absolute; left: 0; bottom: 0; display: block; }
-.slg .c-nw .nrow { position: relative; z-index: 1; }
+.slg .c-nw .nrow { position: relative; z-index: 1; flex-wrap: wrap; row-gap: 8px; }
 .slg .hrow { flex-wrap: wrap; row-gap: 8px; }
 
 /* ------------------------------------------------------------ répartition */
@@ -150,9 +152,9 @@
 .slg .kbig svg { align-self: center; flex: none; }
 .slg .kcap { margin-top: auto; padding-top: 10px; font-size: 12px; }
 .slg .kpi.solid { color: #0b0b0c; }
-.slg .kpi.solid .cap, .slg .kpi.solid .unit, .slg .kpi.solid .kcap { color: rgba(0, 0, 0, 0.62); }
+.slg .kpi.solid .cap, .slg .kpi.solid .unit, .slg .kpi.solid .kcap { color: rgba(0, 0, 0, 0.74); }
 .slg .kpi.solid .big { color: #0b0b0c; }
-.slg .kpi.solid .chip { background: rgba(0, 0, 0, 0.12); color: #0b0b0c; }
+.slg .kpi.solid .chip { background: rgba(0, 0, 0, 0.16); color: #0b0b0c; }
 .slg .pst { display: block; margin-top: auto; }
 .slg .khead { justify-content: space-between; }
 .slg .klist { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -246,7 +248,7 @@
 .slg .rrow .mono { flex: none; font-size: 11px; }
 
 /* ------------------------------------------------------------ charge */
-.slg .fls { position: absolute; left: 0; bottom: 8px; display: block; }
+.slg .fls { position: absolute; left: 0; bottom: 6px; display: block; }
 
 /* ------------------------------------------------------------ projets */
 .slg .sbar { display: flex; gap: 3px; margin-top: 18px; height: 10px; }
@@ -258,6 +260,7 @@
 .slg .prow2 { gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); cursor: pointer; }
 .slg .prow2 svg { flex: none; display: block; }
 .slg .prow2:hover .pname { text-decoration: underline; text-underline-offset: 3px; }
+.slg .psub { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .slg .pname { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ------------------------------------------------------------ reste à faire */
@@ -296,7 +299,9 @@
 @container slg (max-width: 520px) {
   .slg { padding: 20px 14px 32px; }
   .slg .top { flex-wrap: wrap; }
-  .slg .top h1 { font-size: 34px; flex-basis: calc(100% - 64px); }
+  .slg .top h1 { font-size: 30px; flex-basis: calc(100% - 64px); }
+  .slg .card.c-nw { min-height: 430px; }
+  .slg .c-tasks .hrow .seg button { padding: 0 11px; }
   .slg .ctrls { order: 3; flex-basis: 100%; }
   .slg .card { border-radius: 22px; }
   .slg .in-c { padding: 20px; }
