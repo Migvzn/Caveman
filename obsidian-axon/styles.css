@@ -19,11 +19,15 @@
 
 .axon-hub {
   --axon-accent: #aa88ff;
+  --axon-track: rgba(170, 136, 255, 0.18);
+  --axon-alert: #dc3c3d;
   --axon-text: #dddddd;
+  --axon-soft: #c4c4c4;
   --axon-muted: #8a8a8a;
-  --axon-chip: #1c1c1c;
-  --axon-line: #2a2a2a;
+  --axon-line: #222222;
+  --axon-panel: rgba(9, 9, 9, 0.86);
   --axon-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --axon-display: "Sillage Display", var(--axon-mono);
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -31,156 +35,178 @@
   color: var(--axon-text);
   font-family: var(--axon-mono);
   font-size: 13px;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   -webkit-font-smoothing: antialiased;
   container-type: size;
   container-name: axon;
+  color-scheme: dark;
   user-select: none;
 }
 
 .axon-stage { position: absolute; inset: 0; }
 .axon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* Le calque d'interface ne forme pas de contexte d'empilement : le texte se mélange (plus-lighter)
-   avec les particules en dessous. */
-.axon-ui { position: absolute; inset: 0; pointer-events: none; }
-.axon-brand, .axon-counter, .axon-tags { mix-blend-mode: plus-lighter; }
-/* La colonne de droite et les légendes des cartes passent sur la partie lumineuse de l'anneau :
-   elles gardent une ombre noire pour rester lisibles. */
-.axon-about, .axon-meta, .axon-empty { text-shadow: 0 0 3px #000, 0 0 10px #000, 0 0 18px rgba(0, 0, 0, 0.9); }
+/* Le tableau défile par-dessus le nuage, qui reste en place derrière les panneaux */
+.axon-dash {
+  position: absolute; inset: 0;
+  overflow-x: hidden; overflow-y: auto;
+  padding: 26px 28px 48px;
+  scrollbar-width: thin; scrollbar-color: #333 transparent;
+}
 
-.axon-brand { position: absolute; top: 24px; left: 24px; display: flex; align-items: center; gap: 14px; }
-.axon-brand svg { width: 44px; height: 44px; flex: none; display: block; }
 /* Italiana : jamais sous 20 px, pas de capitales forcées, approche 0. Pinyon : une phrase, 26 px au moins. */
-.axon-brand-name { font-family: "Sillage Display", var(--axon-mono); font-size: 36px; color: #fff; line-height: 1; text-transform: none; letter-spacing: 0; }
+.axon-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; }
+.axon-brand { display: flex; align-items: center; gap: 14px; mix-blend-mode: plus-lighter; }
+.axon-brand svg { width: 44px; height: 44px; flex: none; display: block; }
+.axon-brand-name { font-family: var(--axon-display); font-size: 36px; color: #fff; line-height: 1; text-transform: none; letter-spacing: 0; }
 .axon-brand-sub { font-family: "Sillage Script", cursive; font-size: 26px; color: #cfcfcf; line-height: 1; margin-top: 2px; text-transform: none; letter-spacing: 0; }
+.axon-date { text-align: right; text-shadow: 0 0 10px #000, 0 0 20px #000; }
+.axon-date-day { font-family: var(--axon-display); font-size: 30px; line-height: 1; color: #fff; text-transform: none; letter-spacing: 0; }
+.axon-date-week { margin-top: 8px; font-size: 11px; color: var(--axon-muted); }
 
-.axon-counter {
-  position: absolute; top: 24px; right: 24px;
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--axon-line); background: #0a0a0a;
-  color: #fff; font-size: 14px;
-  display: flex; align-items: center; justify-content: center;
-  pointer-events: auto;
+/* Chiffres clés */
+.axon-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; margin-bottom: 12px; }
+.axon-kpi, .axon-panel { background: var(--axon-panel); border: 1px solid var(--axon-line); border-radius: 2px; }
+.axon-kpi { padding: 16px 18px 18px; min-width: 0; display: flex; flex-direction: column; }
+.axon-kpi-label { font-size: 11px; color: var(--axon-muted); letter-spacing: 0.06em; }
+/* Les chiffres restent en chasse fixe : le 0 d'Italiana se confond avec un O */
+.axon-kpi-value {
+  font-family: var(--axon-mono); font-weight: 300; font-size: 48px; line-height: 1; color: #fff;
+  margin: 14px 0 10px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
 }
-.axon-counter-label { position: absolute; top: 74px; right: 24px; width: 44px; text-align: center; font-size: 10px; color: var(--axon-muted); mix-blend-mode: plus-lighter; }
+.axon-kpi-sub { font-size: 11px; color: var(--axon-soft); min-height: 1.4em; }
+.axon-kpi .axon-meter { margin-top: auto; }
+.axon-kpi-sub:not(:last-child) { padding-bottom: 12px; }
 
-.axon-left {
-  position: absolute; top: 140px; left: 24px; bottom: 0; width: 320px;
-  display: flex; flex-direction: column;
+/* Grille : la semaine à gauche, les projets et le planning à droite */
+.axon-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.axon-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.axon-panel { padding: 18px 20px 20px; min-width: 0; }
+.axon-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.axon-panel-title {
+  font-family: var(--axon-display); font-size: 28px; font-weight: 400; line-height: 1.05;
+  color: #fff; text-transform: none; letter-spacing: 0; margin: 0; padding: 0; border: 0;
 }
-.axon-tags { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
-.axon-chip {
-  background: var(--axon-chip); padding: 5px 9px; font-size: 11px; color: #cfcfcf;
-  cursor: pointer; pointer-events: auto; transition: background-color 200ms, color 200ms;
+.axon-panel-meta { font-size: 11px; color: var(--axon-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.axon-panel-sub { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--axon-soft); margin: -4px 0 10px; }
+.axon-figure { color: var(--axon-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.axon-empty { margin: 14px 0 0; font-size: 12px; color: var(--axon-muted); text-transform: none; }
+.axon-foot { margin: 14px 0 0; font-size: 11px; color: var(--axon-muted); }
+.axon-subhead { margin: 20px 0 8px; font-size: 11px; color: var(--axon-accent); }
+
+/* Barre d'avancement : fond et remplissage de la même teinte */
+.axon-meter { position: relative; height: 6px; border-radius: 3px; background: var(--axon-track); overflow: hidden; }
+.axon-meter > span { display: block; height: 100%; border-radius: 3px; background: var(--axon-accent); transition: width 400ms ease; }
+
+/* Repère d'alerte : pastille rouge avec un point d'exclamation, et le texte à côté */
+.axon-alert { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 11px; white-space: nowrap; }
+.axon-alert-icon {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--axon-alert); color: #fff;
+  font-size: 10px; font-weight: 700; line-height: 14px; text-align: center; flex: none;
 }
-.axon-chip:hover { background: #2a2a2a; color: #fff; }
-.axon-chip.is-active { background: #e6e6e6; color: #000; }
-.axon-chip:focus-visible, .axon-card:focus-visible, .axon-link:focus-visible, .axon-next:focus-visible,
-.axon-box:focus-visible, .axon-task-text:focus-visible {
+
+/* Boutons et liens */
+.axon-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px;
+  border: 1px solid #333; color: var(--axon-text); font-size: 12px; cursor: pointer;
+  transition: border-color 200ms, color 200ms, opacity 200ms;
+}
+.axon-btn:hover { border-color: var(--axon-accent); color: #fff; }
+.axon-btn.is-text { border-color: transparent; padding: 0 4px; font-size: 11px; color: var(--axon-muted); text-decoration: underline; }
+.axon-btn.is-text:hover { color: #fff; }
+.axon-btn.is-off { opacity: 0.25; pointer-events: none; }
+.axon-nav { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Tâches */
+.axon-tasks { list-style: none; margin: 14px 0 0; padding: 0; }
+.axon-task { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #191919; }
+.axon-task:first-child { border-top: 0; padding-top: 2px; }
+.axon-box {
+  position: relative; flex: none; width: 14px; height: 14px; margin-top: 2px;
+  border: 1px solid #8a8a8a; background: #000; cursor: pointer;
+  transition: background-color 200ms, border-color 200ms;
+}
+.axon-box:hover { border-color: var(--axon-accent); }
+.axon-task.is-done .axon-box { background: var(--axon-accent); border-color: var(--axon-accent); }
+.axon-task.is-done .axon-box::after {
+  content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px;
+  border: solid #000; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.axon-task-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+.axon-task-text:hover .axon-task-label { color: #fff; }
+.axon-task-project { font-size: 11px; color: #fff; letter-spacing: 0.06em; }
+.axon-task-label { font-size: 13px; color: var(--axon-soft); text-transform: none; letter-spacing: 0; transition: color 200ms; overflow-wrap: anywhere; }
+.axon-task.is-done .axon-task-project, .axon-task.is-done .axon-task-label { color: #5c5c5c; }
+.axon-task.is-done .axon-task-label { text-decoration: line-through; }
+.axon-task-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.axon-task-when { font-size: 10px; color: var(--axon-muted); white-space: nowrap; }
+.axon-panel.is-late { border-color: #3a1c1d; }
+
+/* Ajout d'une tâche */
+.axon-add { display: flex; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--axon-line); }
+.axon-add-text, .axon-add-project {
+  height: 34px; background: #000; border: 1px solid #2c2c2c; border-radius: 0; color: #fff;
+  font-family: var(--axon-mono); font-size: 13px; text-transform: none; letter-spacing: 0;
+  padding: 0 10px; box-shadow: none; user-select: text;
+}
+.axon-add-text { flex: 1; min-width: 0; }
+.axon-add-text::placeholder { color: #666; }
+.axon-add-project {
+  flex: 0 1 190px; min-width: 0; -webkit-appearance: none; appearance: none; padding-right: 28px;
+  background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8a8a' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px;
+  text-overflow: ellipsis; cursor: pointer;
+}
+.axon-add-text:focus, .axon-add-project:focus { border-color: var(--axon-accent); outline: none; box-shadow: none; }
+.axon-add-btn {
+  height: 34px; padding: 0 14px; background: #e6e6e6; color: #000; border: 0; border-radius: 0;
+  font-family: var(--axon-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; box-shadow: none;
+}
+.axon-add-btn:hover { background: #fff; }
+
+/* Listes à barres : projets et semaines */
+.axon-row { padding: 12px 10px; margin: 0 -10px; border-top: 1px solid #191919; cursor: pointer; transition: background-color 200ms; }
+.axon-panel-head + .axon-row { border-top: 0; }
+.axon-row:hover { background: #121212; }
+.axon-row.is-selected { box-shadow: inset 2px 0 0 var(--axon-accent); background: #101010; }
+.axon-row-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.axon-row-name { display: flex; align-items: center; gap: 8px; min-width: 0; color: #fff; font-size: 12px; }
+.axon-row-name > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.axon-row-next {
+  margin-top: 8px; font-size: 12px; color: var(--axon-muted); text-transform: none; letter-spacing: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.axon-row-head .axon-alert { margin-left: auto; }
+.axon-dot { width: 7px; height: 7px; border-radius: 50%; background: #555; flex: none; }
+.axon-dot.is-actif { background: var(--axon-accent); box-shadow: 0 0 8px var(--axon-accent); }
+.axon-dot.is-en-pause { background: #8a8a8a; }
+.axon-dot.is-idee { background: #fff; }
+.axon-now { flex: none; font-size: 10px; color: var(--axon-accent); border: 1px solid rgba(170, 136, 255, 0.45); padding: 1px 6px; }
+
+/* Accès */
+.axon-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
+.axon-link { color: inherit; text-decoration: underline; padding: 4px 0; cursor: pointer; transition: opacity 200ms; width: fit-content; }
+.axon-link:hover { opacity: 0.7; color: inherit; }
+.axon-recent { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; cursor: pointer; font-size: 12px; }
+.axon-recent:hover .axon-recent-name { color: #fff; }
+.axon-recent-name { color: var(--axon-soft); text-transform: none; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.axon-recent-when { color: var(--axon-muted); flex: none; font-size: 11px; }
+
+.axon-box:focus-visible, .axon-task-text:focus-visible, .axon-btn:focus-visible, .axon-row:focus-visible,
+.axon-link:focus-visible, .axon-recent:focus-visible, .axon-add-btn:focus-visible {
   outline: 1px solid var(--axon-accent); outline-offset: 2px;
 }
 
-.axon-list {
-  flex: 1; min-height: 0; margin-top: 40px;
-  overflow-y: auto; scrollbar-width: none; pointer-events: auto;
+@container axon (max-width: 980px) {
+  .axon-grid { grid-template-columns: minmax(0, 1fr); }
 }
-.axon-list::-webkit-scrollbar { display: none; }
-
-.axon-card { padding: 18px 0; border-top: 1px solid var(--axon-line); cursor: pointer; }
-.axon-thumb {
-  position: relative; height: 120px; border-radius: 2px; overflow: hidden;
-  background: #0a0a0a center / cover no-repeat; border: 1px solid #161616;
-  transition: border-color 300ms;
-}
-.axon-card:hover .axon-thumb { border-color: #3a3a3a; }
-.axon-thumb.has-cover::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1) 70%);
-}
-.axon-thumb-index, .axon-thumb-state, .axon-thumb-bottom { position: absolute; z-index: 1; }
-.axon-thumb-index { top: 12px; left: 14px; font-size: 11px; color: var(--axon-muted); }
-.axon-thumb-state { top: 12px; right: 14px; font-size: 11px; color: var(--axon-muted); display: flex; align-items: center; gap: 7px; }
-.axon-thumb-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #555; }
-.axon-thumb-state.is-actif { color: #fff; }
-.axon-thumb-state.is-actif::before { background: var(--axon-accent); box-shadow: 0 0 8px var(--axon-accent); }
-.axon-thumb-state.is-en-pause::before { background: #8a8a8a; }
-.axon-thumb-state.is-idee::before { background: #fff; }
-.axon-thumb-bottom { left: 14px; right: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
-.axon-thumb-title { font-family: "Sillage Display", var(--axon-mono); font-size: 30px; line-height: 1; color: #fff; overflow-wrap: anywhere; text-transform: none; letter-spacing: 0; }
-.axon-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #1c1c1c; z-index: 1; }
-.axon-progress > span { display: block; height: 100%; background: var(--axon-accent); }
-.axon-thumb-next {
-  font-size: 11px; color: var(--axon-muted); line-height: 1.3;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-
-.axon-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 12px; }
-.axon-meta span { white-space: pre-line; }
-.axon-meta span:first-child { color: #fff; }
-.axon-meta span:last-child { color: var(--axon-muted); text-align: right; flex: none; }
-.axon-empty { padding: 18px 0; border-top: 1px solid var(--axon-line); color: var(--axon-muted); font-size: 12px; text-transform: none; }
-
-.axon-about { position: absolute; right: 90px; top: 50%; transform: translateY(-50%); width: 380px; }
-.axon-about::before {
-  content: ""; position: absolute; inset: -70px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.5) 65%, transparent);
-}
-.axon-about-inner { max-height: calc(100cqh - 140px); overflow-y: auto; scrollbar-width: none; pointer-events: auto; }
-.axon-about-inner::-webkit-scrollbar { display: none; }
-.axon-about section + section { margin-top: 2.2em; }
-.axon-about h2 {
-  font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: inherit;
-  color: var(--axon-accent); margin: 0 0 1em; padding: 0; border: 0;
-}
-.axon-about p { text-align: justify; margin: 0 0 1em; }
-.axon-about ul { list-style: none; margin: 0; padding: 0; }
-.axon-next { margin: 0 0 0.6em; color: #b4b4b4; cursor: pointer; pointer-events: auto; transition: opacity 300ms; }
-.axon-next-name { color: #fff; }
-.axon-week { font-family: "Sillage Display", var(--axon-mono); font-size: 26px; line-height: 1.1; color: #fff; text-transform: none; letter-spacing: 0; margin: -0.3em 0 0.7em; }
-.axon-task { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 0.6em; color: #b4b4b4; }
-.axon-box { flex: none; width: 11px; height: 11px; margin-top: 3px; border: 1px solid #8a8a8a; cursor: pointer; pointer-events: auto; transition: background-color 200ms, border-color 200ms; }
-.axon-box:hover { border-color: var(--axon-accent); }
-.axon-task.is-done .axon-box { background: var(--axon-accent); border-color: var(--axon-accent); }
-.axon-task.is-done .axon-task-text { color: #5c5c5c; text-decoration: line-through; }
-.axon-task.is-done .axon-next-name { color: #5c5c5c; }
-.axon-task-text { cursor: pointer; pointer-events: auto; transition: opacity 300ms; }
-.axon-task-text:hover { opacity: 0.7; }
-.axon-next:hover { opacity: 0.7; }
-.axon-link {
-  display: block; width: fit-content; color: inherit; text-decoration: underline; margin: 4px 0;
-  cursor: pointer; pointer-events: auto; transition: opacity 300ms;
-}
-.axon-link:hover { opacity: 0.7; color: inherit; }
-
-@container axon (max-width: 1100px) {
-  .axon-about { right: 24px; width: 320px; }
-}
-@container axon (max-width: 760px) {
-  .axon-about { display: none; }
-  .axon-left { width: auto; right: 24px; }
-}
-@container axon (max-height: 520px) {
-  .axon-about { display: none; }
-}
-
-/* La semaine passe au-dessus de l'anneau le plus clair : ombre plus dense et cases sur fond noir */
-.axon-week,
-.axon-task {
-  text-shadow: 0 0 6px #000, 0 0 14px #000, 0 0 24px rgba(0, 0, 0, 0.9);
-}
-.axon-box { background-color: rgba(0, 0, 0, 0.7); }
-
-/* Panneau étroit : la colonne de droite disparaît, la semaine passe en tête de la liste */
-.axon-week-inline { display: none; text-shadow: 0 0 3px #000, 0 0 10px #000, 0 0 18px rgba(0, 0, 0, 0.9); }
-.axon-week-inline h2 {
-  font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: inherit;
-  color: var(--axon-accent); margin: 0 0 1em; padding: 0; border: 0;
-}
-.axon-week-inline ul { list-style: none; margin: 0; padding: 0; }
-.axon-week-inline p { margin: 0 0 1em; }
-@container axon (max-width: 760px) {
-  .axon-week-inline { display: block; margin: 0 0 44px; }
+@container axon (max-width: 700px) {
+  .axon-dash { padding: 20px 16px 36px; }
+  .axon-head { flex-wrap: wrap; }
+  .axon-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .axon-kpi-value { font-size: 40px; }
+  .axon-add { flex-wrap: wrap; }
+  .axon-add-text { flex-basis: 100%; }
+  .axon-add-project { flex: 1 1 auto; }
 }

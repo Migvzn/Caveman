@@ -727,7 +727,8 @@ function parsePlanning(text) {
     var h = /^##\s+(.*)$/.exec(line);
     if (h) {
       var dates = h[1].match(/\d{4}-\d{2}-\d{2}/g) || [];
-      cur = { title: h[1].trim(), start: dates[0] || null, end: dates[1] || (dates[0] ? addDays(dates[0], 6) : null), tasks: [] };
+      var after = h[1].split('·').slice(1).join('·').trim();
+      cur = { title: h[1].trim(), name: after, line: i, start: dates[0] || null, end: dates[1] || (dates[0] ? addDays(dates[0], 6) : null), tasks: [] };
       weeks.push(cur);
       return;
     }
@@ -748,12 +749,40 @@ function parsePlanning(text) {
   return weeks;
 }
 
-function currentWeek(weeks) {
-  var t = isoDate(new Date());
-  var dated = weeks.filter(function (w) { return w.start; });
-  for (var i = 0; i < dated.length; i++) if (dated[i].start <= t && t <= dated[i].end) return dated[i];
-  for (var j = 0; j < dated.length; j++) if (dated[j].start > t) return dated[j];
-  return null;
+/* Semaine de référence : celle qui contient aujourd'hui, sinon la prochaine, sinon la dernière */
+function weekIndex(weeks, t) {
+  var i;
+  for (i = 0; i < weeks.length; i++) if (weeks[i].start <= t && t <= weeks[i].end) return i;
+  for (i = 0; i < weeks.length; i++) if (weeks[i].start > t) return i;
+  return weeks.length - 1;
+}
+
+/* Ajoute une ligne à la fin d'une semaine du planning, repérée par sa date de début ; null si elle n'existe plus */
+function insertInWeek(text, start, line) {
+  var w = parsePlanning(text).filter(function (x) { return x.start === start; })[0];
+  if (!w) return null;
+  var lines = text.split('\n');
+  var at = w.tasks.length ? w.tasks[w.tasks.length - 1].line + 1 : w.line + 1;
+  lines.splice(at, 0, line);
+  return lines.join('\n');
+}
+
+/* Retire la ligne d'une tâche, à sa place attendue ou, si le fichier a bougé, là où elle se trouve */
+function removeTask(text, task) {
+  var lines = text.split('\n');
+  var i = lines[task.line] === task.raw ? task.line : lines.indexOf(task.raw);
+  if (i < 0) return null;
+  lines.splice(i, 1);
+  return lines.join('\n');
+}
+
+var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function range(w) {
+  var a = new Date(w.start + 'T12:00:00'), b = new Date(w.end + 'T12:00:00');
+  return a.getMonth() === b.getMonth()
+    ? a.getDate() + ' → ' + b.getDate() + ' ' + MOIS[b.getMonth()]
+    : a.getDate() + ' ' + MOIS[a.getMonth()] + ' → ' + b.getDate() + ' ' + MOIS[b.getMonth()];
 }
 
 function ago(ms) {
@@ -804,13 +833,41 @@ function mark() {
 
 /* Les méthodes et champs propres à la vue commencent par « ax » : Obsidian appelle lui-même des méthodes
    de View (open, close, ...), et une méthode du même nom ici les remplacerait. */
+var EMILE_KEY = '__emile';
+
+function meter(done, total, label) {
+  var m = el('div', 'axon-meter');
+  var fill = el('span');
+  fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  m.appendChild(fill);
+  m.setAttribute('role', 'progressbar');
+  m.setAttribute('aria-valuemin', '0');
+  m.setAttribute('aria-valuemax', String(total));
+  m.setAttribute('aria-valuenow', String(done));
+  m.setAttribute('aria-label', label);
+  m.title = label;
+  return m;
+}
+
+/* Repère d'état : une pastille et un texte, jamais la couleur seule */
+function alertMark(text) {
+  var a = el('span', 'axon-alert');
+  a.appendChild(el('span', 'axon-alert-icon', '!'));
+  a.appendChild(el('span', null, text));
+  return a;
+}
+
+function plural(n, one, many) { return n + ' ' + (n > 1 ? many : one); }
+
 class AxonView extends obsidian.ItemView {
   constructor(leaf) {
     super(leaf);
     this.axEngine = null;
-    this.axFilter = 'tous';
     this.axData = null;
     this.axPlanning = [];
+    this.axWeekSel = null;
+    this.axDraft = { text: '', project: '' };
+    this.axFocusAdd = false;
     this.axRefresh = obsidian.debounce(this.axRender.bind(this), 400, true);
   }
 
@@ -825,33 +882,9 @@ class AxonView extends obsidian.ItemView {
 
     this.axHub = el('div', 'axon-hub');
     this.axStage = el('div', 'axon-stage');
-    var ui = el('div', 'axon-ui');
-
-    var brand = el('div', 'axon-brand');
-    var names = el('div');
-    names.appendChild(el('div', 'axon-brand-name', 'Sillage'));
-    names.appendChild(el('div', 'axon-brand-sub', 'carnet de projets'));
-    brand.appendChild(mark());
-    brand.appendChild(names);
-
-    this.counterEl = el('div', 'axon-counter');
-    this.counterLabel = el('div', 'axon-counter-label');
-    var left = el('div', 'axon-left');
-    this.tagsEl = el('div', 'axon-tags');
-    this.listEl = el('div', 'axon-list');
-    left.appendChild(this.tagsEl);
-    left.appendChild(this.listEl);
-    this.aboutEl = el('div', 'axon-about');
-    this.aboutInner = el('div', 'axon-about-inner');
-    this.aboutEl.appendChild(this.aboutInner);
-
-    ui.appendChild(brand);
-    ui.appendChild(this.counterEl);
-    ui.appendChild(this.counterLabel);
-    ui.appendChild(left);
-    ui.appendChild(this.aboutEl);
+    this.axDash = el('div', 'axon-dash');
     this.axHub.appendChild(this.axStage);
-    this.axHub.appendChild(ui);
+    this.axHub.appendChild(this.axDash);
     root.appendChild(this.axHub);
 
     this.axRender();
@@ -872,6 +905,9 @@ class AxonView extends obsidian.ItemView {
   axOpen(path) { this.app.workspace.openLinkText(path, '', 'tab'); }
   axRun(id) { this.app.commands.executeCommandById(id); }
   axExists(path) { return !!this.app.vault.getAbstractFileByPath(path); }
+  axOpenWeek(w) {
+    this.app.workspace.openLinkText(w ? PLANNING.replace(/\.md$/, '') + '#' + w.title : PLANNING, '', 'tab');
+  }
 
   /* Relit le coffre et le planning, puis redessine */
   axRender() {
@@ -890,214 +926,343 @@ class AxonView extends obsidian.ItemView {
     this.axPaint();
   }
 
-  /* Coche ou décoche une tâche du planning, sur la ligne exacte qui a été affichée */
-  axToggle(task) {
+  /* Toute modification du planning passe par ici : fn reçoit le texte et rend le nouveau texte,
+     ou null si la ligne visée n'existe plus (le fichier reste alors tel quel). */
+  axEdit(fn) {
     var pf = this.app.vault.getAbstractFileByPath(PLANNING);
-    if (!pf) return;
+    if (!pf) { new obsidian.Notice('Pas de planning : ' + PLANNING); return Promise.resolve(false); }
+    var failed = false;
+    return this.app.vault.process(pf, function (data) {
+      var out = fn(data);
+      if (out == null) { failed = true; return data; }
+      return out;
+    }).then(function () { return !failed; });
+  }
+
+  axToggle(task) {
     var self = this;
-    this.app.vault.process(pf, function (data) {
+    this.axEdit(function (data) {
       var lines = data.split('\n');
       var i = lines[task.line] === task.raw ? task.line : lines.indexOf(task.raw);
-      if (i < 0) return data;
+      if (i < 0) return null;
       lines[i] = lines[i].replace(/\[([ xX])\]/, function (m, c) { return c === ' ' ? '[x]' : '[ ]'; });
       return lines.join('\n');
     }).then(function () { self.axRender(); });
   }
 
+  axMove(task, start) {
+    var self = this;
+    this.axEdit(function (data) {
+      var rest = removeTask(data, task);
+      return rest == null ? null : insertInWeek(rest, start, task.raw);
+    }).then(function (ok) {
+      if (!ok) new obsidian.Notice('Tâche introuvable dans le planning : il a changé entre-temps.');
+      self.axRender();
+    });
+  }
+
+  axAdd(start) {
+    var text = this.axDraft.text.replace(/\s+/g, ' ').replace(/^[-*+]\s*(\[[ xX]\]\s*)?/, '').trim();
+    if (!text) { if (this.axInput) this.axInput.focus(); return; }
+    var proj = this.axDraft.project;
+    var link = proj === EMILE_KEY ? ' — [[Cahier des charges — Emile|Emile]]' : proj ? ' — [[' + proj + ']]' : '';
+    var line = '- [ ] ' + text + link;
+    var self = this;
+    this.axEdit(function (data) { return insertInWeek(data, start, line); }).then(function (ok) {
+      if (ok) self.axDraft.text = '';
+      else new obsidian.Notice('Cette semaine n\'est plus dans le planning.');
+      self.axFocusAdd = true;
+      self.axRender();
+    });
+  }
+
   axPaint() {
     var self = this;
     var d = this.axData;
-    var weeks = this.axPlanning || [];
-    var week = currentWeek(weeks);
-    var actifs = d.projects.filter(function (p) { return p.statut === 'actif'; });
+    var weeks = (this.axPlanning || []).filter(function (w) { return w.start; });
+    var today = isoDate(new Date());
+    var cur = weekIndex(weeks, today);
+    var sel = cur;
+    for (var k = 0; k < weeks.length; k++) if (weeks[k].start === this.axWeekSel) sel = k;
+    var curWeek = cur >= 0 ? weeks[cur] : null;
+    var week = sel >= 0 ? weeks[sel] : null;
+    var hasPlanning = this.axExists(PLANNING);
+    var isNow = function (w) { return w.start <= today && today <= w.end; };
 
-    /* progression de chaque projet : ses tâches dans le planning */
-    var prog = {};
+    /* chiffres : retards, reste à faire, avancement et prochaine tâche de chaque projet */
+    var late = [], ahead = 0, lastEnd = null, prog = {};
     weeks.forEach(function (w) {
+      if (!lastEnd || w.end > lastEnd) lastEnd = w.end;
       w.tasks.forEach(function (t) {
+        t.week = w;
+        if (!t.done && w.end < today) late.push(t);
+        else if (!t.done) ahead++;
         t.projects.forEach(function (name) {
-          var p = prog[name] || (prog[name] = { done: 0, total: 0 });
+          var p = prog[name] || (prog[name] = { done: 0, total: 0, next: null });
           p.total++;
           if (t.done) p.done++;
+          else if (!p.next && w.end >= today) p.next = t;
         });
       });
     });
-    this.axProg = prog;
+    late.forEach(function (t) { t.projects.forEach(function (name) { if (!prog[name].next) prog[name].next = t; }); });
 
-    /* compteur : ce qu'il reste à faire cette semaine (à défaut, les projets actifs) */
-    if (week) {
-      var left = week.tasks.filter(function (t) { return !t.done; }).length;
-      this.counterEl.textContent = pad2(left);
-      this.counterEl.title = left + (left > 1 ? ' tâches restent' : ' tâche reste') + ' cette semaine';
-      this.counterLabel.textContent = 'à faire';
+    var dash = this.axDash;
+    var scroll = dash.scrollTop;
+    var hadFocus = !!this.axInput && document.activeElement === this.axInput;
+    dash.textContent = '';
+    this.axInput = null;
+
+    /* ---------------------------------------------------------- en-tête */
+    var head = el('header', 'axon-head');
+    var brand = el('div', 'axon-brand');
+    var names = el('div');
+    names.appendChild(el('div', 'axon-brand-name', 'Sillage'));
+    names.appendChild(el('div', 'axon-brand-sub', 'carnet de projets'));
+    brand.appendChild(mark());
+    brand.appendChild(names);
+    head.appendChild(brand);
+    var now = new Date();
+    var date = el('div', 'axon-date');
+    date.appendChild(el('div', 'axon-date-day', cap(JOURS[now.getDay()]) + ' ' + now.getDate() + ' ' + MOIS[now.getMonth()]));
+    if (curWeek) date.appendChild(el('div', 'axon-date-week', (curWeek.name ? curWeek.name + ' · ' : '') + range(curWeek)));
+    head.appendChild(date);
+    dash.appendChild(head);
+
+    /* ---------------------------------------------------------- chiffres clés */
+    var kpis = el('div', 'axon-kpis');
+    function kpi(label, value, sub, cls) {
+      var t = el('div', 'axon-kpi' + (cls ? ' ' + cls : ''));
+      t.appendChild(el('div', 'axon-kpi-label', label));
+      t.appendChild(el('div', 'axon-kpi-value', value));
+      var s = el('div', 'axon-kpi-sub');
+      if (typeof sub === 'string') s.textContent = sub; else s.appendChild(sub);
+      t.appendChild(s);
+      kpis.appendChild(t);
+      return t;
+    }
+    if (curWeek) {
+      var cOpen = curWeek.tasks.filter(function (t) { return !t.done; }).length;
+      var cDone = curWeek.tasks.length - cOpen;
+      var when = isNow(curWeek) ? 'cette semaine' : 'semaine du ' + frDate(curWeek.start);
+      kpi('À faire', pad2(cOpen), when);
+      var tDone = kpi('Faites', pad2(cDone), 'sur ' + curWeek.tasks.length + ' · ' + (curWeek.tasks.length ? Math.round(cDone / curWeek.tasks.length * 100) : 0) + ' %');
+      tDone.appendChild(meter(cDone, curWeek.tasks.length, cDone + ' faite(s) sur ' + curWeek.tasks.length + ' ' + when));
+      kpi('En retard', pad2(late.length), late.length ? alertMark('à rattraper') : 'rien en retard', late.length ? 'is-alert' : null);
+      kpi('Au planning', pad2(ahead), lastEnd ? 'jusqu\'au ' + frDate(lastEnd) : '');
     } else {
-      this.counterEl.textContent = pad2(actifs.length);
-      this.counterEl.title = actifs.length + (actifs.length > 1 ? ' projets actifs' : ' projet actif');
-      this.counterLabel.textContent = 'actifs';
+      var msg = hasPlanning ? 'aucune semaine datée' : 'pas encore de planning';
+      ['À faire', 'Faites', 'En retard', 'Au planning'].forEach(function (l) { kpi(l, '—', msg); });
+    }
+    dash.appendChild(kpis);
+
+    var grid = el('div', 'axon-grid');
+    var main = el('div', 'axon-col is-main');
+    var side = el('div', 'axon-col is-side');
+    grid.appendChild(main);
+    grid.appendChild(side);
+    dash.appendChild(grid);
+
+    function panel(parent, cls, title, meta) {
+      var p = el('section', 'axon-panel ' + cls);
+      var h = el('div', 'axon-panel-head');
+      h.appendChild(el('h2', 'axon-panel-title', title));
+      if (meta) {
+        var m = el('div', 'axon-panel-meta');
+        if (typeof meta === 'string') m.textContent = meta; else m.appendChild(meta);
+        h.appendChild(m);
+      }
+      p.appendChild(h);
+      parent.appendChild(p);
+      return p;
+    }
+    function button(text, title, fn, cls) {
+      var b = el('span', 'axon-btn' + (cls ? ' ' + cls : ''), text);
+      b.title = title;
+      action(b, function (e) { e.stopPropagation(); fn(); });
+      return b;
+    }
+    function taskRow(t, extra) {
+      var li = el('li', 'axon-task' + (t.done ? ' is-done' : ''));
+      var box = el('span', 'axon-box');
+      action(box, function (e) { e.stopPropagation(); self.axToggle(t); });
+      box.setAttribute('role', 'checkbox');
+      box.setAttribute('aria-checked', t.done ? 'true' : 'false');
+      box.title = t.done ? 'Décocher' : 'Cocher';
+      var txt = el('span', 'axon-task-text');
+      if (t.names.length) txt.appendChild(el('span', 'axon-task-project', t.names[0]));
+      txt.appendChild(el('span', 'axon-task-label', t.label));
+      txt.title = 'Voir dans le planning';
+      action(txt, function () { self.axOpenWeek(t.week); });
+      li.appendChild(box);
+      li.appendChild(txt);
+      if (extra) li.appendChild(extra);
+      return li;
     }
 
-    /* étiquettes : tous, statuts présents, puis tags des projets */
-    var chips = [{ key: 'tous', label: 'Tous' }];
-    STATUTS.forEach(function (s) {
-      if (d.projects.some(function (p) { return p.statut === s.key; })) chips.push({ key: 's:' + s.key, label: s.label });
-    });
-    var tags = [];
-    d.projects.forEach(function (p) { p.tags.forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); }); });
-    tags.sort().forEach(function (t) { chips.push({ key: 't:' + t, label: t }); });
-    if (!chips.some(function (c) { return c.key === self.axFilter; })) this.axFilter = 'tous';
-
-    this.tagsEl.textContent = '';
-    chips.forEach(function (c) {
-      var chip = el('span', 'axon-chip' + (c.key === self.axFilter ? ' is-active' : ''), c.label);
-      action(chip, function () { self.axFilter = c.key; self.axPaint(); });
-      self.tagsEl.appendChild(chip);
-    });
-
-    /* cartes de projets */
-    var f = this.axFilter;
-    var shown = d.projects.filter(function (p) {
-      if (f === 'tous') return true;
-      if (f.indexOf('s:') === 0) return p.statut === f.slice(2);
-      return p.tags.indexOf(f.slice(2)) >= 0;
-    });
-    var scroll = this.listEl.scrollTop;
-    this.listEl.textContent = '';
-    var inline = el('section', 'axon-week-inline');
-    inline.appendChild(el('h2', null, '[cette semaine]'));
-    fillWeek(inline);
-    this.listEl.appendChild(inline);
-    shown.forEach(function (p, i) { self.listEl.appendChild(self.axCard(p, i)); });
-    if (!shown.length) {
-      this.listEl.appendChild(el('div', 'axon-empty', 'Aucun projet ici. Une note devient un projet avec la propriété type: projet.'));
+    /* ---------------------------------------------------------- en retard */
+    if (late.length) {
+      var lp = panel(main, 'is-late', 'En retard', alertMark(plural(late.length, 'tâche', 'tâches')));
+      var lul = el('ul', 'axon-tasks');
+      late.forEach(function (t) {
+        var extra = el('span', 'axon-task-side');
+        extra.appendChild(el('span', 'axon-task-when', 'semaine du ' + frDate(t.week.start)));
+        if (curWeek && curWeek.end >= today) {
+          extra.appendChild(button('→ cette semaine', 'Reporter cette tâche à la semaine en cours', function () { self.axMove(t, curWeek.start); }));
+        }
+        lul.appendChild(taskRow(t, extra));
+      });
+      lp.appendChild(lul);
     }
-    this.listEl.scrollTop = scroll;
 
-    /* colonne de droite */
-    var about = this.aboutInner;
-    var aboutScroll = about.scrollTop;
-    about.textContent = '';
-    function section(title) {
-      var s = el('section');
-      s.appendChild(el('h2', null, '[' + title + ']'));
-      about.appendChild(s);
-      return s;
+    /* ---------------------------------------------------------- semaine affichée */
+    var nav = el('span', 'axon-nav');
+    if (week) {
+      if (sel !== cur) nav.appendChild(button('aujourd\'hui', 'Revenir à la semaine en cours', function () { self.axWeekSel = null; self.axPaint(); }, 'is-text'));
+      var prev = button('‹', 'Semaine précédente', function () { self.axWeekSel = weeks[sel - 1].start; self.axPaint(); });
+      var next = button('›', 'Semaine suivante', function () { self.axWeekSel = weeks[sel + 1].start; self.axPaint(); });
+      if (sel <= 0) prev.classList.add('is-off');
+      if (sel >= weeks.length - 1) next.classList.add('is-off');
+      nav.appendChild(prev);
+      nav.appendChild(next);
     }
-    function link(parent, text, fn) {
+    var title = !week ? 'Cette semaine'
+      : isNow(week) ? 'Cette semaine'
+      : week.end < today ? 'Semaine passée' : 'Semaine à venir';
+    var wp = panel(main, 'is-week', title, week ? nav : null);
+    if (week) {
+      var wDone = week.tasks.filter(function (t) { return t.done; }).length;
+      var sub = el('div', 'axon-panel-sub');
+      sub.appendChild(el('span', null, (week.name ? week.name + ' · ' : '') + range(week)));
+      sub.appendChild(el('span', 'axon-figure', wDone + ' / ' + week.tasks.length));
+      wp.appendChild(sub);
+      wp.appendChild(meter(wDone, week.tasks.length, wDone + ' faite(s) sur ' + week.tasks.length));
+      var wul = el('ul', 'axon-tasks');
+      week.tasks.forEach(function (t) { wul.appendChild(taskRow(t)); });
+      wp.appendChild(wul);
+      if (!week.tasks.length) wp.appendChild(el('p', 'axon-empty', 'Rien de prévu cette semaine.'));
+      else if (wDone === week.tasks.length) wp.appendChild(el('p', 'axon-empty', 'Tout est fait.'));
+
+      /* ajout d'une tâche dans la semaine affichée */
+      var form = el('form', 'axon-add');
+      var input = el('input', 'axon-add-text');
+      input.type = 'text';
+      input.placeholder = 'Nouvelle tâche…';
+      input.value = this.axDraft.text;
+      input.setAttribute('aria-label', 'Nouvelle tâche pour la semaine du ' + frDate(week.start));
+      input.addEventListener('input', function () { self.axDraft.text = input.value; });
+      var select = el('select', 'axon-add-project');
+      select.setAttribute('aria-label', 'Projet de la tâche');
+      var opts = [['', 'Sans projet']];
+      d.projects.forEach(function (p) { if (p.statut !== 'archivé') opts.push([p.name, p.name]); });
+      if (this.axExists(EMILE)) opts.push([EMILE_KEY, 'Emile']);
+      opts.forEach(function (o) {
+        var opt = el('option', null, o[1]);
+        opt.value = o[0];
+        select.appendChild(opt);
+      });
+      select.value = this.axDraft.project;
+      if (select.value !== this.axDraft.project) { select.value = ''; this.axDraft.project = ''; }
+      select.addEventListener('change', function () { self.axDraft.project = select.value; });
+      var add = el('button', 'axon-add-btn', 'Ajouter');
+      add.type = 'submit';
+      form.appendChild(input);
+      form.appendChild(select);
+      form.appendChild(add);
+      var start = week.start;
+      form.addEventListener('submit', function (e) { e.preventDefault(); self.axAdd(start); });
+      wp.appendChild(form);
+      this.axInput = input;
+    } else {
+      wp.appendChild(el('p', 'axon-empty', hasPlanning
+        ? 'Le planning n\'a pas de semaine datée. Titre attendu : ## AAAA-MM-JJ → AAAA-MM-JJ'
+        : 'Pas encore de planning : crée ' + PLANNING + '.'));
+    }
+
+    /* ---------------------------------------------------------- projets */
+    var actifs = d.projects.filter(function (p) { return p.statut === 'actif'; }).length;
+    var pause = d.projects.filter(function (p) { return p.statut === 'en pause'; }).length;
+    var pp = panel(side, 'is-projects', 'Projets', actifs + ' actifs · ' + pause + ' en pause');
+    var shown = d.projects.filter(function (p) { return p.statut !== 'archivé'; });
+    shown.forEach(function (p) {
+      var g = prog[p.name];
+      var row = el('div', 'axon-row');
+      var top = el('div', 'axon-row-head');
+      var nm = el('span', 'axon-row-name');
+      nm.appendChild(el('span', 'axon-dot is-' + slug(p.statut)));
+      nm.appendChild(el('span', null, p.name));
+      top.appendChild(nm);
+      top.appendChild(el('span', 'axon-figure', g ? g.done + ' / ' + g.total : '—'));
+      row.appendChild(top);
+      if (g) row.appendChild(meter(g.done, g.total, p.name + ' : ' + g.done + ' tâche(s) faite(s) sur ' + g.total));
+      var nextText = g && g.next ? g.next.label : (p.next || '');
+      if (nextText) row.appendChild(el('div', 'axon-row-next', 'Prochaine : ' + nextText));
+      row.title = 'Ouvrir ' + p.name + ' (' + p.statut + ')';
+      action(row, function () { self.axOpen(p.file.path); });
+      pp.appendChild(row);
+    });
+    if (!shown.length) pp.appendChild(el('p', 'axon-empty', 'Aucun projet. Une note devient un projet avec la propriété type: projet.'));
+    var archived = d.projects.length - shown.length;
+    if (archived) pp.appendChild(el('p', 'axon-foot', plural(archived, 'projet archivé', 'projets archivés') + ', non affichés'));
+
+    /* ---------------------------------------------------------- planning, semaine par semaine */
+    if (weeks.length) {
+      var openLink = button('ouvrir', 'Ouvrir le planning', function () { self.axOpenWeek(null); }, 'is-text');
+      var plp = panel(side, 'is-weeks', 'Planning', openLink);
+      weeks.forEach(function (w, i) {
+        var wd = w.tasks.filter(function (t) { return t.done; }).length;
+        var row = el('div', 'axon-row' + (i === sel ? ' is-selected' : ''));
+        var top = el('div', 'axon-row-head');
+        var nm = el('span', 'axon-row-name');
+        nm.appendChild(el('span', null, range(w)));
+        if (isNow(w)) nm.appendChild(el('span', 'axon-now', 'en cours'));
+        top.appendChild(nm);
+        var lateHere = w.end < today ? w.tasks.length - wd : 0;
+        var fig = el('span', 'axon-figure', wd + ' / ' + w.tasks.length);
+        if (lateHere) { top.appendChild(alertMark(lateHere + ' en retard')); }
+        top.appendChild(fig);
+        row.appendChild(top);
+        row.appendChild(meter(wd, w.tasks.length, range(w) + ' : ' + wd + ' faite(s) sur ' + w.tasks.length));
+        row.title = 'Afficher cette semaine';
+        action(row, function () { self.axWeekSel = w.start; self.axPaint(); });
+        plp.appendChild(row);
+      });
+    }
+
+    /* ---------------------------------------------------------- accès et notes récentes */
+    var ap = panel(side, 'is-links', 'Accès');
+    var links = el('div', 'axon-links');
+    function link(text, fn) {
       var a = el('a', 'axon-link', text);
       action(a, fn);
-      parent.appendChild(a);
+      links.appendChild(a);
     }
-
-    fillWeek(section('cette semaine'));
-
-    /* la semaine : dans la colonne de droite, et en tête de liste quand le panneau est étroit */
-    function fillWeek(sw) {
-      if (week) {
-        sw.appendChild(el('div', 'axon-week', frDate(week.start) + ' — ' + frDate(week.end)));
-        if (!week.tasks.length) sw.appendChild(el('p', null, 'Rien de prévu cette semaine.'));
-        var ul = el('ul');
-        week.tasks.forEach(function (t) {
-          var li = el('li', 'axon-task' + (t.done ? ' is-done' : ''));
-          var box = el('span', 'axon-box');
-          box.title = t.done ? 'Décocher' : 'Cocher';
-          action(box, function (e) { e.stopPropagation(); self.axToggle(t); });
-          var txt = el('span', 'axon-task-text');
-          if (t.names.length) txt.appendChild(el('span', 'axon-next-name', t.names[0] + ' '));
-          txt.appendChild(document.createTextNode('-> ' + t.label));
-          action(txt, function () { self.axOpen(PLANNING); });
-          li.appendChild(box);
-          li.appendChild(txt);
-          ul.appendChild(li);
-        });
-        sw.appendChild(ul);
-        if (week.tasks.length && week.tasks.every(function (t) { return t.done; })) {
-          sw.appendChild(el('p', null, 'Tout est fait cette semaine.'));
-        }
-      } else if (self.axExists(PLANNING)) {
-        sw.appendChild(el('p', null, 'Aucune semaine datée en cours dans le planning.'));
-      } else {
-        sw.appendChild(el('p', null, 'Pas encore de planning.'));
-      }
-    }
-
-    var cours = section('en cours');
-    var withNext = actifs.filter(function (p) { return p.next; });
-    if (withNext.length) {
-      var ul2 = el('ul');
-      withNext.forEach(function (p) {
-        var li = el('li', 'axon-next');
-        li.appendChild(el('span', 'axon-next-name', p.name));
-        li.appendChild(document.createTextNode(' -> ' + p.next));
-        action(li, function () { self.axOpen(p.file.path); });
-        ul2.appendChild(li);
-      });
-      cours.appendChild(ul2);
-    } else {
-      cours.appendChild(el('p', null, 'Aucun projet actif avec une prochaine étape.'));
-    }
-
-    var explore = section('explorer');
-    if (this.axExists(CAHIER)) link(explore, 'Cahier des charges -> ce que j\'ai à faire', function () { self.axOpen(CAHIER); });
-    if (this.axExists(PLANNING)) link(explore, 'Planning -> semaine par semaine', function () { self.axOpen(PLANNING); });
-    if (this.axExists(EMILE)) link(explore, 'Emile -> son cahier des charges', function () { self.axOpen(EMILE); });
-    link(explore, 'Graphe -> toutes les notes', function () { self.axRun('graph:open'); });
-    if (this.axExists('Carte des projets.canvas')) link(explore, 'Carte -> projets', function () { self.axOpen('Carte des projets.canvas'); });
-    if (this.axExists('Accueil.md')) link(explore, 'Accueil -> tableaux', function () { self.axOpen('Accueil.md'); });
-    link(explore, 'Jour -> note du jour', function () { self.axRun('daily-notes'); });
-
+    if (this.axExists(CAHIER)) link('Cahier des charges', function () { self.axOpen(CAHIER); });
+    if (hasPlanning) link('Planning', function () { self.axOpenWeek(null); });
+    if (this.axExists(EMILE)) link('Emile', function () { self.axOpen(EMILE); });
+    link('Graphe', function () { self.axRun('graph:open'); });
+    if (this.axExists('Carte des projets.canvas')) link('Carte des projets', function () { self.axOpen('Carte des projets.canvas'); });
+    if (this.axExists('Accueil.md')) link('Accueil', function () { self.axOpen('Accueil.md'); });
+    link('Note du jour', function () { self.axRun('daily-notes'); });
+    ap.appendChild(links);
     if (d.recent.length) {
-      var recent = section('récent');
+      ap.appendChild(el('div', 'axon-subhead', 'Récent'));
       d.recent.forEach(function (file) {
-        link(recent, file.basename + ' -> ' + ago(file.stat.mtime), function () { self.axOpen(file.path); });
+        var r = el('div', 'axon-recent');
+        r.appendChild(el('span', 'axon-recent-name', file.basename));
+        r.appendChild(el('span', 'axon-recent-when', ago(file.stat.mtime)));
+        action(r, function () { self.axOpen(file.path); });
+        ap.appendChild(r);
       });
     }
-    about.scrollTop = aboutScroll;
-  }
 
-  axCover(p) {
-    if (!p.cover) return null;
-    var raw = String(Array.isArray(p.cover) ? p.cover[0] : p.cover).trim();
-    if (/^https?:\/\//.test(raw)) return raw;
-    var target = raw.replace(/^!?\[\[/, '').replace(/\]\]$/, '').split('|')[0];
-    var file = this.app.metadataCache.getFirstLinkpathDest(target, p.file.path);
-    return file ? this.app.vault.getResourcePath(file) : null;
-  }
-
-  axCard(p, i) {
-    var self = this;
-    var card = el('div', 'axon-card');
-    var thumb = el('div', 'axon-thumb');
-    var cover = this.axCover(p);
-    if (cover) {
-      thumb.classList.add('has-cover');
-      thumb.style.backgroundImage = 'url("' + cover.replace(/"/g, '%22') + '")';
+    dash.scrollTop = scroll;
+    if (this.axInput && (hadFocus || this.axFocusAdd)) {
+      this.axInput.focus({ preventScroll: true });
+      var n = this.axInput.value.length;
+      this.axInput.setSelectionRange(n, n);
     }
-    thumb.appendChild(el('span', 'axon-thumb-index', pad2(i + 1)));
-    thumb.appendChild(el('span', 'axon-thumb-state is-' + slug(p.statut), p.statut));
-    var bottom = el('div', 'axon-thumb-bottom');
-    bottom.appendChild(el('span', 'axon-thumb-title', p.name));
-    if (p.next) bottom.appendChild(el('span', 'axon-thumb-next', p.next));
-    thumb.appendChild(bottom);
-
-    var prog = this.axProg && this.axProg[p.name];
-    if (prog && prog.total) {
-      var bar = el('div', 'axon-progress');
-      var fill = el('span');
-      fill.style.width = Math.round(prog.done / prog.total * 100) + '%';
-      bar.appendChild(fill);
-      bar.title = prog.done + ' tâche(s) faite(s) sur ' + prog.total + ' dans le planning';
-      thumb.appendChild(bar);
-    }
-    card.appendChild(thumb);
-
-    var meta = el('div', 'axon-meta');
-    meta.appendChild(el('span', null, (p.domaine || 'Projet') + (p.tags.length ? '\n' + p.tags.join(' · ') : '')));
-    meta.appendChild(el('span', null, (prog && prog.total ? 'Tâches ' + prog.done + ' / ' + prog.total : 'Activité') + '\n' + (p.last || '—')));
-    card.appendChild(meta);
-
-    card.title = 'Ouvrir ' + p.name;
-    action(card, function () { self.axOpen(p.file.path); });
-    return card;
+    this.axFocusAdd = false;
   }
 }
 

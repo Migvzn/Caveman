@@ -1,23 +1,25 @@
 # Sillage pour Obsidian
 
-Le style de la page `axon/` appliqué à un coffre Obsidian, avec un petit tableau de bord. Le dossier garde son ancien nom, `obsidian-axon`, et le plugin son identifiant `axon`, pour que la mise à jour remplace l'ancienne version au lieu de s'installer à côté.
+Le style de la page `axon/` appliqué à un coffre Obsidian, avec un tableau de bord des tâches. Le dossier garde son ancien nom, `obsidian-axon`, et le plugin son identifiant `axon`, pour que la mise à jour remplace l'ancienne version au lieu de s'installer à côté.
 
-- **Accueil Sillage** (plugin `axon`) : un onglet plein écran où le nuage de particules suit le curseur. Par-dessus :
-  - les fiches projet du coffre (toute note avec `type: projet`), en cartes, chacune avec sa barre d'avancement ;
-  - des étiquettes pour filtrer par statut ou par tag ;
-  - en haut à droite, le nombre de tâches qui restent cette semaine (ou, hors planning, le nombre de projets actifs) ;
-  - une colonne avec la semaine en cours (tâches à cocher), les prochaines étapes des projets, des raccourcis et les dernières notes modifiées.
+- **Tableau de bord Sillage** (plugin `axon`) : un onglet plein écran, le nuage de particules derrière des panneaux sombres.
+  - **Chiffres clés** : tâches à faire cette semaine, tâches faites (avec barre), tâches en retard, tâches restantes au planning.
+  - **En retard** : les tâches non cochées des semaines passées, chacune avec un bouton « → cette semaine » qui la déplace dans le planning.
+  - **Cette semaine** : les tâches à cocher, une barre d'avancement, ‹ › pour passer d'une semaine à l'autre, et un champ pour ajouter une tâche (texte + projet) à la semaine affichée.
+  - **Projets** : chaque projet actif ou en pause, avec sa barre (tâches du planning faites sur prévues) et sa prochaine tâche ; un clic ouvre la fiche.
+  - **Planning** : une ligne par semaine avec sa barre ; un clic l'affiche dans le panneau de la semaine.
+  - **Accès** : cahier des charges, planning, page d'Emile, graphe, carte, accueil, note du jour, et les notes modifiées récemment.
 
-  Les tâches viennent de `05 Pilotage/Planning.md` : une semaine par titre `## AAAA-MM-JJ → AAAA-MM-JJ`, une tâche par ligne `- [ ] texte — [[Projet]]`. Cocher une tâche dans l'accueil coche la ligne dans la note. La barre d'un projet compte les tâches du planning qui le citent.
+  Tout vient de `05 Pilotage/Planning.md` : une semaine par titre `## AAAA-MM-JJ → AAAA-MM-JJ · Nom`, une tâche par ligne `- [ ] texte — [[Projet]]`. Cocher, ajouter ou reporter depuis le tableau modifie cette note, ligne par ligne. Les projets sont les notes avec `type: projet`.
 
-  Une carte ou une ligne s'ouvre dans un nouvel onglet. Le nuage s'arrête quand l'onglet est caché ou la fenêtre recouverte. Dans un panneau étroit, la caméra recule pour garder l'anneau entier.
+  Sous 980 px de large, les panneaux passent sur une colonne ; sous 700 px, les chiffres clés passent en deux par deux. Le nuage s'arrête quand l'onglet est caché ou la fenêtre recouverte.
 - **Thème** (snippet `sillage.css`) : tout Obsidian en noir, police à chasse fixe, gris et lavande `#aa88ff`. Les grands titres (titre de la note, niveaux 1 et 2) sont en **Sillage Display**, l'Italiana fine et étirée des sites de la marque. Le graphe est en points gris, avec les tags en lavande.
 
 ## Polices
 
 | Nom dans Sillage | Police d'origine | Où | Règle |
 |---|---|---|---|
-| Sillage Display | Italiana (Santiago Orozco), coupée au latin | nom de l'accueil, titres des cartes et de la semaine, grands titres des notes | jamais sous 20 px, pas de capitales forcées, approche 0 |
+| Sillage Display | Italiana (Santiago Orozco), coupée au latin | nom, date et titres des panneaux du tableau de bord, grands titres des notes | jamais sous 20 px, pas de capitales forcées, approche 0 |
 | Sillage Script | Pinyon Script (Nicole Fally) | la signature « carnet de projets » sous le nom | jamais sous 26 px, une seule courte phrase |
 
 Les deux sont sous SIL Open Font License 1.1 (textes dans `licences/`), intégrées en base64 dans `styles.css` et `sillage.css`. Italiana est un nom réservé par sa licence : la version coupée porte donc un autre nom.
@@ -26,8 +28,8 @@ Les deux sont sous SIL Open Font License 1.1 (textes dans `licences/`), intégr�
 
 | Fichier | Rôle |
 |---|---|
-| `plugin.js` | code du plugin (vue, données du coffre, planning, nuage) |
-| `styles.css` | mise en page de l'accueil |
+| `plugin.js` | code du plugin (tableau de bord, lecture et écriture du planning, nuage) |
+| `styles.css` | mise en page du tableau de bord |
 | `manifest.json` | fiche du plugin pour Obsidian |
 | `sillage.css` | thème pour tout Obsidian |
 | `licences/` | licences des deux polices |
@@ -48,7 +50,7 @@ python3 build.py three.min.js plugin.js main.js
 python3 install.py "/chemin/du/coffre" .
 ```
 
-Ensuite, dans Obsidian : Réglages, Plugins communautaires, puis activer les plugins communautaires (une seule fois). L'accueil Sillage s'ouvre de lui-même. Ensuite, la commande « Ouvrir Sillage » le rouvre.
+Ensuite, dans Obsidian : Réglages, Plugins communautaires, puis activer les plugins communautaires (une seule fois). Le tableau de bord Sillage s'ouvre de lui-même. Ensuite, la commande « Ouvrir Sillage » le rouvre.
 
 ## Revenir en arrière
 
