@@ -3,6 +3,8 @@
   Rendered inside a style tag by layout/theme.liquid, layout/password.liquid and templates/gift_card.liquid.
   HIDE Grotesk ships with the theme in two weights, 400 and 700. It is TeX Gyre Heros under the GUST Font License,
   cut down to Latin and renamed. The theme settings can swap it for typefaces of the Shopify library, served by Shopify.
+  Pinyon Script ships too, unmodified, under the SIL Open Font License 1.1 (Copyright 2022 The PinyonScript Project Authors,
+  https://github.com/SorkinType/Pinyon). It writes the signature phrases only, and a theme setting switches it off.
 {%- endcomment -%}
 {%- if settings.type_source == 'library' -%}
   {%- liquid
@@ -35,8 +37,14 @@
     --weight-display: 400;
   }
 {%- endif %}
+{%- if settings.type_script %}
+  @font-face { font-family: 'Pinyon Script'; font-style: normal; font-weight: 400; font-display: block; src: url({{ 'pinyon-script-400.woff2' | asset_url }}) format('woff2'); }
+  {%- comment -%} While the script is on its way, its place is held by the upright face narrowed to the same width (80 %): nothing moves when it arrives. {%- endcomment %}
+  @font-face { font-family: 'HIDE Script Fallback'; font-style: normal; font-weight: 400; font-display: block; src: url({{ 'hide-grotesk-400.woff2' | asset_url }}) format('woff2'); size-adjust: 80%; }
+{%- endif %}
 :root {
   --font-nav: var(--font-sans);
+  --font-script: 'Pinyon Script', 'HIDE Script Fallback', 'Snell Roundhand', var(--font-display);
   --heading-case: {% if settings.type_heading_uppercase %}uppercase{% else %}none{% endif %};
   --heading-case-major: {% if settings.type_heading_uppercase %}uppercase{% else %}none{% endif %};
   --c-ivory: {{ settings.color_ivory }};

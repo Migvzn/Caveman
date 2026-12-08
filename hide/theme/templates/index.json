@@ -4,9 +4,10 @@
       "type": "logo-hero",
       "settings": {
         "film_starter": "fight",
-        "overlay": 60,
+        "overlay": 55,
+        "film_autoplay": "always",
         "mobile_frame": "wide",
-        "logo_layout": "lockup",
+        "logo_layout": "emblem",
         "color_scheme": "burgundy",
         "height": "medium"
       }
@@ -167,6 +168,7 @@
       ],
       "settings": {
         "heading": "Rien à prouver.\nTout à maîtriser.",
+        "script_last_line": true,
         "button_label": "",
         "height": "medium",
         "overlay": 35,

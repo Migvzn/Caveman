@@ -54,6 +54,7 @@
       "settings": {
         "color_scheme": "burgundy",
         "tagline": "Au-delà de la performance",
+        "signature_style": "script",
         "legal_menu": "",
         "show_localization": true,
         "show_payment_icons": true

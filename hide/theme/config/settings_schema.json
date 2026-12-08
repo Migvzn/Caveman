@@ -177,6 +177,13 @@
         "info": "Off by default: the theme sets its titles in lowercase."
       },
       {
+        "type": "checkbox",
+        "id": "type_script",
+        "label": "Calligraphy on signature phrases",
+        "default": true,
+        "info": "Pinyon Script, shipped with the theme: the hero sentence, a few accent words, the footer signature. Never menus, prices or buttons."
+      },
+      {
         "type": "range",
         "id": "heading_scale",
         "label": "Heading size",

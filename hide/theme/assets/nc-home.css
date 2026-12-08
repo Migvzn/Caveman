@@ -123,3 +123,16 @@
 }
 @keyframes lgh-away { to { opacity: 0; transform: translate3d(0, -22px, 0); } }
 @keyframes lgh-drift { to { transform: translate3d(0, 9%, 0); } }
+
+/* ---- Home: the emblem alone, and the words written by hand ---- */
+.lgh--film .lgh__logo--emblem .lgh__emblem { width: clamp(58px, 7.6vw, 124px); }
+.has-script .lgh__line { max-width: 18em; margin-top: clamp(14px, 2vw, 28px); font-family: var(--font-script); font-size: clamp(30px, 4vw, 56px); line-height: 1.1; letter-spacing: 0; text-wrap: balance; }
+.has-script .lgh--film .lgh__line { max-width: none; margin-top: clamp(6px, 1.4vw, 22px); font-size: clamp(26px, 4.6vw, 68px); }
+@media (max-width: 749px) {
+  .lgh--film.lgh--m-tall .lgh__logo--emblem .lgh__emblem { width: 76px; }
+  .has-script .lgh--film.lgh--m-tall .lgh__line { margin-top: 16px; font-size: 34px; }
+}
+/* One word of a title in the script: larger, because its letters are small for their size, and without widening the line. */
+.has-script .ncs__head strong, .has-script .ncs__title strong { font-family: var(--font-script); font-size: 1.5em; font-weight: 400; line-height: 0; letter-spacing: 0; }
+/* The script descends low (f, p): the text under a signed title steps down so that the two never touch. */
+.has-script .ncs__title:has(strong) + .ncs__copy { margin-top: 18px; }

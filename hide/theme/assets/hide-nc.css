@@ -358,3 +358,28 @@ html:not(.reveal-ready) [data-reveal], html.reveal-arming [data-reveal] { transi
   }
 }
 @keyframes nc-settle { from { transform: scale(1.1); } to { transform: none; } }
+
+/* 22. Calligraphie ---------------------------------------------------------------- */
+/* Pinyon Script, une ronde anglaise. Elle signe : la phrase devant le film, un mot dans un titre, la dernière ligne d'une
+   affiche, la devise au pied de page, le nom de combat du fondateur. Jamais un menu, un prix, un bouton ou un paragraphe,
+   et jamais sous 26 px. Sans le réglage « Calligraphy » du thème, la classe has-script disparaît et tout revient au
+   caractère droit. */
+.footer__signature--script { display: block; margin: 0; padding: clamp(28px, 4vw, 56px) 8px clamp(20px, 3vw, 40px); overflow: visible; text-align: center; }
+.footer__sign { display: block; font-family: var(--font-display); font-size: clamp(34px, 6.4vw, 96px); font-weight: 400; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.has-script .footer__sign { font-family: var(--font-script); font-size: clamp(52px, 9.4vw, 146px); line-height: 1.05; letter-spacing: 0; }
+@media (max-width: 749px) { .has-script .footer__sign { font-size: clamp(52px, 15.5vw, 76px); } }
+.footer__signature--emblem { justify-content: center; }
+.footer__signature--emblem .emblem { display: block; width: clamp(72px, 12vw, 168px); }
+.campaign__script { display: block; }
+.campaign__title--signed { max-width: none; }
+.has-script .campaign__script { margin-top: .1em; font-family: var(--font-script); font-size: 1.5em; font-weight: 400; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.has-script .profile__kicker { font-family: var(--font-script); font-size: clamp(44px, 5vw, 72px); font-weight: 400; line-height: .95; letter-spacing: 0; text-transform: none; color: var(--logo-ink); }
+@media (prefers-reduced-motion: no-preference) { .motion .footer__signature--script[data-reveal] { transform: translate3d(0, 18px, 0); } }
+
+/* 23. Le logo : ivoire sur fond sombre, bordeaux sur fond clair, jamais noir -------- */
+.scheme-ivory, .scheme-stone, .scheme-soft, body { --logo-ink: var(--c-burgundy); }
+.scheme-burgundy, .scheme-carbon, .intro { --logo-ink: var(--c-ivory); }
+.site-header__logo, .footer__lockup, .footer__signature--emblem, .lgh__logo, .password-page__emblem, .newsletter__emblem, .intro__emblem, .placeholder__emblem { color: var(--logo-ink); }
+/* L'en-tête posé sur une tête de page sombre a son texte en ivoire : l'emblème le suit, puis redevient bordeaux quand l'en-tête se remplit. */
+body:has(#MainContent > .shopify-section:first-child [data-overlay-header]) .section-header:not(.is-solid) .site-header,
+.section-header.is-blend:not(.is-solid) .site-header { --logo-ink: var(--c-ivory); }

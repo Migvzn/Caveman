@@ -57,14 +57,19 @@ Avant la refonte, puis après (aperçu local, conditions ci-dessus). Tableau com
 
 | Page, profil | LCP avant | LCP après | CLS | Défilement | Poids avant | Poids après |
 | --- | --- | --- | --- | --- | --- | --- |
-| Accueil, ordinateur | 140 ms | 76 ms | 0 | 59,9 images/s | 2936 Kio | 3374 Kio |
-| Collection, ordinateur | 116 ms | 96 ms | 0 | 60 images/s | 2176 Kio | 1950 Kio |
-| Fiche produit, ordinateur | 124 ms | 104 ms | 0 | 60 images/s | 1985 Kio | 2365 Kio |
-| Accueil, téléphone simulé | 3420 ms | 3444 ms | 0 | 59,8 images/s | 2936 Kio | 2621 Kio |
-| Collection, téléphone simulé | 3588 ms | 3196 ms | 0 | 59,5 images/s | 2176 Kio | 1950 Kio |
-| Fiche produit, téléphone simulé | 2700 ms | 2692 ms | 0 | 59,6 images/s | 1449 Kio | 1128 Kio |
+| Accueil, ordinateur | 140 ms | 148 ms | 0 | 59,6 images/s | 2936 Kio | 3348 Kio |
+| Collection, ordinateur | 116 ms | 148 ms | 0 | 60 images/s | 2176 Kio | 1991 Kio |
+| Fiche produit, ordinateur | 124 ms | 136 ms | 0 | 60 images/s | 1985 Kio | 2406 Kio |
+| Accueil, téléphone simulé | 3420 ms | 3592 ms | 0 | 57,8 images/s | 2936 Kio | 2631 Kio |
+| Collection, téléphone simulé | 3588 ms | 3316 ms | 0 | 58,8 images/s | 2176 Kio | 1991 Kio |
+| Fiche produit, téléphone simulé | 2700 ms | 2720 ms | 0 | 58,8 images/s | 1449 Kio | 1169 Kio |
 
-Ouverture du menu et du panier : 24 à 56 ms entre le clic et la première image du panneau.
+Ouverture du menu et du panier : 24 à 144 ms entre le clic et la première image du panneau.
+
+La colonne « après » a été refaite le soir du 8 décembre, sur une autre machine que la colonne « avant » (la session
+avait changé de serveur). Cette machine affiche tout 40 à 60 ms plus tard sur ordinateur et perd environ une image par
+seconde sur le téléphone simulé, avec ou sans les changements du jour : mesuré en coupant la calligraphie, puis en la
+remettant (collection 136 puis 140 ms, accueil 120 puis 128 ms, défilement sur téléphone 58,7 puis 59 images/s).
 
 Sur le téléphone simulé, le plus grand élément s'affiche encore après 2,5 s. La cause mesurée ici est le réseau
 bridé et l'aperçu local, qui envoie 223 Kio de feuilles de style sans compression (46 Kio une fois compressées) et
@@ -77,12 +82,20 @@ téléphone alors qu'elles n'y sont pas affichées.
 Le 8 décembre, l'accueil a reçu un film en tête de page, et tout le site des apparitions au défilement. Trois choses
 ont été mesurées puis réglées :
 
-- **Le film ne compte pas dans le premier affichage.** Il n'est demandé qu'une fois la page chargée ; avant lui, une
-  image fixe tient la place et c'est elle le plus grand élément. Sur téléphone elle pèse 38 Kio (640 px de large), parce
+- **Le film ne compte pas dans le premier affichage.** Il n'est demandé qu'une fois son image fixe
+  arrivée, et c'est elle le plus grand élément. Sur téléphone elle pèse 38 Kio (640 px de large), parce
   que la grande (103 Kio) partageait la ligne avec les feuilles de style et retardait le premier affichage de 450 ms.
-  Le poids de l'accueil sur ordinateur monte de 1,3 Mo : c'est le film (645 Kio sur téléphone).
+  Le poids de l'accueil sur ordinateur monte de 1,2 Mo : c'est le film (612 Kio sur téléphone).
 - **Les apparitions ne cachent rien de ce qui est à l'écran à l'ouverture.** Une première version masquait les
   éléments en attendant le script : sur la collection, la première photo n'apparaissait qu'à 1224 ms sur ordinateur et
   5836 ms sur téléphone simulé. L'état masqué ne s'applique maintenant qu'une fois le script arrivé, et seulement à ce
   qui attend sous l'écran : la collection est revenue à 96 ms et 3196 ms.
 - **Le défilement reste à 60 images par seconde** avec les apparitions, le film et les deux effets liés au défilement.
+- **La calligraphie ne déplace rien quand elle arrive.** Ajoutée le 8 décembre au soir (39 Kio, une requête). Retenue
+  1,5 s pour imiter une ligne lente, elle faisait bouger l'emblème du héros à son arrivée : 0,012 de décalage sur
+  ordinateur, 0,003 sur téléphone, parce que le caractère d'attente était plus large et passait à la ligne. Sa place est
+  maintenant tenue par le caractère droit resserré à 80 %, de même largeur : 0 partout (`size-adjust`, voir
+  `snippets/theme-tokens.liquid`).
+- **Le film démarre chez tous les visiteurs.** Il ne part plus après le chargement complet mais dès que son image fixe
+  est là ; le plus grand élément reste l'image fixe. Quand le navigateur refuse la lecture sans geste, le premier toucher
+  la lance (contrôlé en faisant refuser `play()` comme le fait un téléphone en économie d'énergie).

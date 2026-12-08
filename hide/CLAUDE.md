@@ -43,8 +43,14 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
 - Les vraies photos de HIDE passent avant toute autre image.
 - Garder l'emblème qui tourne, seul dans l'en-tête, et la barre du bas sur
   téléphone. Garder la page du fondateur.
-- La tête de l'accueil est un film en 16:9 avec le logo blanc, fixe, devant :
-  pas de logo qui tourne à cet endroit, pas de retour à une tête sans film.
+- La tête de l'accueil est un film en 16:9, qui tourne chez tous les
+  visiteurs, avec l'emblème blanc, fixe, devant : pas de logo qui tourne à cet
+  endroit, pas de retour à une tête sans film ni à un film à l'arrêt.
+- Le logo est l'emblème seul, blanc (ivoire) sur fond sombre, bordeaux sur
+  fond clair. Ne plus dessiner le nom « HIDE » : ni sous l'emblème, ni en grand
+  au pied de page, ni dans le film.
+- De la calligraphie (Pinyon Script) pour les phrases de signature, selon les
+  règles de `DESIGN.md`.
 - De l'air entre les produits, du mouvement au défilement, et peu de pages :
   La Maison, Le fondateur, Aide. Une nouvelle rubrique entre d'abord dans
   l'une d'elles.

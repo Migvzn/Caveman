@@ -4,11 +4,11 @@
   "url": "http://localhost:4300/",
   "kind": "d",
   "runs": 3,
-  "ttfb": 14,
-  "fcp": 76,
-  "lcp": 76,
+  "ttfb": 23,
+  "fcp": 148,
+  "lcp": 148,
   "lcpEl": {
-   "t": 76,
+   "t": 152,
    "size": 921600,
    "tag": "img",
    "cls": "lgh__still",
@@ -16,33 +16,33 @@
   },
   "cls": 0,
   "tbt": 0,
-  "longestTask": 0,
-  "loaf": 0,
-  "loafWorst": 0,
-  "dcl": 78,
-  "load": 89,
-  "dom": 603,
-  "htmlKb": 81,
-  "htmlDecodedKb": 81,
-  "requests": 24,
+  "longestTask": 52,
+  "loaf": 1,
+  "loafWorst": 86,
+  "dcl": 135,
+  "load": 234,
+  "dom": 591,
+  "htmlKb": 80,
+  "htmlDecodedKb": 80,
+  "requests": 25,
   "failed": 0,
-  "kb": 3374,
+  "kb": 3348,
   "byType": {
    "Document": {
     "n": 1,
     "kb": 81
    },
    "Font": {
-    "n": 2,
-    "kb": 32
+    "n": 3,
+    "kb": 70
    },
    "Stylesheet": {
     "n": 5,
-    "kb": 224
+    "kb": 227
    },
    "Script": {
     "n": 3,
-    "kb": 77
+    "kb": 79
    },
    "Image": {
     "n": 11,
@@ -50,20 +50,20 @@
    },
    "Media": {
     "n": 2,
-    "kb": 1354
+    "kb": 1285
    }
   },
-  "scrollFps": 59.9,
+  "scrollFps": 59.6,
   "scrollMedian": 16.7,
-  "scrollP95": 16.8,
-  "scrollWorst": 33,
+  "scrollP95": 16.7,
+  "scrollWorst": 67,
   "scrollOver25pct": 0.2,
-  "scrollOver50": 0,
+  "scrollOver50": 1,
   "scrollOver100": 0,
   "scrollTbt": 0,
-  "scrollLoaf": 0,
-  "scrollLoafWorst": 0,
-  "scrollReached": 4497,
+  "scrollLoaf": 1,
+  "scrollLoafWorst": 63,
+  "scrollReached": 4265,
   "scrollCls": 0,
   "menuMs": null,
   "menuFps": null,
@@ -78,18 +78,18 @@
  "runs": [
   {
    "run": 1,
-   "loadWall": 99,
+   "loadWall": 239,
    "load": {
-    "ttfb": 14,
-    "dcl": 83,
-    "load": 96,
-    "htmlKb": 81,
-    "htmlDecodedKb": 81,
-    "dom": 603,
-    "now": 5102,
-    "fcp": 76,
+    "ttfb": 25,
+    "dcl": 135,
+    "load": 234,
+    "htmlKb": 80,
+    "htmlDecodedKb": 80,
+    "dom": 591,
+    "now": 5242,
+    "fcp": 152,
     "lcp": {
-     "t": 76,
+     "t": 152,
      "size": 921600,
      "tag": "img",
      "cls": "lgh__still",
@@ -97,35 +97,44 @@
     },
     "cls": 0,
     "shifts": [],
-    "longtasks": 0,
-    "longestTask": 0,
+    "longtasks": 1,
+    "longestTask": 52,
     "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
-    "loafBlocking": 0,
-    "loafTop": []
+    "loaf": 1,
+    "loafWorst": 86,
+    "loafBlocking": 3,
+    "loafTop": [
+     {
+      "t": 37,
+      "d": 86,
+      "block": 3,
+      "scripts": [
+       "hide.js:52"
+      ]
+     }
+    ]
    },
    "net": {
-    "requests": 24,
-    "loaded": 24,
+    "requests": 25,
+    "loaded": 25,
     "failed": 0,
-    "kb": 3374,
+    "kb": 3348,
     "byType": {
      "Document": {
       "n": 1,
       "kb": 81
      },
      "Font": {
-      "n": 2,
-      "kb": 32
+      "n": 3,
+      "kb": 70
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 224
+      "kb": 227
      },
      "Script": {
       "n": 3,
-      "kb": 77
+      "kb": 79
      },
      "Image": {
       "n": 11,
@@ -133,30 +142,37 @@
      },
      "Media": {
       "n": 2,
-      "kb": 1354
+      "kb": 1285
      }
     },
     "hostsOk": 1,
     "failedHosts": 0
    },
    "scroll": {
-    "asked": 4629,
-    "reached": 4497,
-    "frames": 526,
-    "seconds": 8.8,
-    "fps": 59.9,
+    "asked": 4283,
+    "reached": 4265,
+    "frames": 488,
+    "seconds": 8.2,
+    "fps": 59.6,
     "median": 16.7,
-    "p95": 16.8,
-    "worst": 33,
+    "p95": 16.7,
+    "worst": 67,
     "over25": 1,
-    "over50": 0,
+    "over50": 1,
     "over100": 0,
     "pctOver25": 0.2,
     "longtasks": 0,
     "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
-    "loafTop": [],
+    "loaf": 1,
+    "loafWorst": 64,
+    "loafTop": [
+     {
+      "t": 5544,
+      "d": 64,
+      "block": 0,
+      "scripts": []
+     }
+    ],
     "clsDuring": 0
    },
    "ix": {
@@ -165,7 +181,7 @@
     },
     "bag": {
      "frames": {
-      "frames": 68,
+      "frames": 69,
       "seconds": 1.1,
       "fps": 60,
       "median": 16.7,
@@ -179,28 +195,28 @@
      "interaction": 24,
      "events": [
       {
-       "id": 2261,
+       "id": 9860,
        "name": "pointerdown",
        "d": 24,
-       "t": 22860,
+       "t": 22392,
        "input": 2,
-       "proc": 0
+       "proc": 1
       },
       {
-       "id": 2261,
+       "id": 9860,
        "name": "pointerup",
        "d": 24,
-       "t": 22860,
-       "input": 2,
+       "t": 22392,
+       "input": 3,
        "proc": 0
       },
       {
-       "id": 2261,
+       "id": 9860,
        "name": "click",
        "d": 24,
-       "t": 22860,
-       "input": 2,
-       "proc": 2
+       "t": 22392,
+       "input": 3,
+       "proc": 4
       }
      ]
     }
@@ -208,18 +224,18 @@
   },
   {
    "run": 2,
-   "loadWall": 90,
+   "loadWall": 238,
    "load": {
-    "ttfb": 20,
-    "dcl": 78,
-    "load": 89,
-    "htmlKb": 81,
-    "htmlDecodedKb": 81,
-    "dom": 603,
-    "now": 5091,
-    "fcp": 76,
+    "ttfb": 19,
+    "dcl": 160,
+    "load": 235,
+    "htmlKb": 80,
+    "htmlDecodedKb": 80,
+    "dom": 591,
+    "now": 5241,
+    "fcp": 148,
     "lcp": {
-     "t": 76,
+     "t": 148,
      "size": 921600,
      "tag": "img",
      "cls": "lgh__still",
@@ -227,35 +243,42 @@
     },
     "cls": 0,
     "shifts": [],
-    "longtasks": 0,
-    "longestTask": 0,
+    "longtasks": 1,
+    "longestTask": 54,
     "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
-    "loafBlocking": 0,
-    "loafTop": []
+    "loaf": 1,
+    "loafWorst": 95,
+    "loafBlocking": 11,
+    "loafTop": [
+     {
+      "t": 32,
+      "d": 95,
+      "block": 11,
+      "scripts": []
+     }
+    ]
    },
    "net": {
-    "requests": 24,
-    "loaded": 24,
+    "requests": 25,
+    "loaded": 25,
     "failed": 0,
-    "kb": 3374,
+    "kb": 3348,
     "byType": {
      "Document": {
       "n": 1,
       "kb": 81
      },
      "Font": {
-      "n": 2,
-      "kb": 32
+      "n": 3,
+      "kb": 70
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 224
+      "kb": 227
      },
      "Script": {
       "n": 3,
-      "kb": 77
+      "kb": 79
      },
      "Image": {
       "n": 11,
@@ -263,30 +286,37 @@
      },
      "Media": {
       "n": 2,
-      "kb": 1354
+      "kb": 1285
      }
     },
     "hostsOk": 1,
     "failedHosts": 0
    },
    "scroll": {
-    "asked": 4629,
-    "reached": 4497,
-    "frames": 526,
-    "seconds": 8.8,
-    "fps": 59.8,
+    "asked": 4283,
+    "reached": 4265,
+    "frames": 486,
+    "seconds": 8.2,
+    "fps": 59.5,
     "median": 16.7,
     "p95": 16.7,
-    "worst": 50,
-    "over25": 1,
-    "over50": 0,
+    "worst": 67,
+    "over25": 2,
+    "over50": 1,
     "over100": 0,
-    "pctOver25": 0.2,
+    "pctOver25": 0.4,
     "longtasks": 0,
     "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
-    "loafTop": [],
+    "loaf": 1,
+    "loafWorst": 61,
+    "loafTop": [
+     {
+      "t": 5555,
+      "d": 61,
+      "block": 0,
+      "scripts": []
+     }
+    ],
     "clsDuring": 0
    },
    "ix": {
@@ -299,7 +329,7 @@
       "seconds": 1.1,
       "fps": 60,
       "median": 16.7,
-      "p95": 16.7,
+      "p95": 16.8,
       "worst": 17,
       "over25": 0,
       "over50": 0,
@@ -309,27 +339,27 @@
      "interaction": 24,
      "events": [
       {
-       "id": 9867,
+       "id": 6870,
        "name": "pointerdown",
        "d": 24,
-       "t": 22850,
+       "t": 22370,
        "input": 2,
        "proc": 1
       },
       {
-       "id": 9867,
+       "id": 6870,
        "name": "pointerup",
        "d": 24,
-       "t": 22850,
-       "input": 3,
+       "t": 22371,
+       "input": 2,
        "proc": 0
       },
       {
-       "id": 9867,
+       "id": 6870,
        "name": "click",
        "d": 24,
-       "t": 22850,
-       "input": 3,
+       "t": 22371,
+       "input": 2,
        "proc": 3
       }
      ]
@@ -338,18 +368,18 @@
   },
   {
    "run": 3,
-   "loadWall": 91,
+   "loadWall": 168,
    "load": {
-    "ttfb": 14,
-    "dcl": 77,
-    "load": 89,
-    "htmlKb": 81,
-    "htmlDecodedKb": 81,
-    "dom": 603,
-    "now": 5094,
-    "fcp": 72,
+    "ttfb": 23,
+    "dcl": 120,
+    "load": 166,
+    "htmlKb": 80,
+    "htmlDecodedKb": 80,
+    "dom": 591,
+    "now": 5170,
+    "fcp": 108,
     "lcp": {
-     "t": 72,
+     "t": 108,
      "size": 921600,
      "tag": "img",
      "cls": "lgh__still",
@@ -366,26 +396,26 @@
     "loafTop": []
    },
    "net": {
-    "requests": 24,
-    "loaded": 24,
+    "requests": 25,
+    "loaded": 25,
     "failed": 0,
-    "kb": 3374,
+    "kb": 3348,
     "byType": {
      "Document": {
       "n": 1,
       "kb": 81
      },
      "Font": {
-      "n": 2,
-      "kb": 32
+      "n": 3,
+      "kb": 70
      },
      "Stylesheet": {
       "n": 5,
-      "kb": 224
+      "kb": 227
      },
      "Script": {
       "n": 3,
-      "kb": 77
+      "kb": 79
      },
      "Image": {
       "n": 11,
@@ -393,30 +423,37 @@
      },
      "Media": {
       "n": 2,
-      "kb": 1354
+      "kb": 1285
      }
     },
     "hostsOk": 1,
     "failedHosts": 0
    },
    "scroll": {
-    "asked": 4629,
-    "reached": 4497,
-    "frames": 527,
-    "seconds": 8.8,
-    "fps": 59.9,
+    "asked": 4283,
+    "reached": 4265,
+    "frames": 487,
+    "seconds": 8.2,
+    "fps": 59.6,
     "median": 16.7,
-    "p95": 16.8,
-    "worst": 33,
+    "p95": 16.7,
+    "worst": 67,
     "over25": 1,
-    "over50": 0,
+    "over50": 1,
     "over100": 0,
     "pctOver25": 0.2,
     "longtasks": 0,
     "tbt": 0,
-    "loaf": 0,
-    "loafWorst": 0,
-    "loafTop": [],
+    "loaf": 1,
+    "loafWorst": 63,
+    "loafTop": [
+     {
+      "t": 5474,
+      "d": 63,
+      "block": 0,
+      "scripts": []
+     }
+    ],
     "clsDuring": 0
    },
    "ix": {
@@ -426,10 +463,10 @@
     "bag": {
      "frames": {
       "frames": 69,
-      "seconds": 1.2,
+      "seconds": 1.1,
       "fps": 60,
       "median": 16.7,
-      "p95": 16.8,
+      "p95": 16.7,
       "worst": 17,
       "over25": 0,
       "over50": 0,
@@ -439,26 +476,26 @@
      "interaction": 24,
      "events": [
       {
-       "id": 2028,
+       "id": 898,
        "name": "pointerdown",
        "d": 24,
-       "t": 22845,
+       "t": 22324,
        "input": 2,
        "proc": 1
       },
       {
-       "id": 2028,
+       "id": 898,
        "name": "pointerup",
        "d": 24,
-       "t": 22845,
+       "t": 22324,
        "input": 4,
        "proc": 0
       },
       {
-       "id": 2028,
+       "id": 898,
        "name": "click",
        "d": 24,
-       "t": 22845,
+       "t": 22324,
        "input": 4,
        "proc": 4
       }

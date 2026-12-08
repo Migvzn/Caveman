@@ -10,6 +10,13 @@
       assign legal_column = true
     endif
   endfor
+  assign sign = section.settings.signature_style | default: 'script'
+  unless section.settings.show_signature
+    assign sign = 'none'
+  endunless
+  if sign == 'script' and section.settings.tagline == blank
+    assign sign = 'emblem'
+  endif
 -%}
 <footer class="footer scheme-{{ section.settings.color_scheme }}">
   <div class="container">
@@ -17,9 +24,8 @@
       <div class="footer__brand">
         <a href="{{ routes.root_url }}" class="footer__lockup" aria-label="{{ shop.name | escape }}">
           {% render 'emblem' %}
-          {% render 'logo', layout: 'wordmark' %}
         </a>
-        {%- if section.settings.tagline != blank -%}
+        {%- if section.settings.tagline != blank and sign != 'script' -%}
           <p class="footer__tagline">{{ section.settings.tagline | escape }}</p>
         {%- endif -%}
         {%- if has_social -%}
@@ -152,7 +158,12 @@
       {%- endif -%}
     </div>
 
-    {%- if section.settings.show_signature -%}
+    {%- comment -%} The sign-off: the tagline written by hand, or the emblem. The name spelled out stays a choice, no longer the default. {%- endcomment -%}
+    {%- if sign == 'script' -%}
+      <p class="footer__signature footer__signature--script" data-reveal><span class="footer__sign">{{ section.settings.tagline | escape }}</span></p>
+    {%- elsif sign == 'emblem' -%}
+      <div class="footer__signature footer__signature--emblem" aria-hidden="true" data-reveal>{% render 'emblem' %}</div>
+    {%- elsif sign == 'wordmark' -%}
       <div class="footer__signature" aria-hidden="true" data-reveal>
         {% render 'logo', layout: 'wordmark', class: 'footer__signature-mark' %}
       </div>
@@ -173,8 +184,20 @@
     {
       "type": "checkbox",
       "id": "show_signature",
-      "label": "Show the large HIDE signature at the bottom",
+      "label": "Show a large signature at the bottom",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "signature_style",
+      "label": "Signature",
+      "options": [
+        { "value": "script", "label": "The tagline, in calligraphy" },
+        { "value": "emblem", "label": "The emblem" },
+        { "value": "wordmark", "label": "The name HIDE" }
+      ],
+      "default": "script",
+      "info": "In calligraphy the tagline is written once, at the bottom, and no longer beside the emblem."
     },
     {
       "type": "select",

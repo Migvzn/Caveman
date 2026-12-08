@@ -1,11 +1,13 @@
 {{ 'nc-home.css' | asset_url | stylesheet_tag }}
 {%- comment -%}
-  The opening of the home page: the HIDE logo, still, and one sentence under it. The sentence is the page's main heading.
+  The opening of the home page: the HIDE emblem, still, and one sentence under it, written in the house's calligraphy.
+  The sentence is the page's main heading.
   With a film (a video file from the store, or the film that ships with the theme), the film plays behind the logo in a
   16:9 frame, edge to edge, without sound, under a dark veil. The logo and the sentence turn to ivory. The logo does not move.
   Without a film: a plain card in the chosen colour.
-  The film waits for the page to finish loading, stops when it leaves the screen, and has a pause button. It does not start
-  by itself for a visitor who asks for reduced motion or for data saving: the still image stays, and the button plays it.
+  The film starts by itself for every visitor as soon as its still image is in, stops when it leaves the screen, and has a
+  pause button. Where a phone refuses to start a film without a gesture, the first tap starts it. With "Film start" set to
+  the careful choice, it waits for the button when the device asks for reduced motion or for data saving.
   Under the veil the still does not need to be sharp: a phone is given the half-size one, which leaves the line to the style sheets.
   A logo file chosen here replaces the drawn logo; otherwise the emblem and the name are drawn in vector form
   and take the colour of the text.
@@ -55,7 +57,7 @@
   endif
 -%}
 <section class="lgh lgh--{{ s.height }}{% if film %} lgh--film lgh--m-{{ s.mobile_frame }}{% endif %}">
-  <div class="lgh__card scheme-{{ scheme }}"{% if film %} data-lgh style="--veil: {{ s.overlay }}%"{% endif %}>
+  <div class="lgh__card scheme-{{ scheme }}"{% if film %} data-lgh data-lgh-auto="{{ s.film_autoplay | default: 'always' }}" style="--veil: {{ s.overlay }}%"{% endif %}>
     {%- if film -%}
       <div class="lgh__media">
         {%- if s.video != blank -%}
@@ -74,7 +76,7 @@
           {{- s.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 340px, 52vw', loading: 'eager', fetchpriority: 'high', alt: shop.name -}}
         </div>
       {%- else -%}
-        <div class="lgh__logo" aria-hidden="true">
+        <div class="lgh__logo lgh__logo--{{ s.logo_layout }}" aria-hidden="true">
           {%- unless s.logo_layout == 'wordmark' -%}{% render 'emblem', class: 'lgh__emblem' %}{%- endunless -%}
           {%- unless s.logo_layout == 'emblem' -%}{% render 'logo', layout: 'wordmark', class: 'lgh__wordmark' %}{%- endunless -%}
         </div>
@@ -125,8 +127,19 @@
       "max": 80,
       "step": 5,
       "unit": "%",
-      "default": 60,
+      "default": 55,
       "info": "Keeps the logo readable over bright images."
+    },
+    {
+      "type": "select",
+      "id": "film_autoplay",
+      "label": "Film start",
+      "options": [
+        { "value": "always", "label": "By itself, for every visitor" },
+        { "value": "respect", "label": "Not when less motion is asked for" }
+      ],
+      "default": "always",
+      "info": "The pause button always stays. The second choice leaves the still image for devices that ask for less motion or less data."
     },
     {
       "type": "select",
@@ -149,7 +162,7 @@
         { "value": "emblem", "label": "Emblem alone" },
         { "value": "wordmark", "label": "Name alone" }
       ],
-      "default": "lockup"
+      "default": "emblem"
     },
     {
       "type": "image_picker",

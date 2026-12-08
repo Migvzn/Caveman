@@ -26,7 +26,7 @@
     <main class="gift">
       <div class="gift__inner">
         <div class="gift__card">
-          <span style="width: 96px; display: block">{% render 'logo' %}</span>
+          <span style="width: 96px; display: block">{% render 'logo', layout: 'emblem' %}</span>
           <div>
             <p class="t-label">{{ 'gift_card.label' | t }}</p>
             <p class="t-h2">{{ gift_card.balance | money }}</p>

@@ -5,8 +5,8 @@ description: >
   Boutique Shopify d'une marque indépendante de jiu-jitsu brésilien. Deux produits :
   le kimono Signature et le sac baril. La structure des pages reprend celle de NOClout
   (boutique sur l'accueil, cartes empilées, fenêtre d'accès en avant-première). L'accueil
-  s'ouvre sur le logo HIDE et une phrase. L'identité est celle de HIDE : cinq couleurs, un seul caractère,
-  l'emblème qui tourne.
+  s'ouvre sur un film, l'emblème HIDE devant lui et une phrase écrite à la main. L'identité est celle de HIDE :
+  cinq couleurs, un caractère droit et une calligraphie pour signer, l'emblème seul, jamais le nom dessiné.
 colors:
   ivoire: "#F8F5EF"     # fond de page
   pierre: "#E9DFD0"     # surfaces, fond des photos produit
@@ -15,6 +15,7 @@ colors:
   carbone: "#171514"    # texte, fond des pages sombres (fondateur, lookbook)
 typography:
   family: "HIDE Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif"
+  script: "Pinyon Script, Snell Roundhand"   # phrases de signature seulement, 26 px au moins
   weights: [400, 700]
   display: { size: "44–88px", line: 1.0, tracking: "-0.035em", weight: 400 }
   h1: { size: "34–48px", line: 1.04, tracking: "-0.03em", weight: 400 }
@@ -58,13 +59,15 @@ dans le même envoi.
 Une boutique courte, où l'on achète dès l'accueil. La page reste calme pour que
 le produit porte la couleur et le détail : fond ivoire, texte carbone, un seul
 bordeaux pour l'action principale et pour de rares grands aplats (le pied de
-page, une carte de l'accueil, un bandeau de déclaration). Un seul caractère,
-deux graisses. Des coins arrondis nets, des surfaces plates, des traits fins.
+page, une carte de l'accueil, un bandeau de déclaration). Un caractère droit,
+deux graisses, et une calligraphie qui ne fait que signer. Des coins arrondis nets, des surfaces plates, des traits fins.
 
 Ce qui rend le site reconnaissable, et qu'on ne retire pas :
 
 - l'emblème HIDE qui tourne dans l'en-tête, seul, sans le nom écrit à côté ;
-- le logo HIDE (emblème au-dessus du nom), grand, et une phrase en tête de l'accueil ;
+- le logo, c'est l'emblème seul : ivoire sur fond sombre, bordeaux sur fond
+  clair, jamais noir ; le nom « HIDE » n'est dessiné nulle part ;
+- le film en tête de l'accueil, l'emblème devant lui et une phrase calligraphiée ;
 - la boutique dans l'accueil : onglets, tailles, ajout au panier sans quitter la page ;
 - la petite barre de navigation en bas de l'écran sur téléphone ;
 - deux produits côte à côte, dès le téléphone.
@@ -101,9 +104,25 @@ pas partout : le voile derrière une fenêtre (`::backdrop`).
 
 ## Typography
 
-Un seul caractère, **HIDE Grotesk**, en 400 et 700, servi depuis le thème
-(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`). Pas de police tierce, pas
-d'italique, pas de capitales forcées, pas d'espacement élargi.
+Un caractère droit, **HIDE Grotesk**, en 400 et 700, servi depuis le thème
+(`hide-grotesk-400.woff2`, `hide-grotesk-700.woff2`) : tout le site est écrit
+avec lui. Pas d'italique, pas de capitales forcées, pas d'espacement élargi.
+
+Une calligraphie, **Pinyon Script** (`pinyon-script-400.woff2`, licence SIL
+OFL), une ronde anglaise. Elle signe, elle n'écrit pas. Ses cinq emplacements :
+la phrase devant le film, un mot dans un titre (« La *maison* »), la dernière
+ligne de l'affiche (« Tout à maîtriser. »), la devise au pied de page, le nom de
+combat du fondateur. Ses règles :
+
+- jamais sous 26 px, jamais plus d'une phrase courte ;
+- jamais un menu, un prix, un bouton, une étiquette, un champ ou un paragraphe ;
+- un mot calligraphié dans un titre est 1,5 fois plus grand que le titre : ses
+  lettres sont petites pour leur corps ;
+- ivoire sur fond sombre, bordeaux ou carbone sur fond clair, comme le texte
+  qui l'entoure ;
+- le réglage **Theme settings → Typography → Calligraphy on signature
+  phrases** la retire partout d'un coup : chaque phrase revient au caractère
+  droit, à sa taille d'avant.
 
 | Rôle | Taille | Interligne | Approche | Graisse |
 |---|---|---|---|---|
@@ -200,7 +219,8 @@ forme en gélule pour un bouton de texte.
 
 **En-tête.** 60 px de haut, 68 px à partir de 990 px, fond ivoire, un trait en
 bas ; sur les pages sombres (fondateur, lookbook), il prend le fond carbone et
-tout son texte passe en ivoire. L'emblème seul au centre ; il tourne lentement
+tout son texte passe en ivoire. L'emblème seul au centre, bordeaux sur l'en-tête ivoire, ivoire sur une tête
+de page sombre ; il tourne lentement
 et s'arrête si le visiteur a demandé moins d'animations. Liens et choix de la
 langue (FR, EN) à gauche, recherche, compte et panier à droite. Sur
 téléphone : menu, langue, emblème, recherche, panier. Le choix de la langue
@@ -216,14 +236,16 @@ défiler plusieurs messages, un bouton pause visible permet de l'arrêter.
 
 **Tête de l'accueil (section « Logo hero »).** Un film en 16:9, d'un bord à
 l'autre, sans coins arrondis, sans le son. Sur le film, un voile carbone uni de
-60 % (jamais un dégradé) : le film a des images très claires et le logo doit
-rester lisible sur chacune. Au centre : l'emblème au-dessus du nom HIDE, en
-ivoire, fixe, puis une seule phrase de 14 à 22 px, qui est le titre de la
-page. Le logo ne tourne pas et ne s'anime pas en boucle. En bas à droite, un
+55 % (jamais un dégradé) : le film a des images très claires et l'emblème doit
+rester lisible sur chacune (3,7 pour 1 sur l'image la plus blanche). Au centre :
+l'emblème seul, en ivoire, fixe, puis une seule phrase calligraphiée de 26 à
+68 px, sur une ligne, qui est le titre de la page. Le nom « HIDE » n'est écrit
+ni sur la page ni dans le film (son carton de titre a été coupé). L'emblème ne
+tourne pas et ne s'anime pas en boucle. En bas à droite, un
 bouton rond met le film en pause. Sur ordinateur le cadre ne dépasse pas la
 hauteur de l'écran ; sur téléphone il reste en 16:9 (un réglage le passe en
 4:5). Pas de bouton par défaut : la boutique commence juste dessous. Sans
-film, la section est un aplat de couleur aux coins de 18 px avec le même logo.
+film, la section est un aplat de couleur aux coins de 18 px avec le même emblème.
 
 **Tête avec image ou film (section « Hero card »).** Gardée dans le thème, hors
 de l'accueil par défaut : une carte pierre posée contre une grande image ou un
@@ -276,9 +298,12 @@ du visiteur, jamais pendant le chargement. Un titre, une phrase, un champ
 e-mail, un bouton. Aucune remise promise. Se ferme par la croix, par la touche
 Échap ou par un clic à côté, et ne revient pas.
 
-**Pied de page.** Un bloc bordeaux aux coins de 18 px : la phrase de marque,
+**Pied de page.** Un bloc bordeaux aux coins de 18 px : l'emblème en ivoire,
 des colonnes de liens séparées par un trait, l'inscription à la lettre, le
-pays, la langue, les mentions, puis le nom HIDE en très grand. Pas de carte
+pays, la langue, les mentions, puis la devise « Au-delà de la performance »
+calligraphiée en très grand, écrite une seule fois (elle n'est plus répétée à
+côté de l'emblème). Un réglage de la section la remplace par l'emblème, ou par
+le nom comme avant. Pas de carte
 posée dedans, et l'année n'est écrite qu'une fois.
 
 ## Motion
@@ -290,9 +315,10 @@ posée dedans, et l'année n'est écrite qu'une fois.
   160 ms. Jamais `transition: all`, jamais une largeur ou une hauteur.
 - L'intro avec l'emblème qui tourne est désactivée : le film de tête ouvre la
   page. Elle reste un réglage du thème.
-- Le film de tête ne démarre qu'une fois la page chargée, s'arrête quand il
-  sort de l'écran ou que l'onglet est caché, et son image fixe tient la place
-  en attendant. Un téléphone reçoit un fichier deux fois plus petit. Le logo
+- Le film de tête démarre seul, chez tous les visiteurs, dès que son image
+  fixe est arrivée ; il s'arrête quand il sort de l'écran ou que l'onglet est
+  caché. Si un téléphone refuse de lancer un film sans geste (économie de
+  batterie), le premier toucher le lance. Un téléphone reçoit un fichier deux fois plus petit. Le logo
   et la phrase montent de quelques pixels à l'arrivée, une fois.
 - Une section, un produit ou une carte apparaît une fois, en montant de 14 px
   (700 ms), au moment où il entre dans l'écran. Ce qui tourne en boucle a un
@@ -304,8 +330,11 @@ posée dedans, et l'année n'est écrite qu'une fois.
   glisse plus lentement quand la tête quitte l'écran ; les photos des cartes
   « La maison » arrivent agrandies de 10 % et se posent. Ailleurs, rien.
 - Les vignettes et les images hors écran chargent à la demande.
-- Avec « réduire les animations », tout apparaît d'un coup, le film ne part pas
-  seul et l'emblème s'arrête. Sans JavaScript, tout le contenu reste visible.
+- Avec « réduire les animations », tout apparaît d'un coup et l'emblème de
+  l'en-tête s'arrête. Le film de tête, lui, tourne quand même : choix du
+  propriétaire (8 décembre 2026). Son bouton pause reste visible sur tous les
+  écrans, et le réglage « Film start » de la section le fait attendre le
+  bouton chez ces visiteurs. Sans JavaScript, tout le contenu reste visible.
 
 ## Do's and Don'ts
 
@@ -321,13 +350,17 @@ posée dedans, et l'année n'est écrite qu'une fois.
 
 - Du doré, des dégradés de décor, du verre dépoli, des lueurs, des effets
   futuristes.
-- Une police de plus, de l'italique, des capitales espacées.
+- Une troisième police, de l'italique, des capitales espacées. La calligraphie
+  dans un menu, un bouton, un prix ou un paragraphe.
 - De faux avis, de faux compteurs de ventes, de fausses ruptures de stock, un
   compte à rebours.
 - Annoncer une fabrication, une composition, un grammage ou une certification
   qui n'a pas été fournie.
 - Un paiement sur mesure : le paiement est celui de Shopify.
-- Écrire « HIDE » à côté de l'emblème dans l'en-tête.
+- Dessiner le nom « HIDE » : ni à côté de l'emblème, ni en grand au pied de
+  page, ni dans le film. Le mot reste dans les phrases, le titre de l'onglet et
+  le texte lu par les lecteurs d'écran.
+- Un logo noir.
 - Retirer la barre du bas sur téléphone.
 
 ## Known gaps

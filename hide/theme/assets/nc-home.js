@@ -53,21 +53,27 @@
     label();
   });
 
-  // The film behind the logo. It starts once the page has finished loading, so it never competes with the first paint;
-  // a phone gets the lighter file. It stops when it leaves the screen or the tab, and the button stops it for good.
-  document.querySelectorAll('[data-lgh]').forEach((card) => {
+  // The film behind the logo. It starts by itself for every visitor as soon as its still image is in, so it never competes
+  // with the first paint; a phone gets the lighter file. Where the device refuses to start a film without a gesture (a phone
+  // saving its battery), the first tap or key starts it. It stops when it leaves the screen or the tab, and the button stops
+  // it for good. With "respect" chosen in the section, it waits for the button on a device that asks for less motion or data.
+  const setupFilm = (card) => {
     const video = card.querySelector('[data-lgh-film]');
     const toggle = card.querySelector('[data-lgh-toggle]');
     if (!video || !toggle || card.dataset.lghReady) return;
     card.dataset.lghReady = '1';
-    let wanted = !calm && !saver;
+    let wanted = card.dataset.lghAuto !== 'respect' || (!calm && !saver);
     let inView = false;
     let dead = false;
+    let ready = false;
+    let armed = false;
+    const gestures = ['touchend', 'click', 'keydown'];
     const label = () => {
       const on = !video.paused && !dead;
       card.classList.toggle('is-playing', on);
       toggle.setAttribute('aria-label', on ? toggle.dataset.labelPause : toggle.dataset.labelPlay);
     };
+    const disarm = () => { armed = false; gestures.forEach((g) => window.removeEventListener(g, onGesture, true)); };
     const play = () => {
       if (dead) return;
       if (!video.getAttribute('src')) {
@@ -75,18 +81,43 @@
         video.src = small && matchMedia('(max-width: 749px)').matches ? small : video.dataset.src;
       }
       const p = video.play();
-      if (p && p.catch) p.catch(label);
+      if (p && p.catch) p.catch((err) => {
+        label();
+        if (err && err.name === 'NotAllowedError' && wanted && !armed) {
+          armed = true;
+          gestures.forEach((g) => window.addEventListener(g, onGesture, { capture: true, passive: true }));
+        }
+      });
     };
-    let loaded = document.readyState === 'complete';
-    const start = () => { if (loaded && inView && wanted && !document.hidden) play(); };
-    if (!loaded) window.addEventListener('load', () => { loaded = true; start(); }, { once: true });
-    video.addEventListener('playing', () => { card.classList.add('is-started'); label(); });
+    // The button has its own say: a tap on it is left to it.
+    function onGesture(event) {
+      disarm();
+      if (event.target && event.target.closest && event.target.closest('[data-lgh-toggle]')) return;
+      if (wanted && inView) play();
+    }
+    const start = () => { if (ready && inView && wanted && !document.hidden) play(); };
+    const go = () => { if (!ready) { ready = true; start(); } };
+    const still = card.querySelector('.lgh__still');
+    if (document.readyState === 'complete' || !still || still.complete) go();
+    else {
+      still.addEventListener('load', go, { once: true });
+      still.addEventListener('error', go, { once: true });
+      window.addEventListener('load', go, { once: true });
+      window.setTimeout(go, 2500);
+    }
+    video.addEventListener('playing', () => { card.classList.add('is-started'); disarm(); label(); });
     video.addEventListener('pause', label);
     // A film that cannot be read leaves the still and the logo: the button would do nothing, so it goes.
-    video.addEventListener('error', () => { dead = true; toggle.hidden = true; card.classList.remove('is-started'); label(); });
+    video.addEventListener('error', () => { dead = true; toggle.hidden = true; card.classList.remove('is-started'); disarm(); label(); });
     toggle.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
     new IntersectionObserver((en) => { inView = en[en.length - 1].isIntersecting; if (inView) start(); else video.pause(); }, { threshold: 0.25 }).observe(card);
     document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else start(); });
     label();
-  });
+  };
+  document.querySelectorAll('[data-lgh]').forEach(setupFilm);
+  // In the theme editor a section is drawn again after each change: its film is set up again.
+  if (!window.HIDEFilmEditor) {
+    window.HIDEFilmEditor = true;
+    document.addEventListener('shopify:section:load', (event) => { event.target.querySelectorAll('[data-lgh]').forEach(setupFilm); });
+  }
 })();

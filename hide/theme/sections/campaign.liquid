@@ -22,7 +22,19 @@
   </div>
   <div class="campaign__content">
     <div data-reveal>
-      {%- if s.heading != blank -%}<h2 class="campaign__title">{{ s.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if s.heading != blank -%}
+        {%- assign lines = s.heading | escape | newline_to_br | split: '<br />' -%}
+        {%- assign before_last = lines.size | minus: 1 -%}
+        {%- if s.script_last_line and lines.size > 1 -%}
+          <h2 class="campaign__title campaign__title--signed">
+            {%- for part in lines -%}
+              {%- if forloop.last -%}<span class="campaign__script">{{ part | strip }}</span>{%- else -%}{{ part | strip }}{% if forloop.index < before_last %}<br>{% endif %}{%- endif -%}
+            {%- endfor -%}
+          </h2>
+        {%- else -%}
+          <h2 class="campaign__title">{{ s.heading | escape | newline_to_br }}</h2>
+        {%- endif -%}
+      {%- endif -%}
       {%- if s.text != blank -%}<div class="campaign__text rte">{{ s.text }}</div>{%- endif -%}
       {%- if s.button_label != blank -%}<a class="btn btn--outline" href="{% render 'safe-url', url: s.button_link, fallback: routes.all_products_collection_url %}">{{ s.button_label | escape }}</a>{%- endif -%}
     </div>
@@ -41,6 +53,13 @@
       "id": "heading",
       "label": "Heading",
       "default": "Judged in the details"
+    },
+    {
+      "type": "checkbox",
+      "id": "script_last_line",
+      "label": "Last line in calligraphy",
+      "default": false,
+      "info": "For a heading on two lines or more. Needs the calligraphy setting of the theme."
     },
     {
       "type": "richtext",
