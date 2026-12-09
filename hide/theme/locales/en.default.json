@@ -151,8 +151,8 @@
       "regular_price": "Regular price",
       "taxes_included": "Taxes included.",
       "taxes_excluded": "Taxes excluded.",
-      "shipping_at_checkout": "Free shipping in France and Europe.",
-      "shipping_policy_html": "Free <a href=\"{{ link }}\">shipping</a> in France and Europe.",
+      "shipping_at_checkout": "Shipping costs and delivery times are shown at checkout.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> costs and delivery times are shown at checkout.",
       "size_guide": "Size guide",
       "gallery": "Product images",
       "zoom": "Zoom image {{ index }}",
@@ -171,9 +171,9 @@
     },
     "recently_viewed": "Recently viewed",
     "assurance": {
-      "shipping": "Free shipping in France and Europe",
+      "shipping": "Returns within 14 days",
       "payment": "Secure payment",
-      "returns": "Returns: see the policy"
+      "returns": "Returns within 14 days"
     },
     "advisor": {
       "open": "Find my size",
@@ -201,7 +201,7 @@
   "cart": {
     "note_taxes_included": "Secure checkout. Taxes included.",
     "note_taxes_later": "Secure checkout. Taxes calculated at the next step.",
-    "shipping_free": "Free shipping in France and Europe",
+    "shipping_note": "Returns within 14 days",
     "suggest_title": "You may also like",
     "title": "Your bag",
     "empty": "Your bag is empty",
@@ -374,7 +374,7 @@
     "nc_hero": {
       "m1_title": "Built for those who",
       "m1_bold": "go beyond.",
-      "m1_text": "The HIDE kimono and bag. Free shipping in France and Europe.",
+      "m1_text": "The HIDE kimono and bag.",
       "m2_title": "Not made for",
       "m2_bold": "everyone.",
       "m2_text": "Two pieces. The kimono, A0 to A4, and the bag.",
@@ -399,7 +399,7 @@
       "cta": "Discover"
     },
     "announcement": {
-      "m1": "Free shipping in France and Europe",
+      "m1": "Returns within 14 days",
       "m2": "Kimono sizes A0 to A4",
       "m3": "Secure payment",
       "pause": "Stop the rotating messages",

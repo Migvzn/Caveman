@@ -6,7 +6,7 @@
       <button type="button" class="icon-btn drawer__close" data-drawer-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.accessibility.close' | t }}</span></button>
     </div>
     {%- if cart.item_count > 0 -%}
-      <p class="cart-ship">{% render 'icon', name: 'truck' %}<span>{{ 'cart.shipping_free' | t }}</span></p>
+      <p class="cart-ship">{% render 'icon', name: 'truck' %}<span>{{ 'cart.shipping_note' | t }}</span></p>
     {%- endif -%}
     <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="drawer__body" novalidate>
       {%- if cart.item_count > 0 -%}

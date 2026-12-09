@@ -64,9 +64,11 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
 - De l'air entre les produits, du mouvement au défilement, et peu de pages :
   La Maison, Le fondateur, Aide. Une nouvelle rubrique entre d'abord dans
   l'une d'elles.
-- Le film de tête fourni (`theme/assets/hide-hero-fight*`) reste hors du dépôt
-  public tant que la marque n'a pas dit le contraire : ses images ne sont pas
-  toutes à elle.
+- Depuis le 9 décembre 2026, la tête de l'accueil joue le film du sac
+  (`hide-hero-bag.mp4`), à HIDE. Le montage de combat fourni
+  (`theme/assets/hide-hero-fight*`, images UFC et photos CC BY-SA) reste hors
+  du dépôt public et hors de la boutique tant que la marque n'a pas montré une
+  autorisation écrite des ayants droit : un crédit ne suffit pas.
 - Pas de doré, de dégradé de décor, de verre dépoli, de lueur.
 - Boutons, champs et petits contrôles en pilule (Corners « Pill »), à la
   demande de la marque. Des animations fluides sur deux ressorts (`--spring`,

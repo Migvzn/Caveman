@@ -84,7 +84,7 @@
           "settings": {
             "title": "Livraison et retours",
             "source": "custom",
-            "content": "<p>Livraison offerte en France et en Europe. Les délais s’affichent au paiement pour votre adresse.</p><p>Consultez notre <a href=\"/policies/shipping-policy\">politique d’expédition</a> et notre <a href=\"/policies/refund-policy\">politique de retour</a>.</p>",
+            "content": "<p>Les frais et délais de livraison s’affichent au paiement pour votre adresse. Vous disposez de 14 jours après réception pour nous retourner un article.</p><p>Consultez notre <a href=\"/policies/shipping-policy\">politique d’expédition</a> et notre <a href=\"/policies/refund-policy\">politique de retour</a>.</p>",
             "open": false
           }
         },

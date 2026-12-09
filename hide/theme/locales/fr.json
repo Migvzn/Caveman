@@ -154,8 +154,8 @@
       "regular_price": "Prix habituel",
       "taxes_included": "Taxes incluses.",
       "taxes_excluded": "Hors taxes.",
-      "shipping_at_checkout": "Livraison offerte en France et en Europe.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Livraison</a> offerte en France et en Europe.",
+      "shipping_at_checkout": "Frais et délais de livraison indiqués au paiement.",
+      "shipping_policy_html": "Frais et délais de <a href=\"{{ link }}\">livraison</a> indiqués au paiement.",
       "size_guide": "Guide des tailles",
       "gallery": "Images du produit",
       "zoom": "Agrandir l'image {{ index }}",
@@ -174,9 +174,9 @@
     },
     "recently_viewed": "Vus récemment",
     "assurance": {
-      "shipping": "Livraison offerte en France et en Europe",
+      "shipping": "Retours sous 14 jours",
       "payment": "Paiement sécurisé",
-      "returns": "Retours : voir les conditions"
+      "returns": "Retours sous 14 jours"
     },
     "advisor": {
       "open": "Trouver ma taille",
@@ -204,7 +204,7 @@
   "cart": {
     "note_taxes_included": "Paiement sécurisé. Taxes incluses.",
     "note_taxes_later": "Paiement sécurisé. Taxes calculées à l'étape suivante.",
-    "shipping_free": "Livraison offerte en France et en Europe",
+    "shipping_note": "Retours sous 14 jours",
     "suggest_title": "Vous aimerez aussi",
     "title": "Votre panier",
     "empty": "Votre panier est vide",
@@ -380,7 +380,7 @@
     "nc_hero": {
       "m1_title": "Conçu pour ceux qui",
       "m1_bold": "vont plus loin.",
-      "m1_text": "Le kimono et le sac HIDE. Livraison offerte en France et en Europe.",
+      "m1_text": "Le kimono et le sac HIDE.",
       "m2_title": "Pas fait pour",
       "m2_bold": "tout le monde.",
       "m2_text": "Deux pièces. Le kimono, du A0 au A4, et le sac.",
@@ -405,7 +405,7 @@
       "cta": "Découvrir"
     },
     "announcement": {
-      "m1": "Livraison offerte en France et en Europe",
+      "m1": "Retours sous 14 jours",
       "m2": "Kimono du A0 au A4",
       "m3": "Paiement sécurisé",
       "pause": "Arrêter le défilement des messages",

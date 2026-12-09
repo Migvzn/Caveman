@@ -22,7 +22,7 @@
           "settings": {
             "icon": "truck",
             "title": "Livraison",
-            "text": "<p>Livraison offerte en France et en Europe. Les délais s’affichent au paiement pour votre adresse</p>"
+            "text": "<p>Les frais et délais de livraison s’affichent au paiement pour votre adresse</p>"
           }
         },
         "ret": {

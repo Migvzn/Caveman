@@ -12,6 +12,9 @@
         {%- liquid
           assign answer_text = block.settings.answer | strip_html | strip
           assign answer_first = answer_text | slice: 0, 1
+          if answer_text == blank
+            continue
+          endif
           if answer_first == '['
             unless request.design_mode
               continue

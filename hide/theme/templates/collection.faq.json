@@ -33,14 +33,14 @@
           "type": "question",
           "settings": {
             "question": "Où livrez-vous, et en combien de temps ?",
-            "answer": "<p>Nous livrons en France et en Europe, et la livraison est offerte. Les délais s’affichent au paiement pour votre adresse. Consultez notre <a href=\"/policies/shipping-policy\">politique d’expédition</a>.</p>"
+            "answer": "<p>Les pays desservis, les frais et les délais de livraison s’affichent au paiement, pour votre adresse, avant que vous ne validiez la commande. Consultez notre <a href=\"/policies/shipping-policy\">politique d’expédition</a>.</p>"
           }
         },
         "returns": {
           "type": "question",
           "settings": {
             "question": "Puis-je retourner ou échanger un produit ?",
-            "answer": "<p>Consultez notre <a href=\"/policies/refund-policy\">politique de retour</a> pour les conditions et la procédure.</p>"
+            "answer": "<p>Oui. Vous disposez de 14 jours après réception pour nous retourner un article, sans avoir à vous justifier. Pour une autre taille, retournez l’article et passez une nouvelle commande. Les conditions et la procédure sont dans notre <a href=\"/policies/refund-policy\">politique de retour</a>.</p>"
           }
         },
         "ibjjf": {

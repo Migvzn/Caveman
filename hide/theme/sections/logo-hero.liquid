@@ -47,6 +47,8 @@
   elsif s.film_starter == 'fight'
     assign film_src = 'hide-hero-fight.mp4' | asset_url
     assign film_small = 'hide-hero-fight-s.mp4' | asset_url
+  elsif s.film_starter == 'bag'
+    assign film_src = 'hide-hero-bag.mp4' | asset_url
   endif
   if film_src != ''
     assign film = true
@@ -64,6 +66,8 @@
           {%- if s.video.preview_image != blank -%}
             {{- s.video.preview_image | image_url: width: 1600 | image_tag: class: 'lgh__still', widths: '640, 960, 1280, 1600', sizes: '(max-width: 749px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: '' -}}
           {%- endif -%}
+        {%- elsif s.film_starter == 'bag' -%}
+          <img class="lgh__still" src="{{ 'hide-hero-bag.jpg' | asset_url }}" alt="" width="854" height="480" loading="eager" fetchpriority="high" decoding="async">
         {%- else -%}
           <img class="lgh__still" src="{{ 'hide-hero-fight.jpg' | asset_url }}" srcset="{{ 'hide-hero-fight-s.jpg' | asset_url }} 640w, {{ 'hide-hero-fight.jpg' | asset_url }} 1280w" sizes="(max-width: 749px) 50vw, 100vw" alt="" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
         {%- endif -%}
@@ -115,9 +119,10 @@
       "label": "Film that ships with the theme",
       "options": [
         { "value": "none", "label": "None: a plain colour" },
-        { "value": "fight", "label": "The HIDE film, black and white" }
+        { "value": "bag", "label": "The barrel bag on the mat" },
+        { "value": "fight", "label": "Fight montage (rights not cleared)" }
       ],
-      "default": "fight"
+      "default": "bag"
     },
     {
       "type": "range",
