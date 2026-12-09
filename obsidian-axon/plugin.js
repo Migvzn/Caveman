@@ -1167,6 +1167,27 @@ class PlanetView extends obsidian.ItemView {
     this.plListOpen = false;
     this.plFailed = false;
     this.plRefresh = obsidian.debounce(this.plLoad.bind(this), 600, true);
+    /* Échap passe d'abord par le clavier d'Obsidian : la vue a sa propre portée, active quand l'onglet l'est */
+    var self = this;
+    if (obsidian.Scope) {
+      this.scope = new obsidian.Scope(this.app.scope);
+      this.scope.register([], 'Escape', function () {
+        if (!self.plOpen) return;
+        self.plClose();
+        return false;
+      });
+    }
+  }
+
+  /* Échap ferme la pierre ouverte, si l'onglet Planète est celui au premier plan et qu'aucune fenêtre ne s'ouvre par-dessus */
+  plEscape(e) {
+    if (e.key !== 'Escape' || !this.plOpen || e.defaultPrevented) return;
+    if (document.querySelector('.modal-container, .menu, .suggestion-container')) return;
+    var ws = this.app.workspace;
+    var active = ws.getActiveViewOfType ? ws.getActiveViewOfType(obsidian.ItemView) === this : true;
+    if (!active && ws.activeLeaf !== this.leaf) return;
+    e.preventDefault();
+    this.plClose();
   }
 
   getViewType() { return VIEW_PLANET; }
@@ -1232,13 +1253,8 @@ class PlanetView extends obsidian.ItemView {
     this.registerEvent(this.app.metadataCache.on('resolved', this.plRefresh));
     this.registerEvent(this.app.vault.on('rename', this.plRefresh));
     this.registerEvent(this.app.vault.on('delete', this.plRefresh));
-    this.registerDomEvent(window, 'keydown', function (e) {
-      if (e.key !== 'Escape' || !self.plOpen) return;
-      var ws = self.app.workspace;
-      if (ws.getActiveViewOfType && ws.getActiveViewOfType(obsidian.ItemView) !== self) return;
-      e.preventDefault();
-      self.plClose();
-    });
+    /* En capture, sur la fenêtre : le clavier d'Obsidian ne peut pas arrêter la touche avant nous */
+    this.registerDomEvent(window, 'keydown', function (e) { self.plEscape(e); }, { capture: true });
   }
 
   async onClose() {
