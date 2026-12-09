@@ -3,7 +3,7 @@
     "hero": {
       "type": "logo-hero",
       "settings": {
-        "film_starter": "bag",
+        "film_starter": "fight",
         "overlay": 55,
         "film_autoplay": "always",
         "mobile_frame": "wide",

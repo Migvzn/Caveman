@@ -517,11 +517,11 @@ posée dedans, et l'année n'est écrite qu'une fois.
   la marque le 8 décembre 2026, sur fond ivoire. Les autres vues (dos, épaule,
   revers, sac de côté) sont encore les images de départ, sur leurs propres
   fonds.
-- Le film de tête est celui du sac sur le tapis (`hide-hero-bag.mp4`, à HIDE),
-  depuis le 9 décembre 2026. Le montage de combat d'avant reprend des images
-  UFC et des photographies sous licence CC BY-SA : ses droits pour un site
-  marchand ne sont pas vérifiés, il reste hors du dépôt public et hors de la
-  boutique, au choix dans la section « Logo hero ».
+- Le film de tête reprend des images de combat et des photographies qui
+  n'appartiennent pas à HIDE seule : les droits pour un site marchand sont à
+  vérifier, et le fichier reste hors du dépôt public. Le 9 décembre 2026, la
+  marque a choisi de le garder ; le film du sac (`hide-hero-bag.mp4`, à HIDE)
+  reste au choix dans la section « Logo hero ».
 - La fiche technique du kimono est vide tant que les informations ne sont pas
   fournies. Les textes entre crochets sont à confirmer.
 - Le délai de retour n'est pas décidé : le site renvoie à la page de politique.
