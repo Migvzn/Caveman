@@ -1,0 +1,23 @@
+{
+  "type": "custom.reviews",
+  "name": "Avis clients",
+  "sections": {
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "kicker": "Avis clients",
+        "heading": "En toute franchise",
+        "align": "center",
+        "anchor": "avis",
+        "show_form": true,
+        "note": "<p>Ces avis sont ceux de clients HIDE. Chacun est rapproché de sa commande avant d’être publié, qu’il soit favorable ou non ; un avis injurieux, hors sujet ou sans commande n’est pas publié, et son auteur reçoit un e-mail qui en donne la raison. Chaque avis porte sa date et celle de la commande ; les plus récents passent en premier. Aucun avis n’est payé ni récompensé. Un avis reste en ligne trois ans au plus, et son auteur peut demander à le modifier ou à le retirer.</p>",
+        "color_scheme": "soft",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      }
+    }
+  },
+  "order": [
+    "reviews"
+  ]
+}

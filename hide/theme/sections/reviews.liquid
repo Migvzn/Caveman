@@ -1,69 +1,211 @@
 
 {%- comment -%}
-  Customer reviews. Nothing here is written by the theme: a card shows what was typed into it, a review app
-  can be added as an app block, and the rating under the heading is the one a review app stores on the product.
-  Visitors see the section only once there is at least one review.
+  Customer reviews, kept on the site itself, with no app.
+  - A card shows what the shop typed into it: nothing here is written by the theme, and an empty card is never shown.
+  - The newest card comes first: the shop adds each new review at the end of the list in the editor.
+  - On a product page that has reviews of its own, only those are listed; otherwise every review is listed,
+    each with the piece it is about.
+  - The form sends a review to the shop through Shopify's contact form (an e-mail): it is published only once
+    the shop has checked the order and added it here as a card.
+  - The rating under the heading is the average of the cards listed, or the one a review app stores on the product.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
+  assign on_product = false
+  if template.name == 'product' and product != blank
+    assign on_product = true
+  endif
+
   assign filled = 0
   assign apps = 0
   assign total = 0
+  assign mine = 0
+  assign mine_total = 0
   for block in section.blocks
     if block.type == '@app'
       assign apps = apps | plus: 1
     elsif block.settings.text != blank
       assign filled = filled | plus: 1
       assign total = total | plus: block.settings.rating
+      if on_product and block.settings.product != blank and block.settings.product.id == product.id
+        assign mine = mine | plus: 1
+        assign mine_total = mine_total | plus: block.settings.rating
+      endif
     endif
   endfor
-  assign rating = s.product.metafields.reviews.rating.value
-  assign rating_count = s.product.metafields.reviews.rating_count.value
-  assign stars = 0
-  if rating != blank
-    assign stars = rating.rating | round
-  elsif filled > 0
-    assign stars = total | times: 1.0 | divided_by: filled | round
+
+  assign only_mine = false
+  assign shown = filled
+  if mine > 0
+    assign only_mine = true
+    assign shown = mine
   endif
+
+  assign rated = s.product
+  if on_product
+    assign rated = product
+  endif
+  assign app_rating = rated.metafields.reviews.rating.value
+  assign app_count = rated.metafields.reviews.rating_count.value
+
+  assign avg = 0
+  assign avg_count = 0
+  if app_rating != blank
+    assign avg = app_rating.rating
+    assign avg_count = app_count | default: 0
+  elsif only_mine
+    assign avg = mine_total | times: 1.0 | divided_by: mine
+    assign avg_count = mine
+  elsif on_product == false and filled > 0
+    assign avg = total | times: 1.0 | divided_by: filled
+    assign avg_count = filled
+  endif
+  assign avg_text = avg | round: 1 | append: ''
+  if request.locale.iso_code == 'fr'
+    assign avg_text = avg_text | replace: '.', ','
+  endif
+
+  assign has_list = false
+  if shown > 0 or apps > 0
+    assign has_list = true
+  elsif request.design_mode and section.blocks.size > 0
+    assign has_list = true
+  endif
+  assign form_id = 'ReviewForm-' | append: section.id
 -%}
-{%- if filled > 0 or apps > 0 or request.design_mode -%}
+{%- if filled > 0 or apps > 0 or s.show_form or request.design_mode -%}
   <section class="reviews scheme-{{ s.color_scheme }} pad-top-{{ s.padding_top }} pad-bottom-{{ s.padding_bottom }}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
     <div class="container container--mid">
       {% render 'sec-head', kicker: s.kicker, heading: s.heading, muted: s.heading_muted, text: s.text, align: s.align %}
-      {%- if stars > 0 -%}
+      {%- if avg_count > 0 and avg > 0 -%}
+        {%- comment -%} Stars drawn to the half below the average, so they never show more than the figure next to them. {%- endcomment -%}
+        {%- assign half = avg | times: 2 | floor | divided_by: 2.0 -%}
         <p class="reviews__stars" data-reveal>
-          <span class="visually-hidden">{{ 'sections.shop.rating' | t: rating: stars }}</span>
-          {%- for i in (1..5) -%}<span{% if i > stars %} class="is-off"{% endif %} aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
-          {%- if rating != blank and rating_count != blank -%}<span class="reviews__count">{{ rating.rating }} &middot; {{ 'sections.shop.reviews_count' | t: count: rating_count }}</span>{%- endif -%}
+          {%- for i in (1..5) -%}
+            {%- assign f = half | minus: i | plus: 1 | at_least: 0 | at_most: 1 -%}
+            <span class="rstar" style="--f: {{ f }}" aria-hidden="true">{% render 'icon', name: 'star' %}{% render 'icon', name: 'star' %}</span>
+          {%- endfor -%}
+          <span class="reviews__count">
+            {%- if on_product -%}
+              {{- 'sections.reviews.summary_piece' | t: rating: avg_text, count: avg_count -}}
+            {%- else -%}
+              {{- 'sections.reviews.summary' | t: rating: avg_text, count: avg_count -}}
+            {%- endif -%}
+          </span>
         </p>
       {%- endif -%}
-      <ul class="reviews__list list-reset" role="list">
-        {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
-          {%- if block.type == '@app' -%}
-            <li class="reviews__app" {{ block.shopify_attributes }}>{% render block %}</li>
-          {%- elsif b.text != blank -%}
-            <li class="rcard" data-reveal style="--reveal-delay: {{ forloop.index0 | at_most: 4 | times: 90 }}ms" {{ block.shopify_attributes }}>
-              {%- if b.image != blank -%}
-                <div class="rcard__media">{{ b.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 750px) 30vw, 78vw', loading: 'lazy' }}</div>
+
+      {%- if has_list -%}
+        {%- if on_product and mine == 0 and filled > 0 -%}
+          <p class="reviews__lead" data-reveal>{{ 'sections.reviews.none_here' | t }}</p>
+        {%- endif -%}
+        <ul class="reviews__list list-reset{% if shown < 3 and apps == 0 %} reviews__list--few{% endif %}" role="list" style="--n: {{ shown | at_least: 1 | at_most: 3 }}">
+          {%- assign n = 0 -%}
+          {%- for block in section.blocks reversed -%}
+            {%- assign b = block.settings -%}
+            {%- if block.type == '@app' -%}
+              <li class="reviews__app" {{ block.shopify_attributes }}>{% render block %}</li>
+            {%- elsif b.text != blank -%}
+              {%- if only_mine -%}
+                {%- if b.product == blank or b.product.id != product.id -%}{%- continue -%}{%- endif -%}
               {%- endif -%}
-              <p class="rcard__stars">
-                <span class="visually-hidden">{{ 'sections.shop.rating' | t: rating: b.rating }}</span>
-                {%- for i in (1..5) -%}<span{% if i > b.rating %} class="is-off"{% endif %} aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
-              </p>
-              <blockquote class="rcard__quote">&ldquo;{{ b.text | escape }}&rdquo;</blockquote>
-              {%- if b.author != blank -%}
-                <p class="rcard__author">{{ b.author | escape }}{% if b.detail != blank %} &middot; {{ b.detail | escape }}{% endif %}</p>
-              {%- endif -%}
-            </li>
-          {%- elsif request.design_mode -%}
-            <li class="rcard rcard--empty" {{ block.shopify_attributes }}>
-              <p class="rcard__stars">{%- for i in (1..5) -%}<span class="is-off" aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}</p>
-              <p class="rcard__quote placeholder-text">{{ 'sections.shop.review_placeholder' | t }}</p>
-            </li>
+              <li class="rcard" data-reveal style="--reveal-delay: {{ n | at_most: 4 | times: 90 }}ms" {{ block.shopify_attributes }}>
+                {%- assign n = n | plus: 1 -%}
+                {%- if b.image != blank -%}
+                  <div class="rcard__media">{{ b.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 750px) 30vw, 78vw', loading: 'lazy' }}</div>
+                {%- endif -%}
+                <div class="rcard__top">
+                  <p class="rcard__stars">
+                    <span class="visually-hidden">{{ 'sections.shop.rating' | t: rating: b.rating }}</span>
+                    {%- for i in (1..5) -%}<span{% if i > b.rating %} class="is-off"{% endif %} aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}
+                  </p>
+                  {%- if b.product != blank and only_mine == false -%}
+                    <a class="rcard__piece" href="{{ b.product.url }}">{{ b.product.title | escape }}</a>
+                  {%- endif -%}
+                </div>
+                <blockquote class="rcard__quote">{{ b.text | escape | newline_to_br }}</blockquote>
+                {%- if b.author != blank -%}
+                  <p class="rcard__author">{{ b.author | escape }}{% if b.detail != blank %} &middot; {{ b.detail | escape }}{% endif %}</p>
+                {%- endif -%}
+                {%- if b.date != blank or b.order_date != blank -%}
+                  <p class="rcard__meta">
+                    {%- if b.date != blank -%}<span>{{ 'sections.reviews.posted' | t }} {{ b.date | escape }}</span>{%- endif -%}
+                    {%- if b.order_date != blank -%}<span>{{ 'sections.reviews.ordered' | t }} {{ b.order_date | escape }}</span>{%- endif -%}
+                  </p>
+                {%- endif -%}
+                {%- if b.reply != blank -%}
+                  <div class="rcard__reply">
+                    <p class="rcard__reply-label">{{ 'sections.reviews.reply' | t }}</p>
+                    <p>{{ b.reply | escape | newline_to_br }}</p>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- elsif request.design_mode -%}
+              <li class="rcard rcard--empty" {{ block.shopify_attributes }}>
+                <p class="rcard__stars">{%- for i in (1..5) -%}<span class="is-off" aria-hidden="true">{% render 'icon', name: 'star' %}</span>{%- endfor -%}</p>
+                <p class="rcard__quote placeholder-text">{{ 'sections.shop.review_placeholder' | t }}</p>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if shown == 0 and apps == 0 -%}
+        <p class="reviews__empty" data-reveal>
+          {{- 'sections.reviews.empty' | t -}}
+          {%- if s.show_form -%}
+            <br>{%- if on_product -%}{{ 'sections.reviews.first_piece' | t }}{%- else -%}{{ 'sections.reviews.first' | t }}{%- endif -%}
           {%- endif -%}
-        {%- endfor -%}
-      </ul>
+        </p>
+      {%- endif -%}
+
+      {%- if s.show_form -%}
+        <div class="rv-write">
+          {%- form 'contact', id: form_id, class: 'rv-form' -%}
+            {%- if form.posted_successfully? -%}
+              <p class="rv-form__done" role="status">{% render 'icon', name: 'check' %}<span>{{ 'sections.reviews.success' | t }}</span></p>
+            {%- else -%}
+              <details class="rv-write__panel"{% if form.errors %} open{% endif %}>
+                <summary class="btn btn--outline rv-write__toggle"><span>{{ 'sections.reviews.write' | t }}</span><span class="rv-write__icon" aria-hidden="true"></span></summary>
+                <div class="rv-write__body">
+                  {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+                  <p class="rv-form__req t-small">
+                    {%- if on_product -%}{{ 'sections.reviews.about' | t }} {{ product.title | escape }}. {% endif -%}
+                    {{- 'sections.reviews.required' | t -}}
+                  </p>
+                  <input type="hidden" name="contact[Objet]" value="{{ 'sections.reviews.subject' | t }}">
+                  {%- if on_product -%}<input type="hidden" name="contact[Produit]" value="{{ product.title | escape }}">{%- endif -%}
+                  <fieldset class="rv-rate">
+                    <legend class="field__label t-small">{{ 'sections.reviews.rating' | t }} *</legend>
+                    <div class="rv-rate__stars">
+                      {%- for i in (1..5) -%}
+                        <label class="rv-star"><input type="radio" name="contact[Note]" value="{{ i }}/5" required><span class="visually-hidden">{{ 'sections.reviews.stars' | t: count: i }}</span><span aria-hidden="true">{% render 'icon', name: 'star' %}</span></label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                  <div class="rv-form__grid">
+                    <div class="field"><label class="field__label t-small" for="{{ form_id }}-name">{{ 'sections.reviews.name' | t }} *</label><input class="input" id="{{ form_id }}-name" name="contact[name]" autocomplete="given-name" required maxlength="60" placeholder="{{ 'sections.reviews.name_hint' | t }}" value="{{ form.name | escape_once }}"></div>
+                    <div class="field"><label class="field__label t-small" for="{{ form_id }}-email">{{ 'contact.email' | t }} *</label><input class="input" id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape_once }}"></div>
+                    <div class="field"><label class="field__label t-small" for="{{ form_id }}-order">{{ 'contact.order' | t }} *</label><input class="input" id="{{ form_id }}-order" name="contact[Commande]" autocomplete="off" required maxlength="40"></div>
+                    <div class="field"><label class="field__label t-small" for="{{ form_id }}-size">{{ 'sections.reviews.size' | t }}</label><input class="input" id="{{ form_id }}-size" name="contact[Taille]" autocomplete="off" maxlength="60"></div>
+                  </div>
+                  <div class="field rv-form__text"><label class="field__label t-small" for="{{ form_id }}-body">{{ 'sections.reviews.text' | t }} *</label><textarea class="textarea" id="{{ form_id }}-body" name="contact[body]" rows="5" maxlength="2000" required>{{ form.body | escape_once }}</textarea></div>
+                  <label class="checkbox rv-form__consent"><input type="checkbox" name="contact[Publication]" value="{{ 'sections.reviews.consent_value' | t }}" required><span>{{ 'sections.reviews.consent' | t }} *</span></label>
+                  <button type="submit" class="btn btn--primary btn--tall rv-form__send">{{ 'sections.reviews.send' | t }}</button>
+                  <p class="rv-form__private t-small">
+                    {{- 'sections.reviews.private' | t -}}
+                    {%- if shop.privacy_policy != blank %} <a class="link" href="{{ shop.privacy_policy.url }}">{{ 'sections.reviews.privacy' | t }}</a>{% endif -%}
+                  </p>
+                </div>
+              </details>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+
+      {%- if s.note != blank -%}
+        <div class="reviews__note rte">{% render 'safe-rte', html: s.note %}</div>
+      {%- endif -%}
     </div>
   </section>
 {%- endif -%}
@@ -73,11 +215,11 @@
   "name": "Reviews",
   "tag": "div",
   "class": "section-reviews",
-  "max_blocks": 12,
+  "max_blocks": 50,
   "settings": [
     {
       "type": "paragraph",
-      "content": "Type in the reviews your customers sent you, or add the block of your review app. An empty card is never shown to visitors, and the section stays hidden until it holds a review."
+      "content": "Add each review a customer sent you as a card, at the end of the list: the site shows the newest first. An empty card is never shown to visitors."
     },
     {
       "type": "header",
@@ -131,7 +273,25 @@
       "type": "product",
       "id": "product",
       "label": "Product whose rating is shown",
-      "info": "Shown under the heading when a review app stores a rating on the product. Otherwise the stars are the average of the cards below."
+      "info": "Away from product pages, when a review app stores a rating on it. Otherwise the stars are the average of the cards."
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form",
+      "label": "Let customers send a review",
+      "info": "The review reaches the shop's e-mail through Shopify's contact form. Nothing is published until you add it here as a card.",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "How reviews are published",
+      "info": "French law asks to say how reviews are checked, dated and ranked, and whether any is paid for.",
+      "default": "<p>These reviews come from HIDE customers. Each one is checked against its order before it is published, favourable or not. Each review shows its date and the date of the order, and the newest come first. No review is paid for or rewarded.</p>"
     },
     {
       "type": "select",
@@ -247,7 +407,31 @@
           "type": "text",
           "id": "detail",
           "label": "After the name",
-          "info": "For example the size bought, or the city."
+          "info": "For example the size worn."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Piece reviewed",
+          "info": "Once a piece has reviews, its page lists only those."
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date of the review",
+          "info": "For example 12 December 2026."
+        },
+        {
+          "type": "text",
+          "id": "order_date",
+          "label": "Date of the order",
+          "info": "For example November 2026."
+        },
+        {
+          "type": "textarea",
+          "id": "reply",
+          "label": "Your reply",
+          "info": "Shown under the review, if you answer it."
         },
         {
           "type": "image_picker",

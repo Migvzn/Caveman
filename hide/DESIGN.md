@@ -345,11 +345,27 @@ iPhone). Le libellé est au-dessus du champ, jamais dedans. L'erreur s'affiche
 sous le champ concerné, en texte. Au clavier, le champ actif porte un contour
 visible.
 
+**Avis.** Une seule section, en bas de l'accueil et des fiches produit, sur
+l'ivoire un ton plus soutenu (`soft`). Sous le titre, la moyenne en étoiles de
+16 px, tracées à la demi-étoile inférieure pour ne jamais montrer plus que le
+chiffre qui suit (« 4,5 sur 5 · 2 avis sur cette pièce »). Les cartes : filet
+d'un pixel, pas d'ombre ; les étoiles en haut à gauche, la pièce en lien à
+droite, le texte du client entre guillemets français, le prénom, puis la date
+de l'avis et celle de la commande sur deux lignes en 12 px atténué ; la réponse
+de la marque derrière un filet vertical. Une carte vide ne s'affiche jamais.
+Sans avis, une phrase le dit. « Donner mon avis » est un bouton pilule au
+contour fin dont le + tourne en × ; le formulaire (560 px au plus) s'ouvre sur
+`--spring-soft` en `--t-slow`, sans mouvement quand les animations sont
+réduites. La note se donne sur cinq étoiles de 24 px dans des cibles de 44 px,
+éteintes à 20 % d'opacité, allumées jusqu'au choix ; au clavier, l'étoile
+active porte un contour de 2 px. La note de publication, en 12 px atténué,
+ferme la section.
+
 **Carte produit.** Photo en 4 pour 5 sur la couleur de la page : aucun cadre
 visible, le produit occupe environ 87 % de la largeur. Dessous :
 nom, prix, puis les tailles en pastilles et le bouton d'ajout. Pas de badge
-inventé, pas de compteur, pas de note tant qu'une application d'avis n'est pas
-installée.
+inventé, pas de compteur, pas de note sur la carte : les étoiles ne vivent que
+dans la section des avis.
 
 **Photo produit.** Un carré au fond uni, à la couleur exacte de la page
 (`#F8F5EF`), le produit centré, son ombre de contact conservée. Le produit
@@ -525,8 +541,9 @@ posée dedans, et l'année n'est écrite qu'une fois.
 - La fiche technique du kimono est vide tant que les informations ne sont pas
   fournies. Les textes entre crochets sont à confirmer.
 - Le délai de retour n'est pas décidé : le site renvoie à la page de politique.
-- Les avis attendent une application : un emplacement est prévu sur la fiche
-  produit, vide pour l'instant.
+- Les avis publiés sont rangés dans le thème (`sections/reviews-group.json`) :
+  un thème importé à neuf ne les reprend pas. Les passer en métaobjets, données
+  de la boutique, quand l'admin sera accessible depuis le Mac.
 - Le bouton « retour » du téléphone ne ferme pas encore un panneau ouvert
   (menu, panier, guide des tailles) : il revient à la page précédente.
 - `theme/assets/hide.css` garde quelques couleurs écrites en dur dans des

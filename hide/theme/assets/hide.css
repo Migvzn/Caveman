@@ -1957,6 +1957,76 @@ a.stile__tile { padding-bottom: 0; }
 @media (min-width: 750px) {
   .reviews .reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
   .reviews__app { grid-column: 1 / -1; }
+  .reviews .reviews__list--few { grid-template-columns: repeat(var(--n, 1), minmax(0, 344px)); justify-content: center; }
+}
+
+/* Reviews kept on the site: what a card adds, the empty state, and the form that sends a review to the shop
+   through Shopify's contact form. The stars of the form are five radio buttons; the lit ones follow the choice. */
+.reviews__lead, .reviews__empty { max-width: 34rem; margin: 0 auto clamp(24px, 3vw, 32px); text-align: center; font-size: .9375rem; line-height: 1.6; color: var(--fg-soft); }
+.reviews__empty { margin-bottom: 0; }
+.reviews__stars .rstar { position: relative; display: inline-flex; }
+.reviews__stars .rstar .icon:first-child { opacity: .2; }
+.reviews__stars .rstar .icon + .icon { position: absolute; top: 0; left: 0; clip-path: inset(0 calc((1 - var(--f, 1)) * 100%) 0 0); }
+.rcard__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rcard__piece { padding-block: 4px; font-size: .75rem; line-height: 1.4; text-align: right; color: var(--fg-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rcard__piece:hover { color: var(--fg); }
+.rcard__quote { quotes: "\201C" "\201D"; }
+:lang(fr) .rcard__quote { quotes: "\00AB\00A0" "\00A0\00BB"; }
+.rcard__quote::before { content: open-quote; }
+.rcard__quote::after { content: close-quote; }
+.rcard--empty .rcard__quote::before, .rcard--empty .rcard__quote::after { content: none; }
+.rcard__meta { margin: 0; font-size: .75rem; line-height: 1.5; color: var(--fg-soft); }
+.rcard__meta span { display: block; }
+.rcard__reply { margin-top: 4px; padding: 12px 0 0 14px; border-left: 1px solid var(--line-strong); font-size: .8125rem; line-height: 1.55; }
+.rcard__reply p { margin: 0; }
+.rcard__reply .rcard__reply-label { margin-bottom: 4px; font-size: .6875rem; color: var(--fg-soft); }
+.rv-write { display: flex; justify-content: center; margin-top: clamp(28px, 4vw, 40px); }
+.rv-form { width: 100%; max-width: 560px; }
+.rv-write__panel > summary { list-style: none; }
+.rv-write__panel > summary::-webkit-details-marker { display: none; }
+.rv-write__toggle { display: flex; width: fit-content; margin-inline: auto; gap: 12px; }
+.rv-write__icon { position: relative; width: 10px; height: 10px; flex: none; }
+.rv-write__icon::before, .rv-write__icon::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: currentColor; transition: transform var(--t-med) var(--spring, var(--ease)); }
+.rv-write__icon::after { transform: rotate(90deg); }
+.rv-write__panel[open] .rv-write__icon::before { transform: rotate(45deg); }
+.rv-write__panel[open] .rv-write__icon::after { transform: rotate(135deg); }
+.rv-write__body { margin-top: 28px; }
+.rv-write__panel[open] .rv-write__body { animation: rv-open var(--t-slow) var(--spring-soft, var(--ease)) both; }
+@keyframes rv-open { from { opacity: 0; transform: translateY(10px); } }
+.rv-form__req { margin: 0 0 20px; color: var(--fg-soft); }
+.rv-rate { min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
+.rv-rate__stars { display: flex; gap: 2px; margin-left: -10px; }
+.rv-star { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; }
+.rv-star input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rv-star .icon { display: block; width: 24px; height: 24px; fill: currentColor; stroke: none; opacity: .2; transition: opacity var(--t-fast) var(--ease), transform var(--t-med) var(--spring, var(--ease)); }
+.rv-star:has(input:checked) .icon, .rv-star:has(~ .rv-star input:checked) .icon { opacity: 1; }
+.rv-star:active .icon { transform: scale(.88); }
+.rv-star:has(input:focus-visible) { outline: 2px solid var(--fg); outline-offset: -4px; }
+@media (hover: hover) {
+  .rv-rate__stars:hover .rv-star .icon { opacity: .2; }
+  .rv-rate__stars:hover .rv-star:hover .icon, .rv-rate__stars:hover .rv-star:has(~ .rv-star:hover) .icon { opacity: 1; }
+}
+.rv-form__grid { display: grid; gap: 16px; }
+.rv-form .field + .field { margin-top: 0; }
+.rv-form__text { margin-top: 16px; }
+.rv-form__consent { align-items: flex-start; margin-top: 20px; font-size: .8125rem; line-height: 1.5; }
+.rv-form__consent input { margin-top: 2px; }
+.rv-form__send { width: 100%; margin-top: 24px; }
+.rv-form__private { margin: 16px 0 0; color: var(--fg-soft); }
+.rv-form__private .link { color: inherit; }
+.rv-form__done { display: flex; align-items: flex-start; gap: 10px; max-width: 30rem; margin: 0 auto; }
+.rv-form__done .icon { width: 16px; height: 16px; flex: none; margin-top: 4px; }
+.reviews__note { max-width: 40rem; margin: clamp(32px, 4vw, 48px) auto 0; text-align: center; }
+.reviews__note, .reviews__note p { font-size: .75rem; line-height: 1.65; color: var(--fg-soft); }
+@media (min-width: 750px) {
+  .rv-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 749px) {
+  .reviews__note { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-write__panel[open] .rv-write__body { animation: none; }
+  .rv-star .icon, .rv-write__icon::before, .rv-write__icon::after { transition: none; }
 }
 
 /* Buying cards: a framed card for each piece, with its sizes and its button. */

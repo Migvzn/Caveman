@@ -194,6 +194,10 @@
 
     <main id="MainContent" class="main" role="main" tabindex="-1">
       {{ content_for_layout }}
+      {%- comment -%} Customer reviews: one list, kept in sections/reviews-group.json, shown on the homepage and on product pages. {%- endcomment -%}
+      {%- if template.name == 'index' or template.name == 'product' -%}
+        {% sections 'reviews-group' %}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}

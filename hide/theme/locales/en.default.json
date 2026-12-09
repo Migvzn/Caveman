@@ -438,6 +438,42 @@
     },
     "logo_hero": {
       "text": "Built for those who go beyond."
+    },
+    "reviews": {
+      "empty": "No review published yet.",
+      "first": "Wearing HIDE? Yours will be the first.",
+      "first_piece": "Wearing this piece? Yours will be the first.",
+      "none_here": "No review of this piece yet. Here are those left on other HIDE pieces.",
+      "summary": {
+        "one": "{{ rating }} out of 5 · {{ count }} review",
+        "other": "{{ rating }} out of 5 · {{ count }} reviews"
+      },
+      "summary_piece": {
+        "one": "{{ rating }} out of 5 · {{ count }} review of this piece",
+        "other": "{{ rating }} out of 5 · {{ count }} reviews of this piece"
+      },
+      "posted": "Posted",
+      "ordered": "Order:",
+      "reply": "Reply from HIDE",
+      "write": "Write a review",
+      "about": "Your review of",
+      "required": "Fields marked with an asterisk (*) are required.",
+      "subject": "Customer review",
+      "rating": "Your rating",
+      "stars": {
+        "one": "{{ count }} star out of 5",
+        "other": "{{ count }} stars out of 5"
+      },
+      "name": "Name shown",
+      "name_hint": "Camille D.",
+      "size": "Size worn (optional)",
+      "text": "Your review",
+      "consent": "I agree that HIDE may publish this review with my first name and its date.",
+      "consent_value": "Agreed",
+      "send": "Send my review",
+      "private": "Your e-mail and order number are only used to check the purchase; they are never published.",
+      "privacy": "Personal data",
+      "success": "Thank you, your review has reached us. We read it and check the order before publishing it."
     }
   }
 }

@@ -36,6 +36,15 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
   certification ou une histoire de marque qui n'a pas été fournie. Ce qui
   n'est pas confirmé reste entre crochets.
 - Pas de faux avis, de faux compteurs de ventes, de fausses ruptures de stock.
+- Les avis sont sur le site, sans application (« Je veux les avis, mais sur le
+  site directement », 9 décembre 2026) : une seule section,
+  `sections/reviews-group.json`, rendue sur l'accueil et les fiches. Un avis
+  client arrive par le formulaire de contact de Shopify et n'est publié qu'à la
+  main, comme bloc. Les avis publiés vivent dans le thème en ligne : avant de
+  livrer un nouveau ZIP ou de pousser le thème, reprendre ce fichier du thème
+  publié (`theme pull --only sections/reviews-group.json`) ou le laisser de côté
+  (`theme push --ignore sections/reviews-group.json`). À faire quand l'admin
+  sera accessible : les passer en métaobjets.
 - Le paiement est celui de Shopify. Ne pas casser une fonction Shopify, ne pas
   la remplacer par une imitation visuelle.
 - Garder les produits, les prix, les variantes et les collections. Ne rien

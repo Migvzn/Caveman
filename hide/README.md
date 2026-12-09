@@ -30,7 +30,7 @@ Les étapes 4, 5 et 8 restent recommandées : elles donnent des adresses propres
 ### À faire après l'import de cette version
 
 1. **Paramètres → Langues :** français comme langue par défaut de la boutique, ajoutez et publiez l'anglais, puis installez Shopify **Translate & Adapt** pour traduire les textes des modèles.
-2. **Avis :** installez une application d'avis et ajoutez son bloc dans la section « Apps » de la fiche produit.
+2. **Avis :** ils sont sur le site, sans application (voir « Les avis »). Relisez la note de publication sous les avis (**Éditeur de thème → Avis clients**) : elle vous engage à vérifier la commande, à publier les avis favorables comme défavorables, à écrire à l'auteur d'un avis refusé et à ne garder un avis que trois ans au plus. Modifiez-la si l'un de ces points ne vous convient pas.
 3. **Politiques :** rédigez les politiques d'expédition et de retour (**Paramètres → Politiques**), pour que la ligne de retours et les liens du pied de page mènent quelque part.
 4. **Textes entre crochets :** remplissez-les ou retirez-les (voir « 7. Le design »).
 5. **Photos :** remplacez les photos des produits par les photos du kimono à plat ou sur cintre quand elles existent (**Produits** → médias).
@@ -304,10 +304,20 @@ La section `sections/newsletter-popup.liquid` invite à s'inscrire pour l'accès
 - **Sur téléphone :** une galerie à faire glisser, avec des tirets. Une barre d'achat fixe remplace la barre du bas, sur les fiches produit seulement.
 - **Colonne d'achat :** nom, prix, mention des taxes, description, couleur, tailles sur une ligne avec un repère qui glisse, lien « Trouver ma taille », ligne de stock, bouton d'achat avec le bouton favori à côté, trois lignes de réassurance (frais de livraison calculés au paiement, paiement sécurisé, retours sous 14 jours), puis les volets « Détails et caractéristiques », « Entretien » et « Livraison et retours ».
 - **Retours :** la ligne est un lien vers la politique de retour ; aucun délai n'est affiché, car aucun n'est décidé.
-- **Plus bas :** l'autre produit, un emplacement pour une application d'avis (section « Apps », vide tant qu'aucun bloc d'application n'y est ajouté : aucun avis inventé), puis les produits vus récemment.
+- **Plus bas :** l'autre produit, la section « Apps » (vide, pour une application si un jour il en faut une), les produits vus récemment, puis les avis clients (voir « Les avis »).
 - **Quantité :** le sélecteur est masqué par défaut (réglage dans la section produit).
 
 **La fenêtre « Trouver ma taille ».** Le visiteur saisit sa taille et son poids. La fenêtre répond par une taille du tableau et un bouton « Choisir A2 » (par exemple). Entre deux tailles, elle propose les deux et un lien vers le contact ; hors du tableau, elle renvoie au contact. Elle lit le même tableau que le guide des tailles (**Theme settings → Size guide**).
+
+### Les avis
+
+Les avis sont sur le site lui-même, sans application, à la fin de l'accueil et de chaque fiche produit. C'est une seule liste, réglée à un seul endroit : **Éditeur de thème → groupe « Avis clients » → section « Avis »**.
+
+- **Côté client :** le bouton « Donner mon avis » ouvre un formulaire : note en étoiles, prénom affiché, e-mail, numéro de commande, taille portée (facultatif), avis, accord pour la publication. L'envoi passe par le formulaire de contact de Shopify : l'avis arrive par e-mail à l'adresse de contact de la boutique, avec la ligne « Objet : Avis client » et, depuis une fiche, le nom du produit. Rien n'est publié tout seul.
+- **Pour publier un avis :** vérifiez la commande dans **Commandes**, puis, dans le groupe « Avis clients », **Ajouter un bloc → Review** à la fin de la liste : étoiles, texte du client tel quel, prénom, taille, produit, date de l'avis, date de la commande, et votre réponse si vous en faites une. Le site montre le dernier ajouté en premier. Sur une fiche, seuls les avis de ce produit s'affichent dès qu'il en a un ; sinon tous, avec le nom de la pièce.
+- **Si vous ne publiez pas un avis**, écrivez à son auteur pour lui en donner la raison : la loi le demande et la note sous les avis le promet.
+- **Les étoiles du haut** sont la moyenne des avis publiés, tracée à la demi-étoile inférieure ; le chiffre exact est écrit à côté.
+- **En changeant de thème :** les avis publiés sont rangés dans le thème (`sections/reviews-group.json`). Avant de publier une nouvelle version importée, recopiez ce fichier : **Boutique en ligne → Thèmes → ancien thème → ⋯ → Modifier le code → sections/reviews-group.json**, copiez tout, puis collez-le au même endroit dans le nouveau thème.
 
 ### Panier
 

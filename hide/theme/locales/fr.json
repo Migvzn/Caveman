@@ -446,6 +446,45 @@
     },
     "logo_hero": {
       "text": "Conçu pour ceux qui vont plus loin."
+    },
+    "reviews": {
+      "empty": "Aucun avis publié pour l’instant.",
+      "first": "Vous portez HIDE ? Votre avis sera le premier.",
+      "first_piece": "Vous portez cette pièce ? Votre avis sera le premier.",
+      "none_here": "Pas encore d’avis sur cette pièce. Voici ceux laissés sur les autres pièces HIDE.",
+      "summary": {
+        "one": "{{ rating }} sur 5 · {{ count }} avis",
+        "many": "{{ rating }} sur 5 · {{ count }} avis",
+        "other": "{{ rating }} sur 5 · {{ count }} avis"
+      },
+      "summary_piece": {
+        "one": "{{ rating }} sur 5 · {{ count }} avis sur cette pièce",
+        "many": "{{ rating }} sur 5 · {{ count }} avis sur cette pièce",
+        "other": "{{ rating }} sur 5 · {{ count }} avis sur cette pièce"
+      },
+      "posted": "Publié le",
+      "ordered": "Commande :",
+      "reply": "Réponse de HIDE",
+      "write": "Donner mon avis",
+      "about": "Votre avis sur",
+      "required": "Les champs marqués d’un astérisque (*) sont obligatoires.",
+      "subject": "Avis client",
+      "rating": "Votre note",
+      "stars": {
+        "one": "{{ count }} étoile sur 5",
+        "many": "{{ count }} étoiles sur 5",
+        "other": "{{ count }} étoiles sur 5"
+      },
+      "name": "Prénom affiché",
+      "name_hint": "Camille D.",
+      "size": "Taille portée (facultatif)",
+      "text": "Votre avis",
+      "consent": "J’accepte que HIDE publie cet avis avec mon prénom et sa date.",
+      "consent_value": "Accord donné",
+      "send": "Envoyer mon avis",
+      "private": "Votre e-mail et votre numéro de commande servent seulement à vérifier l’achat ; ils ne sont jamais publiés.",
+      "privacy": "Données personnelles",
+      "success": "Merci, votre avis nous est bien parvenu. Nous le lisons et vérifions la commande avant de le publier."
     }
   }
 }
