@@ -7,6 +7,8 @@ The limits below sit inside what that store did accept.
 Shopify also refuses a whole file for one setting whose default is blank ("default can't be blank"): on 2026-12-08 the
 store refused config/settings_schema.json for size_chart_note, and every theme pushed since 2026-12-06 had come up with
 an empty settings_schema.json, so with no theme settings at all. A text setting with nothing to say has no default.
+On 2026-12-10 the store refused fm-grid, and with it the home page (404), for a range with two values (1 to 2);
+ranges of three values (2 to 4) are accepted. Two choices are a select.
 Run after every change to a schema:
 
     python3 tools/lint_schema.py
@@ -36,6 +38,8 @@ def check(where, settings):
                     problems.append(f'{where}: {key} of "{sid}" holds unusual characters {odd}')
         if 'default' in s and isinstance(s['default'], str) and not s['default'].strip():
             problems.append(f'{where}: default of "{sid}" is blank: Shopify refuses the whole file; leave the default out')
+        if s.get('type') == 'range' and (s['max'] - s['min']) / s.get('step', 1) < 2:
+            problems.append(f'{where}: range "{sid}" has fewer than three values: Shopify refuses the section; use a select')
         for o in s.get('options', []):
             v = str(o.get('label', ''))
             if len(v) > LIMITS['option']:

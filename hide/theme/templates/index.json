@@ -186,7 +186,7 @@
       "settings": {
         "limit": 32,
         "columns_desktop": 4,
-        "columns_mobile": 2,
+        "columns_mobile": "2",
         "hover_image": true,
         "show_button": true,
         "show_count": true,

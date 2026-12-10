@@ -107,7 +107,10 @@ Depuis ce dossier :
   limits ». Shopify refuse une section dont un libellé de réglage est trop
   long, et tout `config/settings_schema.json` pour un seul réglage dont la
   valeur par défaut est vide (`"default": ""`) : le thème arrive alors sans
-  aucun réglage. Un texte sans valeur par défaut n'a pas de `default`.
+  aucun réglage. Il refuse aussi une section dont un curseur (`range`) n'a que
+  deux valeurs, et avec elle la page qui l'emploie (404 sur l'accueil le
+  10 décembre 2026) : deux choix se font avec une liste (`select`).
+  Un texte sans valeur par défaut n'a pas de `default`.
 - Aperçu local : `cd preview && npm install && npm start`, puis
   http://localhost:4300 (`?locale=en` pour l'anglais). L'aperçu ne redimensionne
   pas les images : le poids des pages y est plus élevé que sur Shopify. Il lit
