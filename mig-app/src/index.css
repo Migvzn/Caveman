@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
+  --color-bg: var(--app-bg);
+  --color-card: var(--app-card);
+  --color-ink: var(--app-text);
+  --color-sub: var(--app-sub);
+  --color-sep: var(--app-sep);
+  --color-fill: var(--app-fill);
+  --color-track: var(--app-track);
+  --color-btn: var(--app-btn);
+  --color-accent: var(--app-accent);
+  --color-ring: var(--app-ring);
+  --color-good: var(--app-green);
+  --color-warn: var(--app-orange);
+  --color-danger: var(--app-red);
+}
+
+/* Couleurs choisies pour garder 4,5:1 sur le texte et 3:1 sur les formes, en clair comme en sombre */
+:root {
+  color-scheme: light dark;
+  --app-bg: #F2F2F7;
+  --app-card: #FFFFFF;
+  --app-text: #111113;
+  --app-sub: #6C6C70;
+  --app-sep: #E3E3E8;
+  --app-fill: #EEEEF0;
+  --app-track: #E3E3E8;
+  --app-btn: #0062CC;
+  --app-accent: #0062CC;
+  --app-ring: #8A8A8E;
+  --app-green: #248A3D;
+  --app-orange: #C93400;
+  --app-red: #D70015;
+  --p0: #0062CC;
+  --p1: #681F35;
+  --p2: #1F6F5C;
+  --p3: #8944AB;
+  --p4: #C93400;
+  --p5: #248A3D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #000000;
+    --app-card: #1C1C1E;
+    --app-text: #F5F5F7;
+    --app-sub: #98989D;
+    --app-sep: #38383A;
+    --app-fill: #2C2C2E;
+    --app-track: #3A3A3C;
+    --app-btn: #0A6BDB;
+    --app-accent: #3D9BFF;
+    --app-ring: #8E8E93;
+    --app-green: #30D158;
+    --app-orange: #FF9F0A;
+    --app-red: #FF453A;
+    --p0: #3D9BFF;
+    --p1: #E07A98;
+    --p2: #4FC7A6;
+    --p3: #BF5AF2;
+    --p4: #FF9F0A;
+    --p5: #30D158;
+  }
+}
+
+html,
+body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Contour de focus pour les boutons et liens ; les champs montrent le focus sur leur carte */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+.field-card:focus-within {
+  box-shadow: 0 0 0 2px var(--app-accent);
+}
