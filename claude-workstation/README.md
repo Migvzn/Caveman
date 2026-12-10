@@ -83,6 +83,7 @@ Claude Code et les commandes de création s'ouvrent dans Windows Terminal (un no
 `%LOCALAPPDATA%\ClaudeWorkstation\config.json` (créé au premier lancement à partir de `config.default.json`) :
 
 - `projectRoots` : dossiers qui contiennent les projets (le premier reçoit les nouveaux projets) ;
+- `projects` : liste facultative de dossiers de projet isolés, rangés ailleurs que dans les dossiers de `projectRoots` (par exemple `"C:\\Users\\moi\\Desktop\\cv"`) ; ils apparaissent dans « Projets récents » sans être déplacés ; un dossier absent est ignoré ;
 - `folders` : dossiers de travail (`label`, `path` ; `special:Desktop`, `special:MyDocuments`, `special:Downloads` suivent les dossiers Windows, même redirigés vers OneDrive) ;
 - `links` : raccourcis (`label`, `url` en http ou https, `note` facultative) ;
 - `browser` : `edge` (par défaut), `chrome` ou `default` ;

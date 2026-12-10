@@ -177,7 +177,7 @@ function Import-Config {
     }
     $user = Read-JsonFile $script:ConfigFile
     $cfg = @{}
-    foreach ($k in @('projectRoots', 'folders', 'links', 'browser', 'window')) {
+    foreach ($k in @('projectRoots', 'projects', 'folders', 'links', 'browser', 'window')) {
         $v = Get-Prop $user $k $null
         if ($null -eq $v) { $v = Get-Prop $default $k $null }
         $cfg[$k] = $v
@@ -192,6 +192,15 @@ function Import-Config {
     }
     if ($roots.Count -eq 0) { $roots.Add((Join-Path $HOME 'Projets')) }
     $script:ProjectRoots = $roots
+
+    # Projets isoles, ranges ailleurs que dans les dossiers de projets
+    $extra = New-Object System.Collections.Generic.List[string]
+    foreach ($e in @($cfg['projects'])) {
+        if ($null -eq $e) { continue }
+        $p = Resolve-ConfigPath ([string]$e)
+        if ($p -and -not $extra.Contains($p)) { $extra.Add($p) }
+    }
+    $script:ExtraProjects = $extra
 
     $folders = New-Object System.Collections.Generic.List[object]
     foreach ($f in @($cfg['folders'])) {
@@ -417,6 +426,12 @@ function Get-Projects {
             try { $list.Add((Get-ProjectInfo $d $opened)) } catch { Write-Log ('Projet ignore : ' + $d.FullName + ' : ' + $_.Exception.Message) }
             if ($list.Count -ge 200) { break }
         }
+    }
+    foreach ($p in $script:ExtraProjects) {
+        if ($list.Count -ge 200) { break }
+        if (-not (Test-Path -LiteralPath $p -PathType Container)) { continue }
+        if (@($list | Where-Object { $_['path'] -eq $p }).Count -gt 0) { continue }
+        try { $list.Add((Get-ProjectInfo (Get-Item -LiteralPath $p -Force) $opened)) } catch { Write-Log ('Projet ignore : ' + $p + ' : ' + $_.Exception.Message) }
     }
     $sorted = @($list | Sort-Object -Property @{ Expression = { $_['activity'] }; Descending = $true })
     $script:ProjectsCache = $sorted
