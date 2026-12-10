@@ -6,7 +6,9 @@
       "type": "announcement-bar",
       "settings": {
         "interval": 4,
-        "color_scheme": "carbon"
+        "color_scheme": "carbon",
+        "style": "marquee",
+        "speed": 40
       },
       "blocks": {
         "m1": {

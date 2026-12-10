@@ -53,12 +53,20 @@
   if film_src != ''
     assign film = true
   endif
+  assign hero_menu = s.menu
+  if hero_menu == blank and s.show_menu
+    assign hero_menu = linklists['main-menu']
+  endif
+  assign has_menu = false
+  if s.show_menu and hero_menu.links.size > 0
+    assign has_menu = true
+  endif
   assign scheme = s.color_scheme
   if film
     assign scheme = 'carbon'
   endif
 -%}
-<section class="lgh lgh--{{ s.height }}{% if film %} lgh--film lgh--m-{{ s.mobile_frame }}{% endif %}">
+<section class="lgh lgh--{{ s.height }}{% if film %} lgh--film lgh--m-{{ s.mobile_frame }}{% endif %}{% if has_menu %} lgh--menu{% endif %}"{% if s.height == 'screen' %} data-overlay-header data-hero-screen{% endif %}>
   <div class="lgh__card scheme-{{ scheme }}"{% if film %} data-lgh data-lgh-auto="{{ s.film_autoplay | default: 'always' }}" style="--veil: {{ s.overlay }}%"{% endif %}>
     {%- if film -%}
       <div class="lgh__media">
@@ -85,8 +93,17 @@
           {%- unless s.logo_layout == 'emblem' -%}{% render 'logo', layout: 'wordmark', class: 'lgh__wordmark' %}{%- endunless -%}
         </div>
       {%- endif -%}
-      <h1 class="lgh__line">{% if s.image == blank %}<span class="visually-hidden">{{ shop.name | escape }}. </span>{% endif %}{{ line | escape }}</h1>
-      {%- if s.button_label != blank -%}
+      <h1 class="lgh__line{% if has_menu %} visually-hidden{% endif %}">{% if s.image == blank %}<span class="visually-hidden">{{ shop.name | escape }}. </span>{% endif %}{{ line | escape }}</h1>
+      {%- if has_menu -%}
+        <nav class="lgh__menu" aria-label="{{ 'general.header.menu' | t | escape }}">
+          <ul role="list">
+            {%- for link in hero_menu.links -%}
+              <li style="--i: {{ forloop.index }}"><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      {%- if s.button_label != blank and has_menu == false -%}
         <a class="btn btn--primary lgh__btn" href="{{ s.button_link | default: '#shop' }}">{{ s.button_label | escape }}</a>
       {%- endif -%}
     </div>
@@ -182,8 +199,22 @@
       "label": "Sentence",
       "info": "Left empty, the theme writes its own, in the visitor's language."
     },
-    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Not shown when the menu is shown." },
     { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Menu under the logo" },
+    {
+      "type": "checkbox",
+      "id": "show_menu",
+      "label": "Show a menu under the logo",
+      "default": false,
+      "info": "The links stand in a column under the emblem. The sentence is then kept for search engines only."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Left empty, the main menu of the store."
+    },
     { "type": "header", "content": "Without a film" },
     {
       "type": "select",
@@ -204,7 +235,8 @@
       "options": [
         { "value": "short", "label": "Short" },
         { "value": "medium", "label": "Medium" },
-        { "value": "tall", "label": "Tall" }
+        { "value": "tall", "label": "Tall" },
+        { "value": "screen", "label": "Full screen, header hidden over it" }
       ],
       "default": "medium"
     }

@@ -291,6 +291,10 @@
         "label": "Intro style",
         "options": [
           {
+            "value": "spin",
+            "label": "The emblem turns, ivory on carbon black"
+          },
+          {
             "value": "grow",
             "label": "The emblem grows, burgundy on beige"
           },
@@ -303,7 +307,7 @@
             "label": "The emblem drawn, on carbon black"
           }
         ],
-        "default": "grow",
+        "default": "spin",
         "info": "Grows: 1.8 seconds, drawn in CSS, nothing to download. Turning: the bundled film; if it cannot play, the still emblem shows instead."
       },
       {

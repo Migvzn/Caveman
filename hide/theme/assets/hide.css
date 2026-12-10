@@ -2581,3 +2581,55 @@ a, button, summary, label, [role='button'] { touch-action: manipulation; }
   .shop-buy__sizes { gap: 8px; }
   .shop-buy__size { min-height: 48px; }
 }
+
+/* ---------- Product wall (fm-grid), 2026-12-10 ---------- */
+/* Every piece on the page colour, 16 px apart and from the edges; name and price small, centred, under the photo. */
+.fmg { padding: 56px 16px 64px; background: var(--bg); color: var(--fg); }
+.fmg__title:not(.visually-hidden) { margin: 0 0 32px; text-align: center; font-size: clamp(22px, 2.4vw, 32px); }
+.fmg__grid { display: grid; grid-template-columns: repeat(var(--cols-m, 2), minmax(0, 1fr)); gap: 40px 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 750px) { .fmg__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; } }
+@media (min-width: 990px) { .fmg__grid { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); row-gap: 56px; } }
+.fmg__card { display: flex; flex-direction: column; align-items: center; gap: 6px; color: inherit; text-align: center; text-decoration: none; }
+.fmg__media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; margin-bottom: 10px; overflow: hidden; background: var(--bg); }
+.fmg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 400ms var(--ease), transform 700ms var(--ease); }
+.fmg__img--second { opacity: 0; }
+.fmg__name { max-width: 30ch; font-family: var(--font-nav); font-size: 12px; line-height: 1.35; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
+.fmg__price { font-family: var(--font-nav); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--fg); }
+.fmg__price .price { font-size: inherit; }
+.fmg__sold { color: var(--fg-muted, currentColor); }
+@media (min-width: 990px) { .fmg { padding: 72px 16px 88px; } .fmg__name, .fmg__price { font-size: 13px; } }
+@media (hover: hover) {
+  .fmg__card:hover .fmg__media.has-second .fmg__img--second { opacity: 1; }
+  .fmg__card:hover .fmg__media.has-second .fmg__img:not(.fmg__img--second) { opacity: 0; }
+  .fmg__card:hover .fmg__media:not(.has-second) .fmg__img { transform: scale(1.03); }
+  .fmg__card:hover .fmg__name { text-decoration: underline; text-underline-offset: 3px; }
+}
+.fmg__card:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.fmg__empty { grid-column: 1 / -1; padding: 48px 0; text-align: center; }
+.fmg__more { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 56px; }
+.fmg__btn { min-width: 220px; }
+.fmg__count { margin: 0; font-family: var(--font-nav); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted, currentColor); opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .fmg__img { transition: none; } }
+/* A full-screen opening (logo hero, "Full screen") stands alone: no announcement strip above the film. */
+body:has([data-hero-screen]) .section-announcement { display: none; }
+/* Fewer pieces than columns: they keep the width of a column and stand in the middle. */
+@media (min-width: 750px) {
+  .fmg__grid--few { grid-template-columns: repeat(var(--n, 2), calc((100% - (var(--cols, 4) - 1) * 16px) / var(--cols, 4))); justify-content: center; }
+}
+
+/* Announcement as one scrolling line (2026-12-10). Two identical runs side by side; the track moves by one run. */
+.announcement--marquee { position: relative; justify-content: flex-start; gap: 0; padding: 0; min-height: 34px; overflow: hidden; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.announcement__viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.announcement__track { display: flex; width: max-content; animation: announce-run var(--marquee-time, 40s) linear infinite; }
+.announcement__run { display: flex; flex: none; margin: 0; padding: 0; }
+.announcement--marquee .announcement__item { display: flex; align-items: center; flex: none; padding: 9px 0; white-space: nowrap; }
+.announcement--marquee .announcement__item::after { content: '|'; margin: 0 18px; opacity: .6; }
+.announcement--marquee .announcement__item a { color: inherit; }
+.announcement--marquee .announcement__pause { flex: none; position: relative; z-index: 1; background: var(--bg); }
+.announcement--marquee:hover .announcement__track, .announcement--marquee:focus-within .announcement__track, .announcement--marquee.is-stopped .announcement__track { animation-play-state: paused; }
+@keyframes announce-run { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .announcement__track { animation: none; }
+  .announcement__run[aria-hidden="true"] { display: none; }
+  .announcement--marquee .announcement__pause { display: none; }
+}

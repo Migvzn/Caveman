@@ -211,3 +211,18 @@ details[open] > .accordion__content { animation: pdp-acc 300ms var(--ease); }
 .product__title { font-size: clamp(24px, 2vw, 28px); line-height: 1.15; }
 .product .price, .product .price--lg { font-size: 18px; }
 @media (min-width: 990px) { .product__info { width: min(440px, 100%); } }
+
+/* Product page after the reference the brand sent (2026-12-10): on a computer, the photos fill the left half of the
+   screen from edge to edge, one under the other, without thumbnails; the buying column stays in view on the right,
+   with a large title in capitals. On a phone nothing changes: the photos slide sideways above the details. */
+@media (min-width: 990px) {
+  .product > .container { max-width: none; padding-left: 0; padding-right: 0; }
+  .product__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .product__media { margin-top: calc(-1 * var(--product-top, 0px)); }
+  .gallery { display: block; }
+  .gallery__thumbs { display: none; }
+  .gallery__track { gap: 0; }
+  .gallery__track .media, .gallery__item .media, .gallery__item img { border-radius: 0; }
+  .product__info { width: min(460px, calc(100% - 64px)); justify-self: center; padding-top: 48px; padding-bottom: 48px; }
+  .product__title { font-size: clamp(32px, 2.9vw, 44px); line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+}

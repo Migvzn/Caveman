@@ -613,3 +613,19 @@ textarea:is(.input, .textarea), .textarea { border-radius: min(var(--radius-fiel
 @keyframes vt-arrive { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
 @keyframes vt-leave { to { opacity: 0; } }
 @keyframes vt-enter { from { opacity: 0; } }
+
+/* Spin (2026-12-10, after the reference the brand sent): carbon black, the ivory emblem comes in and turns on itself,
+   like the emblem of the header, then the black lifts onto the film in 0,5 s. 1,8 s in all; transform and opacity only. */
+.has-intro .intro--spin { --logo-ink: var(--c-ivory); background: var(--c-carbon); color: var(--c-ivory); animation: intro-fade .5s var(--ease) 1.3s forwards; }
+.has-intro .intro--spin .intro__emblem { display: block; width: clamp(56px, 7vw, 84px); -webkit-mask: none; mask: none;
+  animation: intro-spin-in .6s var(--ease) both, intro-spin 1.2s linear .1s infinite; }
+.has-intro.is-intro-leaving .intro--spin { animation: intro-fade-now .35s var(--ease) forwards; }
+.has-intro--spin.motion [data-reveal] { transition-delay: calc(var(--reveal-delay, 0ms) + 1300ms); }
+@keyframes intro-spin-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-spin { from { transform: perspective(600px) rotateY(0deg); } to { transform: perspective(600px) rotateY(360deg); } }
+
+/* Scrolling line (2026-12-10): every message shows, one after the other; the pause button sits at the right end. */
+.announcement--marquee .announcement__item { grid-area: auto; min-height: 34px; opacity: 1; visibility: visible; transition: none; }
+.announcement--marquee .announcement__item a { text-decoration: none; }
+.announcement--marquee .announcement__pause { position: relative; top: auto; right: auto; height: 34px; }
+.announcement.announcement--marquee { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; padding: 0; }

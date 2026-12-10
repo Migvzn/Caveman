@@ -54,9 +54,15 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
   fond change, jamais le produit ni son ombre (`tools/photo_ground.py`).
 - Garder l'emblème qui tourne, seul dans l'en-tête, et la barre du bas sur
   téléphone. Garder la page du fondateur.
-- La tête de l'accueil est un film en 16:9, qui tourne chez tous les
-  visiteurs, avec l'emblème blanc, fixe, devant : pas de logo qui tourne à cet
-  endroit, pas de retour à une tête sans film ni à un film à l'arrêt.
+- La tête de l'accueil est un film qui tourne chez tous les visiteurs, avec
+  l'emblème blanc, fixe, devant : pas de logo qui tourne à cet endroit, pas de
+  retour à une tête sans film ni à un film à l'arrêt. Depuis le 10 décembre
+  2026 (« t'inspirer à l'identique » de finessementality.com), le film remplit
+  l'écran (« Full screen » dans « Logo hero ») avec une colonne de liens sous
+  l'emblème ; l'en-tête et le bandeau d'annonce restent cachés au-dessus du
+  film et l'en-tête revient dès qu'on l'a passé. Ce site sert de modèle pour
+  la structure et le mouvement seulement : ni ses images, ni ses textes, ni
+  son logo, ni son code.
 - Le logo est l'emblème seul, blanc (ivoire) sur fond sombre, bordeaux sur
   fond clair. Ne plus dessiner le nom « HIDE » : ni sous l'emblème, ni en grand
   au pied de page, ni dans le film.
@@ -85,10 +91,12 @@ Ce dossier contient le thème Shopify de HIDE (`theme/`), son aperçu local
   `--spring-soft`) : pression, pilule des onglets, cartes qui se replacent,
   volets, passage d'une page à l'autre. Rien qui rebondit pour rien ; tout
   s'arrête avec « réduire les animations ».
-- L'accueil s'ouvre sur une intro demandée par la marque le 8 décembre 2026 :
-  fond beige, emblème bordeaux au centre, qui grandit et ramène au site, une
-  fois par visite. Elle reste fluide (`transform` et `opacity` seulement,
-  1,8 s) et se passe d'un geste ; le site est à la vente, rien ne doit faire
+- L'accueil s'ouvre sur une intro, une fois par visite. Depuis le 10 décembre
+  2026, d'après le site modèle : fond carbone, emblème ivoire qui tourne sur
+  lui-même, puis le noir s'efface sur le film (« Intro style » : « spin »).
+  L'intro beige du 8 décembre (emblème bordeaux qui grandit) reste au choix.
+  Elle reste fluide (`transform` et `opacity` seulement, 1,8 s) et se passe
+  d'un geste ; le site est à la vente, rien ne doit faire
   attendre un acheteur.
 
 ## Vérifier avant de livrer

@@ -485,6 +485,15 @@
       "private": "Votre e-mail et votre numéro de commande servent seulement à vérifier l’achat ; ils ne sont jamais publiés.",
       "privacy": "Données personnelles",
       "success": "Merci, votre avis nous est bien parvenu. Nous le lisons et vérifions la commande avant de le publier."
+    },
+    "fm_grid": {
+      "empty": "Les pièces arrivent bientôt.",
+      "all": "Voir toutes les pièces",
+      "more": {
+        "one": "+{{ count }} autre pièce à découvrir",
+        "many": "+{{ count }} autres pièces à découvrir",
+        "other": "+{{ count }} autres pièces à découvrir"
+      }
     }
   }
 }

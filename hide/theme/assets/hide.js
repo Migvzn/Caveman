@@ -197,6 +197,8 @@
       this.wrapper.classList.toggle('is-blend', this.blend);
       this.lastY = window.scrollY;
       this.hovered = false;
+      // A full-screen opening keeps the header out of sight until the visitor has scrolled past most of it.
+      this.screenHero = document.querySelector('[data-hero-screen]');
       this.dropdowns = $$('details[data-dropdown]', this);
       this.update = this.update.bind(this);
       window.addEventListener('scroll', this.update, { passive: true });
@@ -220,6 +222,11 @@
         ? dropdownOpen || !!HIDE.activeDrawer
         : y > 8 || this.hovered || this.contains(document.activeElement) || dropdownOpen || !!HIDE.activeDrawer;
       this.wrapper.classList.toggle('is-solid', solid);
+      if (this.screenHero) {
+        const over = !dropdownOpen && !HIDE.activeDrawer && !this.contains(document.activeElement)
+          && y < this.screenHero.offsetHeight * 0.7;
+        this.wrapper.classList.toggle('is-over-hero', over);
+      }
       if (this.behavior === 'scroll-up' && !dropdownOpen && !HIDE.activeDrawer) {
         const delta = y - this.lastY;
         if (y > 480 && delta > 6) this.setHidden(true);
@@ -919,7 +926,7 @@
     const intro = document.querySelector('[data-intro]');
     if (!intro) return;
     const root = document.documentElement;
-    const classes = ['has-intro', 'has-intro--video', 'has-intro--grow', 'is-intro-leaving', 'is-intro-opening'];
+    const classes = ['has-intro', 'has-intro--video', 'has-intro--grow', 'has-intro--spin', 'is-intro-leaving', 'is-intro-opening'];
     // Once the intro is over, or when it does not play, the overlay stays where it is, hidden by the stylesheet: taking it
     // out of <body> would restyle every element that follows it, a long frame on a phone.
     if (!root.classList.contains('has-intro')) return;

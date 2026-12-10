@@ -29,7 +29,7 @@
       "color_accent": "#E9DFD0",
       "type_heading_uppercase": false,
       "intro_enabled": true,
-      "intro_style": "grow"
+      "intro_style": "spin"
     },
     "Navy and sage": {
       "logo_width": 72,
@@ -59,7 +59,7 @@
       "color_accent": "#B7C6C2",
       "type_heading_uppercase": false,
       "intro_enabled": true,
-      "intro_style": "grow"
+      "intro_style": "spin"
     }
   }
 }

@@ -34,7 +34,7 @@
           "settings": {
             "title": "Entrez dans l’univers HIDE",
             "text": "<p>Prochaines collections, actualités et lancements</p>",
-            "hide_on_home": true
+            "hide_on_home": false
           }
         },
         "legal": {
@@ -52,7 +52,7 @@
         "newsletter"
       ],
       "settings": {
-        "color_scheme": "burgundy",
+        "color_scheme": "carbon",
         "tagline": "Au-delà de la performance",
         "signature_style": "script",
         "legal_menu": "",

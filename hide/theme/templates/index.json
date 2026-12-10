@@ -4,12 +4,14 @@
       "type": "logo-hero",
       "settings": {
         "film_starter": "fight",
-        "overlay": 55,
+        "overlay": 45,
         "film_autoplay": "always",
         "mobile_frame": "wide",
         "logo_layout": "emblem",
         "color_scheme": "burgundy",
-        "height": "medium"
+        "height": "screen",
+        "show_menu": true,
+        "menu": "hide-menu"
       }
     },
     "shop": {
@@ -43,7 +45,8 @@
         "color_scheme": "ivory",
         "padding_top": "none",
         "padding_bottom": "l"
-      }
+      },
+      "disabled": true
     },
     "stack": {
       "type": "nc-stack",
@@ -70,7 +73,8 @@
       "block_order": [
         "c1",
         "c2"
-      ]
+      ],
+      "disabled": true
     },
     "philosophy": {
       "type": "principles",
@@ -127,7 +131,8 @@
         "discipline",
         "construction",
         "design"
-      ]
+      ],
+      "disabled": true
     },
     "newsletter": {
       "type": "newsletter",
@@ -173,11 +178,26 @@
         "height": "medium",
         "overlay": 35,
         "color_scheme": "carbon"
+      },
+      "disabled": true
+    },
+    "wall": {
+      "type": "fm-grid",
+      "settings": {
+        "limit": 32,
+        "columns_desktop": 4,
+        "columns_mobile": 2,
+        "hover_image": true,
+        "show_button": true,
+        "show_count": true,
+        "anchor": "shop",
+        "color_scheme": "ivory"
       }
     }
   },
   "order": [
     "hero",
+    "wall",
     "shop",
     "campaign",
     "stack",

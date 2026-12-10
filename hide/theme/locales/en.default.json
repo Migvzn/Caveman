@@ -474,6 +474,14 @@
       "private": "Your e-mail and order number are only used to check the purchase; they are never published.",
       "privacy": "Personal data",
       "success": "Thank you, your review has reached us. We read it and check the order before publishing it."
+    },
+    "fm_grid": {
+      "empty": "The pieces are coming soon.",
+      "all": "View all pieces",
+      "more": {
+        "one": "+{{ count }} more piece to discover",
+        "other": "+{{ count }} more pieces to discover"
+      }
     }
   }
 }

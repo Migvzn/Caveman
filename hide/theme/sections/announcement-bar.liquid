@@ -3,6 +3,8 @@
   A blank message at position 1, 2 or 3 shows the house line of that position, in the language of the page.
   Without script the first message stays. With reduced motion the messages do not rotate.
   When they rotate, a button at the end of the bar stops and restarts them.
+  "Scrolling line" (2026-12-10, after the reference the brand sent): the messages run in one line from right to left,
+  separated by a bar, without end. The line stops under the pointer, with the button, and stays still with reduced motion.
 {%- endcomment -%}
 {%- capture items -%}
   {%- for block in section.blocks -%}
@@ -25,7 +27,35 @@
   {%- endfor -%}
 {%- endcapture -%}
 
-{%- if items != blank -%}
+{%- if items != blank and section.settings.style == 'marquee' -%}
+  <div class="announcement announcement--marquee scheme-{{ section.settings.color_scheme }}" data-marquee style="--marquee-time: {{ section.settings.speed | default: 40 }}s">
+    <div class="announcement__viewport">
+      <div class="announcement__track">
+        {%- for copy in (1..2) -%}
+          <ul class="announcement__run list-reset" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>{{ items }}{{ items }}{{ items }}</ul>
+        {%- endfor -%}
+      </div>
+    </div>
+    <button type="button" class="announcement__pause" data-marquee-toggle aria-label="{{ 'sections.announcement.pause' | t | escape }}" data-label-pause="{{ 'sections.announcement.pause' | t | escape }}" data-label-play="{{ 'sections.announcement.play' | t | escape }}">
+      <svg class="announcement__icon announcement__icon--pause" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 1.5H5v9H2.5zM7 1.5h2.5v9H7z"/></svg>
+      <svg class="announcement__icon announcement__icon--play" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 1.5v9l7.5-4.5z"/></svg>
+    </button>
+  </div>
+  <script>
+    (function () {
+      var bar = document.currentScript.previousElementSibling;
+      var toggle = bar && bar.querySelector('[data-marquee-toggle]');
+      if (!toggle) return;
+      // The copies after the first are for the eye only: their links leave the tab order.
+      bar.querySelectorAll('.announcement__run a').forEach(function (a, i, all) { if (i >= all.length / 6) a.tabIndex = -1; });
+      toggle.addEventListener('click', function () {
+        var stopped = bar.classList.toggle('is-stopped');
+        toggle.toggleAttribute('data-stopped', stopped);
+        toggle.setAttribute('aria-label', toggle.getAttribute(stopped ? 'data-label-play' : 'data-label-pause'));
+      });
+    })();
+  </script>
+{%- elsif items != blank -%}
   <div class="announcement scheme-{{ section.settings.color_scheme }}" data-announce data-interval="{{ section.settings.interval }}">
     <ul class="announcement__list list-reset" role="list">{{ items }}</ul>
     <button type="button" class="announcement__pause" data-announce-toggle hidden aria-label="{{ 'sections.announcement.pause' | t | escape }}" data-label-pause="{{ 'sections.announcement.pause' | t | escape }}" data-label-play="{{ 'sections.announcement.play' | t | escape }}">
@@ -82,6 +112,26 @@
   "class": "section-announcement",
   "max_blocks": 4,
   "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "marquee", "label": "One scrolling line" },
+        { "value": "rotate", "label": "One message at a time" }
+      ],
+      "default": "marquee"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds for one pass of the line",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 40
+    },
     {
       "type": "range",
       "id": "interval",

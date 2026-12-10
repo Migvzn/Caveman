@@ -112,7 +112,7 @@
       try {
         var introSeen = {% if settings.intro_frequency == 'always' %}false{% else %}window.sessionStorage.getItem('hide:intro'){% endif %};
         if (!introSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('has-intro'{% if settings.intro_style == 'video' %}, 'has-intro--video'{% elsif settings.intro_style == 'grow' %}, 'has-intro--grow'{% endif %});
+          document.documentElement.classList.add('has-intro'{% if settings.intro_style == 'video' %}, 'has-intro--video'{% elsif settings.intro_style == 'grow' %}, 'has-intro--grow'{% elsif settings.intro_style == 'spin' %}, 'has-intro--spin'{% endif %});
           window.sessionStorage.setItem('hide:intro', '1');
         }
       } catch (e) {}
@@ -182,6 +182,9 @@
         later(1000);
       })();
     </script>
+  {%- elsif settings.intro_style == 'spin' -%}
+    {%- comment -%} Spin: the ivory emblem turns on carbon black, then the black lifts onto the film. CSS only. {%- endcomment -%}
+    <div class="intro intro--spin" data-intro aria-hidden="true"><span class="intro__emblem">{% render 'emblem' %}</span></div>
   {%- elsif settings.intro_style == 'drawn' -%}
     <div class="intro" data-intro aria-hidden="true"><span class="intro__emblem">{% render 'emblem' %}</span></div>
   {%- else -%}

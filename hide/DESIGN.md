@@ -51,6 +51,33 @@ components:
   bottom_bar: { width: "440px au plus", radius: "pilule", icon: 20px }
 ---
 
+> **Passe « Finesse » du 10 décembre 2026.** La marque a envoyé finessementality.com en demandant de s'en
+> inspirer « à l'identique ». Sa structure et son mouvement sont repris, avec le contenu, les couleurs et
+> l'emblème de HIDE ; ce paragraphe l'emporte sur les lignes plus bas qui disent autre chose.
+> - Intro : fond carbone `#171514`, emblème ivoire de 56 à 84 px qui tourne sur lui-même (rotation 3D d'un
+>   tour en 1,2 s), entrée en 0,6 s, le noir s'efface de 1,3 s à 1,8 s. `transform` et `opacity` seulement.
+> - Tête de l'accueil : le film remplit l'écran (`100svh`, 480 px au moins), voile de 45 %. L'emblème
+>   (64 à 96 px), puis une colonne de liens alignés à gauche, en caractère droit 14 px ivoire, 14 à 21 px
+>   d'écart ; au survol, les autres liens passent à 60 % et le lien visé se souligne. La phrase calligraphiée
+>   reste le titre de la page, pour les moteurs et les lecteurs d'écran seulement. Pas d'en-tête ni de
+>   bandeau au-dessus du film ; l'en-tête revient passé 70 % de sa hauteur.
+> - Mur de produits (section `fm-grid`, « Product wall ») : toutes les pièces, 4 colonnes sur ordinateur,
+>   3 sur tablette, 2 sur téléphone, 16 px entre elles et aux bords, 40 à 56 px entre deux rangées ; photo
+>   en 3:4 sur le fond de page ; dessous, le nom en capitales 12 à 13 px et le prix, centrés. Deuxième
+>   photo au survol. Moins de pièces que de colonnes : elles gardent la largeur d'une colonne, au centre.
+>   Puis le bouton principal « Voir toutes les pièces → » et, s'il en reste, « +N autres pièces à découvrir ».
+>   La boutique à onglets de l'accueil (`home-shop`) et les sections campagne, cartes et principes sont
+>   éteintes dans `templates/index.json`, pas supprimées.
+> - Pied de page carbone, avec l'inscription à la lettre d'information aussi sur l'accueil.
+> - Bandeau d'annonce : une ligne qui défile de droite à gauche (40 s pour un passage), messages séparés
+>   par une barre, capitales 12 px espacées de 0,06 em ; il s'arrête sous le pointeur, au bouton pause et
+>   avec « réduire les animations ». Le style « un message à la fois » reste au choix.
+> - Fiche produit sur ordinateur : deux moitiés ; à gauche les photos l'une sous l'autre, d'un bord à
+>   l'autre, sans vignettes ni coins arrondis ; à droite la colonne d'achat (460 px au plus) qui reste en
+>   vue, titre en capitales de 32 à 44 px. Sur téléphone, rien ne change.
+> - Gardé de HIDE et pas du modèle : les couleurs, les boutons en pilule, les titres en HIDE Display,
+>   l'emblème qui tourne seul dans l'en-tête, la barre du bas sur téléphone, les avis.
+
 # HIDE, fiche de design
 
 Cette fiche fixe le système visuel du thème HIDE. Elle passe avant toute
