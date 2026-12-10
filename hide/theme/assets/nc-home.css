@@ -148,6 +148,7 @@
 @media (hover: hover) { .lgh__menu ul:hover a { opacity: .6; } .lgh__menu ul:hover a:hover { opacity: 1; text-decoration-color: currentColor; } }
 .lgh--menu.lgh--film .lgh__logo--emblem .lgh__emblem { width: clamp(64px, 6vw, 96px); }
 @media (prefers-reduced-motion: no-preference) {
+  .lgh__menu li:nth-child(2) { --i: 2; } .lgh__menu li:nth-child(3) { --i: 3; } .lgh__menu li:nth-child(4) { --i: 4; } .lgh__menu li:nth-child(5) { --i: 5; } .lgh__menu li:nth-child(6) { --i: 6; } .lgh__menu li:nth-child(7) { --i: 7; } .lgh__menu li:nth-child(n+8) { --i: 8; }
   .lgh__menu li { animation: lgh-in 500ms var(--ease, cubic-bezier(.23, 1, .32, 1)) both; animation-delay: calc(140ms + var(--i, 1) * 45ms); }
 }
 .section-header.is-over-hero .site-header { transform: translateY(-100%); }

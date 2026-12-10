@@ -54,13 +54,10 @@
     assign film = true
   endif
   assign hero_menu = s.menu
-  if hero_menu == blank and s.show_menu
+  if hero_menu == blank or hero_menu.links.size == 0
     assign hero_menu = linklists['main-menu']
   endif
-  assign has_menu = false
-  if s.show_menu and hero_menu.links.size > 0
-    assign has_menu = true
-  endif
+  assign has_menu = s.show_menu
   assign scheme = s.color_scheme
   if film
     assign scheme = 'carbon'
@@ -97,9 +94,13 @@
       {%- if has_menu -%}
         <nav class="lgh__menu" aria-label="{{ 'general.header.menu' | t | escape }}">
           <ul role="list">
-            {%- for link in hero_menu.links -%}
-              <li style="--i: {{ forloop.index }}"><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
-            {%- endfor -%}
+            {%- if hero_menu.links.size > 0 -%}
+              {%- for link in hero_menu.links -%}
+                <li style="--i: {{ forloop.index }}"><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- render 'house-menu', set: 'main' -%}
+            {%- endif -%}
           </ul>
         </nav>
       {%- endif -%}
@@ -213,7 +214,7 @@
       "type": "link_list",
       "id": "menu",
       "label": "Menu",
-      "info": "Left empty, the main menu of the store."
+      "info": "Left empty, the main menu of the store, or the theme's own links."
     },
     { "type": "header", "content": "Without a film" },
     {
