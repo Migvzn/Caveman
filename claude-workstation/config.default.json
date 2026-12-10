@@ -1,0 +1,21 @@
+{
+  "projectRoots": ["%USERPROFILE%\\Projets"],
+  "folders": [
+    { "label": "Projets", "path": "%USERPROFILE%\\Projets" },
+    { "label": "Bureau", "path": "special:Desktop" },
+    { "label": "Documents", "path": "special:MyDocuments" },
+    { "label": "Téléchargements", "path": "special:Downloads" }
+  ],
+  "links": [
+    { "label": "localhost:3000", "url": "http://localhost:3000", "note": "Serveur de dev" },
+    { "label": "GitHub", "url": "https://github.com" },
+    { "label": "Vercel", "url": "https://vercel.com/dashboard" },
+    { "label": "Supabase", "url": "https://supabase.com/dashboard/projects" },
+    { "label": "Shopify Partners", "url": "https://partners.shopify.com" },
+    { "label": "Claude", "url": "https://claude.ai" },
+    { "label": "Doc Claude", "url": "https://code.claude.com/docs" },
+    { "label": "Doc Next.js", "url": "https://nextjs.org/docs" }
+  ],
+  "browser": "edge",
+  "window": "maximized"
+}
