@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "",
+        "kicker": "Le fondateur",
         "title": "Lorenzo Nyambit",
         "intro": "<p>Combattant, et fondateur de HIDE</p>",
         "starter": "none",

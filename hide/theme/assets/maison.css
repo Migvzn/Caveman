@@ -1,0 +1,100 @@
+/*
+  Les petites pages : La Maison, Le fondateur, Aide, questions, guide des tailles, pages libres, politiques, 404.
+  Chargée seulement sur ces gabarits (layout/theme.liquid, classe is-maison sur <body>) : l'accueil, les collections,
+  les fiches produit et le panier n'en dépendent pas. Mise en page éditoriale : titres centrés en HIDE Display,
+  chapitres numérotés en chiffres romains, filets fins à la place des cadres, beaucoup d'air. Aucune animation ajoutée.
+*/
+body.is-maison main { counter-reset: chap part; }
+
+/* Tête de page : une étiquette entre deux filets, un grand titre, une phrase, un filet qui descend vers la suite */
+body.is-maison .page-hero:not(.page-hero--image) { border-bottom: 0; }
+body.is-maison .page-hero .page-hero__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; text-align: center; gap: clamp(20px, 2.4vw, 32px); padding-block: calc(var(--header-h) + clamp(64px, 11vh, 144px)) clamp(56px, 9vh, 112px); }
+body.is-maison .page-hero .page-hero__kicker,
+body.is-maison .page-hero .page-hero__title,
+body.is-maison .page-hero .page-hero__intro { grid-column: 1 / -1; }
+body.is-maison .page-hero__kicker { display: inline-flex; align-items: center; gap: 16px; font-size: 11px; line-height: 1.4; letter-spacing: .24em; text-transform: uppercase; }
+body.is-maison .page-hero__kicker::before,
+body.is-maison .page-hero__kicker::after { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .45; }
+body.is-maison .page-hero .page-hero__title { max-width: 13ch; font-size: clamp(44px, 8.4vw, 136px); font-weight: 400; line-height: .98; letter-spacing: -.01em; text-wrap: balance; }
+body.is-maison .page-hero .page-hero__intro { max-width: 34em; padding: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.7; text-wrap: pretty; }
+body.is-maison .page-hero:not(.page-hero--image) .page-hero__inner::after { content: ''; width: 1px; height: clamp(40px, 6vh, 72px); margin-top: clamp(8px, 2vh, 24px); background: currentColor; opacity: .3; }
+
+/* Texte d'ouverture et de clôture : centré, la phrase d'ouverture en HIDE Display */
+body.is-maison .rich-text__inner { justify-items: center; text-align: center; margin-inline: auto; }
+body.is-maison .rich-text .rich-text__lead { font-family: var(--font-display); font-size: clamp(26px, 3vw, 46px); font-weight: 400; line-height: 1.2; letter-spacing: 0; max-width: 24ch; text-wrap: balance; }
+body.is-maison .rich-text .rte { max-width: 38em; margin-inline: auto; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.75; color: var(--fg-soft); }
+body.is-maison .rich-text .t-h2 { font-size: clamp(34px, 4vw, 64px); line-height: 1.02; text-wrap: balance; }
+
+/* Chapitres image et texte : chiffre romain, grand titre, colonne de texte étroite */
+body.is-maison .iwt { counter-increment: chap; }
+body.is-maison .iwt__text::before { content: counter(chap, upper-roman); font-family: var(--font-display); font-size: clamp(22px, 2vw, 30px); line-height: 1; color: var(--fg-soft); }
+body.is-maison .iwt .iwt__title { max-width: 12ch; font-size: clamp(34px, 3.8vw, 60px); line-height: 1.02; text-wrap: balance; }
+body.is-maison .iwt__text .rte { max-width: 34em; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.75; color: var(--fg-soft); }
+body.is-maison .iwt__caption { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+@media (min-width: 990px) {
+  body.is-maison .iwt .iwt__media { grid-column: 1 / span 6; }
+  body.is-maison .iwt .iwt__text { grid-column: 8 / span 4; }
+  body.is-maison .iwt.iwt--reverse .iwt__media { grid-column: 7 / span 6; }
+  body.is-maison .iwt.iwt--reverse .iwt__text { grid-column: 2 / span 4; }
+}
+
+/* Citation : centrée, en HIDE Display, très grande */
+body.is-maison .quote { text-align: center; }
+body.is-maison .quote figure { display: grid; justify-items: center; }
+body.is-maison .quote .quote__mark { width: 20px; margin: 0 0 clamp(28px, 4vw, 48px); }
+body.is-maison .quote .quote__text { font-family: var(--font-display); font-size: clamp(34px, 5vw, 80px); font-weight: 400; line-height: 1.06; letter-spacing: -.005em; max-width: 16ch; margin-inline: auto; text-wrap: balance; }
+body.is-maison .quote__text br { display: none; }
+body.is-maison .quote .quote__cite { display: inline-flex; align-items: center; gap: 16px; margin-top: clamp(28px, 4vw, 48px); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+body.is-maison .quote__cite::before,
+body.is-maison .quote__cite::after { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .45; }
+
+/* Principes : une liste numérotée en lignes, à la place des cinq colonnes */
+body.is-maison .values .section-head { justify-content: center; text-align: center; margin-bottom: clamp(40px, 6vw, 88px); }
+body.is-maison .values .section-head__text { margin-inline: auto; }
+body.is-maison .values .t-h2 { font-size: clamp(34px, 4vw, 64px); line-height: 1.02; text-wrap: balance; }
+body.is-maison .values .values__grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; max-width: 1040px; margin-inline: auto; border-top: 1px solid var(--line-strong); }
+body.is-maison .values .value { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; padding: clamp(24px, 3vw, 40px) 0; border-left: 0; border-bottom: 1px solid var(--line); }
+body.is-maison .values .value::before { margin: 0; font-size: 11px; letter-spacing: .2em; }
+body.is-maison .values .value__title { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; }
+body.is-maison .values .value__text { max-width: 40ch; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.7; }
+@media (min-width: 750px) {
+  body.is-maison .values .value { grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); align-items: baseline; }
+  body.is-maison .values .value::before { display: block; grid-column: 1; grid-row: 1; }
+  body.is-maison .values .value .media { grid-column: 1 / -1; grid-row: auto; }
+  body.is-maison .values .value__title { grid-column: 2; grid-row: 1; }
+  body.is-maison .values .value__text { grid-column: 3; grid-row: 1; }
+}
+
+/* Le fondateur : la fiche perd son cadre, les chiffres grandissent */
+body.is-maison .profile .profile__card { padding: clamp(24px, 3vw, 40px) 0 0; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; }
+body.is-maison .profile .profile__heading { font-size: clamp(34px, 3.8vw, 60px); line-height: 1.02; text-wrap: balance; }
+body.is-maison .profile .profile__text { font-size: clamp(15px, 1.05vw, 17px); line-height: 1.75; }
+body.is-maison .profile .profile__figure { font-size: clamp(48px, 6vw, 88px); font-weight: 400; letter-spacing: 0; }
+
+/* Phrase de fin sans image : centrée */
+body.is-maison .statement__grid:not(:has(.statement__media)) { justify-items: center; text-align: center; }
+body.is-maison .statement__grid:not(:has(.statement__media)) .statement__text { grid-column: 1 / -1; }
+body.is-maison .statement__grid:not(:has(.statement__media)) .statement__title { max-width: 16ch; margin-inline: auto; text-wrap: balance; }
+body.is-maison .statement__grid:not(:has(.statement__media)) .statement__body { justify-items: center; margin-inline: auto; }
+
+/* Aide : chaque partie porte son numéro, titres plus grands */
+body.is-maison .faq__head .t-h2,
+body.is-maison .size-guide .section-head__title { counter-increment: part; font-size: clamp(32px, 3.4vw, 52px); line-height: 1.04; }
+body.is-maison .faq__head .t-h2::before,
+body.is-maison .size-guide .section-head__title::before { content: counter(part, decimal-leading-zero); display: block; margin-bottom: clamp(16px, 2vw, 24px); font-family: var(--font-sans); font-size: 11px; line-height: 1.4; letter-spacing: .2em; color: var(--fg-soft); }
+
+/* Pages libres, politiques et 404 */
+body.is-maison .page-head { text-align: center; padding-block: clamp(64px, 11vh, 144px) clamp(40px, 6vh, 72px); }
+body.is-maison .page-head .page-head__title { font-size: clamp(40px, 6vw, 96px); font-weight: 400; line-height: 1; text-wrap: balance; }
+body.is-maison .shopify-policy__container { max-width: 40em; margin-inline: auto; padding: clamp(64px, 11vh, 144px) var(--gutter) clamp(64px, 9vh, 112px); }
+body.is-maison .shopify-policy__title { text-align: center; margin-bottom: clamp(40px, 6vh, 72px); }
+body.is-maison .shopify-policy__title h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 88px); font-weight: 400; line-height: 1; text-wrap: balance; }
+body.is-maison .shopify-policy__body { font-size: clamp(15px, 1.05vw, 17px); line-height: 1.75; }
+body.is-maison .not-found .not-found__code { font-size: clamp(96px, 18vw, 240px); font-weight: 400; color: var(--fg); }
+
+/* Guide des tailles sur la page Aide : même grille que les questions et le formulaire (titre à gauche, contenu à droite) */
+@media (min-width: 990px) {
+  body.is-maison .size-guide > .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); max-width: var(--page-width); }
+  body.is-maison .size-guide > .container > * { grid-column: 7 / -1; }
+  body.is-maison .size-guide > .container > .section-head { grid-column: 1 / span 5; grid-row: 1 / span 6; align-self: start; }
+}

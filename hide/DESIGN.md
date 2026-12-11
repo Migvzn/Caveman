@@ -51,6 +51,28 @@ components:
   bottom_bar: { width: "440px au plus", radius: "pilule", icon: 20px }
 ---
 
+> **Passe « Maison » du 11 décembre 2026.** Le client trouve le site abouti et garde l'accueil tel quel ; la
+> marque a demandé des petites pages « beaucoup plus pro et luxueuses ». Tout tient dans `assets/maison.css`,
+> chargée seulement sur les pages, les vues de collection à suffixe (La Maison, Le fondateur, Aide, questions,
+> guide des tailles), les politiques et la 404 : `<body>` y porte la classe `is-maison`. L'accueil, les
+> collections, les fiches et le panier ne la chargent pas. Valeurs :
+> - Tête de page centrée : étiquette en capitales 11 px (interlettrage .24em) entre deux filets de 32 px, titre
+>   HIDE Display `clamp(44px, 8.4vw, 136px)`, interligne .98, phrase 15–17 px sur 34em, filet vertical de
+>   40–72 px qui descend vers la suite. Plus de filet sous la tête.
+> - Textes d'ouverture et de clôture centrés ; la phrase d'ouverture en HIDE Display `clamp(26px, 3vw, 46px)`.
+> - Chapitres image et texte numérotés en chiffres romains (compteur CSS), titres `clamp(34px, 3.8vw, 60px)`,
+>   image sur 6 colonnes, texte sur 4, en alternance ; légendes en capitales 11 px.
+> - Citation centrée en HIDE Display `clamp(34px, 5vw, 80px)`, signature entre deux filets.
+> - Principes en liste de lignes (titre à gauche, texte à droite, filets fins) à la place des cinq colonnes.
+> - Fondateur : la fiche du palmarès perd son cadre (un filet en haut), chiffres `clamp(48px, 6vw, 88px)`.
+> - Aide : chaque partie numérotée 01, 02, 03 au-dessus de son titre (`clamp(32px, 3.4vw, 52px)`) ; le guide
+>   des tailles prend la même grille que les questions et le formulaire (titre à gauche, contenu à droite).
+> - Pages libres et politiques : titre centré `clamp(40px, 6vw, 96px)`, texte sur 40em. 404 : code en très grand.
+> Gabarits : La Maison s'ouvre sur l'ivoire, puis l'ouverture, trois chapitres (le deuxième sur beige),
+> la citation sur bordeaux, les principes, les points de construction, le lookbook, la clôture. Étiquettes
+> de tête : « La Maison », « Le fondateur », « Service client », « Aide ». Aucun texte nouveau sur la marque :
+> les textes sont ceux qui étaient déjà validés. Aucune animation ajoutée.
+
 > **Passe « Finesse » du 10 décembre 2026.** La marque a envoyé finessementality.com en demandant de s'en
 > inspirer « à l'identique ». Sa structure et son mouvement sont repris, avec le contenu, les couleurs et
 > l'emblème de HIDE ; ce paragraphe l'emporte sur les lignes plus bas qui disent autre chose.

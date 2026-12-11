@@ -3,20 +3,20 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "",
+        "kicker": "La Maison",
         "title": "L’excellence est une discipline",
         "intro": "<p>HIDE est une marque indépendante de jiu-jitsu brésilien, centrée sur la performance, qui développe un équipement haut de gamme pour les pratiquants qui exigent davantage de leur matériel.</p>",
         "starter": "none",
         "overlay": 45,
-        "overlay_header": true,
-        "color_scheme": "carbon"
+        "overlay_header": false,
+        "color_scheme": "ivory"
       }
     },
     "opening": {
       "type": "rich-text",
       "settings": {
         "lead": "Nous ne voulions pas faire un kimono de plus. Nous voulions faire celui dans lequel nous voulions nous entraîner : précis, sobre, et conçu pour le long chemin de la ceinture blanche à la ceinture noire.",
-        "alignment": "start",
+        "alignment": "center",
         "width": "narrow",
         "provisional": true,
         "color_scheme": "ivory",
@@ -46,7 +46,7 @@
       "settings": {
         "text": "La prise la plus forte est celle que personne ne voit venir.",
         "cite": "HIDE",
-        "color_scheme": "carbon",
+        "color_scheme": "burgundy",
         "padding_top": "l",
         "padding_bottom": "l"
       }
@@ -57,11 +57,11 @@
         "heading": "Un sport de millimètres",
         "text": "<p>L’angle d’un cadre, la profondeur d’une prise de col, l’instant où les hanches tournent. Un kimono doit répondre à la même précision, dans ses proportions comme dans sa finition.</p>",
         "starter": "hide-gi-lapel.jpg",
-        "ratio": "square",
-        "size": "small",
+        "ratio": "portrait",
+        "size": "large",
         "reverse": true,
         "provisional": true,
-        "color_scheme": "ivory",
+        "color_scheme": "stone",
         "padding_top": "l",
         "padding_bottom": "m",
         "kicker": "",
@@ -93,7 +93,7 @@
         "button_label": "Découvrir la collection",
         "button_link": "/collections/all",
         "button_style": "primary",
-        "alignment": "start",
+        "alignment": "center",
         "width": "narrow",
         "provisional": false,
         "color_scheme": "ivory",
@@ -157,7 +157,7 @@
         "kicker": "",
         "heading": "Ce sur quoi repose le travail",
         "text": "",
-        "color_scheme": "burgundy",
+        "color_scheme": "ivory",
         "padding_top": "l",
         "padding_bottom": "l"
       }
@@ -375,13 +375,13 @@
   "order": [
     "hero",
     "opening",
-    "pillars",
     "restraint",
     "precision",
+    "discipline",
+    "quote",
+    "pillars",
     "details",
     "wall",
-    "quote",
-    "discipline",
     "closing"
   ]
 }

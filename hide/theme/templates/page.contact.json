@@ -3,7 +3,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "kicker": "",
+        "kicker": "Service client",
         "title": "Aide",
         "intro": "<p>Les questions fréquentes, le guide des tailles et un formulaire pour nous écrire</p>",
         "starter": "none",
