@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { relTime } from '../lib/dates';
 import { Card } from '../ui/bits';
+import { getCode, setCode } from '../associe/code';
 import { RefreshIcon } from '../ui/Icons';
 import { Sheet } from '../ui/Sheet';
 import { useVault } from '../vault/store';
@@ -15,9 +16,15 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const [branch, setBranch] = useState(v.conn?.branch ?? DEFAULT.branch);
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
+  const [code, setCodeText] = useState('');
+  const [hasCode, setHasCode] = useState(() => !!getCode());
 
   useEffect(() => {
-    if (open) setToken('');
+    if (open) {
+      setToken('');
+      setCodeText('');
+      setHasCode(!!getCode());
+    }
   }, [open]);
 
   const connect = async (e: React.FormEvent) => {
@@ -80,6 +87,31 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           </p>
         </form>
 
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setCode(code.trim());
+            setHasCode(!!code.trim());
+            setCodeText('');
+            v.notify(code.trim() ? 'Code de l’associé enregistré' : 'Code de l’associé effacé');
+          }}
+          className="flex flex-col gap-2"
+        >
+          <h3 className="m-0 text-[13px] leading-[18px] font-semibold uppercase tracking-[.04em] text-sub">Associé (Claude et voix)</h3>
+          <Card className="overflow-hidden">
+            <div className={row}>
+              <label htmlFor="r-code" className={lab}>Code d’accès</label>
+              <input id="r-code" type="password" value={code} onChange={(e) => setCodeText(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} autoComplete="off" className={field} placeholder={hasCode ? 'déjà enregistré' : 'le code MIG_CODE'} />
+            </div>
+          </Card>
+          <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={!code.trim() && !hasCode} className="mt-2 min-h-[50px] rounded-[14px] bg-btn text-white text-[17px] font-semibold disabled:opacity-40">
+            {code.trim() || !hasCode ? 'Enregistrer le code' : 'Effacer le code'}
+          </motion.button>
+          <p className="m-0 text-[13px] leading-[18px] text-sub">
+            Le même code que la variable <strong>MIG_CODE</strong> du projet Vercel. Sans lui, l’associé reste en mode démo : entretien à questions fixes et voix de l’iPhone.
+          </p>
+        </form>
+
         {v.conn && (
           <div className="flex flex-col gap-2">
             <h3 className="m-0 text-[13px] leading-[18px] font-semibold uppercase tracking-[.04em] text-sub">Synchronisation</h3>
@@ -99,7 +131,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           </div>
         )}
 
-        <p className="m-0 text-[12px] leading-4 text-sub text-center">Mig · étape 1 · lit et écrit ton coffre via GitHub</p>
+        <p className="m-0 text-[12px] leading-4 text-sub text-center">Mig · étape 2 · l’associé · lit et écrit ton coffre via GitHub</p>
       </div>
     </Sheet>
   );

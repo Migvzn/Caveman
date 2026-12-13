@@ -65,6 +65,7 @@ type VaultCtx = {
   toggle: (task: Task) => void;
   addTask: (label: string, project?: string, weekStart?: string) => void;
   addNote: (text: string) => void;
+  addProject: (name: string, text: string) => boolean;
   readNote: (ref: NoteRef) => Promise<string>;
   connect: (c: Conn) => Promise<boolean>;
   disconnect: () => void;
@@ -228,6 +229,32 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     [write, notify],
   );
 
+  /** Crée la fiche d'un nouveau projet (01 Projets/<Nom>/<Nom>.md). Renvoie false si une fiche porte déjà ce nom. */
+  const addProject = useCallback(
+    (name: string, text: string) => {
+      const clean = name.replace(/[\\/:*?"<>|#^[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (!clean) return false;
+      const path = `${PROJECTS}${clean}/${clean}.md`;
+      if (snap.projects.some((p) => p.path.toLowerCase() === path.toLowerCase())) {
+        notify(`Une fiche « ${clean} » existe déjà`, 'error');
+        return false;
+      }
+      const info = parseProject(path, text);
+      if (!info) return false;
+      localNotes.current[path] = text;
+      setSnap((s) => ({ ...s, projects: [...s.projects, info] }));
+      notify(`Fiche « ${clean} » créée`);
+      write(
+        async (c) => {
+          await putFile(c, path, text, null, `Mig : nouveau projet « ${clean} »`);
+        },
+        () => setSnap((s) => ({ ...s, projects: s.projects.filter((p) => p.path !== path) })),
+      );
+      return true;
+    },
+    [write, notify, snap.projects],
+  );
+
   const readNote = useCallback(async (ref: NoteRef) => {
     const local = localNotes.current[ref.path] ?? DEMO_NOTES[ref.path];
     const c = connRef.current;
@@ -270,7 +297,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
 
   const weeks = useMemo(() => parsePlanning(snap.planning?.text ?? ''), [snap.planning?.text]);
 
-  const value: VaultCtx = { snap, weeks, conn, syncing, error, notice, refresh, toggle, addTask, addNote, readNote, connect, disconnect, notify };
+  const value: VaultCtx = { snap, weeks, conn, syncing, error, notice, refresh, toggle, addTask, addNote, addProject, readNote, connect, disconnect, notify };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
