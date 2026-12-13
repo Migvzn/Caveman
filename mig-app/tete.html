@@ -2,37 +2,43 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Banc d'essai de la tête</title>
+    <title>charge</title>
     <style>
-      body { margin: 0; background: radial-gradient(circle at 30% 20%, #6b4636, #171312 60%, #0b0a0a); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; }
-      canvas { width: 100%; aspect-ratio: 0.9; display: block; }
-      p { color: #fff; font: 14px system-ui; margin: 0; text-align: center; }
+      body { margin: 0; background: radial-gradient(circle at 30% 20%, #5f3d2e, #120e0d 70%); color: #fff; font: 13px system-ui; }
+      main { display: grid; grid-template-columns: repeat(3, 400px); }
+      figure { margin: 0; text-align: center; }
+      canvas { width: 400px; height: 400px; display: block; }
     </style>
   </head>
   <body>
+    <!-- Banc d'essai du personnage : six humeurs, trois regards, la voix. Outil de développement. -->
+    <main id="banc"></main>
     <script type="module">
       import { AssocieHead } from '/src/associe/head.ts';
-      const q = new URLSearchParams(location.search);
       const cases = [
-        ['neutre', null], ['content', null], ['reflechit', null],
-        ['ecoute', null], ['surpris', null], ['serieux', null],
-        ['neutre', { open: 0.8, wide: 0.2 }], ['neutre', { open: 0.3, wide: -0.9 }], ['neutre', { open: 0.3, wide: 0.9 }],
+        ['neutre', {}],
+        ['content', {}],
+        ['reflechit', {}],
+        ['ecoute', {}],
+        ['surpris', {}],
+        ['serieux', {}],
+        ['regard à gauche', { look: -1 }],
+        ['regard à droite', { look: 1 }],
+        ['il parle', { mouth: { open: 0.8, wide: 0 } }],
+        ['bulle', { compact: true }],
       ];
-      for (const [emo, mouth] of cases) {
-        const d = document.createElement('div');
+      await AssocieHead.preload();
+      for (const [label, o] of cases) {
+        const fig = document.createElement('figure');
         const c = document.createElement('canvas');
-        const p = document.createElement('p');
-        p.textContent = emo + (mouth ? ' ' + JSON.stringify(mouth) : '');
-        d.append(c, p);
-        document.body.append(d);
-        const h = new AssocieHead(c, { calm: true });
-        h.setEmotion(emo);
-        if (mouth) h.mouthSource = () => mouth;
-        if (q.get('look')) h.lookAt(Number(q.get('look')), 0.2);
-        const r = c.getBoundingClientRect();
-        h.resize(r.width, r.height);
-        for (let i = 0; i < 30; i++) h.frame(0.09);
+        fig.append(c, label);
+        document.getElementById('banc').append(fig);
+        const h = new AssocieHead(c, { calm: true, compact: !!o.compact });
+        h.resize(400, 400);
+        if (cases.slice(0, 6).some((x) => x[0] === label)) h.setEmotion(label);
+        if (o.look) h.lookAt(o.look, 0);
+        if (o.mouth) h.mouthSource = () => o.mouth;
+        for (let i = 0; i < 40; i++) h.frame(0.1);
       }
       document.title = 'pret';
     </script>
