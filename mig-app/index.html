@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0D0B0B" />
+    <meta name="theme-color" content="#1a1a1a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Mig" />
@@ -12,6 +12,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Mig</title>
+    <script>
+      /* Thème choisi, posé avant le premier affichage pour éviter un éclair de la mauvaise couleur. */
+      try {
+        if ((localStorage.getItem('mig.theme') || localStorage.getItem('mig.tableau.theme')) === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f0f0f0');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

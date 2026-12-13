@@ -61,14 +61,14 @@ function Shell() {
       {tab !== 'associe' && (
         <>
           <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 mx-auto max-w-[520px] px-4 pb-2 pointer-events-none">
-            <div className="pointer-events-auto flex items-center gap-1.5 bg-card rounded-[16px] p-1.5 pl-4 shadow-[0_2px_14px_rgba(0,0,0,.10)] border border-sep">
+            <div className="pointer-events-auto flex items-center gap-1.5 bg-card rounded-lg p-1.5 pl-4 shadow-(--shadow) border border-sep">
               <button type="button" onClick={() => setAdd({ dictate: false })} aria-label="Ajouter une tâche ou une note" className="flex-1 min-w-0 h-11 text-left text-[17px] text-sub truncate">
                 Une tâche, une note, une idée…
               </button>
-              <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => setAdd({ dictate: true })} aria-label="Dicter" className="size-11 rounded-full bg-fill text-accent grid place-items-center shrink-0">
+              <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => setAdd({ dictate: true })} aria-label="Dicter" className="size-11 rounded-lg bg-fill text-accent grid place-items-center shrink-0">
                 <MicIcon size={20} />
               </motion.button>
-              <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => setAdd({ dictate: false })} aria-label="Ajouter" className="size-11 rounded-full bg-btn text-white grid place-items-center shrink-0">
+              <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => setAdd({ dictate: false })} aria-label="Ajouter" className="size-11 rounded-lg bg-btn text-btn-ink grid place-items-center shrink-0">
                 <PlusIcon size={20} />
               </motion.button>
             </div>
@@ -129,7 +129,7 @@ function Toast() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className={cls('max-w-[440px] rounded-full px-4 py-2.5 text-[15px] leading-5 font-semibold shadow-[0_6px_24px_rgba(0,0,0,.16)]', notice.kind === 'error' ? 'bg-danger text-white' : 'bg-ink text-bg')}
+            className={cls('max-w-[440px] rounded-lg px-4 py-2.5 text-[15px] leading-5 font-semibold shadow-(--shadow)', notice.kind === 'error' ? 'bg-danger text-white' : 'bg-ink text-bg')}
           >
             {notice.text}
           </motion.div>

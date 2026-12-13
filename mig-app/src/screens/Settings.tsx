@@ -6,11 +6,13 @@ import { getCode, setCode } from '../associe/code';
 import { RefreshIcon } from '../ui/Icons';
 import { Sheet } from '../ui/Sheet';
 import { useVault } from '../vault/store';
+import { useTheme } from '../lib/theme';
 
 const DEFAULT = { owner: 'Migvzn', repo: 'coffre-obsidian', branch: 'main' };
 
 export function Settings({ open, onClose }: { open: boolean; onClose: () => void }) {
   const v = useVault();
+  const [theme, setTheme] = useTheme();
   const [owner, setOwner] = useState(v.conn?.owner ?? DEFAULT.owner);
   const [repo, setRepo] = useState(v.conn?.repo ?? DEFAULT.repo);
   const [branch, setBranch] = useState(v.conn?.branch ?? DEFAULT.branch);
@@ -75,7 +77,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
               />
             </div>
           </Card>
-          <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={busy || (!token.trim() && !v.conn)} className="mt-2 min-h-[50px] rounded-[14px] bg-btn text-white text-[17px] font-semibold disabled:opacity-40">
+          <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={busy || (!token.trim() && !v.conn)} className="mt-2 min-h-[50px] rounded-lg bg-btn text-btn-ink text-[17px] font-semibold disabled:opacity-40">
             {busy ? 'Connexion…' : v.conn ? 'Enregistrer' : 'Connecter mon coffre'}
           </motion.button>
           <p className="m-0 text-[13px] leading-[18px] text-sub">
@@ -104,13 +106,24 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
               <input id="r-code" type="password" value={code} onChange={(e) => setCodeText(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} autoComplete="off" className={field} placeholder={hasCode ? 'déjà enregistré' : 'le code MIG_CODE'} />
             </div>
           </Card>
-          <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={!code.trim() && !hasCode} className="mt-2 min-h-[50px] rounded-[14px] bg-btn text-white text-[17px] font-semibold disabled:opacity-40">
+          <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={!code.trim() && !hasCode} className="mt-2 min-h-[50px] rounded-lg bg-btn text-btn-ink text-[17px] font-semibold disabled:opacity-40">
             {code.trim() || !hasCode ? 'Enregistrer le code' : 'Effacer le code'}
           </motion.button>
           <p className="m-0 text-[13px] leading-[18px] text-sub">
             Le même code que la variable <strong>MIG_CODE</strong> du projet Vercel. Sans lui, l’associé reste en mode démo : entretien à questions fixes et voix de l’iPhone.
           </p>
         </form>
+
+        <div className="flex flex-col gap-2">
+          <h3 className="m-0 text-[13px] leading-[18px] font-semibold uppercase tracking-[.04em] text-sub">Apparence</h3>
+          <div role="group" aria-label="Apparence" className="grid grid-cols-2 gap-1 rounded-lg bg-fill p-1">
+            {(['dark', 'light'] as const).map((t) => (
+              <button key={t} type="button" aria-pressed={theme === t} onClick={() => setTheme(t)} className={`min-h-11 rounded-md text-[15px] font-semibold transition-colors ${theme === t ? 'bg-btn text-btn-ink' : 'text-ink'}`}>
+                {t === 'dark' ? 'Sombre' : 'Clair'}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {v.conn && (
           <div className="flex flex-col gap-2">

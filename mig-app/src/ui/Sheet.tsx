@@ -31,7 +31,7 @@ export function Sheet({ open, onClose, title, children, tall }: { open: boolean;
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[520px] bg-bg rounded-t-[20px] flex flex-col max-h-[92dvh] pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,.18)]"
+            className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[520px] bg-bg rounded-t-xl flex flex-col max-h-[92dvh] pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(0,0,0,.18)]"
             style={tall ? { height: '92dvh' } : undefined}
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
@@ -52,8 +52,8 @@ export function Sheet({ open, onClose, title, children, tall }: { open: boolean;
               </div>
               <div className="flex items-center justify-between pl-5 pr-3 pt-1 pb-1">
                 <h2 className="m-0 text-[20px] leading-[25px] font-bold">{title}</h2>
-                <button type="button" onClick={onClose} aria-label="Fermer" className="size-11 grid place-items-center rounded-full text-sub">
-                  <span className="size-[30px] rounded-full bg-fill grid place-items-center">
+                <button type="button" onClick={onClose} aria-label="Fermer" className="size-11 grid place-items-center rounded-lg text-sub">
+                  <span className="size-[30px] rounded-lg bg-fill grid place-items-center">
                     <CloseIcon size={14} />
                   </span>
                 </button>

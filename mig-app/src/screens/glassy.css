@@ -548,12 +548,11 @@
 /* Le fond reste collé à l'écran sans « position: fixed », qui se dérègle quand l'écran glisse à l'ouverture. */
 .gd-app::before { content: none; }
 .gd-backdrop { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
-.gd-backdrop-view { position: sticky; top: 0; block-size: 100lvh; overflow: hidden; background: #40322b; }
+.gd-backdrop-view { position: sticky; top: 0; block-size: 100lvh; overflow: hidden; background: var(--background); }
 .gd-backdrop .gd-background { position: absolute; z-index: 0; }
 .gd-backdrop-shade {
   position: absolute; inset: 0;
-  background: linear-gradient(116deg, rgb(73 48 37 / 35%), transparent 43%, rgb(162 101 63 / 24%) 76%, transparent 100%),
-    linear-gradient(0deg, rgb(53 33 25 / 34%), transparent 58%);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--background) 62%, transparent), color-mix(in srgb, var(--background) 22%, transparent) 60%);
 }
 
 /* La barre d'ajout et la navigation de Mig sont posées en bas : on leur laisse la place. */
@@ -582,3 +581,78 @@
 .gd-tick[aria-pressed="true"] { background: var(--gd-teal); border-color: var(--gd-teal); }
 .gd-done { color: var(--gd-muted); text-decoration: line-through; }
 .gd-footer button { border: 0; }
+
+/* ---------- Mig : le thème de l'app (gris neutres, rayon court, ombre plate) ---------- */
+
+.gd-app[data-theme] {
+  --gd-ink: var(--foreground);
+  --gd-muted: color-mix(in srgb, var(--muted-foreground) 68%, var(--foreground));
+  --gd-line: color-mix(in srgb, var(--border) 88%, transparent);
+  --gd-grid: color-mix(in srgb, var(--border) 88%, transparent);
+  --gd-rim: color-mix(in srgb, var(--border) 92%, transparent);
+  --gd-edge-light: rgb(255 255 255 / 55%);
+  --gd-edge-shade: rgb(0 0 0 / 7%);
+  --gd-gloss: rgb(255 255 255 / 34%);
+  --gd-frame: color-mix(in srgb, var(--background) 58%, transparent);
+  --gd-rail: color-mix(in srgb, var(--sidebar) 74%, transparent);
+  --gd-card: color-mix(in srgb, var(--card) 76%, transparent);
+  --gd-card-light: color-mix(in srgb, var(--card) 50%, transparent);
+  --gd-raised: color-mix(in srgb, var(--popover) 92%, transparent);
+  --gd-inner: color-mix(in srgb, var(--secondary) 66%, transparent);
+  --gd-surface: var(--popover);
+  --gd-track: color-mix(in srgb, var(--accent) 72%, transparent);
+  --gd-primary: var(--primary);
+  --gd-primary-ink: var(--primary-foreground);
+  --gd-pick: var(--primary);
+  --gd-pick-ink: var(--primary-foreground);
+  --gd-coral: var(--destructive);
+  --gd-teal: var(--chart-2);
+  --gd-ochre: var(--chart-3);
+  --gd-graph-ink: var(--chart-1);
+  --gd-focus: var(--ring);
+  --gd-dark-shadow: 51 51 51;
+  background: var(--background);
+  font-family: var(--font-sans);
+}
+.gd-app[data-theme="dark"] {
+  --gd-edge-light: rgb(255 255 255 / 9%);
+  --gd-edge-shade: rgb(0 0 0 / 28%);
+  --gd-gloss: rgb(255 255 255 / 6%);
+  --gd-dark-shadow: 0 0 0;
+}
+
+/* Séries des graphiques : les couleurs « chart » du thème. */
+.gd-app[data-theme] [data-tone="coral"] { --gd-series: var(--chart-2); }
+.gd-app[data-theme] [data-tone="ink"] { --gd-series: var(--chart-1); }
+.gd-app[data-theme] [data-tone="teal"] { --gd-series: var(--chart-3); }
+.gd-app[data-theme] [data-tone="ochre"] { --gd-series: var(--chart-4); }
+.gd-app[data-theme] .gd-lane header i { color: var(--gd-ink); }
+
+/* La carte mise en avant prend la seule teinte du thème. */
+.gd-app[data-theme] .gd-metric[data-tone="teal"] {
+  --gd-coral: var(--primary-foreground);
+  --gd-teal: var(--primary-foreground);
+  --gd-muted: color-mix(in srgb, var(--primary-foreground) 84%, transparent);
+  color: var(--primary-foreground);
+  border-color: var(--chart-2);
+  background: var(--chart-2);
+  box-shadow: var(--shadow);
+}
+.gd-app[data-theme] .gd-metric[data-tone="teal"] .gd-metric-icon { background: color-mix(in srgb, var(--primary-foreground) 16%, transparent); }
+
+/* Photo et bille passées en gris pour rester dans la gamme. */
+.gd-app[data-theme] .gd-background { filter: grayscale(1) brightness(1.08); }
+.gd-app[data-theme="dark"] .gd-background { filter: grayscale(1) brightness(.55); }
+.gd-app[data-theme] .gd-orb { filter: grayscale(1); }
+.gd-app[data-theme] .gd-dock-indicator { box-shadow: var(--shadow); }
+
+/* Rayon du thème : les cercles restent ronds, tout le reste suit --radius. */
+.gd-app[data-theme] :is(.gd-ask, .gd-icon-button, .gd-period, .gd-period button, .gd-primary, .gd-secondary, .gd-status, .gd-dock a, .gd-dock-indicator, .gd-footer > *,
+  .gd-summary .gd-metric, .gd-metric-icon, .gd-list-icon, .gd-search, .gd-filter, .gd-quick-list button, .gd-work-item, .gd-line-tooltip, .gd-work-facts div,
+  .gd-stack-column, .gd-device-list button) { border-radius: var(--radius); }
+.gd-app[data-theme] :is(.gd-top, .gd-dock, .gd-panel, .gd-metric, .gd-summary, .gd-lane, .gd-streams) { border-radius: calc(var(--radius) + 4px); }
+.gd-app[data-theme] :is(.gd-stage, .gd-dialog) { border-radius: calc(var(--radius) + 8px); }
+.gd-app[data-theme] :is(.gd-delta, .gd-unit, .gd-lane header i, .gd-dock-tip) { border-radius: calc(var(--radius) - 2px); }
+
+/* Ombre du thème : un trait net de 2 px, sans flou. */
+.gd-app[data-theme] :is(.gd-top, .gd-dock, .gd-panel, .gd-metric, .gd-summary) { box-shadow: inset 0 1px 0 var(--gd-edge-light), var(--shadow); }

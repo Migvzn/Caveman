@@ -14,7 +14,7 @@ export function WeeksChart({ data, height = 128 }: { data: WeekStat[]; height?: 
   const cols = { gridTemplateColumns: `repeat(${Math.max(1, data.length)}, minmax(0, 1fr))` };
 
   return (
-    <figure className="m-0 bg-card rounded-[14px] p-4 flex flex-col gap-3">
+    <figure className="m-0 bg-card rounded-lg p-4 flex flex-col gap-3">
       <figcaption className="flex flex-col">
         <span className="text-[15px] leading-5 font-semibold">Tâches faites par semaine</span>
         <span className="text-[13px] leading-[18px] text-sub" aria-live="polite">
@@ -38,7 +38,7 @@ export function WeeksChart({ data, height = 128 }: { data: WeekStat[]; height?: 
                 >
                   <span className={cls('text-[12px] leading-4 font-semibold tabular-nums transition-opacity', on ? 'opacity-100' : 'opacity-0')}>{d.done}</span>
                   <motion.span
-                    className="block w-[22px] rounded-t-[4px] bg-accent"
+                    className="block w-[22px] rounded-t-sm bg-btn"
                     initial={{ height: 0 }}
                     animate={{ height: h, opacity: on ? 1 : 0.7 }}
                     transition={{ type: 'spring', stiffness: 210, damping: 26, delay: 0.15 + i * 0.05 }}

@@ -42,7 +42,7 @@ export function Notes() {
         ]}
       />
       {rows.length ? (
-        <motion.ul key={seg} variants={listVariants} initial="hidden" animate="show" className="m-0 p-0 list-none bg-card rounded-[14px] overflow-hidden">
+        <motion.ul key={seg} variants={listVariants} initial="hidden" animate="show" className="m-0 p-0 list-none bg-card rounded-lg overflow-hidden">
           {rows.map((r) => (
             <motion.li key={r.ref.path} variants={itemVariants} className="border-t border-sep first:border-t-0">
               <button type="button" onClick={() => setOpen(r.ref)} className="w-full min-h-[52px] flex items-center gap-3 px-4 py-2.5 text-left">

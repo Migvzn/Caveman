@@ -27,7 +27,7 @@ export function Stats() {
           { label: 'Journal', value: journal.size, sub: 'notes en tout' },
           { label: 'Faites', value: doneAll, sub: 'tâches cochées' },
         ].map((x) => (
-          <div key={x.label} className="bg-card rounded-[14px] p-3 flex flex-col gap-0.5 min-w-0">
+          <div key={x.label} className="bg-card rounded-lg p-3 flex flex-col gap-0.5 min-w-0">
             <span className="text-[13px] leading-[18px] font-semibold text-sub">{x.label}</span>
             <span className="text-[24px] leading-[30px] font-bold">
               <CountUp value={x.value} />

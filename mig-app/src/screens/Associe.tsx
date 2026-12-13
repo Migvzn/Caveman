@@ -146,7 +146,7 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
   const emotion: Emotion = status === 'listening' ? 'ecoute' : status === 'thinking' ? 'reflechit' : mood;
 
   return (
-    <section className="associe fixed inset-x-0 top-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-10 overflow-hidden text-[#f6efe9]" aria-label={`${NOM}, ton associé`}>
+    <section className="associe fixed inset-x-0 top-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-10 overflow-hidden text-ink" aria-label={`${NOM}, ton associé`}>
       <div className="smoke" aria-hidden="true">
         <i />
         <i />
@@ -157,15 +157,15 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
         <header className="flex items-center justify-between">
           <div>
             <h1 className="m-0 font-display text-[26px] leading-[30px] font-light tracking-[-.01em]">{NOM}</h1>
-            <p className="m-0 text-[13px] leading-[18px] text-white/60">Ton associé</p>
+            <p className="m-0 text-[13px] leading-[18px] text-sub">Ton associé</p>
           </div>
           <div className="flex items-center gap-2">
             {mode && (
-              <button type="button" onClick={onSettings} className="glass h-9 rounded-full px-3 text-[13px] font-medium text-white/80" aria-label={`Mode ${MODE[mode]} : ouvrir les réglages`}>
+              <button type="button" onClick={onSettings} className="glass h-9 rounded-lg px-3 text-[13px] font-medium text-ink" aria-label={`Mode ${MODE[mode]} : ouvrir les réglages`}>
                 {MODE[mode]}
               </button>
             )}
-            <motion.button type="button" whileTap={{ scale: 0.9 }} onClick={onSettings} aria-label="Réglages" className="glass size-11 rounded-full grid place-items-center text-white/85">
+            <motion.button type="button" whileTap={{ scale: 0.9 }} onClick={onSettings} aria-label="Réglages" className="glass size-11 rounded-lg grid place-items-center text-ink">
               <SlidersIcon size={20} />
             </motion.button>
           </div>
@@ -175,30 +175,30 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
           <div className="halo" aria-hidden="true" data-on={status === 'speaking' || status === 'listening'} />
           <Stage emotion={emotion} mouth={voice.mouth} headRef={head} className="stage absolute inset-0 h-full w-full" />
           <div className="absolute left-1/2 top-2 -translate-x-1/2">
-            <span className="glass inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-white/85" role="status">
-              <span className={cls('size-2 rounded-full', status === 'idle' ? 'bg-white/40' : 'bg-[#f0a978] pulse')} />
+            <span className="glass inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[13px] font-medium text-ink" role="status">
+              <span className={cls('size-2 rounded-full', status === 'idle' ? 'bg-sub' : 'bg-good pulse')} />
               {STATUS[status]}
-              {count && <span className="text-white/55">· question {count.q} sur {count.total}</span>}
+              {count && <span className="text-sub">· question {count.q} sur {count.total}</span>}
             </span>
           </div>
         </div>
 
         <div className="flex min-h-0 flex-col gap-3 pb-3">
-          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto rounded-[24px]">
+          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto rounded-xl">
           {heard && !(brief && phase === 'brief') && (
-            <p className="m-0 self-end max-w-[85%] shrink-0 rounded-[18px] rounded-br-[6px] bg-white/[.14] px-3.5 py-2 text-[15px] leading-5 text-white/90 line-clamp-2">{heard}</p>
+            <p className="m-0 self-end max-w-[85%] shrink-0 rounded-xl rounded-br-sm bg-fill px-3.5 py-2 text-[15px] leading-5 text-ink line-clamp-2">{heard}</p>
           )}
 
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={said} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: EASE }} className="glass shrink-0 rounded-[24px] px-4 py-3.5" aria-live="polite">
+            <motion.div key={said} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28, ease: EASE }} className="glass shrink-0 rounded-xl px-4 py-3.5" aria-live="polite">
               <p className={cls('m-0 font-display text-[19px] leading-[26px] font-light', brief && phase === 'brief' && 'line-clamp-2')}>{said}</p>
               {!unlocked && (
-                <button type="button" onClick={listenBrief} className="mt-2.5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/[.12] px-4 text-[15px] font-medium text-white">
+                <button type="button" onClick={listenBrief} className="mt-2.5 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-fill px-4 text-[15px] font-medium text-ink">
                   <Speaker /> Écouter {NOM}
                 </button>
               )}
               {created && phase === 'discussion' && (
-                <p className="m-0 mt-2.5 text-[13px] leading-[18px] text-white/65">
+                <p className="m-0 mt-2.5 text-[13px] leading-[18px] text-sub">
                   Fiche créée : 01 Projets/{created}. Le démarrage de la session Claude Code depuis Mig arrive à l’étape suivante ; le brief est déjà dans la fiche.
                 </p>
               )}
@@ -207,20 +207,20 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
 
           <AnimatePresence>
             {brief && phase === 'brief' && (
-              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.3, ease: EASE }} className="glass shrink-0 rounded-[24px] p-4">
-                <p className="m-0 text-[12px] leading-4 font-semibold uppercase tracking-[.08em] text-[#f0a978]">Brief à lancer</p>
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.3, ease: EASE }} className="glass shrink-0 rounded-xl p-4">
+                <p className="m-0 text-[12px] leading-4 font-semibold uppercase tracking-[.08em] text-sub">Brief à lancer</p>
                 <h2 className="m-0 mt-1 font-display text-[22px] leading-[26px] font-normal">{brief.nom}</h2>
-                {brief.objectif && <p className="m-0 mt-1 text-[14px] leading-5 text-white/75">{brief.objectif}</p>}
-                <ol className="m-0 mt-2 list-decimal pl-5 text-[14px] leading-5 text-white/85">
+                {brief.objectif && <p className="m-0 mt-1 text-[14px] leading-5 text-ink">{brief.objectif}</p>}
+                <ol className="m-0 mt-2 list-decimal pl-5 text-[14px] leading-5 text-ink">
                   {brief.etapes.filter(Boolean).slice(0, 4).map((e, i) => (
                     <li key={i}>{e}</li>
                   ))}
                 </ol>
                 <div className="mt-3 flex gap-2">
-                  <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={() => void send('Go')} disabled={status === 'thinking'} className="copper min-h-[48px] flex-1 rounded-full text-[17px] font-semibold disabled:opacity-50">
+                  <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={() => void send('Go')} disabled={status === 'thinking'} className="copper min-h-[48px] flex-1 rounded-lg text-[17px] font-semibold disabled:opacity-50">
                     Go, lance
                   </motion.button>
-                  <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={() => input.current?.focus()} className="min-h-[48px] rounded-full bg-white/[.12] px-5 text-[17px] font-medium">
+                  <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={() => input.current?.focus()} className="min-h-[48px] rounded-lg bg-fill px-5 text-[17px] font-medium">
                     Corriger
                   </motion.button>
                 </div>
@@ -236,7 +236,7 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
               unlock();
               void send(typed);
             }}
-            className="glass flex shrink-0 items-center gap-2 rounded-full p-1.5 pl-4"
+            className="glass flex shrink-0 items-center gap-2 rounded-xl p-1.5 pl-4"
           >
             <label htmlFor="associe-texte" className="sr-only">
               Écrire à {NOM}
@@ -249,7 +249,7 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
               placeholder={phase === 'interview' ? 'Ta réponse…' : phase === 'brief' ? 'Dis go, ou corrige…' : 'Parle-lui d’un projet…'}
               enterKeyHint="send"
               autoComplete="off"
-              className="h-12 min-w-0 flex-1 bg-transparent text-[17px] text-white placeholder:text-white/50 outline-none"
+              className="h-12 min-w-0 flex-1 bg-transparent text-[17px] text-ink placeholder:text-sub outline-none"
             />
             <motion.button
               type="button"
@@ -257,12 +257,12 @@ export function Associe({ onSettings }: { onSettings: () => void }) {
               onClick={mic}
               aria-label={dict.listening ? 'Arrêter l’écoute' : 'Parler'}
               aria-pressed={dict.listening}
-              className={cls('copper size-12 shrink-0 rounded-full grid place-items-center', dict.listening && 'listening')}
+              className={cls('copper size-12 shrink-0 rounded-lg grid place-items-center', dict.listening && 'listening')}
             >
               <MicIcon size={22} />
             </motion.button>
           </form>
-          {dict.error && <p className="m-0 -mt-1 text-center text-[13px] text-[#ffb4a8]">{dict.error}</p>}
+          {dict.error && <p className="m-0 -mt-1 text-center text-[13px] text-danger">{dict.error}</p>}
         </div>
       </div>
     </section>

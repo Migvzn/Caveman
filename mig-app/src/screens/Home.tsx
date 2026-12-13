@@ -1,4 +1,4 @@
-import '@fontsource-variable/manrope';
+import { useTheme } from '../lib/theme';
 import './glassy.css';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
@@ -134,8 +134,8 @@ function LineChart({ labels, done, planned }: { labels: string[]; done: number[]
           <svg viewBox={`0 0 ${width} ${plotHeight}`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0" stopColor="var(--gd-coral)" stopOpacity=".30" />
-                <stop offset="1" stopColor="var(--gd-coral)" stopOpacity=".025" />
+                <stop offset="0" stopColor="var(--chart-2)" stopOpacity=".30" />
+                <stop offset="1" stopColor="var(--chart-2)" stopOpacity=".025" />
               </linearGradient>
             </defs>
             {ticks.map((tick, index) => <line className="gd-grid-line" key={tick} x1="0" x2={width} y1={(plotHeight * index) / 4} y2={(plotHeight * index) / 4} />)}
@@ -147,8 +147,8 @@ function LineChart({ labels, done, planned }: { labels: string[]; done: number[]
             {point && plannedPoint && (
               <g>
                 <line className="gd-line-cursor" x1={point[0]} x2={point[0]} y1="0" y2={plotHeight} />
-                <circle cx={point[0]} cy={point[1]} r="4" fill="var(--gd-coral)" />
-                <circle cx={plannedPoint[0]} cy={plannedPoint[1]} r="4" fill="var(--gd-graph-ink)" />
+                <circle cx={point[0]} cy={point[1]} r="4" fill="var(--chart-2)" />
+                <circle cx={plannedPoint[0]} cy={plannedPoint[1]} r="4" fill="var(--chart-1)" />
               </g>
             )}
           </svg>
@@ -787,16 +787,14 @@ function QuickActions({ select, shortcuts, close }: { select: (view: View) => vo
 }
 
 type Modal = 'search' | 'notifications' | { itemId: string } | null;
-type Theme = 'light' | 'dark';
 
-const THEME_KEY = 'mig.tableau.theme';
 const PHOTO = { src: `${import.meta.env.BASE_URL}fond-atelier.jpg`, label: 'Photo : GoodLifeConstruction', href: 'https://unsplash.com/photos/e0oJLc5FYsg' };
 
 export function Home({ onSettings, onMic, onTab }: { onSettings: () => void; onMic: () => void; onTab: (t: 'planning' | 'stats') => void }) {
   const [view, setView] = useState<View>(routeFromHash);
   const [active, setActive] = useState(view);
   const [period, setPeriod] = useState<Period>('8 sem.');
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'));
+  const [theme, setTheme] = useTheme();
   const [modal, setModal] = useState<Modal>(null);
   const [readNotices, setReadNotices] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -888,11 +886,7 @@ export function Home({ onSettings, onMic, onTab }: { onSettings: () => void; onM
   const attention = work.filter((item) => item.task && !item.task.done && (item.status === 'Top 3' || item.task.prio));
   const close = () => setModal(null);
   const inspect = (item: WorkItem) => setModal({ itemId: item.id });
-  const switchTheme = () => {
-    const next: Theme = theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem(THEME_KEY, next);
-    setTheme(next);
-  };
+  const switchTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
   const downloadHistory = () =>
     saveCsv(`mig-semaines-${SPAN[period]}.csv`, [['Semaine', 'Tâches faites', 'Tâches prévues'], ...b.hist.map((h) => [h.label, h.done, h.total])]);
   const downloadWork = () =>

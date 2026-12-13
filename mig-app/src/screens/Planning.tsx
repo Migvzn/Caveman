@@ -43,14 +43,14 @@ export function Planning() {
       {w ? (
         <>
           <div className="flex items-center justify-between gap-2">
-            <button type="button" aria-label="Semaine précédente" disabled={idx <= 0} onClick={() => go(-1)} className="size-11 rounded-full bg-card text-accent grid place-items-center disabled:opacity-40">
+            <button type="button" aria-label="Semaine précédente" disabled={idx <= 0} onClick={() => go(-1)} className="size-11 rounded-lg bg-card text-accent grid place-items-center disabled:opacity-40">
               <ChevronLeft />
             </button>
             <div className="text-center min-w-0" aria-live="polite">
               <p className="m-0 text-[17px] leading-[22px] font-semibold">{rangeLabel(w.start!, w.end!)}</p>
               <p className="m-0 text-[13px] leading-[18px] text-sub">{[isCurrent ? 'Cette semaine' : '', w.name].filter(Boolean).join(' · ') || `${done} sur ${w.tasks.length} faites`}</p>
             </div>
-            <button type="button" aria-label="Semaine suivante" disabled={idx >= weeks.length - 1} onClick={() => go(1)} className="size-11 rounded-full bg-card text-accent grid place-items-center disabled:opacity-40">
+            <button type="button" aria-label="Semaine suivante" disabled={idx >= weeks.length - 1} onClick={() => go(1)} className="size-11 rounded-lg bg-card text-accent grid place-items-center disabled:opacity-40">
               <ChevronRight />
             </button>
           </div>
@@ -98,9 +98,9 @@ export function Planning() {
         <label htmlFor="ajout-semaine" className="text-[13px] leading-[18px] font-semibold uppercase tracking-[.04em] text-sub">
           Ajouter à {w ? 'cette semaine-là' : 'la semaine en cours'}
         </label>
-        <div className="field-card flex items-center gap-1.5 bg-card rounded-[14px] p-1.5 pl-4">
+        <div className="field-card flex items-center gap-1.5 bg-card rounded-lg p-1.5 pl-4">
           <input id="ajout-semaine" value={draft} onChange={(e) => setDraft(e.target.value)} enterKeyHint="done" className="flex-1 min-w-0 h-11 bg-transparent text-[17px] outline-none placeholder:text-sub" placeholder="ex. Appeler le client 14h" />
-          <motion.button whileTap={{ scale: 0.9 }} type="submit" aria-label="Ajouter la tâche" disabled={!draft.trim()} className="size-11 rounded-full bg-btn text-white grid place-items-center disabled:opacity-40">
+          <motion.button whileTap={{ scale: 0.9 }} type="submit" aria-label="Ajouter la tâche" disabled={!draft.trim()} className="size-11 rounded-lg bg-btn text-btn-ink grid place-items-center disabled:opacity-40">
             <PlusIcon size={20} />
           </motion.button>
         </div>

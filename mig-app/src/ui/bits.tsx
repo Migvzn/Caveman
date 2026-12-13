@@ -47,7 +47,7 @@ export function Check({ done, onToggle, label }: { done: boolean; onToggle: () =
         transition={{ duration: 0.36, ease: EASE }}
         className={cls('size-6 rounded-full border-2 grid place-items-center transition-colors duration-200', done ? 'bg-btn border-btn' : 'border-ring')}
       >
-        <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="var(--primary-foreground)" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={false} animate={{ pathLength: done ? 1 : 0, opacity: done ? 1 : 0 }} transition={{ duration: 0.28, delay: done ? 0.08 : 0 }} />
         </svg>
       </motion.span>
@@ -88,7 +88,7 @@ export function SectionTitle({ children, aside }: { children: ReactNode; aside?:
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cls('bg-card rounded-[14px]', className)}>{children}</div>;
+  return <div className={cls('bg-card rounded-lg', className)}>{children}</div>;
 }
 
 export function TaskRow({ task, onToggle, color }: { task: Task; onToggle: () => void; color?: (name: string) => string }) {
@@ -113,12 +113,12 @@ export function TaskRow({ task, onToggle, color }: { task: Task; onToggle: () =>
 
 export function Segmented<T extends string>({ value, options, onChange, label, id }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string; id: string }) {
   return (
-    <div role="tablist" aria-label={label} className="grid bg-fill rounded-[10px] p-0.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+    <div role="tablist" aria-label={label} className="grid bg-fill rounded-lg p-0.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
       {options.map((o) => {
         const on = o.value === value;
         return (
-          <button key={o.value} type="button" role="tab" aria-selected={on} onClick={() => onChange(o.value)} className="relative min-h-9 rounded-[8px] text-[14px] font-semibold">
-            {on && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-[8px] bg-card shadow-[0_1px_3px_rgba(0,0,0,.12)]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+          <button key={o.value} type="button" role="tab" aria-selected={on} onClick={() => onChange(o.value)} className="relative min-h-9 rounded-md text-[14px] font-semibold">
+            {on && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-md bg-card shadow-(--shadow)" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
             <span className={cls('relative', on ? 'text-ink' : 'text-sub')}>{o.label}</span>
           </button>
         );

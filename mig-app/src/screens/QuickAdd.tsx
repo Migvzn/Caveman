@@ -70,7 +70,7 @@ export function QuickAdd({ open, dictate, onClose }: { open: boolean; dictate: b
           <label htmlFor="ajout-texte" className="text-[13px] leading-[18px] font-semibold uppercase tracking-[.04em] text-sub">
             {kind === 'task' ? 'La tâche, pour cette semaine' : 'La note, pour la boîte de réception'}
           </label>
-          <div className="field-card bg-card rounded-[14px] flex items-start gap-2 p-2 pl-4">
+          <div className="field-card bg-card rounded-lg flex items-start gap-2 p-2 pl-4">
             <textarea
               id="ajout-texte"
               ref={field}
@@ -89,12 +89,12 @@ export function QuickAdd({ open, dictate, onClose }: { open: boolean; dictate: b
               whileTap={{ scale: 0.88 }}
               aria-label={dict.listening ? 'Arrêter la dictée' : 'Dicter'}
               aria-pressed={dict.listening}
-              className={cls('relative size-11 shrink-0 rounded-full grid place-items-center', dict.listening ? 'bg-btn text-white' : 'bg-fill text-accent')}
+              className={cls('relative size-11 shrink-0 rounded-lg grid place-items-center', dict.listening ? 'bg-btn text-btn-ink' : 'bg-fill text-accent')}
             >
               <AnimatePresence>
                 {dict.listening && (
                   <motion.span
-                    className="absolute inset-0 rounded-full border-2 border-btn"
+                    className="absolute inset-0 rounded-lg border-2 border-btn"
                     initial={{ scale: 1, opacity: 0.8 }}
                     animate={{ scale: [1, 1.45], opacity: [0.7, 0] }}
                     exit={{ opacity: 0 }}
@@ -124,9 +124,9 @@ export function QuickAdd({ open, dictate, onClose }: { open: boolean; dictate: b
                     whileTap={{ scale: 0.94 }}
                     aria-pressed={on}
                     onClick={() => setProject(p.name)}
-                    className={cls('min-h-11 px-4 rounded-full text-[15px] flex items-center gap-2 border transition-colors', on ? 'bg-btn text-white border-btn' : 'bg-card border-sep')}
+                    className={cls('min-h-11 px-4 rounded-lg text-[15px] flex items-center gap-2 border transition-colors', on ? 'bg-btn text-btn-ink border-btn' : 'bg-card border-sep')}
                   >
-                    {p.name && <span className="size-2 rounded-full" style={{ background: on ? '#fff' : p.color }} aria-hidden="true" />}
+                    {p.name && <span className="size-2 rounded-full" style={{ background: on ? 'var(--primary-foreground)' : p.color }} aria-hidden="true" />}
                     {p.name || 'Aucun'}
                   </motion.button>
                 );
@@ -135,7 +135,7 @@ export function QuickAdd({ open, dictate, onClose }: { open: boolean; dictate: b
           </fieldset>
         )}
 
-        <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={!text.trim()} className="min-h-[50px] rounded-[14px] bg-btn text-white text-[17px] font-semibold disabled:opacity-40">
+        <motion.button type="submit" whileTap={{ scale: 0.97 }} disabled={!text.trim()} className="min-h-[50px] rounded-lg bg-btn text-btn-ink text-[17px] font-semibold disabled:opacity-40">
           {kind === 'task' ? 'Ajouter la tâche' : 'Ajouter la note'}
         </motion.button>
       </form>
