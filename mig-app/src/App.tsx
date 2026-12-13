@@ -46,7 +46,7 @@ function Shell() {
 
   return (
     <div className="min-h-dvh bg-bg text-ink font-sans">
-      <main className="mx-auto max-w-[520px] pb-[calc(150px+env(safe-area-inset-bottom))]">
+      <main className={tab === 'home' ? '' : 'mx-auto max-w-[520px] pb-[calc(150px+env(safe-area-inset-bottom))]'}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease: EASE }}>
             {tab === 'associe' && <Associe onSettings={openSettings} />}
