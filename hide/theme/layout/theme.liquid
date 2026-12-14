@@ -83,6 +83,7 @@
 
     {{ 'hide.css' | asset_url | stylesheet_tag }}
     {{ 'hide-nc.css' | asset_url | stylesheet_tag }}
+    {{ 'motion.css' | asset_url | stylesheet_tag }}
     {%- liquid
       assign maison = false
       if template.name == 'page' or template.name == '404' or request.page_type == 'policy'

@@ -51,6 +51,20 @@ components:
   bottom_bar: { width: "440px au plus", radius: "pilule", icon: 20px }
 ---
 
+> **Couche de mouvement du 14 décembre 2026.** « Refonte globale, on rajoute des animations UI » : aucune mise
+> en page ne change, seulement la façon dont les choses arrivent. Tout est dans `assets/motion.css`, chargée
+> partout après `hide-nc.css`, sous `prefers-reduced-motion: no-preference` et la classe `.motion` ; ce qui
+> attend un dévoilement passe aussi par `.reveal-ready`, pour que rien ne reste caché si le script manque.
+> - Photo qui se pose : dans un bloc qui se dévoile, `scale` 1.08 → 1 en 1,6 s.
+> - Survol d'une pièce (mur de produits, cartes de collection) : la photo avance à `scale(1.035)` en 1,2 s.
+> - Signature calligraphiée du pied de page : elle s'écrit de gauche à droite (masque, 2,4 s).
+> - Petites pages, à l'arrivée : titre qui monte derrière un masque (1,1 s), étiquette et phrase qui suivent
+>   (1 s, à 0,3 s), filets de l'étiquette qui se tracent, trait vertical qui descend (1,2 s, à 0,6 s).
+>   C'est une animation d'entrée, pas un dévoilement : ce qui est à l'écran au chargement n'est jamais caché.
+> - Petites pages : filets de la citation qui se tracent au dévoilement ; photos des chapitres en légère
+>   parallaxe (`translate` −4 % → 4 %, `scale` 1.12, par `animation-timeline: view()`) ; fil bordeaux de
+>   2 px en haut de l'écran qui suit la lecture (`animation-timeline: scroll()`). Sans ces API, rien ne bouge.
+
 > **Passe « Maison » du 11 décembre 2026.** Le client trouve le site abouti et garde l'accueil tel quel ; la
 > marque a demandé des petites pages « beaucoup plus pro et luxueuses ». Tout tient dans `assets/maison.css`,
 > chargée seulement sur les pages, les vues de collection à suffixe (La Maison, Le fondateur, Aide, questions,
