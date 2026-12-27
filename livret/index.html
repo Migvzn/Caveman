@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Livret d’accueil BM Conciergerie</title>
-<meta name="claude:search" content="Livret d’accueil digital d’un logement en location courte durée, à feuilleter du doigt sur téléphone. Le voyageur y trouve l’adresse, le Wi-Fi à copier, les horaires d’arrivée et de départ, les équipements, les règles, des adresses autour du logement et les contacts. Huit pages sombres, panneaux de verre, photos de Paris la nuit. Autres noms : welcome book, guide voyageur.">
+<meta name="claude:search" content="Livret d’accueil digital d’un logement en location courte durée, à feuilleter du doigt sur téléphone. Le voyageur y trouve l’adresse, le Wi-Fi à copier, les horaires d’arrivée et de départ, les équipements, les règles, des adresses autour du logement et les contacts. Huit pages sombres, panneaux de verre, photos de Paris la nuit, barre d’onglets flottante et menu qui mène droit à chaque page. Autres noms : welcome book, guide voyageur.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#020a14">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Livret BM">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="icon" href="img/icone.png">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="livret.css">
 </head>
@@ -42,12 +47,20 @@
 <symbol id="i-depart" viewBox="0 0 24 24"><path d="M4 4.2 13 2.5v19L4 19.8z"/><path d="M9.8 12v.6"/><path d="M13 12h8"/><path d="m18 9 3 3-3 3"/></symbol>
 <symbol id="i-airbnb" viewBox="0 0 24 24"><path d="M12.001 18.275c-1.353-1.697-2.148-3.184-2.413-4.457-.263-1.027-.16-1.848.291-2.465.477-.71 1.188-1.056 2.121-1.056s1.643.345 2.12 1.063c.446.61.558 1.432.286 2.465-.291 1.298-1.085 2.785-2.412 4.458zm9.601 1.14c-.185 1.246-1.034 2.28-2.2 2.783-2.253.98-4.483-.583-6.392-2.704 3.157-3.951 3.74-7.028 2.385-9.018-.795-1.14-1.933-1.695-3.394-1.695-2.944 0-4.563 2.49-3.927 5.382.37 1.565 1.352 3.343 2.917 5.332-.98 1.085-1.91 1.856-2.732 2.333-.636.344-1.245.558-1.828.609-2.679.399-4.778-2.2-3.825-4.88.132-.345.395-.98.845-1.961l.025-.053c1.464-3.178 3.242-6.79 5.285-10.795l.053-.132.58-1.116c.45-.822.635-1.19 1.351-1.643.346-.21.77-.315 1.246-.315.954 0 1.698.558 2.016 1.007.158.239.345.557.582.953l.558 1.089.08.159c2.041 4.004 3.821 7.608 5.279 10.794l.026.025.533 1.22.318.764c.243.613.294 1.222.213 1.858zm1.22-2.39c-.186-.583-.505-1.271-.9-2.094v-.03c-1.889-4.006-3.642-7.608-5.307-10.844l-.111-.163C15.317 1.461 14.468 0 12.001 0c-2.44 0-3.476 1.695-4.535 3.898l-.081.16c-1.669 3.236-3.421 6.843-5.303 10.847v.053l-.559 1.22c-.21.504-.317.768-.345.847C-.172 20.74 2.611 24 5.98 24c.027 0 .132 0 .265-.027h.372c1.75-.213 3.554-1.325 5.384-3.317 1.829 1.989 3.635 3.104 5.382 3.317h.372c.133.027.239.027.265.027 3.37.003 6.152-3.261 4.802-6.975z"/></symbol>
 <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-bulle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+<symbol id="i-sortie" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+<symbol id="i-canape" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2" /><path d="M20 18v2" /><path d="M12 4v9" /></symbol>
+<symbol id="i-liste" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
+<symbol id="i-livre" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-boussole" viewBox="0 0 24 24"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" /><path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" /><circle cx="12" cy="8" r="2" /></symbol>
 </defs></svg>
 
 <main id="livret" tabindex="0" aria-label="Livret d’accueil, huit pages à faire défiler de côté">
 <section class="page" id="couverture" aria-label="Couverture">
   <div class="decor"><img src="img/couverture.webp" alt="" width="1240" height="2533" decoding="async"></div>
   <div class="haut" style="--h:200"><img src="img/couverture.webp" alt="" width="1240" height="2533" decoding="async"></div>
+  <button type="button" class="rond liquide" id="menu-haut" data-menu aria-label="Ouvrir le menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
   <div class="in">
     <svg class="logo" viewBox="0 0 2248 1326" role="img" aria-label="BM Conciergerie"><use href="#logo"/></svg>
     <h1>Livret d’accueil</h1>
@@ -70,10 +83,10 @@
     <div class="tete"><button type="button" data-aller="couverture" aria-label="Revenir à la couverture"><svg class="logo" viewBox="0 0 2248 1326" role="img" aria-label="BM Conciergerie"><use href="#logo"/></svg></button><p class="num" aria-label="Page 2 sur 7"><b>02</b> / 07</p></div>
     <h2>Informations <em>du logement</em></h2>
     <ul class="verre liste">
-      <li><svg class="i " aria-hidden="true"><use href="#i-lieu"/></svg><div><b>Adresse</b><span data-v="adresse"></span></div><a class="act" id="carte" target="_blank" rel="noopener" aria-label="Ouvrir l’adresse dans Google Maps"><svg class="i " aria-hidden="true"><use href="#i-droite"/></svg></a></li>
+      <li><svg class="i " aria-hidden="true"><use href="#i-lieu"/></svg><div><b>Adresse</b><span data-v="adresse"></span></div><a class="act" id="carte" target="_blank" rel="noopener">Itinéraire</a></li>
       <li><svg class="i " aria-hidden="true"><use href="#i-maison"/></svg><div><b>Type de logement</b><span data-v="type"></span></div></li>
       <li><svg class="i " aria-hidden="true"><use href="#i-gens"/></svg><div><b>Capacité</b><span data-v="capacite"></span></div></li>
-      <li><svg class="i " aria-hidden="true"><use href="#i-wifi"/></svg><div><b>Wi-Fi</b><span>Réseau : <strong data-v="wifi.reseau"></strong></span><span>Mot de passe : <strong data-v="wifi.motDePasse"></strong></span></div><button type="button" class="act" id="copier" aria-label="Copier le mot de passe Wi-Fi"><svg class="i " aria-hidden="true"><use href="#i-copier"/></svg></button></li>
+      <li><svg class="i " aria-hidden="true"><use href="#i-wifi"/></svg><div><b>Wi-Fi</b><span>Réseau : <strong data-v="wifi.reseau"></strong></span><span>Mot de passe : <strong data-v="wifi.motDePasse"></strong></span></div><button type="button" class="act" data-copier aria-label="Copier le mot de passe Wi-Fi">Copier</button></li>
     </ul>
   </div>
 </section>
@@ -136,12 +149,25 @@
 </section>
 </main>
 
-<button type="button" class="fleche verre" id="avant" aria-label="Page précédente"><svg class="i " aria-hidden="true"><use href="#i-gauche"/></svg></button>
-<button type="button" class="fleche verre" id="apres" aria-label="Page suivante"><svg class="i " aria-hidden="true"><use href="#i-droite"/></svg></button>
-<nav id="points" aria-label="Pages du livret"></nav>
+<button type="button" class="fleche rond liquide" id="avant" aria-label="Page précédente"><svg class="i " aria-hidden="true"><use href="#i-gauche"/></svg></button>
+<button type="button" class="fleche rond liquide" id="apres" aria-label="Page suivante"><svg class="i " aria-hidden="true"><use href="#i-droite"/></svg></button>
+<nav id="barre" aria-label="Pages du livret">
+  <div class="onglets liquide" id="onglets"></div>
+  <button type="button" class="rond liquide" data-menu aria-label="Menu : toutes les pages"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</nav>
 
-<dialog id="fiche" aria-labelledby="f-titre"><header><h2 id="f-titre"></h2><button type="button" id="fermer" aria-label="Fermer"><svg class="i " aria-hidden="true"><use href="#i-croix"/></svg></button></header><p id="f-intro"></p><ul id="f-liste"></ul></dialog>
-<div id="avis" role="status"></div>
+<dialog class="feuille" id="menu" aria-labelledby="m-titre">
+  <header><h2 id="m-titre">Menu</h2><button type="button" data-fermer aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-croix"/></svg></button></header>
+  <div class="rapide"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg><div><b data-v="wifi.reseau"></b><span>Mot de passe <strong data-v="wifi.motDePasse"></strong></span></div><button type="button" class="act" data-copier aria-label="Copier le mot de passe Wi-Fi">Copier</button></div>
+  <ul class="grille" id="m-pages"></ul>
+</dialog>
+
+<dialog class="feuille" id="fiche" aria-labelledby="f-titre">
+  <header><h2 id="f-titre"></h2><button type="button" data-fermer aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-croix"/></svg></button></header>
+  <p>Autour du logement, dans Google Maps</p>
+  <ul class="liens" id="f-liste"></ul>
+</dialog>
+<p id="dit" role="status"></p>
 
 <script src="logement.js"></script>
 <script src="livret.js"></script>
