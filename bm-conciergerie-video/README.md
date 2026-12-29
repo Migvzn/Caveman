@@ -2,24 +2,21 @@
 
 Film 9:16 (1080 × 1920, 30 images/s) monté avec [HyperFrames](https://hyperframes.heygen.com) : du HTML rendu en MP4.
 
-## État des plans
+## Le film
 
-| Scène | Plan | État |
+| Temps | Image | Source |
 |---|---|---|
-| 1 | `s1-cles` : appartement vide, clés sur la table | généré |
-| 2 | `s2-volets` : les volets s'ouvrent | généré |
-| 2 | `s2-draps`, `s2-photographe` | à générer (remplacés par du stock) |
-| 2 | `s2-ampoule` | à générer (absent de la v1) |
-| 3 | `s3-rue` | à générer (remplacé par du stock, rue non normande) |
-| 3 | `s3-remise` | à générer (absent de la v1) |
-| 3 | Livret d'accueil sur téléphone | fait, en vrai texte (`compositions/telephone.html`) |
-| 4 | `s4-proprietaire` | à générer (remplacé par le salon de la scène 2) |
-| 5 | `s5-cote` : falaises normandes | généré |
-| 5 | Carte de fin | faite (`compositions/fin.html`) |
+| 0 à 5 s | Appartement vide, clés sur la table | `assets/plans/s1-cles.mp4` |
+| 5 à 11 s | Les volets s'ouvrent, la lumière entre | `assets/plans/s2-volets.mp4` |
+| 11 à 13,5 s | Gros plan sur les clés | `assets/plans/s3-cles-gros-plan.mp4`, recadrage de `s1-cles` |
+| 13,5 à 17 s | Livret d'accueil sur téléphone, en vrai texte | `compositions/telephone.html` |
+| 17 à 21 s | Espace propriétaire sur téléphone, en vrai texte | `compositions/espace.html` |
+| 21 à 27 s | Falaises normandes à l'aube, fondu au blanc | `assets/plans/s5-cote.mp4` |
+| 26,6 à 30 s | Carte de fin | `compositions/fin.html` |
 
-L'offre gratuite de HyperFrames a accepté quatre demandes de plans, puis a demandé l'offre Pro.
+Version sans personnages, choisie le 29 décembre 2026 : l'offre gratuite de HyperFrames a accepté quatre demandes de plans, puis a demandé l'offre Pro. Les plans non générés (draps, photographe, ampoule, rue normande, remise des clés, propriétaire) restent décrits dans `scripts/plans.json`.
 
-Les bruits de volets, de clés et de valise manquent encore : le catalogue gratuit n'en propose pas.
+L'écran « Espace propriétaire » est une illustration avec les mots du site, pas une capture. Les bruits de volets, de clés et de valise manquent : le catalogue gratuit n'en propose pas.
 
 ## Commandes
 
@@ -31,12 +28,12 @@ npm run check
 npm run render
 ```
 
-Après génération, remplacer dans `index.html` les fichiers `assets/stock/…` par `assets/plans/…`.
+`assets/audio/piano.wav` n'est pas versionné. Pour le retrouver :
+`npx hyperframes media-use resolve --type bgm --intent "soft solo piano, warm, calm, minimal" --project .`
 
 ## Sources
 
 - **Plans** : HeyGen Video, via HyperFrames, à partir des textes de `scripts/plans.json`.
 - **Voix** : Kokoro, voix française `ff_siwis`. « BM » et « Airbnb » sont écrits phonétiquement dans `scripts/voix.py`.
-- **Piano** : catalogue HeyGen (`assets/audio/piano.wav`, non versionné).
-- **Stock provisoire** : Mixkit, clips 4029, 1247 et 27795 (`assets/stock/`, non versionnés).
+- **Piano** : catalogue HeyGen.
 - **Police** : Manrope (SIL OFL), la même que sur bmconciergerie.fr.

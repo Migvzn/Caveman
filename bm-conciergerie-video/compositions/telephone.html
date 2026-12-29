@@ -6,13 +6,13 @@
     #appareil { position: absolute; left: 220px; top: 190px; width: 640px; height: 1310px; border-radius: 96px; padding: 16px; background: linear-gradient(145deg, #4b5055, #1d2125 30%, #14171a 70%, #3b4045); box-shadow: 0 70px 120px -20px rgba(52, 38, 22, 0.42), 0 18px 40px rgba(52, 38, 22, 0.22); }
     #ecran { position: relative; width: 100%; height: 100%; border-radius: 80px; overflow: hidden; background: #fff; }
     #camera { position: absolute; left: 50%; top: 24px; margin-left: -78px; width: 156px; height: 42px; border-radius: 21px; background: #0d0f11; z-index: 3; }
-    #couverture { position: absolute; left: 0; top: 0; width: 100%; height: 370px; object-fit: cover; }
-    #contenu { position: absolute; left: 0; right: 0; top: 336px; bottom: 0; background: #fff; border-radius: 44px 44px 0 0; padding: 52px 48px 0; }
+    #couverture { position: absolute; left: 0; top: 0; width: 100%; height: 440px; object-fit: cover; }
+    #contenu { position: absolute; left: 0; right: 0; top: 406px; bottom: 0; background: #fff; border-radius: 44px 44px 0 0; padding: 52px 48px 0; }
     #titre { font-size: 58px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 34px; white-space: nowrap; }
     .rubrique { display: flex; align-items: center; justify-content: space-between; height: 122px; border-top: 2px solid #e9e5de; font-size: 40px; font-weight: 600; letter-spacing: -0.015em; }
     .rubrique svg { width: 26px; height: 26px; }
   </style>
-  <div id="root" data-composition-id="telephone" data-start="0" data-duration="3.4" data-width="1080" data-height="1920">
+  <div id="root" data-composition-id="telephone" data-start="0" data-duration="4.1" data-width="1080" data-height="1920">
     <img id="fond" src="assets/images/fond-telephone.jpg" alt="" data-layout-allow-overflow />
     <div id="appareil">
       <div id="ecran">
@@ -32,8 +32,8 @@
     window.__timelines = window.__timelines || {};
     (() => {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#fond", { scale: 1 }, { scale: 1.04, duration: 3.4, ease: "none" }, 0);
-      tl.fromTo("#appareil", { scale: 0.97, y: 26 }, { scale: 1.03, y: 0, duration: 3.4, ease: "sine.out" }, 0);
+      tl.fromTo("#fond", { scale: 1 }, { scale: 1.04, duration: 4.1, ease: "none" }, 0);
+      tl.fromTo("#appareil", { scale: 0.97, y: 26 }, { scale: 1.03, y: 0, duration: 4.1, ease: "sine.out" }, 0);
       tl.fromTo("#contenu", { y: 60 }, { y: 0, duration: 0.9, ease: "power2.out" }, 0.1);
       window.__timelines["telephone"] = tl;
     })();
