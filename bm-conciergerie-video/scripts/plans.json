@@ -1,35 +1,66 @@
 {
-  "style": "Photorealistic live-action film still, shot on a full-frame cinema camera with a 35mm lens, soft natural early-morning light, bright airy exposure, palette of white, natural linen and light oak wood, gentle film contrast, true-to-life skin and textures, ordinary lived-in French home, not luxurious. Vertical 9:16 framing. No text, no lettering, no logo, no watermark.",
-  "motion": "Photorealistic live-action footage, one continuous shot, slow and smooth camera, natural physics, stable anatomy and faces, no morphing, no text appearing, no cut.",
+  "style": "Photorealistic live-action footage shot on a full-frame cinema camera, 35mm lens, soft natural early-morning light, bright airy exposure, palette of white, natural linen and light oak wood, gentle film contrast, true-to-life skin and textures, ordinary lived-in French home, not luxurious. One continuous shot, slow smooth camera, natural physics, stable anatomy, hands and faces. Sound: only the natural sounds of the scene, no music. No cut, no text, no lettering, no logo, no watermark.",
   "plans": [
-    {"id": "s1-cles", "seconds": 6,
-     "image": "An empty, unfurnished bright apartment room with white walls and a light oak floor. In the background tall French windows with white wooden shutters half closed, thin rays of morning sun crossing the room. In the lower middle foreground, a small plain light-wood table with a simple bunch of three ordinary metal house keys on a plain ring lying on it. Nobody in the room.",
-     "video": "Very slow dolly-in towards the bunch of keys on the table. The rays of light through the shutters stay soft, fine dust floats in the light. The keys do not move."},
-    {"id": "s2-volets", "seconds": 5,
-     "image": "Interior view of a bright, simple living room, facing a tall French window whose two white wooden louvred shutters outside are almost closed, a narrow band of morning light between them. White walls, light oak floor, a linen curtain at each side, a small linen sofa at the edge of the frame. Nobody visible.",
-     "video": "The two white shutters swing open outwards smoothly and completely, and warm morning light floods into the room, the linen curtains move slightly in the air. The camera pushes in very slowly."},
-    {"id": "s2-draps", "seconds": 5,
-     "image": "A simple bright bedroom with a light oak bed. A woman in her thirties in a plain white shirt, seen from behind and from the side at mid distance, bends over the bed and smooths a crisp white cotton sheet pulled taut over the mattress. White walls, linen curtain, morning light from the window.",
-     "video": "She smooths the white sheet flat with one long calm movement of her arms, the fabric becomes taut. The camera glides slowly sideways."},
-    {"id": "s2-photographe", "seconds": 5,
-     "image": "A photographer seen from behind at mid distance, wearing a plain beige sweater, standing in a tidy simple living room with a camera on a tripod in front of him, framing the room: linen sofa, light wood coffee table, white walls, window with morning light. The camera screen is not readable.",
-     "video": "The photographer leans slightly towards the camera on the tripod to frame the room, then stays still. The viewpoint moves forward very slowly behind his shoulder."},
-    {"id": "s2-ampoule", "seconds": 5,
-     "image": "A man in a plain grey work shirt, seen from below and from the side at mid distance, standing on a small wooden step ladder and screwing a round warm light bulb into a simple white ceiling pendant lamp in a bright white room. One hand holds the bulb, the other steadies the lamp. Morning light.",
-     "video": "He turns the bulb gently until it lights up with a soft warm glow, then lowers his hand. The camera is almost still, with a very slow push in."},
-    {"id": "s3-rue", "seconds": 5,
-     "image": "A quiet cobbled street in a small Normandy town in France, lined with traditional half-timbered houses with dark oak beams and cream plaster, slate roofs, a few geraniums at the windows. A couple in their thirties, in casual light coats, walks towards a house, seen from behind three quarters at mid distance, the man pulling one small beige cabin suitcase on wheels. Early morning light, no cars, no shop signs, no lettering anywhere.",
-     "video": "The couple walks slowly along the street away from the camera, the suitcase rolls on the cobbles, the woman turns her head towards the man and smiles. The camera follows them slowly from behind."},
-    {"id": "s3-remise", "seconds": 5,
-     "image": "At the open light-painted wooden front door of a half-timbered Normandy house, a woman concierge in her forties in a plain navy sweater, standing in the doorway, holds out a small bunch of keys to a couple in their thirties in light coats with a beige cabin suitcase beside them. Medium-wide shot, all three seen from the side from head to knees, friendly and natural expressions, morning light.",
-     "video": "The concierge hands the keys to the woman, who takes them with a smile and a small nod. Gentle natural gestures. The camera is almost still, drifting very slowly to the right."},
-    {"id": "s3-telephone", "seconds": 0,
-     "image": "Close-up, straight-on view of a modern smartphone standing upright in one hand, held naturally from below and the side with the thumb resting on the edge of the frame, not covering the screen. The phone is vertical, facing the camera exactly, centred, filling about two thirds of the picture height. The screen is completely blank, evenly lit pure white, with no icon and no text. Blurred background: the bright white hallway of a home with a light oak console and a linen coat, morning light."},
-    {"id": "s4-proprietaire", "seconds": 8,
-     "image": "A French man of about fifty-five with short greying hair and a light beard, wearing a simple oatmeal linen shirt, sits at a light oak kitchen table at home, a plain white coffee cup in his left hand, a smartphone in his right hand held at chest height, looking down at the phone, whose screen is not visible to us. Medium shot from the front three quarters. Ordinary bright kitchen behind him, window with morning light, a few everyday objects.",
-     "video": "He reads his phone calmly for a few seconds, then lowers it a little, raises his eyes towards the window and relaxes, with a slight, quiet smile. His face stays the same throughout. The camera pushes in very slowly."},
-    {"id": "s5-cote", "seconds": 6,
-     "image": "Aerial drone view of the Normandy coast in France at dawn: tall white chalk cliffs with green meadows on top, a pebble beach below, calm pale sea with small waves, light mist on the horizon and a pale luminous sky in the upper half of the frame. No buildings, no people, no boats.",
-     "video": "The drone glides forward slowly and steadily along the white cliffs over the sea, and rises slightly towards the luminous misty sky. Waves move gently."}
+    {
+      "id": "s1-cles",
+      "seconds": 6,
+      "video": "Very slow dolly-in towards the bunch of keys on the table. The rays of light through the shutters stay soft, fine dust floats in the light. The keys do not move.",
+      "texte": "An empty, unfurnished bright apartment room with white walls and a light oak floor. In the background tall French windows with white wooden shutters half closed, thin rays of morning sun crossing the room. In the lower middle foreground, a small plain light-wood table with a simple bunch of three ordinary metal house keys on a plain ring lying on it. Nobody in the room."
+    },
+    {
+      "id": "s2-volets",
+      "seconds": 5,
+      "video": "The two white shutters swing open outwards smoothly and completely, and warm morning light floods into the room, the linen curtains move slightly in the air. The camera pushes in very slowly.",
+      "texte": "Interior view of a bright, simple living room, facing a tall French window whose two white wooden louvred shutters outside are almost closed, a narrow band of morning light between them. White walls, light oak floor, a linen curtain at each side, a small linen sofa at the edge of the frame. Nobody visible."
+    },
+    {
+      "id": "s2-draps",
+      "seconds": 5,
+      "video": "She smooths the white sheet flat with one long calm movement of her arms, the fabric becomes taut. The camera glides slowly sideways.",
+      "texte": "A simple bright bedroom with a light oak bed. A woman in her thirties in a plain white shirt, seen from behind and from the side at mid distance, bends over the bed and smooths a crisp white cotton sheet pulled taut over the mattress. White walls, linen curtain, morning light from the window."
+    },
+    {
+      "id": "s2-photographe",
+      "seconds": 5,
+      "video": "The photographer leans slightly towards the camera on the tripod to frame the room, then stays still. The viewpoint moves forward very slowly behind his shoulder.",
+      "texte": "A photographer seen from behind at mid distance, wearing a plain beige sweater, standing in a tidy simple living room with a camera on a tripod in front of him, framing the room: linen sofa, light wood coffee table, white walls, window with morning light. The camera screen is not readable."
+    },
+    {
+      "id": "s2-ampoule",
+      "seconds": 5,
+      "video": "He turns the bulb gently until it lights up with a soft warm glow, then lowers his hand. The camera is almost still, with a very slow push in.",
+      "texte": "A man in a plain grey work shirt, seen from below and from the side at mid distance, standing on a small wooden step ladder and screwing a round warm light bulb into a simple white ceiling pendant lamp in a bright white room. One hand holds the bulb, the other steadies the lamp. Morning light."
+    },
+    {
+      "id": "s3-rue",
+      "seconds": 5,
+      "video": "The couple walks slowly along the street away from the camera, the suitcase rolls on the cobbles, the woman turns her head towards the man and smiles. The camera follows them slowly from behind.",
+      "texte": "A quiet cobbled street in a small Normandy town in France, lined with traditional half-timbered houses with dark oak beams and cream plaster, slate roofs, a few geraniums at the windows. A couple in their thirties, in casual light coats, walks towards a house, seen from behind three quarters at mid distance, the man pulling one small beige cabin suitcase on wheels. Early morning light, no cars, no shop signs, no lettering anywhere."
+    },
+    {
+      "id": "s3-remise",
+      "seconds": 5,
+      "video": "The concierge hands the keys to the woman, who takes them with a smile and a small nod. Gentle natural gestures. The camera is almost still, drifting very slowly to the right.",
+      "texte": "At the open light-painted wooden front door of a half-timbered Normandy house, a woman concierge in her forties in a plain navy sweater, standing in the doorway, holds out a small bunch of keys to a couple in their thirties in light coats with a beige cabin suitcase beside them. Medium-wide shot, all three seen from the side from head to knees, friendly and natural expressions, morning light."
+    },
+    {
+      "id": "s3-telephone",
+      "seconds": 5,
+      "video": "Locked-off static camera. The hand and the phone stay perfectly still. The screen stays completely blank and white the whole time.",
+      "texte": "Close-up, straight-on view of a modern smartphone standing upright in one hand, held naturally from below and the side with the thumb resting on the edge of the frame, not covering the screen. The phone is vertical, facing the camera exactly, centred, filling about two thirds of the picture height. The screen is completely blank, evenly lit pure white, with no icon and no text. Blurred background: the bright white hallway of a home with a light oak console and a linen coat, morning light."
+    },
+    {
+      "id": "s4-proprietaire",
+      "seconds": 8,
+      "video": "He reads his phone calmly for a few seconds, then lowers it a little, raises his eyes towards the window and relaxes, with a slight, quiet smile. His face stays the same throughout. The camera pushes in very slowly.",
+      "texte": "A French man of about fifty-five with short greying hair and a light beard, wearing a simple oatmeal linen shirt, sits at a light oak kitchen table at home, a plain white coffee cup in his left hand, a smartphone in his right hand held at chest height, looking down at the phone, whose screen is not visible to us. Medium shot from the front three quarters. Ordinary bright kitchen behind him, window with morning light, a few everyday objects."
+    },
+    {
+      "id": "s5-cote",
+      "seconds": 6,
+      "video": "Slow smooth forward glide. No text.",
+      "texte": "Aerial drone view of the Normandy coast at dawn, tall white chalk cliffs, calm pale sea, luminous misty sky.",
+      "style": ""
+    }
   ]
 }

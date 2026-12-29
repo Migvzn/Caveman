@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
-"""Génère les images de départ puis les plans vidéo avec HyperFrames / HeyGen.
-Usage : generer.py images|videos [id ...]   (HF = commande hyperframes)"""
-import json, os, subprocess, sys, shlex
+"""Génère les plans vidéo avec HyperFrames / HeyGen, à partir de scripts/plans.json.
+Usage : generer.py [id ...]     (variable HF = commande hyperframes)
+Un plan déjà présent dans assets/plans/ n'est pas refait : le supprimer pour le regénérer."""
+import json, os, shlex, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.chdir(root)
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HF = shlex.split(os.environ.get("HF", "npx --yes hyperframes@0.10.81"))
 C = json.load(open("scripts/plans.json"))
-mode, ids = sys.argv[1], sys.argv[2:]
 def run(p):
-    if mode == "images":
-        out = f"assets/images/{p['id']}.png"
-        cmd = ["--type", "image", "--aspect", "9:16", "--prompt", p["image"] + " " + C["style"]]
-    else:
-        if not p["seconds"]: return p["id"], "image fixe"
-        out = f"assets/plans/{p['id']}.mp4"
-        cmd = ["--type", "video", "--first-frame", f"assets/images/{p['id']}.png",
-               "--seconds", str(p["seconds"]), "--prompt", p["video"] + " " + C["motion"]]
+    out = f"assets/plans/{p['id']}.mp4"
     if os.path.exists(out): return p["id"], "déjà fait"
-    r = subprocess.run(HF + ["media-use", "generate", *cmd, "--out", out], capture_output=True, text=True)
-    s = r.stdout.strip()
+    prompt = " ".join([p["texte"], p["video"], p.get("style", C["style"])]).strip()
+    r = subprocess.run(HF + ["media-use", "generate", "--type", "video", "--aspect", "9:16", "--seconds", str(p["seconds"]),
+                             "--prompt", prompt, "--out", out], capture_output=True, text=True)
+    s = r.stdout
     try:
-        d = json.loads(s[s.index("{"):]); d.pop("_meta", None); s = json.dumps(d, ensure_ascii=False)
-    except Exception: s = (s + " " + r.stderr)[-600:]
-    return p["id"], s[:600]
-todo = [p for p in C["plans"] if not ids or p["id"] in ids]
+        d = json.loads(s[s.index("{"):])
+        return p["id"], f"ok, {d['credits']} crédits" if d.get("ok") else str(d.get("error"))[:400]
+    except Exception: return p["id"], (s + r.stderr)[-400:]
+todo = [p for p in C["plans"] if not sys.argv[1:] or p["id"] in sys.argv[1:]]
 with ThreadPoolExecutor(3) as ex:
     for i, s in ex.map(run, todo): print("##", i, s, flush=True)

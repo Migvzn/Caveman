@@ -21,22 +21,26 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-fps="30">
       <!-- Scène 1 : les clés -->
       <div class="plan" id="p-cles" style="z-index:1"><video id="v-cles" class="clip" src="assets/plans/s1-cles.mp4" muted playsinline data-start="0" data-duration="5.5" data-media-start="0" data-track-index="0"></video></div>
-      <!-- Scène 2 : volets, draps, photographe, ampoule -->
-      <div class="plan" id="p-volets" style="z-index:2"><video id="v-volets" class="clip" src="assets/plans/s2-volets.mp4" muted playsinline data-start="5" data-duration="2" data-media-start="0.3" data-track-index="1"></video></div>
-      <div class="plan" id="p-draps" style="z-index:3"><video id="v-draps" class="clip" src="assets/plans/s2-draps.mp4" muted playsinline data-start="7" data-duration="1.4" data-media-start="0.8" data-track-index="0"></video></div>
-      <div class="plan" id="p-photographe" style="z-index:4"><video id="v-photographe" class="clip" src="assets/plans/s2-photographe.mp4" muted playsinline data-start="8.4" data-duration="1.3" data-media-start="0.8" data-track-index="1"></video></div>
-      <div class="plan" id="p-ampoule" style="z-index:5"><video id="v-ampoule" class="clip" src="assets/plans/s2-ampoule.mp4" muted playsinline data-start="9.7" data-duration="1.7" data-media-start="1" data-track-index="0"></video></div>
-      <!-- Scène 3 : arrivée, clés, livret -->
-      <div class="plan" id="p-rue" style="z-index:6"><video id="v-rue" class="clip" src="assets/plans/s3-rue.mp4" muted playsinline data-start="11" data-duration="2.4" data-media-start="0.5" data-track-index="1"></video></div>
-      <div class="plan" id="p-remise" style="z-index:7"><video id="v-remise" class="clip" src="assets/plans/s3-remise.mp4" muted playsinline data-start="13.4" data-duration="1.7" data-media-start="1" data-track-index="0"></video></div>
-      <div id="telephone" data-composition-id="telephone" data-composition-src="compositions/telephone.html" data-start="15.1" data-duration="2.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <!-- Scène 4 : le propriétaire -->
-      <div class="plan" id="p-proprietaire" style="z-index:9"><video id="v-proprietaire" class="clip" src="assets/plans/s4-proprietaire.mp4" muted playsinline data-start="17" data-duration="7.5" data-media-start="0.2" data-track-index="1"></video></div>
+      <!-- Scène 2 : volets, chambre, photographe -->
+      <div class="plan" id="p-volets" style="z-index:2"><video id="v-volets" class="clip" src="assets/plans/s2-volets.mp4" muted playsinline data-start="5" data-duration="3.2" data-media-start="0.2" data-track-index="1"></video></div>
+      <div class="plan" id="p-draps" style="z-index:3"><video id="v-draps" class="clip" src="assets/stock/chambre.mp4" muted playsinline data-start="8.2" data-duration="1.5" data-media-start="0.5" data-track-index="0"></video></div>
+      <div class="plan" id="p-photographe" style="z-index:4"><video id="v-photographe" class="clip" src="assets/stock/photographe.mp4" muted playsinline data-start="9.7" data-duration="1.7" data-media-start="0.6" data-track-index="1"></video></div>
+      <!-- Scène 3 : arrivée, puis livret d'accueil -->
+      <div class="plan" id="p-rue" style="z-index:6"><video id="v-rue" class="clip" src="assets/stock/couple-valise.mp4" muted playsinline data-start="11" data-duration="3" data-media-start="0.2" data-track-index="0"></video></div>
+      <div id="telephone" data-composition-id="telephone" data-composition-src="compositions/telephone.html" data-start="14" data-duration="3.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- Scène 4 : intérieur calme, EN ATTENDANT le plan du propriétaire (s4-proprietaire) -->
+      <div class="plan" id="p-proprietaire" style="z-index:9"><video id="v-proprietaire" class="clip" src="assets/plans/s2-volets.mp4" muted playsinline data-start="17" data-duration="7.5" data-media-start="2.2" data-playback-rate="0.4" data-track-index="1"></video></div>
       <!-- Scène 5 : la côte, puis le fond blanc -->
       <div class="plan" id="p-cote" style="z-index:10"><video id="v-cote" class="clip" src="assets/plans/s5-cote.mp4" muted playsinline data-start="24" data-duration="4" data-media-start="0.3" data-track-index="0"></video></div>
       <div id="blanc"></div>
       <div id="fin" data-composition-id="fin" data-composition-src="compositions/fin.html" data-start="26.6" data-duration="3.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <!-- AUDIO -->
+      <!-- Voix, piano, bruits réels tirés des plans -->
+      <audio id="a-v1" src="assets/audio/v1.wav" data-start="0.6" data-duration="3.9" data-volume="1" data-track-index="5"></audio>
+      <audio id="a-v2" src="assets/audio/v2.wav" data-start="6.3" data-duration="3.3" data-volume="1" data-track-index="5"></audio>
+      <audio id="a-v3" src="assets/audio/v3.wav" data-start="11.6" data-duration="4.3" data-volume="1" data-track-index="5"></audio>
+      <audio id="a-v4" src="assets/audio/v4.wav" data-start="17.8" data-duration="5.5" data-volume="1" data-track-index="5"></audio>
+      <audio id="a-v5" src="assets/audio/v5.wav" data-start="23.9" data-duration="5.6" data-volume="1" data-track-index="5"></audio>
+      <audio id="a-piano" src="assets/audio/piano.wav" data-start="0" data-duration="30" data-volume="0.14" data-fade-in="0.8" data-fade-out="1.6" data-track-index="6"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
