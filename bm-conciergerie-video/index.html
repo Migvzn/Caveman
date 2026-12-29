@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BM Conciergerie, film publicitaire 30 s</title>
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f3efe8; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f3efe8; }
+      .plan { position: absolute; inset: 0; overflow: hidden; }
+      .plan video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #telephone, #fin { position: absolute; left: 0; top: 0; }
+      #telephone { z-index: 8; }
+      #blanc { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 20; }
+      #fin { z-index: 21; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-fps="30">
+      <!-- Scène 1 : les clés -->
+      <div class="plan" id="p-cles" style="z-index:1"><video id="v-cles" class="clip" src="assets/plans/s1-cles.mp4" muted playsinline data-start="0" data-duration="5.5" data-media-start="0" data-track-index="0"></video></div>
+      <!-- Scène 2 : volets, draps, photographe, ampoule -->
+      <div class="plan" id="p-volets" style="z-index:2"><video id="v-volets" class="clip" src="assets/plans/s2-volets.mp4" muted playsinline data-start="5" data-duration="2" data-media-start="0.3" data-track-index="1"></video></div>
+      <div class="plan" id="p-draps" style="z-index:3"><video id="v-draps" class="clip" src="assets/plans/s2-draps.mp4" muted playsinline data-start="7" data-duration="1.4" data-media-start="0.8" data-track-index="0"></video></div>
+      <div class="plan" id="p-photographe" style="z-index:4"><video id="v-photographe" class="clip" src="assets/plans/s2-photographe.mp4" muted playsinline data-start="8.4" data-duration="1.3" data-media-start="0.8" data-track-index="1"></video></div>
+      <div class="plan" id="p-ampoule" style="z-index:5"><video id="v-ampoule" class="clip" src="assets/plans/s2-ampoule.mp4" muted playsinline data-start="9.7" data-duration="1.7" data-media-start="1" data-track-index="0"></video></div>
+      <!-- Scène 3 : arrivée, clés, livret -->
+      <div class="plan" id="p-rue" style="z-index:6"><video id="v-rue" class="clip" src="assets/plans/s3-rue.mp4" muted playsinline data-start="11" data-duration="2.4" data-media-start="0.5" data-track-index="1"></video></div>
+      <div class="plan" id="p-remise" style="z-index:7"><video id="v-remise" class="clip" src="assets/plans/s3-remise.mp4" muted playsinline data-start="13.4" data-duration="1.7" data-media-start="1" data-track-index="0"></video></div>
+      <div id="telephone" data-composition-id="telephone" data-composition-src="compositions/telephone.html" data-start="15.1" data-duration="2.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- Scène 4 : le propriétaire -->
+      <div class="plan" id="p-proprietaire" style="z-index:9"><video id="v-proprietaire" class="clip" src="assets/plans/s4-proprietaire.mp4" muted playsinline data-start="17" data-duration="7.5" data-media-start="0.2" data-track-index="1"></video></div>
+      <!-- Scène 5 : la côte, puis le fond blanc -->
+      <div class="plan" id="p-cote" style="z-index:10"><video id="v-cote" class="clip" src="assets/plans/s5-cote.mp4" muted playsinline data-start="24" data-duration="4" data-media-start="0.3" data-track-index="0"></video></div>
+      <div id="blanc"></div>
+      <div id="fin" data-composition-id="fin" data-composition-src="compositions/fin.html" data-start="26.6" data-duration="3.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- AUDIO -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const fondu = (id, t, d) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: d, ease: "sine.inOut" }, t);
+      fondu("#p-volets", 5, 0.5);
+      fondu("#p-rue", 11, 0.4);
+      fondu("#p-proprietaire", 17, 0.4);
+      fondu("#p-cote", 24, 0.5);
+      tl.to("#blanc", { opacity: 1, duration: 1.1, ease: "sine.inOut" }, 25.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
